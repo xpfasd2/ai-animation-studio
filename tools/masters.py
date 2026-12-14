@@ -69,7 +69,7 @@ def make(base, report, out):
                     if 'id="moonbound"' not in line and 'id="fantasy"' not in line
                 )
                 page = page.replace(
-                    "Explore 60 animation styles with Pixel Explainer. Compare 31 science explainers, nine Moonbound shorts and 20 fantasy 3D films",
+                    "Explore 60 animation styles with AI Animation Studio. Compare 31 science explainers, nine Moonbound shorts and 20 fantasy 3D films",
                     "Explore 31 science explainers and two bonus films",
                 )
                 z.writestr(root + name, page, compress_type=ZIP_DEFLATED)
@@ -99,9 +99,9 @@ def make(base, report, out):
         z.writestr(
             root + "START-HERE.txt",
             "Open index.html to compare the 1080p films. English and Mandarin MP4 files are in en and zh.\n"
-            "Open prompts/index.html to edit or copy 33 bilingual prompts. Keep all folders together.\n"
+            "Use Create or Polish in prompts/index.html for 33 bilingual prompt pairs. Keep all folders together.\n"
             "打开 index.html 观看和对比 1080p 视频。en 是英文，zh 是中文。\n"
-            "打开 prompts/index.html 编辑或复制 33 套中英文提示词。请保留完整目录结构。\n",
+            "打开 prompts/index.html，选择生成或精修，查看 33 组双语提示词。请保留完整目录结构。\n",
         )
     with ZipFile(out) as z:
         if z.testzip() is not None:

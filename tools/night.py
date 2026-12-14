@@ -69,9 +69,7 @@ def covers(out):
 
     chart.save(SITE / "styles.jpg", quality=92, subsampling=0)
     chart.save(out / "styles.jpg", quality=92, subsampling=0)
-    chart.resize((912, 1700), Image.Resampling.LANCZOS).save(
-        SKILL / "references/moonbound.jpg", quality=90
-    )
+    chart.resize((912, 1700), Image.Resampling.LANCZOS).save(SKILL / "references/moonbound.jpg", quality=90)
 
 
 def reel(out, lang):
@@ -90,9 +88,27 @@ def reel(out, lang):
             f = typeface(lang, 46)
             left = int(540 - (f.getlength(label) + 122) * 0.5)
             pen.rounded_rectangle((left - 28, 3, 1108 - left, 114), radius=18, fill=(6, 9, 24, 229))
-            pen.text((left, 60), key, font=typeface("en", 45), anchor="lm", fill="#ffd18c")
-            pen.line((left + 82, 31, left + 82, 88), fill="#fbd89d", width=2)
-            pen.text((left + 122, 59), label, font=f, anchor="lm", fill="white")
+            # Each number shares its ink with a mark on the nine-stop path.
+            accent = (
+                "#ffd57c",
+                "#75ffbb",
+                "#ffbd73",
+                "#b4ecff",
+                "#e5bc89",
+                "#ffab64",
+                "#73eef9",
+                "#b4f68c",
+                "#dabdff",
+            )[i]
+            pen.text((left, 54), key, font=typeface("en", 45), anchor="lm", fill=accent)
+            for step in range(len(KEYS)):
+                px = 540 + (step - 4) * 23
+                if step == i:
+                    pen.polygon([(px, 85), (px + 6, 92), (px, 99), (px - 6, 92)], fill=accent)
+                else:
+                    pen.line((px - 5, 92, px + 5, 92), fill=accent if step < i else "#666878", width=3)
+            pen.line((left + 82, 29, left + 82, 73), fill=accent, width=2)
+            pen.text((left + 122, 52), label, font=f, anchor="lm", fill="white")
             plate.save(path)
             inputs += [
                 "-ss",
@@ -107,7 +123,7 @@ def reel(out, lang):
                 str(path),
             ]
             filters.append(
-                f"[{i * 2}:v][{i * 2 + 1}:v]overlay=0:1624,trim=end_frame=120,setpts=PTS-STARTPTS[v{i}]"
+                f"[{i * 2}:v][{i * 2 + 1}:v]overlay=0:1640+14*max(0\\,1-t/0.24)*max(0\\,1-t/0.24),trim=end_frame=120,setpts=PTS-STARTPTS[v{i}]"
             )
             parts.append(f"[v{i}]")
         filters.append("".join(parts) + "concat=n=9:v=1:a=0[v]")

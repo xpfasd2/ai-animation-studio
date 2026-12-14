@@ -48,10 +48,10 @@ def pack(folder, out):
         archive.writestr(
             prefix + "START-HERE.txt",
             "解压后用浏览器打开 index.html。中文在 zh，英文在 en。每个目录有 9 部短片与 1 部混剪。可切换语言、单片播放或双片同步对照。\n"
-            "打开 prompts/index.html 编辑或复制九套中英文提示词。请保留完整目录结构。\n"
+            "打开 prompts/index.html，选择生成或精修，查看九组双语提示词。请保留完整目录结构。\n"
             "人物无对白。两种语言的角色名牌和片尾文字分别绘制，每款有独立的原创配乐和音效。制作说明及来源见 pixel-explainer.zip 中的 references/moonbound.md 和 NOTICES.md。\n\n"
             "Unzip and open index.html. Each language folder has nine films and one reel. Switch languages and compare synchronized cuts in the player.\n"
-            "Open prompts/index.html to edit or copy nine bilingual prompts. Keep all folders together.\n"
+            "Choose Create or Polish in prompts/index.html to edit nine bilingual prompt pairs. Keep all folders together.\n"
             "The characters never speak. The moving labels and final text are localized. Each film has original music and Foley. See the guide and notices in the skill ZIP.\n",
         )
     with ZipFile(tmp) as z:

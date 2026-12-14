@@ -101,3 +101,13 @@ python tools/review.py old/science new/science old/moonbound new/moonbound revie
 - Submit only original or properly licensed material. Keep private customer information, credentials, generated caches, font files and model weights out of contributions.
 
 检查中英文标题和细小标注，核对解说与画面。在浏览器中测试切换画风、跳转时间、切换语言、两侧声音和下载。自动检查读取全部音视频，比较旁白、镜头变化与校验值。编码器或字体变化可能造成文件哈希不同。提交前请检查作品授权和隐私。
+
+## Motion review · 精修对照
+
+The local review player pairs the same film and language by timecode. Choose **Polish brief** to pause a shot and copy its revision instructions. Use --partial while rendering. Include --reels to add both showreels, or omit --fantasy when comparing just the illustrated sets.
+
+本地对照页按相同时间码播放两版。点「精修提示词」会暂停视频并显示这支片子的修改指令。渲染期间可加 --partial 预览已完成的片子。--reels 包含两组混剪，--fantasy 加入 20 部魔幻短片。
+
+```sh
+python tools/review.py before/science after/science before/story after/story review.html --fantasy before/3d after/3d --reels
+```

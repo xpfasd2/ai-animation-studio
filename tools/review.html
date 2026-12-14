@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>精修对照 · Pixel Explainer</title>
+<title>精修对照 · AI Animation Studio</title>
 <style>
 * {
   box-sizing: border-box
@@ -540,10 +540,23 @@ footer {
     gap: 5px
   }
 }
+#notes {color:var(--signal);font:inherit;font-size:14px;white-space:nowrap}
+#lang {margin-left:0}
+#brief {background:var(--deck);color:var(--paper);border:1px solid #626963;
+  border-radius:18px;width:min(550px,91vw);max-height:87dvh;padding:22px}
+#brief::backdrop {background:#050909c9}
+#brief h2 {margin:0;font-size:19px}
+#brief textarea {display:block;resize:vertical;font:inherit;font-size:15px;line-height:1.7;
+  width:100%;margin:18px 0;min-height:135px;height:min(46dvh,440px);background:#131717;
+  border:1px solid #525957;color:var(--paper);border-radius:10px;padding:13px}
+#brief button {border:1px solid #525957;border-radius:8px;padding:9px 16px}
+#brief #copy {background:var(--signal);color:#161a17;margin-right:10px;font-weight:700}
+@media(max-width:600px) {header span{display:none}header{gap:9px}header strong{font-size:15px}}
+@media(max-width:400px) {header .logo{display:none}header button{padding:5px 9px}}
 </style>
 </head>
 <body>
-<header><div class="logo" aria-hidden="true"><i></i><i></i></div><strong>Pixel Explainer</strong><span id="label"></span><button id="lang">EN</button></header>
+<header><div class="logo" aria-hidden="true"><i></i><i></i></div><strong>Pixel Explainer</strong><span id="label"></span><button id="notes" aria-haspopup="dialog"></button><button id="lang">EN</button></header>
 <main>
 <aside>
 <input type="search" id="find" autocomplete="off"><div id="count"></div>
@@ -571,6 +584,11 @@ footer {
 </footer>
 </article>
 </main>
+<dialog id="brief" aria-labelledby="brief-title">
+  <h2 id="brief-title"></h2>
+  <textarea aria-labelledby="brief-title" id="words" readonly></textarea>
+  <button id="copy"></button><button id="close"></button>
+</dialog>
 <script>
 'use strict';
 const FILMS = /*FILMS*/[];
@@ -593,19 +611,19 @@ const name = (el, s) => {
   el.setAttribute('aria-label', s);
   el.title = s
 };
-const stems = (item, side) => item[side] + '/' + lang + '/' + item.id;
+const stems = (item, side) => item[side] + '/' + lang + '/' + (item.stem || item.id);
 
 function search() {
   const q = $('#find').value.toLowerCase().trim();
   const items = FILMS.filter(r => [r.id, r.zh, r.en].join(' ').toLowerCase().includes(q));
-  $('#count').textContent = t('画风与番外', 'Styles & bonus films') + '　' + items.length + ' / ' + FILMS.length;
+  $('#count').textContent = t('作品', 'Films') + '　' + items.length + ' / ' + FILMS.length;
   $('#list').replaceChildren(...items.map(r => {
     const el = document.createElement('button'),
       pic = document.createElement('img'),
       span = document.createElement('span');
     pic.loading = 'lazy';
     pic.alt = '';
-    pic.src = stems(r, 'after') + '.jpg';
+    pic.src = r.after + '/' + lang + '/' + (r.poster || r.id) + '.jpg';
     el.dataset.id = r.id;
     el.setAttribute('aria-current', r.id === film.id);
     const code = document.createElement('small'),
@@ -632,6 +650,10 @@ function jump(n) {
 }
 
 function cues() {
+  if (film.id === 'R2') return [
+    [0, '起点', 'Start'], [8, '漆鲤', 'Koi'], [16, '飞艇', 'Airship'],
+    [24, '飞鲼', 'Manta'], [32, '列车', 'Train'], [34.5, '抵达', 'Landing']
+  ];
   if (film.id === 'moon') return [
     [0, '星谷', 'Valley'],
     [2.25, '阳光', 'Sunlight'],
@@ -671,6 +693,7 @@ function refresh() {
   $('#lang').textContent = t('EN', '中文');
   $('#before').textContent = t('原版', 'Original');
   $('#after').textContent = t('精修版', 'Refined');
+  $('#notes').textContent = t('精修提示词', 'Polish brief');
   $('#id').textContent = film.id;
   $('#title').textContent = film[lang];
   $('#find').placeholder = t('搜索画风或编号', 'Search by name or ID');
@@ -793,7 +816,7 @@ async function load(position = 0) {
   $('#notice').textContent = '';
   zoom = 1;
   px = py = 50;
-  fps = +film.id >= 31 ? 30 : 24;
+  fps = +film.id >= 31 || film.id === 'R2' ? 30 : 24;
   $('#seek').max = ({
     moon: 9,
     shadow: 10
@@ -872,7 +895,35 @@ for (const el of document.querySelectorAll('.window')) {
     drag = null
   };
 }
+let resume = false;
+$('#notes').onclick = () => {
+  resume = on;
+  pause();
+  seek(b.currentTime);
+  $('#brief-title').textContent = film[lang] + ' · ' + t('精修提示词', 'Polish brief');
+  $('#words').value = film['polish_' + lang];
+  $('#words').scrollTop = 0;
+  $('#close').textContent = t('返回对照', 'Back');
+  $('#copy').textContent = t('复制提示词', 'Copy prompt');
+  $('#brief').showModal();
+};
+$('#copy').onclick = async () => {
+  const text = $('#words');
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text.value);
+    copied = true;
+  } catch {
+    text.focus();
+    text.select();
+    try { copied = document.execCommand('copy'); } catch {}
+  }
+  $('#copy').textContent = copied ? t('已复制', 'Copied') : t('请复制选中文字', 'Copy selection');
+};
+$('#close').onclick = () => $('#brief').close();
+$('#brief').onclose = () => { if (resume) play(); };
 document.addEventListener('keydown', e => {
+  if ($('#brief').open) return;
   if (e.target.tagName === 'INPUT' || e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.code === 'Space') {
     e.preventDefault();

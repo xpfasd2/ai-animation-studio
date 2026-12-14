@@ -52,10 +52,10 @@ def pack(folder, out):
                     z.write(pic, prefix + pic.relative_to(folder).as_posix())
         z.writestr(
             prefix + "START-HERE.txt",
-            "解压整个文件夹，打开 index.html 选片。点击换主题可编辑提示词。"
+            "解压整个文件夹，打开 index.html 选片。在提示词库中选择生成或精修，也可换主题。"
             "clean 为无字版，zh 和 en 为中英文题字版，三版均保留原创音乐和合成拟音。"
             "安装包内的 references/fantasy.md 包含 Three.js 渲染步骤。\n\n"
-            "Extract this folder and open index.html for the gallery. Edit a prompt with New topic. "
+            "Extract this folder and open index.html for the gallery. Use Create, Polish or New topic in the prompt library. "
             "The clean, zh and en folders contain text-free, Chinese and English cuts with the same score. "
             "See references/fantasy.md in the included skill ZIP to render the Three.js scenes.\n",
         )
