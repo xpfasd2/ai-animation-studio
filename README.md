@@ -1,8 +1,10 @@
 # AI Animation Studio
 
-**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Fantasy 3D](#fantasy) · [62 prompts](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [Fantasy 3D](#fantasy) · [62 prompt pairs](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
 
 Generate vertical animations with the **Pixel Explainer** AI skill for Codex, powered by Python and Three.js. Explore **60 styles** across 31 science explainers, 9 Moonbound shorts and 20 fantasy worlds. The English and Chinese editions include **128 videos** with reels and bonus films.
+
+[Watch the 3D films](https://xpfasd2.github.io/ai-animation-studio/fantasy/?lang=en) · [Play Moonbound](https://xpfasd2.github.io/ai-animation-studio/night/?lang=en) · [Compare science styles](https://xpfasd2.github.io/ai-animation-studio/?lang=en) · [Edit a prompt](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&id=51&mode=polish)
 
 <a id="fantasy"></a>
 ## Fantasy Express · 20 Three.js worlds
@@ -88,19 +90,23 @@ The Doer starts building. The Perfectionist keeps refining the plans. Who gets t
 
 [Browse the prompts](docs/prompts/en.md) · [中文提示词](docs/prompts/zh.md) · [Open the offline prompt library](docs/prompts/index.html)
 
-Follow a highlight across cobalt glaze, a rabbit’s ears after touchdown or a lamp rolling above its shadow. Each film has a bilingual brief with timing, surface details and a shot to review. The gallery pairs each editable brief with its film. Choose **New topic** to borrow the treatment for a different subject. This drafts a prompt locally. Paste it into a session with the skill to make the film. Open the HTML after downloading this repo, or read the Markdown on GitHub.
+Each of the 62 films has two prompts in each language. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
 
-From the skill directory, print a sample brief or adapt its visual language to a new subject. These commands print text. The rendering commands below produce videos.
+[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 2.5 seconds the traveler follows a porcelain flower. Check that the blue inlay stays inside the petals and the flower clears the eyes. Compare matching frames before and after the adjustment.
+
+From the skill directory, print a brief with the following commands. The rendering commands below produce videos.
 
 ```sh
 python scripts/brief.py 33 --lang en
+python scripts/brief.py 51 --mode polish --lang en
 python scripts/brief.py 04 --topic "How a bicycle pump works" --lang en
+python scripts/brief.py 04 --topic "How a bicycle pump works" --mode polish --lang en
 ```
 
 ## Try it
 
-1. Download [pixel-explainer.zip](docs/pixel-explainer.zip). Unzip the enclosed pixel-explainer folder into `~/.agents/skills/` or the [skill location for your Codex client](https://developers.openai.com/codex/skills/). Check for `pixel-explainer/SKILL.md`. If the folder already exists, back it up first.
-2. In the installed folder, use Python 3.12 and the same environment for dependency installation and rendering. A virtual environment is recommended. Install a local CJK font such as Noto Sans CJK SC for Chinese.
+1. Download [pixel-explainer.zip](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip). Unzip the enclosed pixel-explainer folder into `~/.agents/skills/` or the [skill location for your Codex client](https://developers.openai.com/codex/skills/). Check for `pixel-explainer/SKILL.md`. If the folder already exists, back it up first.
+2. In the installed folder, use Python 3.12 and the same environment for dependency installation and rendering. A virtual environment is recommended. Install a local CJK font such as Noto Sans CJK SC for Chinese. On Ubuntu, install fonts-noto-cjk, libgl1 and libegl1 for the Skia renderer.
 3. Open a fresh Codex session. Try a prompt below, or run the commands yourself.
 
 ```sh

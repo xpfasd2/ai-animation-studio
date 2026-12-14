@@ -68,7 +68,7 @@ def check_prompts():
     need("prompts.js" in (folder / "index.html").read_text("utf8"), "Prompt gallery")
     for lang in ("en", "zh"):
         need((folder / f"{lang}.md").read_text("utf8") == booklet(lang), f"Outdated {lang} prompts")
-    print("OK: 62 film briefs in English and Chinese, interactive gallery data and Markdown")
+    print("OK: 62 bilingual create and polish pairs, topic templates, gallery data and Markdown")
 
 
 def check_media():

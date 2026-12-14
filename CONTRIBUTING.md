@@ -73,6 +73,10 @@ For one style, pass its numeric ID to demo.py and a **two-digit ID** to tools/we
 
 ## Prompts · 提示词
 
+Each entry supplies a creation brief and a revision brief in both languages, with separate templates for new subjects. Add a visible action, time cue and review criterion to `polish_zh` and `polish_en`. Keep `transfer_zh` and `transfer_en` independent of the example subject. Test `python skills/pixel-explainer/scripts/brief.py 51 --mode polish --lang both`. Check that the mode link opens the matching film and that a new topic does not overwrite a draft in the other mode.
+
+每条记录包含中英文生成、精修和相应的换题模板。精修字段写出时间点、画面动作与验收标准。换题字段保留画风和运动方式。检查两个模式能分别编辑、复制、撤销和还原，分享链接能直达对应影片和模式。
+
 Edit [directions.json](skills/pixel-explainer/assets/directions.json) for the individual art notes and [brief.py](skills/pixel-explainer/scripts/brief.py) for the story, delivery and topic templates. Run `python tools/prompts.py` to refresh the interactive library and both Markdown editions. Open [the library](docs/prompts/index.html) and check the matched movie and copy action in each language. The gallery needs no web service.
 
 逐款修改动作与材质时编辑 directions.json，系列节奏、换题和交付说明由 brief.py 生成。运行 `python tools/prompts.py` 同步网页及两份 Markdown。用同一时间点核对新版成片与旧版，确认改动能在手机上看清，之后再更新安装包。

@@ -116,7 +116,7 @@ function render() {
   if ($('#fantasy')) $('#fantasy').href = 'fantasy/index.html?lang=' + lang;
   if ($('#moonbound')) $('#moonbound').href = 'night/index.html?lang=' + lang;
   $('#prompts').href = promptUrl();
-  document.title = 'Pixel Explainer · ' + t('can') + ' ' + t('worlds');
+  document.title = 'AI Animation Studio · ' + t('can') + ' ' + t('worlds');
   all('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   all('[data-lang]').forEach(el => el.setAttribute('aria-pressed', el.dataset.lang === lang));
   for (const [sel, name] of Object.entries({

@@ -55,6 +55,10 @@ Pick a visual treatment with `python scripts/brief.py 22 --lang en`. The brief i
 
 ### How to check the finish
 
+Run `python scripts/brief.py 51 --mode polish --lang en` to start with the porcelain dragon. Around 2.5 s, check the turning flower at its steepest angle. Look for blue inlay outside the rim or a petal crossing the eye. Correct the mesh placement or motion path in scene coordinates, then compare the approach, closest point and release at the same frame numbers. Try `--topic "The journey of a seed"` to carry the composition to a different subject.
+
+For a set of films, pair each output with its original by collection, ID and language. Check the transitions and the point of contact before reviewing the reel. A new file hash alone cannot tell you that the motion improved.
+
 Compare the same times and framing at full size and at 360 pixels wide. Check a still for readability and a short loop for jitter. Record each issue with a time, visible cause and remedy.
 
 - On the can, lock the artwork to the metal while reflections move. A bead stays outside, makes contact, merges and only then slides. Use a drop by the gauge to distinguish dew from freezing.
@@ -115,6 +119,10 @@ Compare the same times and framing at full size and at 360 pixels wide. Check a 
 > 用 $pixel-explainer 的[31 至 39 号画风]表现[角色和目标]。视线先动，身体再跟上。起跳前压低重心，转弯时乘客稳坐，衣摆晚一拍收住。让旁观者的眼神追随主角，原创配乐在落点回应。分别绘制中英文名牌与片尾，逐帧核对离地和抵达。
 
 ### 精修时怎样验收
+
+用 `python scripts/brief.py 51 --mode polish --lang zh` 取出「青花龙宫」的精修提示词。在约 2.5 秒处找到花朵倾斜角度最大的一帧。若蓝色内瓣越过瓷边，检查网格位置。若花瓣挡眼，调整轨迹。取接近、最近、离开三个时刻，按相同帧号比对。换成自己的主题时可以加 `--topic "种子的旅行"`。
+
+批量修改时，按系列、编号和语种匹配前后版本。逐片检查转场和接触点，再看混剪。文件哈希只说明版本有变化，判断动作是否自然仍要按原速回放。
 
 在同一时刻、同一景别对比原版与新版。原尺寸看接缝，缩到 360 像素宽看信息层次。静帧检查文字，连续播放检查抖动。记录问题出现的时间、原因和改法。
 

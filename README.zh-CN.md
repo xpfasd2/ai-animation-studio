@@ -1,8 +1,10 @@
 # AI Animation Studio · AI 动画生成工作室
 
-[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [魔幻 3D](#fantasy) · [62 条提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
+[English](README.md) · **简体中文**　|　[下载 Skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [魔幻 3D](#fantasy) · [62 组提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
 
-用这套 Codex Skill、Python 和 Three.js 制作竖屏动画。**60 种画风**涵盖 31 款科普动画、9 款奔月故事和 20 款魔幻 3D 短片。每款都有中英文版，连同混剪和番外共 **128 支视频**。
+用 Codex Skill **Pixel Explainer**、Python 和 Three.js 生成和精修竖屏动画。**60 种画风**涵盖 31 款科普动画、9 款奔月故事和 20 款魔幻 3D 短片。每款都有中英文版，连同混剪和番外共 **128 支视频**。
+
+[在线看魔幻 3D](https://xpfasd2.github.io/ai-animation-studio/fantasy/?lang=zh) · [看奔月计划](https://xpfasd2.github.io/ai-animation-studio/night/?lang=zh) · [对比科普画风](https://xpfasd2.github.io/ai-animation-studio/?lang=zh) · [试用精修提示词](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&id=51&mode=polish)
 
 <a id="fantasy"></a>
 ## 幻境列车 · 20 种魔幻 3D 画风
@@ -88,19 +90,23 @@ python assets/fantasy/render.py output 54 --lang both
 
 [逐条看中文提示词](docs/prompts/zh.md) · [English prompts](docs/prompts/en.md) · [打开离线提示词库](docs/prompts/index.html)
 
-青花瓷的釉光怎样沿弧面游走？玉兔坐稳后，耳朵什么时候弹起？灯架滚轮和影尖怎样同步移动？60 款画风与两支番外各有一份中英文提示词，写明节奏、材质、关键动作与验收位置。下载仓库后打开提示词库，可以一边看片一边改写。点 **换主题**，输入新题材，就能在本地生成沿用这款画风的新提示词。复制到已安装 Skill 的会话中即可继续制作。GitHub 上可以直接阅读文字版。
+62 部作品每部都有中英文「生成」和「精修」两条提示词。做新片选 **生成**，修改现有镜头选 **精修**。想沿用画风另讲一个故事，点 **换主题**。复制改好的提示词到装有 Skill 的 Codex 会话，精修时一并提供原片或工程。
 
-在 Skill 目录执行下列命令，分别获取样片提示词和换题提示词。生成视频请使用下方的渲染命令。
+[试改第 51 款「青花龙宫」](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&mode=polish&id=51)。在约 2.5 秒处，旅人的目光跟着一朵瓷花。让花瓣倾斜时，检查钴蓝内瓣是否越出瓷边、花朵是否挡住眼睛，再把修前修后的同一帧并排对照。
+
+在 Skill 目录运行下列命令即可获取提示词。生成视频请使用下方的渲染命令。
 
 ```sh
 python scripts/brief.py 33 --lang zh
+python scripts/brief.py 51 --mode polish --lang zh
 python scripts/brief.py 04 --topic "自行车打气筒怎样工作" --lang zh
+python scripts/brief.py 04 --topic "自行车打气筒怎样工作" --mode polish --lang zh
 ```
 
 ## 快速上手
 
-1. 下载 [pixel-explainer.zip](docs/pixel-explainer.zip)，将里面的 pixel-explainer 目录解压到 `~/.agents/skills/` 或[当前 Codex 客户端的技能目录](https://developers.openai.com/codex/skills/)。检查下一级文件是否为 `pixel-explainer/SKILL.md`。已有同名目录时先备份。
-2. 进入安装后的技能文件夹，建议使用 Python 3.12 虚拟环境。安装依赖和渲染时使用同一个解释器。中文需要可用的本地中文字库，例如思源黑体或 Noto Sans CJK SC。
+1. 下载 [pixel-explainer.zip](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip)，将里面的 pixel-explainer 目录解压到 `~/.agents/skills/` 或[当前 Codex 客户端的技能目录](https://developers.openai.com/codex/skills/)。检查下一级文件是否为 `pixel-explainer/SKILL.md`。已有同名目录时先备份。
+2. 进入安装后的技能文件夹，建议使用 Python 3.12 虚拟环境。安装依赖和渲染时使用同一个解释器。中文需要可用的本地中文字库，例如思源黑体或 Noto Sans CJK SC。Ubuntu 需安装 fonts-noto-cjk、libgl1 和 libegl1。
 3. 开一个新的 Codex 会话，试试下方提示词。也可直接运行命令。
 
 ```sh

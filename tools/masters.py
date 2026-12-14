@@ -32,6 +32,8 @@ def add_prompts(archive, prefix, moonbound=False, *, fantasy=False):
             if (
                 not row[lang]
                 or not row["prompt_" + lang].strip()
+                or not row["polish_" + lang].strip()
+                or row["polish_topic_" + lang].count("__TOPIC__") != 1
                 or row["topic_" + lang].count("__TOPIC__") != 1
             ):
                 raise ValueError(f"Empty prompt for {row['id']} ({lang})")

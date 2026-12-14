@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf0">
-<title>提示词工坊 · Pixel Explainer</title>
+<title>提示词工坊 · AI Animation Studio</title>
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
 <style>
 :root {
@@ -126,12 +126,43 @@ h1 span {color:var(--red)}
 #film-sub {margin:10px 0 0;font-size:14px;color:#e5e5cf}
 .pager {gap:8px}
 #duration {margin-left:auto;font:14px var(--mono);color:#e8ebdb}
-#editor-body {position:relative;border-top:1px dashed #fefcf853;padding:17px var(--pad) 20px}
+#editor-body {position:relative;container-type:inline-size;border-top:1px dashed #fefcf853;padding:17px var(--pad) 20px}
 #editor-body::before,#editor-body::after {content:"";position:absolute;top:-8px;left:-9px;border-radius:50%;width:15px;height:15px;background:var(--paper);border:1px solid var(--ink)}
 #editor-body::after {left:auto;right:-9px}
 .bar label {font-size:16px;display:flex;align-items:center;gap:7px;font-weight:bold}
 .bar label svg {width:17px;color:var(--mint)}
 .bar {flex-wrap:wrap}
+.modes {display:inline-flex;gap:2px;padding:3px;background:#071a18;border:1px solid #ffffff42;border-radius:10px}
+.modes button {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:3px 13px;border-radius:6px;font-weight:700;font-size:14px;color:#cee3d9}
+.modes svg {width:16px;height:16px}
+.modes button:hover {background:#ffffff18}
+.modes button[aria-pressed=true] {background:var(--mint);color:var(--deep);box-shadow:0 1px 3px #0002}
+.modes button:focus-visible {outline-offset:1px}
+#mode-note {color:#d7e4da;font-size:13px;line-height:1.42;margin:10px 0 0;text-wrap:pretty}
+#library .modes {display:none}
+#editor[data-dual] .bar label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#editor[data-dual] #new-topic {margin-left:auto;margin-right:0}
+#reset {margin-left:auto}
+#new-topic:not([hidden]) + #reset {margin-left:0}
+#copy {flex:none}
+@container (max-width:438px) {
+  .modes button {padding-inline:9px;font-size:13px}
+  .history button span {display:none}
+  .history button {justify-content:center;min-width:29px}
+  .history {gap:4px}
+  #copy {padding-inline:15px}
+}
+@container (max-width:365px) {
+  .modes svg {display:none}
+  .modes button {padding-inline:9px}
+  #copy {padding-inline:12px;gap:6px}
+}
+@container (max-width:315px) {
+  .modes button {padding-inline:7px}
+  #reset svg,#new-topic svg {display:none}
+  #copy {font-size:14px;min-height:42px}
+  .history button {min-width:24px}
+}
 #new-topic {
   display:inline-flex;align-items:center;gap:4px;min-height:28px;margin-right:auto;
   background:#b6f4da15;border:1px solid #b6f4da77;border-radius:7px;color:var(--mint);
@@ -173,7 +204,8 @@ h1 span {color:var(--red)}
 .primary svg {width:18px;height:18px}
 .primary:hover:not(:disabled) {background:#ffe787;transform:translateY(-1px)}
 .primary[data-ok=true] {background:var(--mint)}
-#toast {position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:12px 23px;border-radius:12px;background:var(--ink);color:white;border:1px solid #fff5;font-size:14px;z-index:10;box-shadow:0 4px 15px #0002;max-width:92vw;width:max-content;text-align:center}
+#toast {position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:12px 23px;border-radius:12px;background:var(--ink);color:white;border:1px solid #fff5;font-size:14px;z-index:10;box-shadow:0 4px 15px #0002;max-width:92vw;width:max-content;text-align:center;pointer-events:none}
+#drawer #toast {bottom:calc(80px + env(safe-area-inset-bottom))}
 header,.mobile-head {background:var(--paper)}
 @media (min-width:821px) and (min-height:620px) {
   header {position:sticky;top:0;z-index:5}
@@ -241,6 +273,10 @@ dialog::backdrop {background:#07191bcc;backdrop-filter:blur(6px)}
   .studio {position:static}
 }
 @media (max-width:820px) {
+  #library .modes {display:flex;margin:0 0 14px;background:#ebe5d7;border-color:var(--rule)}
+  #library .modes button {flex:1;color:var(--deep);min-height:35px}
+  #library .modes button[aria-pressed=true] {color:var(--paper);background:var(--deep)}
+  #library .modes button[aria-pressed=true] svg {color:var(--mint)}
   main.wrap {display:block;padding:27px 0 42px}
   .wrap {width:91%}
   nav {height:60px;gap:17px}
@@ -295,7 +331,7 @@ dialog::backdrop {background:#07191bcc;backdrop-filter:blur(6px)}
   .tabs {justify-content:space-between}
   .tabs button {font-size:13px;padding:6px 11px;gap:5px}
   .meta {gap:7px}
-  .section {justify-content:space-between}
+  .section {justify-content:space-between;padding-right:5px}
   #film-name {font-size:clamp(22px,6.6vw,29px)}
   #film-sub {font-size:13px;margin:6px 0 0}
   .info {gap:13px}
@@ -335,12 +371,39 @@ dialog::backdrop {background:#07191bcc;backdrop-filter:blur(6px)}
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px
   }
   .tabs button {justify-content:center}
-  .tabs button[data-tab=saved] span {position:static;clip-path:none;width:auto;height:auto;overflow:visible}
+  .tabs:has([data-tab=fantasy]:not([hidden])):has([data-tab=soda]:not([hidden])) button[data-tab=saved] span {position:static;clip-path:none;width:auto;height:auto;overflow:visible}
 }
 @media (max-width:410px) {
   .links {gap:6px 13px}
   .links a {font-size:12px;gap:3px}
   .links svg {display:none}
+}
+@media (max-width:365px) {
+  .brand {font-size:16px;gap:4px}
+  .brand img {width:28px}
+  .languages button {min-width:31px}
+  .mobile-head {gap:8px;padding-inline:12px}
+}
+@media (min-width:821px) {
+  #editor[data-dual] #prompt {height:clamp(134px,calc(60vh - 311px),350px)}
+}
+@media (min-width:821px) and (max-height:760px) {
+  #editor[data-dual] #prompt {height:clamp(108px,calc(65vh - 319px),196px)}
+  #editor[data-dual] #watch {width:clamp(96px,16vh,126px)}
+  #mode-note {margin-top:7px}
+}
+@media (max-width:820px) {
+  #editor[data-dual] #prompt {height:clamp(132px,calc(65dvh - 248px),400px)}
+}
+@media (min-width:481px) and (max-width:820px) {
+  #editor[data-dual] .info {padding-block:14px}
+}
+@media (max-width:820px) and (max-height:665px) {
+  #editor[data-dual] #watch {width:86px}
+  #editor[data-dual] #film-name {font-size:22px}
+  #editor[data-dual] .info {padding-block:10px}
+  #editor[data-dual] #editor-body {padding-block:10px calc(12px + env(safe-area-inset-bottom))}
+  #editor[data-dual] #prompt {margin:8px 0 10px;height:clamp(104px,calc(100dvh - 404px),244px)}
 }
 @media (prefers-reduced-motion:reduce) {
   * {transition:none!important;scroll-behavior:auto!important}
@@ -368,7 +431,7 @@ dialog::backdrop {background:#07191bcc;backdrop-filter:blur(6px)}
 </svg>
 <header>
   <nav class="wrap">
-    <a class="brand soda" href="../index.html"><img alt="" src="../mark.svg">Pixel Explainer</a>
+    <a class="brand soda" href="../index.html"><img alt="" src="../mark.svg">AI Animation Studio</a>
     <div class="links">
       <a class="soda" href="../index.html"><span data-i="scienceLink"></span><svg><use href="#arrow"/></svg></a>
       <a id="fantasy" href="../index.html"><span data-i="fantasyLink"></span><svg><use href="#arrow"/></svg></a>
@@ -436,11 +499,16 @@ dialog::backdrop {background:#07191bcc;backdrop-filter:blur(6px)}
       </div>
       <div id="editor-body">
         <div class="bar">
+          <div class="modes" role="group" hidden>
+            <button data-mode="create" aria-controls="prompt"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v13H3zM3 8h14M6 4l2 4m3-4 2 4"/></svg><span data-i="create"></span></button>
+            <button data-mode="polish" aria-controls="prompt"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3C7.4 8 6 10 1.5 11 6 12 7.4 14 8 18c1-4 2.2-6 6-7-3.8-1-5-3-6-8ZM15 1.5v6m-3-3h6"/></svg><span data-i="polish"></span></button>
+          </div>
           <label for="prompt"><svg><use href="#edit"/></svg><span data-i="prompt"></span></label>
           <button id="new-topic" aria-haspopup="dialog"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg><span data-i="newTopic"></span></button>
           <button id="reset"><svg><use href="#reset-icon"/></svg><span data-i="reset"></span></button>
         </div>
-        <textarea id="prompt" spellcheck="false" autocomplete="off" aria-describedby="counter"></textarea>
+        <p id="mode-note" hidden></p>
+        <textarea id="prompt" spellcheck="false" autocomplete="off" aria-describedby="mode-note counter"></textarea>
         <div class="actions">
           <div class="history">
             <span id="counter"></span>
@@ -503,6 +571,12 @@ const text = {
   fantasyLink: ['魔幻 3D', 'Fantasy 3D'], fantasy: ['魔幻 3D','Fantasy 3D'],
   title: ['提示词工坊', 'Prompt Studio'],
   intro: ['挑一部短片，改写提示词，再复制到 Codex。', 'Choose a short, edit its prompt and paste it into Codex.'],
+  dualIntro: ['选一部短片，为新作写提示词，或为已有视频写精修指令。','Pick a short to plan a new animation or refine an existing one.'],
+  mode: ['提示词模式','Prompt mode'], create: ['生成','Create'], polish: ['精修','Polish'],
+  createNote: ['编辑提示词，再复制到 Codex 生成新短片。','Edit the prompt and paste it into Codex to create a new short.'],
+  polishNote: ['编辑后把指令和原片交给 Codex 精修。本页不会改动视频。','Copy these instructions into Codex with your film. Editing here leaves the video unchanged.'],
+  polishPrompt: ['编辑精修指令','Edit polishing instructions'],
+  polishTopicHint: ['把精修指令改为适合新主题的版本。生成模式的草稿会保留，点「撤销」可找回这次换题前的内容。','Adapt these instructions to a new subject. Your Create draft stays intact. Undo brings back the previous instructions.'],
   all: ['全部','All'], science: ['科普','Science'], night: ['奔月','Moonbound'],
   bonus: ['番外','Bonus'], saved: ['收藏','Saved'],
   empty: ['没找到匹配的短片，试试其他关键词。', 'No matching shorts. Try another search.'],
@@ -536,17 +610,29 @@ function label(el,value) {
   el.setAttribute('aria-label',value);
   el.title = value;
 }
+const modes = $('.modes');
+const dualMode = PROMPTS.every(item => item.polish_zh && item.polish_en);
+let mode = dualMode && params.get('mode')==='polish' ? 'polish' : 'create';
+modes.hidden = !dualMode;
+editor.toggleAttribute('data-dual',dualMode);
 const savedPrefix = 'pixel-explainer:bookmarks:';
-const savedKey = savedPrefix + PROMPTS.length;
-const saved = new Set(), edits = new Map();
-const topics = new Map(), revisions = new Map();
+const savedKey = () => savedPrefix + PROMPTS.length + (mode==='polish'?':polish':'');
+const edits = new Map(), topics = new Map(), revisions = new Map();
 const byId = new Map(PROMPTS.map(item => [item.id,item]));
-try {
-  const remembered = localStorage.getItem(savedKey) ?? (PROMPTS.length===62 ? localStorage.getItem(savedPrefix+'42') : null);
-  for(const id of JSON.parse(remembered || '[]')) {
-    if(byId.has(id)) saved.add(id);
+const bookmarks = new Map();
+function bookmarksForMode() {
+  if(!bookmarks.has(mode)) {
+    const entries = new Set();
+    try {
+      const old = mode==='create' && PROMPTS.length===62;
+      const remembered = localStorage.getItem(savedKey()) ?? (old ? localStorage.getItem(savedPrefix+'42') : null);
+      for(const id of JSON.parse(remembered || '[]')) if(byId.has(id)) entries.add(id);
+    } catch { /* Bookmarks still work in memory when storage is disabled. */ }
+    bookmarks.set(mode,entries);
   }
-} catch { /* Some file viewers disable local storage. */ }
+  return bookmarks.get(mode);
+}
+let saved = bookmarksForMode();
 
 const group = id => ['moon','shadow'].includes(id) ? 'bonus' : Number(id)>=40 ? 'fantasy' : Number(id)>=31 ? 'night' : 'soda';
 const number = id => id==='moon' ? 'A' : id==='shadow' ? 'B' : id;
@@ -554,20 +640,23 @@ const collections = new Set(PROMPTS.map(item=>group(item.id)));
 // Each single-collection download keeps the films alongside its own player.
 const root = name => collections.has('soda') && ['night','fantasy'].includes(name) ? '../'+name+'/' : '../';
 const asset = (id,ext) => root(group(id)) + lang + '/' + id + '.' + ext;
-const draftKey = id => lang + '-' + id;
+const draftKey = id => [mode,lang,id].join('-');
 const requested = byId.get(params.get('id'));
 const series = params.get('series');
 let tab = collections.has(series) && collections.size>1 ? series : 'all';
 if(requested && group(requested.id)!==tab) tab = 'all';
 let current = requested || PROMPTS.find(item=>group(item.id)===tab) || PROMPTS[0];
 let matches = [], toastTimer, copyTimer;
-const original = () => current['prompt_'+lang];
+const original = () => current[(mode==='polish'?'polish_':'prompt_') + lang];
+const topicTemplate = () => current[(mode==='polish'?'polish_topic_':'topic_') + lang];
 
 function updateUrl() {
   const url = new URL(location.href);
   url.searchParams.delete('topic');
   url.searchParams.set('lang',lang);
   url.searchParams.set('id',current.id);
+  if(mode==='polish') url.searchParams.set('mode','polish');
+  else url.searchParams.delete('mode');
   if(collections.has(tab)) url.searchParams.set('series',tab);
   else url.searchParams.delete('series');
   try { history.replaceState(null,'',url); } catch {}
@@ -619,7 +708,7 @@ async function copyPrompt() {
   }
 }
 
-// Keep edits in memory and separate by language. Links always open the original.
+// Keep a separate in-memory draft and history for each mode, language and film.
 function revisionLog() {
   const key = draftKey(current.id);
   if(!revisions.has(key)) revisions.set(key,{undo:[],redo:[]});
@@ -627,6 +716,7 @@ function revisionLog() {
 }
 function replaceDraft(value,direction='') {
   const log = revisionLog();
+  log.typing = null;
   if(direction) {
     if(!log[direction].length) return;
     log[direction==='undo'?'redo':'undo'].push(promptBox.value);
@@ -638,6 +728,22 @@ function replaceDraft(value,direction='') {
   }
   promptBox.value = value;
   promptBox.scrollTop = 0;
+  refreshCounter();
+}
+function recordInput(event) {
+  const previous = edits.get(draftKey(current.id)) ?? original();
+  if(previous===promptBox.value) return;
+  const log = revisionLog();
+  const kind = event.inputType;
+  const typing = ['insertText','deleteContentBackward','deleteContentForward','insertCompositionText'].includes(kind);
+  // Group consecutive keystrokes, but keep paste, topic changes and resets distinct.
+  if(!typing || log.typing!==kind || event.timeStamp-log.time>900) {
+    log.undo.push(previous);
+    if(log.undo.length>100) log.undo.shift();
+  }
+  log.typing = typing ? kind : null;
+  log.time = event.timeStamp;
+  log.redo.length = 0;
   refreshCounter();
 }
 function refreshCounter() {
@@ -662,6 +768,15 @@ function refreshCounter() {
 }
 function showEditor() {
   const id = current.id;
+  const polishing = mode==='polish';
+  if(dualMode) {
+    modes.setAttribute('aria-label',t('mode'));
+    for(const button of modes.children) button.setAttribute('aria-pressed',button.dataset.mode===mode);
+    $('#mode-note').hidden = false;
+    $('#mode-note').textContent = t(polishing?'polishNote':'createNote');
+    $('.bar label span').textContent = t(polishing?'polishPrompt':'prompt');
+    $('#topic-hint').textContent = t(polishing?'polishTopicHint':'topicHint');
+  }
   $('.number').textContent = '#'+number(id);
   $('#film-name').textContent = current[lang];
   const section = group(id);
@@ -671,11 +786,12 @@ function showEditor() {
   for(const img of all('#poster, #backdrop')) img.src = asset(id,'jpg');
   for(const btn of all('.choose')) btn.setAttribute('aria-current',String(btn.dataset.id===id));
   $('#save').setAttribute('aria-pressed',saved.has(id));
-  $('#new-topic').hidden = !current['topic_'+lang]?.includes('__TOPIC__');
+  $('#new-topic').hidden = !topicTemplate()?.includes('__TOPIC__');
   label($('#save'),t(saved.has(id)?'unsave':'save'));
   label($('#watch'),t('play')+' · '+current[lang]);
   $('#prev').disabled = $('#next').disabled = matches.length<2;
   promptBox.value = edits.get(draftKey(id)) ?? original();
+  revisionLog().typing = null;
   promptBox.scrollTop = 0;
   refreshCounter();
 }
@@ -686,6 +802,7 @@ function choose(item,open=false) {
   if(small.matches && open && !drawer.open) {
     if(editor.parentElement!==drawer) moveEditor();
     drawer.showModal();
+    placeModes();
     drawer.scrollTop = 0;
   } else if(open && !small.matches && $('.studio').getBoundingClientRect().top<0) {
     $('.studio').scrollIntoView({block:'start'});
@@ -722,7 +839,7 @@ function refreshGrid(keep=false) {
   const rows = PROMPTS.filter(item=>{
     const {id, en, zh, prompt_zh, prompt_en} = item;
     if(exact) return number(id)===exact;
-    const index = [id,en,zh,prompt_zh,prompt_en].join(' ').toLowerCase();
+    const index = [id,en,zh,prompt_zh,prompt_en,item.polish_zh,item.polish_en].join(' ').toLowerCase();
     return terms.every(word=>index.includes(word));
   });
   for(const btn of all('[data-tab]')) {
@@ -745,11 +862,12 @@ function refreshGrid(keep=false) {
 function page() {
   const zh = lang==='zh';
   document.documentElement.lang = zh?'zh-CN':'en';
-  document.title = t('title')+' · Pixel Explainer';
+  document.title = t('title')+' · AI Animation Studio';
   $('#name-head').textContent = tr('提示词','Prompt');
   $('#name-tail').textContent = tr('工坊',' Studio');
   $('#total').textContent = PROMPTS.length;
   all('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  if(dualMode) $('.intro').textContent = t('dualIntro');
   all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
   all('.soda').forEach(el=>el.href='../index.html?lang='+lang);
   $('.links .soda').hidden = !collections.has('soda');
@@ -775,15 +893,22 @@ function step(delta) {
     selected?.scrollIntoView({block:'nearest'});
   }
 }
+function placeModes() {
+  if(!dualMode) return;
+  if(small.matches && !drawer.open) $('.search').before(modes);
+  else $('.bar').prepend(modes);
+}
+drawer.onclose = placeModes;
 function moveEditor() {
   if(!small.matches && drawer.open) drawer.close();
   (small.matches ? drawer : $('.studio')).append(editor);
+  placeModes();
 }
 function toggleSaved() {
   const id = current.id;
   if(saved.has(id)) saved.delete(id);
   else saved.add(id);
-  try { localStorage.setItem(savedKey,JSON.stringify(Array.from(saved))); } catch {}
+  try { localStorage.setItem(savedKey(),JSON.stringify(Array.from(saved))); } catch {}
   if(tab==='saved' && !saved.size && drawer.open) drawer.close();
   refreshGrid();
 }
@@ -811,6 +936,13 @@ for(const dialog of [theater,drawer,topicDialog]) {
     if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
   };
 }
+for(const btn of modes.children) btn.onclick=()=>{
+  if(btn.dataset.mode===mode) return;
+  mode = btn.dataset.mode;
+  saved = bookmarksForMode();
+  refreshGrid();
+  updateUrl();
+};
 all('[data-lang]').forEach(btn=>btn.onclick=()=>{
   lang = btn.dataset.lang;
   page();
@@ -857,14 +989,20 @@ $('#topic-form').onsubmit = e => {
   e.preventDefault();
   const topic = topicInput.value.trim();
   if(composing || !topic) return;
-  const template = current['topic_'+lang];
-  replaceDraft(template.replace('__TOPIC__',()=>topic));
+  const template = topicTemplate();
+  replaceDraft(template.replaceAll('__TOPIC__',()=>topic));
   topicDialog.close();
   promptBox.focus({preventScroll:true});
   promptBox.setSelectionRange(0,0);
   promptBox.scrollTop = 0;
 };
-promptBox.oninput = refreshCounter;
+promptBox.oninput = recordInput;
+promptBox.addEventListener('beforeinput',event=>{
+  if(event.cancelable && ['historyUndo','historyRedo'].includes(event.inputType)) {
+    event.preventDefault();
+    replaceDraft(null,event.inputType==='historyUndo'?'undo':'redo');
+  }
+});
 $('#copy').onclick = copyPrompt;
 $('#share').onclick = async () => {
   const url = updateUrl();
@@ -872,7 +1010,25 @@ $('#share').onclick = async () => {
   else window.prompt(t('share'),url);
 };
 document.addEventListener('keydown',e=>{
+  // A deep link can open both dialogs in one step. Escape should dismiss only the topic form.
+  if(topicDialog.open && e.key==='Escape' && !e.isComposing && !composing) {
+    e.preventDefault();
+    topicDialog.close();
+    return;
+  }
   if(theater.open || topicDialog.open || e.isComposing) return;
+  if(e.target===promptBox && (e.ctrlKey||e.metaKey) && ['z','y'].includes(e.key.toLowerCase())) {
+    e.preventDefault();
+    replaceDraft(null,e.shiftKey || e.key.toLowerCase()==='y'?'redo':'undo');
+    return;
+  }
+  if(modes.contains(e.target) && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+    e.preventDefault();
+    const other = modes.querySelector('[aria-pressed="false"]');
+    other.focus();
+    other.click();
+    return;
+  }
   if(e.key==='Enter' && (e.ctrlKey||e.metaKey) && (!small.matches||drawer.open)) {
     e.preventDefault();
     copyPrompt();

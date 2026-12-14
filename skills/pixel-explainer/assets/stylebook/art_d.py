@@ -972,9 +972,9 @@ def atlas(c, idx, u, t):
             q = ease((u - 0.45) * 2.68) if idx == 4 else 1
             v = u if idx == 5 else 0
             for x, r in [(137, 12), (176, 21), (388, 23), (427, 11), (461, 8)]:
-                dewprint(c, x, 526 - r * q, r * q)
+                dewprint(c, x, 533 - r * q, r * q)
             c.save()
-            c.translate(0,526)
+            c.translate(0,533)
             def cap(x,r):
                 dewprint(c,x,-r,r)
                 if r>8:

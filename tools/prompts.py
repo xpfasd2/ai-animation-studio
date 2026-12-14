@@ -22,27 +22,36 @@ def library():
         if any(item[k] != style[k] for k in ("id", "zh", "en")):
             raise ValueError(f"Mismatched style {style}")
     for lang in ("en", "zh"):
-        prompts = {row["prompt_" + lang] for row in items}
-        topics = {row["topic_" + lang] for row in items}
-        if len(topics) != len(ids) or any(t.count("__TOPIC__") != 1 for t in topics):
-            raise ValueError(f"Invalid topic template for {lang}")
-        if len(prompts) != len(ids) or not all("$pixel-explainer" in p and len(p) > 145 for p in prompts):
-            raise ValueError(f"Incomplete {lang} prompts")
+        for prefix in ("prompt_", "polish_", "topic_", "polish_topic_"):
+            field = prefix + lang
+            values = [row[field] for row in items]
+            if len(set(values)) != len(ids):
+                raise ValueError(f"Duplicate {field} prompt")
+            for key, value in zip(ids, values):
+                if "$pixel-explainer" not in value or len(value) < 145:
+                    raise ValueError(f"Incomplete {field} prompt for {key}")
+                if value.count("__TOPIC__") != int("topic" in prefix):
+                    raise ValueError(f"Invalid topic placeholder for {field} {key}")
+        for item in items:
+            if item["prompt_" + lang] == item["polish_" + lang]:
+                raise ValueError(f"Missing polish direction for {item['id']} {lang}")
+            if item["topic_" + lang] == item["polish_topic_" + lang]:
+                raise ValueError(f"Missing polish template for {item['id']} {lang}")
     return "const PROMPTS = " + json.dumps(items, ensure_ascii=False, indent=2) + ";\n"
 
 
 def booklet(lang):
     """GitHub can display Markdown even when the interactive gallery is offline."""
     zh = lang == "zh"
-    title = "62 条动画提示词" if zh else "62 animation briefs"
+    title = "62 组动画提示词 · 生成与精修" if zh else "62 animation briefs · Create and polish"
     rows = catalog()
     parts = [
         "# " + title,
-        "[English](en.md) · [简体中文](zh.md) · [Pixel Explainer](../../README.md)",
+        "[English](en.md) · [简体中文](zh.md) · [AI Animation Studio](../../README.md)",
         (
-            "点击编号跳到提示词。整段复制给已安装 Skill 的助手，或在本地打开 [提示词库](index.html) 预览和改写。"
+            "每部影片有两条提示词。制作新片时复制「生成」，修改已有作品时展开「精修」并提供原片或工程。也可以在 [提示词库](index.html) 换主题。"
             if zh
-            else "Jump to an ID. Copy its brief into a session with the skill installed, or open the "
+            else "Choose **Create** for a new film. Expand **Polish** to work on an existing clip or project. Use the "
             "[prompt library](index.html) locally to preview and edit it."
         ),
     ]
@@ -61,7 +70,13 @@ def booklet(lang):
             root += "fantasy/" if int(key) >= 40 else "night/"
         parts.append(f'<a id="p-{key}"></a>\n## {key} · {item[lang]}')
         parts.append(f"[中文 MP4]({root}zh/{key}.mp4) · [English MP4]({root}en/{key}.mp4)")
+        parts.append("**生成**" if zh else "**Create**")
         parts.append("> " + item["prompt_" + lang].replace("\n\n", "\n>\n> "))
+        label = "精修这支片子" if zh else "Polish this film"
+        polish = item["polish_" + lang].replace("\n\n", "\n>\n> ")
+        parts.append(
+            f'<a id="polish-{key}"></a>\n<details>\n<summary>{label}</summary>\n\n> {polish}\n\n</details>'
+        )
     return "\n\n".join(parts) + "\n"
 
 
@@ -70,4 +85,4 @@ if __name__ == "__main__":
     OUTPUT.write_text(library(), encoding="utf8")
     for language in ("zh", "en"):
         (OUTPUT.parent / f"{language}.md").write_text(booklet(language), encoding="utf8")
-    print("62 bilingual briefs written to docs/prompts/prompts.js")
+    print("62 bilingual create and polish pairs written to docs/prompts/prompts.js")

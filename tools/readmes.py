@@ -48,9 +48,11 @@ def moonbound_table(lang):
 
 EN = """# AI Animation Studio
 
-**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Fantasy 3D](#fantasy) · [62 prompts](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [Fantasy 3D](#fantasy) · [62 prompt pairs](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
 
 Generate vertical animations with the **Pixel Explainer** AI skill for Codex, powered by Python and Three.js. Explore **60 styles** across 31 science explainers, 9 Moonbound shorts and 20 fantasy worlds. The English and Chinese editions include **128 videos** with reels and bonus films.
+
+[Watch the 3D films](https://xpfasd2.github.io/ai-animation-studio/fantasy/?lang=en) · [Play Moonbound](https://xpfasd2.github.io/ai-animation-studio/night/?lang=en) · [Compare science styles](https://xpfasd2.github.io/ai-animation-studio/?lang=en) · [Edit a prompt](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&id=51&mode=polish)
 
 <a id="fantasy"></a>
 ## Fantasy Express · 20 Three.js worlds
@@ -109,19 +111,23 @@ The Doer starts building. The Perfectionist keeps refining the plans. Who gets t
 
 [Browse the prompts](docs/prompts/en.md) · [中文提示词](docs/prompts/zh.md) · [Open the offline prompt library](docs/prompts/index.html)
 
-Follow a highlight across cobalt glaze, a rabbit’s ears after touchdown or a lamp rolling above its shadow. Each film has a bilingual brief with timing, surface details and a shot to review. The gallery pairs each editable brief with its film. Choose **New topic** to borrow the treatment for a different subject. This drafts a prompt locally. Paste it into a session with the skill to make the film. Open the HTML after downloading this repo, or read the Markdown on GitHub.
+Each of the 62 films has two prompts in each language. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
 
-From the skill directory, print a sample brief or adapt its visual language to a new subject. These commands print text. The rendering commands below produce videos.
+[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 2.5 seconds the traveler follows a porcelain flower. Check that the blue inlay stays inside the petals and the flower clears the eyes. Compare matching frames before and after the adjustment.
+
+From the skill directory, print a brief with the following commands. The rendering commands below produce videos.
 
 ```sh
 python scripts/brief.py 33 --lang en
+python scripts/brief.py 51 --mode polish --lang en
 python scripts/brief.py 04 --topic "How a bicycle pump works" --lang en
+python scripts/brief.py 04 --topic "How a bicycle pump works" --mode polish --lang en
 ```
 
 ## Try it
 
-1. Download [pixel-explainer.zip](docs/pixel-explainer.zip). Unzip the enclosed pixel-explainer folder into `~/.agents/skills/` or the [skill location for your Codex client](https://developers.openai.com/codex/skills/). Check for `pixel-explainer/SKILL.md`. If the folder already exists, back it up first.
-2. In the installed folder, use Python 3.12 and the same environment for dependency installation and rendering. A virtual environment is recommended. Install a local CJK font such as Noto Sans CJK SC for Chinese.
+1. Download [pixel-explainer.zip](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip). Unzip the enclosed pixel-explainer folder into `~/.agents/skills/` or the [skill location for your Codex client](https://developers.openai.com/codex/skills/). Check for `pixel-explainer/SKILL.md`. If the folder already exists, back it up first.
+2. In the installed folder, use Python 3.12 and the same environment for dependency installation and rendering. A virtual environment is recommended. Install a local CJK font such as Noto Sans CJK SC for Chinese. On Ubuntu, install fonts-noto-cjk, libgl1 and libegl1 for the Skia renderer.
 3. Open a fresh Codex session. Try a prompt below, or run the commands yourself.
 
 ```sh
@@ -157,9 +163,11 @@ Voice options include your own WAV files, installed Windows voices and optional 
 
 ZH = """# AI Animation Studio · AI 动画生成工作室
 
-[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [魔幻 3D](#fantasy) · [62 条提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
+[English](README.md) · **简体中文**　|　[下载 Skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [魔幻 3D](#fantasy) · [62 组提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
 
-用这套 Codex Skill、Python 和 Three.js 制作竖屏动画。**60 种画风**涵盖 31 款科普动画、9 款奔月故事和 20 款魔幻 3D 短片。每款都有中英文版，连同混剪和番外共 **128 支视频**。
+用 Codex Skill **Pixel Explainer**、Python 和 Three.js 生成和精修竖屏动画。**60 种画风**涵盖 31 款科普动画、9 款奔月故事和 20 款魔幻 3D 短片。每款都有中英文版，连同混剪和番外共 **128 支视频**。
+
+[在线看魔幻 3D](https://xpfasd2.github.io/ai-animation-studio/fantasy/?lang=zh) · [看奔月计划](https://xpfasd2.github.io/ai-animation-studio/night/?lang=zh) · [对比科普画风](https://xpfasd2.github.io/ai-animation-studio/?lang=zh) · [试用精修提示词](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&id=51&mode=polish)
 
 <a id="fantasy"></a>
 ## 幻境列车 · 20 种魔幻 3D 画风
@@ -218,19 +226,23 @@ python assets/fantasy/render.py output 54 --lang both
 
 [逐条看中文提示词](docs/prompts/zh.md) · [English prompts](docs/prompts/en.md) · [打开离线提示词库](docs/prompts/index.html)
 
-青花瓷的釉光怎样沿弧面游走？玉兔坐稳后，耳朵什么时候弹起？灯架滚轮和影尖怎样同步移动？60 款画风与两支番外各有一份中英文提示词，写明节奏、材质、关键动作与验收位置。下载仓库后打开提示词库，可以一边看片一边改写。点 **换主题**，输入新题材，就能在本地生成沿用这款画风的新提示词。复制到已安装 Skill 的会话中即可继续制作。GitHub 上可以直接阅读文字版。
+62 部作品每部都有中英文「生成」和「精修」两条提示词。做新片选 **生成**，修改现有镜头选 **精修**。想沿用画风另讲一个故事，点 **换主题**。复制改好的提示词到装有 Skill 的 Codex 会话，精修时一并提供原片或工程。
 
-在 Skill 目录执行下列命令，分别获取样片提示词和换题提示词。生成视频请使用下方的渲染命令。
+[试改第 51 款「青花龙宫」](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&mode=polish&id=51)。在约 2.5 秒处，旅人的目光跟着一朵瓷花。让花瓣倾斜时，检查钴蓝内瓣是否越出瓷边、花朵是否挡住眼睛，再把修前修后的同一帧并排对照。
+
+在 Skill 目录运行下列命令即可获取提示词。生成视频请使用下方的渲染命令。
 
 ```sh
 python scripts/brief.py 33 --lang zh
+python scripts/brief.py 51 --mode polish --lang zh
 python scripts/brief.py 04 --topic "自行车打气筒怎样工作" --lang zh
+python scripts/brief.py 04 --topic "自行车打气筒怎样工作" --mode polish --lang zh
 ```
 
 ## 快速上手
 
-1. 下载 [pixel-explainer.zip](docs/pixel-explainer.zip)，将里面的 pixel-explainer 目录解压到 `~/.agents/skills/` 或[当前 Codex 客户端的技能目录](https://developers.openai.com/codex/skills/)。检查下一级文件是否为 `pixel-explainer/SKILL.md`。已有同名目录时先备份。
-2. 进入安装后的技能文件夹，建议使用 Python 3.12 虚拟环境。安装依赖和渲染时使用同一个解释器。中文需要可用的本地中文字库，例如思源黑体或 Noto Sans CJK SC。
+1. 下载 [pixel-explainer.zip](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip)，将里面的 pixel-explainer 目录解压到 `~/.agents/skills/` 或[当前 Codex 客户端的技能目录](https://developers.openai.com/codex/skills/)。检查下一级文件是否为 `pixel-explainer/SKILL.md`。已有同名目录时先备份。
+2. 进入安装后的技能文件夹，建议使用 Python 3.12 虚拟环境。安装依赖和渲染时使用同一个解释器。中文需要可用的本地中文字库，例如思源黑体或 Noto Sans CJK SC。Ubuntu 需安装 fonts-noto-cjk、libgl1 和 libegl1。
 3. 开一个新的 Codex 会话，试试下方提示词。也可直接运行命令。
 
 ```sh

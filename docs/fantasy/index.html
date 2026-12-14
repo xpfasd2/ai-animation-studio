@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111125">
 <meta name="description" content="Fantasy Express · Twenty original 3D shorts with bilingual prompts, orchestration and sound effects.">
-<title>幻境列车 · Pixel Explainer</title>
+<title>幻境列车 · AI Animation Studio</title>
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <style>
 :root {
@@ -519,7 +519,7 @@ function renderGrid() {
 }
 function page() {
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
-  document.title=t('first')+t('last')+' · Pixel Explainer';
+  document.title=t('first')+t('last')+' · AI Animation Studio';
   $('#studio').href=studio();
   for(const el of all('[data-i]')) el.textContent=t(el.dataset.i);
   for(const el of all('[data-lang]')) el.setAttribute('aria-pressed',el.dataset.lang===lang);

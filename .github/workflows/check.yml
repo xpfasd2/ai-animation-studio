@@ -32,6 +32,8 @@ jobs:
           python build/pixel-explainer/scripts/brief.py 54 --lang en --topic "The journey of a seed"
           python build/pixel-explainer/assets/fantasy/render.py build/audio 40 45 59 --scores-only
           python build/pixel-explainer/scripts/brief.py 22 --lang zh
+          python build/pixel-explainer/scripts/brief.py 51 --lang zh --mode polish
+          python build/pixel-explainer/scripts/brief.py shadow --lang en --mode polish --topic "A solar dial"
           python build/pixel-explainer/scripts/brief.py 33 --lang en --topic "A new adventure"
           python build/pixel-explainer/scripts/demo.py build/output 0 26 --lang both --draft
           python build/pixel-explainer/assets/nightshift/render.py build/story 31 35 --lang both --draft
