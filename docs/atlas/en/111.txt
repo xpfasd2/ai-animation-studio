@@ -1,0 +1,7 @@
+Handcrafted Paper Cutout & Collage Animation · Moon on a Folded Boat
+
+Straight-on 16:9 paper theater. A russet fox in a striped yellow scarf peers over an ivory origami boat at a golden fish leaping out of the lake. A honey moon, cut stars, three ranks of snowy mountains, firs and cabins with lit windows sit on navy paper. Folded two-tone leaves and white flowers frame the lower corners. Fibrous edges, pale paper cores and small shadows offset down and right separate the layers. Thin horizontal paper slivers catch moonlight.
+
+6 seconds, 24 fps. 0–2s. Hold the camera level and change poses twelve times per second. The folded boat noses gently to the right. 2–4s. A gold fish springs into an arc, rotating over its apex. The fox pivots its head to follow. Rings spread from the takeoff. 4–6s. Paper droplets fan out at splashdown. The boat settles as autumn leaves continue to fall.
+
+Avoid glassy water, rubbery interpolation, real fur, inconsistent shadow directions or fused paper layers.

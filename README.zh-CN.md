@@ -1,8 +1,70 @@
 # AI 动画生成工作室
 
-[English](README.md) · **简体中文**　|　[魔幻 3D](#fantasy) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
+[English](README.md) · **简体中文**　|　[流动画册](#atlas) · [魔幻 3D](#fantasy) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
 
-**[▶ 连播全部 64 部作品](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
+**[▶ 流动画册 33 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)** · **[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
+
+<a id="atlas"></a>
+
+### 流动画册 · 32 种画风，33 部横屏短片
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=101&amp;lang=zh"><img src="docs/atlas/101.webp" alt="花篮里的乘客" width="288"><br><strong>花篮里的乘客</strong></a><br><sub>101 · 现代艺术水粉插画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/101.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/101.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=102&amp;lang=zh"><img src="docs/atlas/102.webp" alt="雪窗初啼" width="288"><br><strong>雪窗初啼</strong></a><br><sub>102 · 手工织物布偶定格动画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/102.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/102.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=103&amp;lang=zh"><img src="docs/atlas/103.webp" alt="煎饼会招手" width="288"><br><strong>煎饼会招手</strong></a><br><sub>103 · 手工雕塑黏土定格动画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/103.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/103.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=104&amp;lang=zh"><img src="docs/atlas/104.webp" alt="鲸过灯塔" width="288"><br><strong>鲸过灯塔</strong></a><br><sub>104 · 超现实自然主义电影摄影风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/104.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/104.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=105&amp;lang=zh"><img src="docs/atlas/105.webp" alt="苔泉初羽" width="288"><br><strong>苔泉初羽</strong></a><br><sub>105 · 有机生物发光奇幻电影风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/105.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/105.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=106&amp;lang=zh"><img src="docs/atlas/106.webp" alt="两息之间" width="288"><br><strong>两息之间</strong></a><br><sub>106 · 先锋图形艺术动画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/106.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/106.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=107&amp;lang=zh"><img src="docs/atlas/107.webp" alt="月下访花客" width="288"><br><strong>月下访花客</strong></a><br><sub>107 · 梦幻繁花艺术插画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/107.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/107.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=108&amp;lang=zh"><img src="docs/atlas/108.webp" alt="极光踏水" width="288"><br><strong>极光踏水</strong></a><br><sub>108 · 暗夜荧光森林手绘幻想风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/108.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/108.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=109&amp;lang=zh"><img src="docs/atlas/109.webp" alt="鼻尖的月蛾" width="288"><br><strong>鼻尖的月蛾</strong></a><br><sub>109 · 复古欧洲雕塑感手绘动画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/109.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/109.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=110&amp;lang=zh"><img src="docs/atlas/110.webp" alt="五色浮莲" width="288"><br><strong>五色浮莲</strong></a><br><sub>110 · 东方清透三维艺术动画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/110.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/110.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=111&amp;lang=zh"><img src="docs/atlas/111.webp" alt="折船上的月亮" width="288"><br><strong>折船上的月亮</strong></a><br><sub>111 · 手工剪纸拼贴动画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/111.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/111.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=112&amp;lang=zh"><img src="docs/atlas/112.webp" alt="渡灯人" width="288"><br><strong>渡灯人</strong></a><br><sub>112 · 欧洲民间雕塑绘画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/112.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/112.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=113&amp;lang=zh"><img src="docs/atlas/113.webp" alt="少了一颗草莓" width="288"><br><strong>少了一颗草莓</strong></a><br><sub>113 · 复古手绘赛璐璐动画风<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/113.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/113.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=201&amp;lang=zh"><img src="docs/atlas/201.webp" alt="并浪" width="288"><br><strong>并浪</strong></a><br><sub>201 · 孔版撞色动画<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/201.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/201.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=202&amp;lang=zh"><img src="docs/atlas/202.webp" alt="穿过杏色山城" width="288"><br><strong>穿过杏色山城</strong></a><br><sub>202 · 欧式手绘电影<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/202.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/202.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=202b&amp;lang=zh"><img src="docs/atlas/202b.webp" alt="星仪里的鱼" width="288"><br><strong>星仪里的鱼</strong></a><br><sub>202b · 欧式手绘电影<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/202b.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/202b.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=203&amp;lang=zh"><img src="docs/atlas/203.webp" alt="云桥早渡" width="288"><br><strong>云桥早渡</strong></a><br><sub>203 · 东方几何史诗<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/203.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/203.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=204&amp;lang=zh"><img src="docs/atlas/204.webp" alt="桥上两点火" width="288"><br><strong>桥上两点火</strong></a><br><sub>204 · 都市浪漫3D<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/204.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/204.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=205&amp;lang=zh"><img src="docs/atlas/205.webp" alt="渡鸦的钥匙" width="288"><br><strong>渡鸦的钥匙</strong></a><br><sub>205 · 哥特瓷偶动画<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/205.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/205.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=206&amp;lang=zh"><img src="docs/atlas/206.webp" alt="远帆入梦" width="288"><br><strong>远帆入梦</strong></a><br><sub>206 · 超现实艺术拼贴<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/206.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/206.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=207&amp;lang=zh"><img src="docs/atlas/207.webp" alt="一跃成金" width="288"><br><strong>一跃成金</strong></a><br><sub>207 · 金箔岩彩装饰画<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/207.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/207.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=208&amp;lang=zh"><img src="docs/atlas/208.webp" alt="耳机里的晴天" width="288"><br><strong>耳机里的晴天</strong></a><br><sub>208 · 情绪潮玩3D<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/208.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/208.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=209&amp;lang=zh"><img src="docs/atlas/209.webp" alt="鹿角开花时" width="288"><br><strong>鹿角开花时</strong></a><br><sub>209 · 凯尔特神话动画<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/209.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/209.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=210&amp;lang=zh"><img src="docs/atlas/210.webp" alt="海岸线上的浓缩咖啡" width="288"><br><strong>海岸线上的浓缩咖啡</strong></a><br><sub>210 · 复古几何水粉<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/210.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/210.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=211&amp;lang=zh"><img src="docs/atlas/211.webp" alt="第三声发条" width="288"><br><strong>第三声发条</strong></a><br><sub>211 · 微缩雕塑偶电影<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/211.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/211.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=212&amp;lang=zh"><img src="docs/atlas/212.webp" alt="春汛一帆" width="288"><br><strong>春汛一帆</strong></a><br><sub>212 · 东方雅致手绘<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/212.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/212.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=213&amp;lang=zh"><img src="docs/atlas/213.webp" alt="花园归隼" width="288"><br><strong>花园归隼</strong></a><br><sub>213 · 波斯细密画动画<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/213.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/213.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=214&amp;lang=zh"><img src="docs/atlas/214.webp" alt="团扇掩春灯" width="288"><br><strong>团扇掩春灯</strong></a><br><sub>214 · 东方复古赛璐璐<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/214.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/214.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=215&amp;lang=zh"><img src="docs/atlas/215.webp" alt="披月归汀" width="288"><br><strong>披月归汀</strong></a><br><sub>215 · 东方青蓝工笔幻想<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/215.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/215.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=216&amp;lang=zh"><img src="docs/atlas/216.webp" alt="树梢的回礼" width="288"><br><strong>树梢的回礼</strong></a><br><sub>216 · 逆光绘本奇幻<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/216.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/216.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&amp;lang=zh"><img src="docs/atlas/217.webp" alt="一爪夏天" width="288"><br><strong>一爪夏天</strong></a><br><sub>217 · 高彩植物童话水粉<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/217.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/217.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=218&amp;lang=zh"><img src="docs/atlas/218.webp" alt="金圈里的高音" width="288"><br><strong>金圈里的高音</strong></a><br><sub>218 · 欧美复古赛璐璐<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/218.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/218.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=219&amp;lang=zh"><img src="docs/atlas/219.webp" alt="星冠与白鼬" width="288"><br><strong>星冠与白鼬</strong></a><br><sub>219 · 高精材质童话3D<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/219.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/219.mp4">EN</a></sub></td>
+</tr>
+</table>
 
 <a id="fantasy"></a>
 
@@ -146,7 +208,13 @@
 
 ## 从看动画到制作动画
 
-用 Codex Skill **Pixel Explainer**、Python 和 Three.js 生成和精修竖屏动画。**60 种画风**涵盖 31 款科普动画、9 款奔月故事和 20 款魔幻 3D 短片。每款都有中英文版，连同混剪和番外共 **128 支视频**。
+用 Codex Skill **Pixel Explainer**、Python 和 Three.js 制作动画。四个系列共 **92 种画风**，中英文版连同混剪和番外共 **194 支视频**。
+
+### 流动画册 · 六秒横屏小故事
+
+参照[画风志](https://lhlgithub.github.io/frame-atlas/)的风格目录设计了 33 个原创镜头。编号 202 有两支，一支从列车上看山城，另一支看星仪里飞出金鱼。每支都有中英文片名和原创器乐配乐。立体材质由二维绘制和光影模拟，五支使用 AI 生成的原创底景配合程序动画。[中文提示词](docs/atlas/zh.md) · [英文提示词](docs/atlas/en.md) · [离线放映](docs/atlas/index.html) · [渲染指南](skills/pixel-explainer/references/atlas.md)
+
+安装好下方依赖后，在 Skill 目录运行 `python scripts/atlas.py render 104 202b --out wide --lang both` 即可生成两部双语样片。
 
 [下载 Skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [提示词编辑器](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh) · [MIT 许可](LICENSE)
 
@@ -175,7 +243,7 @@ python scripts/films.py gallery output
 
 [逐条看中文提示词](docs/prompts/zh.md) · [English prompts](docs/prompts/en.md) · [打开离线提示词库](docs/prompts/index.html)
 
-60 部画风样片和两部番外均提供中英文提示词，两支混剪可查看对应系列的提示词。做新片选 **生成**，修改现有镜头选 **精修**。想沿用画风另讲一个故事，点 **换主题**。复制改好的提示词到装有 Skill 的 Codex 会话，精修时一并提供原片或工程。
+竖屏系列的 60 部画风样片和两部番外均提供中英文提示词，两支混剪可查看对应系列的提示词。做新片选 **生成**，修改现有镜头选 **精修**。想沿用画风另讲一个故事，点 **换主题**。复制改好的提示词到装有 Skill 的 Codex 会话，精修时一并提供原片或工程。
 
 [试改第 51 款「青花龙宫」](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&mode=polish&id=51)。在 2.67 秒看围巾扣打开、瓷花升起。顺着钴蓝色花芯检查旋转中心，再看白色绣纹有没有紧跟布料的起伏。
 
@@ -198,7 +266,7 @@ python scripts/studio.py assets/moon output/moon --speech none
 
 可导入逐句 WAV，使用 Windows 本机语音或另装 Kokoro 离线模型。在线配音需显式选择。安装完依赖，内置汽水示例可离线播放和渲染。新题引擎默认提供音乐、音效和字幕，另选语音模式即可加入解说。请仅运行可信的场景代码。
 
-## 三个系列的制作细节
+## 三个竖屏系列的制作细节
 
 ### 幻境列车 · 20 种魔幻 3D 画风
 
@@ -230,7 +298,7 @@ python assets/fantasy/render.py output 54 --lang both
 
 [同屏对比科普画风](https://xpfasd2.github.io/ai-animation-studio/?lang=zh) · [31 款画风总览](skills/pixel-explainer/references/styles.jpg) · [中文字幕](docs/zh/captions.srt) · [光影番外源码](skills/pixel-explainer/assets/shadow)
 
-离线观看时，下载完整仓库，双击 [docs/watch/index.html](docs/watch/index.html)。保持 docs 目录结构不变，就能播放全部影片、切换语言和下载单片。
+离线观看时，下载完整仓库，双击 [docs/watch/index.html](docs/watch/index.html)。保持 docs 目录结构不变，就能播放竖屏影片、切换语言和下载单片。
 
 ## 构建与贡献
 
@@ -238,4 +306,4 @@ python assets/fantasy/render.py output 54 --lang both
 
 在 Windows 与 Python 3.12 下测试。程序也会查找 Linux 和 macOS 上的字体，替换字体后请检查排版。黏土、沙画、剪纸等材质均为二维程序模拟。旁白由本地 Kokoro 合成。仓库不含模型、第三方可执行文件和字体。发行自己的版本前请阅读 [MIT 许可](LICENSE) 与使用说明。
 
-[↑ 回到作品库](#fantasy)
+[↑ 回到作品库](#atlas)

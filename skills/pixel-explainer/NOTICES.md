@@ -13,3 +13,9 @@ The [MIT license](LICENSE) covers the contributors’ original code, documentati
 - Science references for soda are linked in the [English plan](assets/soda/en.json) and [Chinese plan](assets/soda/plan.json). The [moon plan](assets/moon/plan.json) links its astronomy source. The [shadow plan](assets/shadow/en.json) explains the geometry and links a light experiment. The example temperatures and simplified particle diagrams are illustrative.
 
 内置旁白由 Kokoro 离线生成，中文使用 zf_xiaoxiao，英文使用 af_heart。模型、字体、FFmpeg 和 Python 库均需另行准备或由依赖安装。商业投放前请核实所用声音、商标、外部素材和发行地区的相关要求。不要把用户的私密文稿提交到在线语音服务。
+
+## Moving Pictures · 流动画册
+
+The style names and numbering refer to [画风志 Frame Atlas](https://lhlgithub.github.io/frame-atlas/). This independent collection has original drawings, scene programs, instrumental scores and bilingual prompts. The five PNG backgrounds for 104, 105, 206, 215 and 216 were generated for this project with OpenAI image generation. The source site's images, code and prompt text are not bundled. The 3D-inspired studies in this collection use 2D shading, layered geometry and material textures.
+
+沿用画风志的风格分类与编号，独立创作镜头、图形、配乐和中英文提示词。上述五支的背景使用 AI 生成，动画主体通过代码绘制。立体风格使用二维光影、纹理与分层构图模拟。

@@ -1,6 +1,7 @@
 'use strict';
 const copy = {
   en: {
+    atlas: 'Moving Pictures · 33',
     fantasy: 'Fantasy 3D · 20',
     moonbound: 'Moonbound · 9',
     studio: 'Prompt Studio',
@@ -44,6 +45,7 @@ const copy = {
     reelName: 'Showreel'
   },
   zh: {
+    atlas: '流动画册 · 33 部',
     fantasy: '魔幻 3D · 20 部',
     moonbound: '奔月计划 · 9 部',
     studio: '提示词工坊',
@@ -113,6 +115,7 @@ const promptUrl = id => 'prompts/index.html?lang=' + lang + (id ? '&id=' + id : 
 
 function render() {
   document.documentElement.lang = lang;
+  if ($('#atlas')) $('#atlas').href = 'atlas/index.html?lang=' + lang;
   if ($('#fantasy')) $('#fantasy').href = 'fantasy/index.html?lang=' + lang;
   if ($('#moonbound')) $('#moonbound').href = 'night/index.html?lang=' + lang;
   $('#prompts').href = promptUrl();

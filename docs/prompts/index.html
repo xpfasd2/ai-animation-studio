@@ -435,6 +435,7 @@ dialog::backdrop {background:#07191bcc;backdrop-filter:blur(6px)}
     <div class="links">
       <a class="soda" href="../index.html"><span data-i="scienceLink"></span><svg><use href="#arrow"/></svg></a>
       <a id="fantasy" href="../index.html"><span data-i="fantasyLink"></span><svg><use href="#arrow"/></svg></a>
+      <a id="atlas" href="../atlas/index.html">流动画册</a>
       <a id="moonbound" href="../index.html"><span data-i="nightLink"></span><svg><use href="#arrow"/></svg></a>
     </div>
     <div class="languages">
@@ -871,6 +872,9 @@ function page() {
   all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
   all('.soda').forEach(el=>el.href='../index.html?lang='+lang);
   $('.links .soda').hidden = !collections.has('soda');
+  $('#atlas').hidden = !collections.has('soda');
+  $('#atlas').href='../atlas/index.html?lang='+lang;
+  $('#atlas').textContent=lang==='zh'?'流动画册':'Moving Pictures';
   $('#moonbound').hidden = !collections.has('night');
   $('#moonbound').href=root('night')+'index.html?lang='+lang;
   $('#fantasy').hidden = !collections.has('fantasy');

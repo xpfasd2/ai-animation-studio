@@ -2,6 +2,7 @@
 *.cmd text eol=crlf
 *.wav binary
 *.jpg binary
+*.png binary
 *.mp4 binary
 *.webp binary
 *.zip binary

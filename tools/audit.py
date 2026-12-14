@@ -11,10 +11,11 @@ from urllib.parse import unquote
 from PIL import Image
 
 if __package__:
-    from . import readmes, showcase
+    from . import readmes, showcase, landscapes
     from .prompts import library, booklet
 else:
     import readmes
+    import landscapes
     import showcase
     from prompts import library, booklet
 
@@ -29,7 +30,7 @@ def need(ok, msg):
 
 
 def normalized(data, path):
-    return data if path.suffix in (".wav", ".jpg") else data.replace(b"\r\n", b"\n")
+    return data if path.suffix in (".wav", ".jpg", ".png") else data.replace(b"\r\n", b"\n")
 
 
 def check_bundle():
@@ -91,7 +92,13 @@ def check_showcase():
         need(text == readmes.readme(lang), f"Run tools/readmes.py to update {name}")
         gallery, marker, _ = text.partition('<a id="start"></a>')
         cards = re.findall(r"<td\b[^>]*>(.*?)</td>", gallery, re.S)
-        need(marker and len(cards) == len(films), f"{name}: expected 64 cards before #start")
+        need(marker and len(cards)==len(films)+len(landscapes.IDS), f"{name}: expected 97 cards before #start")
+        for key,card in zip(landscapes.IDS,cards):
+            base=showcase.PUBLIC+"atlas/"
+            links=[unescape(u) for u in re.findall(r'<a href="([^"]+)"',card)]
+            need(links==[base+f"?id={key}&lang={lang}",base+f"zh/{key}.mp4",base+f"en/{key}.mp4"],key)
+            need(f'src="docs/atlas/{key}.webp"' in card,key)
+        cards=cards[len(landscapes.IDS):]
         for film, card in zip(films, cards):
             key = film["id"]
             player = f"{showcase.PUBLIC}watch/?id={key}&lang={lang}"
@@ -99,7 +106,7 @@ def check_showcase():
             links = [unescape(url) for url in re.findall(r'<a href="([^"]+)"', card)]
             need(len(links) == 3 and links[0] == player and set(links[1:]) == direct, f"{name}: links for {key}")
             need(f'src="docs/watch/previews/{key}.webp"' in card, f"{name}: cover for {key}")
-    print("OK: 64 animated covers, 64 player links and 128 MP4 links per README")
+    print("OK: 97 animated covers, 97 player links and 194 MP4 links per README")
 
 
 def check_prompts():
@@ -264,4 +271,5 @@ if __name__ == "__main__":
     check_media()
     check_stories()
     check_fantasy()
+    landscapes.verify()
     print("OK: local links, catalog, posters, README animations, skill archive, subtitles and video hashes")

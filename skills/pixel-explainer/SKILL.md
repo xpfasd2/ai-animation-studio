@@ -1,6 +1,6 @@
 ---
 name: pixel-explainer
-description: AI Animation Studio. Create and refine 2D and Three.js shorts, render bilingual MP4s, write shot briefs, build offline screening rooms or compare cuts. 用于科普和产品动画、奔月故事、魔幻 3D、双语批渲、逐镜精修、离线放映和新旧版对照。
+description: AI Animation Studio. Create and refine 2D and Three.js films, bilingual MP4s, keyframe and motion prompts, style studies and offline screening rooms. 用于科普和产品动画、奔月、魔幻 3D、流动画册、画风志风格参考、双语批渲、逐镜精修和版本对照。
 ---
 
 # AI Animation Studio · AI 动画生成工作室
@@ -9,7 +9,8 @@ Answer in the user's language. Resolve commands below from this skill directory.
 
 ## Choose the workflow
 
-- **Select a style or write a prompt.** List all 60 styles and the two extras with `python scripts/films.py list`. Filter by title or series. Print a creation brief with `python scripts/brief.py 51 --lang zh`. Use `--mode polish` for a revision, or `--mode shot` for one short, timecoded check. Only the standard library is needed.
+- **Widescreen art direction, Frame Atlas or 流动画册.** The [landscape guide](references/atlas.md) covers 32 styles in 33 original six-second scenes. Use `python scripts/atlas.py list --lang zh`, `python scripts/atlas.py prompt 202b --lang en` and `python scripts/atlas.py render 104 202b --out wide --lang both`. For all 92 styles, include this set and the vertical set below. The two collections have separate ID ranges and commands.
+- **Vertical shorts and prompts.** List 60 styles and two extras with `python scripts/films.py list`. Filter by title or series. Print a creation brief with `python scripts/brief.py 51 --lang zh`. Use `--mode polish` for a revision, or `--mode shot` for one short, timecoded check. Only the standard library is needed.
 - **Render a built-in sample or a mixed batch.** Use `scripts/films.py` below. The [batch guide](references/batch.md) covers IDs, language variants, output paths, browser selection, resuming and visual comparisons. Keep the numeric ID when comparing versions.
 - **Review files that already exist.** Use `python scripts/films.py gallery OUTPUT --before PREVIOUS --lang en`. Omit `--before` for a single batch. Open `OUTPUT/screening-room.html` for playback, boards, shot loops and prompts. This reads existing folders without rendering. For a single pair of movies, use `compare` for the timecodes and difference report.
 - **Animate a different topic.** Start with `python scripts/brief.py 04 --topic "Why a pencil looks bent in water" --lang en`. A topic changes the brief. The bundled renderers still draw the original scenes. Create the new plan and actual geometry, motion and labels in a working copy. Never deliver a retitled sample as a new subject.

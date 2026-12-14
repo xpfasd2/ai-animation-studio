@@ -44,14 +44,14 @@ def bundle():
             if not f.is_file() or "__pycache__" in f.parts:
                 continue
             if (
-                f.suffix not in {".py", ".txt", ".md", ".srt", ".json", ".jpg", ".wav", ".cmd", ".yaml"}
+                f.suffix not in {".py", ".txt", ".md", ".srt", ".json", ".jpg", ".png", ".wav", ".cmd", ".yaml"}
                 and f.name != "LICENSE"
                 and f != SKILL / "scripts/gallery.html"
                 and not (f.is_relative_to(SKILL / "assets/fantasy") and f.suffix in {".js", ".html"})
             ):
                 raise ValueError("Review unexpected file: " + str(f))
             data = f.read_bytes()
-            if f.suffix not in {".wav", ".jpg"}:
+            if f.suffix not in {".wav", ".jpg", ".png"}:
                 data = data.replace(b"\r\n", b"\n")
                 if f.suffix == ".cmd":
                     data = data.replace(b"\n", b"\r\n")

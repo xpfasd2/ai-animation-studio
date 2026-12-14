@@ -7,6 +7,36 @@ if __package__:
 else:
     from showcase import PUBLIC, ROOT, SECTIONS, films, save_catalog
 
+if __package__:
+    from .landscapes import SCENES
+else:
+    from landscapes import SCENES
+
+
+def widescreen(lang):
+    zh = lang == "zh"
+    url = PUBLIC+"atlas/"
+    name = "流动画册 · 32 种画风，33 部横屏短片" if zh else "Moving Pictures · 32 styles, 33 widescreen shorts"
+    items = ['<a id="atlas"></a>', '', f'### {name}', '', '<table>']
+    for i,(key,row) in enumerate(SCENES.items()):
+        if i % 3 == 0:
+            items.append('<tr>')
+        title = escape(row["title"][int(not zh)])
+        style = escape(row["style"][int(not zh)])
+        dest = escape(f"{url}?id={key}&lang={lang}")
+        items.append(
+            f'<td width="33%" align="center" valign="top"><a href="{dest}">'
+            f'<img src="docs/atlas/{key}.webp" alt="{title}" width="288"><br>'
+            f'<strong>{title}</strong></a><br><sub>{key} · {style}<br>'
+            f'<a href="{url}zh/{key}.mp4">中文</a> · <a href="{url}en/{key}.mp4">EN</a>'
+            f'</sub></td>'
+        )
+        if i % 3 == 2:
+            items.append('</tr>')
+    items.append('</table>')
+    return "\n".join(items)
+
+
 HEADINGS = {
     "fantasy": ("Fantasy Express · 20 worlds · 5s", "幻境列车 · 20 种魔幻 3D · 每支 5 秒"),
     "moonbound": ("Moonbound · 9 styles + reel · 36s", "奔月计划 · 9 种画风与混剪 · 每支 36 秒"),
@@ -62,9 +92,9 @@ def gallery(lang):
 
 EN = """# AI Animation Studio
 
-**English** · [简体中文](README.zh-CN.md)　|　[3D](#fantasy) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
+**English** · [简体中文](README.zh-CN.md)　|　[Moving Pictures](#atlas) · [3D](#fantasy) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
 
-**[▶ Play all 64 films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
+**[▶ 33 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)** · **[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
 
 @GALLERY@
 
@@ -72,7 +102,13 @@ EN = """# AI Animation Studio
 
 ## Make your own animation
 
-Generate vertical animations with the **Pixel Explainer** AI skill for Codex, powered by Python and Three.js. Explore **60 styles** across 31 science explainers, 9 Moonbound shorts and 20 fantasy worlds. The English and Chinese editions include **128 videos** with reels and bonus films.
+The **Pixel Explainer** skill creates animations with Python and Three.js. Explore **92 styles** in **194 videos** across the English and Chinese editions, including bonus films and reels.
+
+### Moving Pictures · Six seconds in widescreen
+
+The [Frame Atlas](https://lhlgithub.github.io/frame-atlas/) style index inspired 33 original scenes, including two takes on 202. Watch a whale pass a lighthouse or a brass orrery release a glowing fish. Each film opens with a localized title over an original instrumental cue. The drawings and shaded 2D puppets interpret the materials, including the 3D looks. Five films combine AI-generated backgrounds with animated geometry. [English prompts](docs/atlas/en.md) · [Chinese prompts](docs/atlas/zh.md) · [Offline player](docs/atlas/index.html) · [Render guide](skills/pixel-explainer/references/atlas.md)
+
+After installing the skill dependencies, run `python scripts/atlas.py render 104 202b --out wide --lang both` from the skill directory.
 
 [Download the skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [Prompt editor](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en) · [MIT license](LICENSE)
 
@@ -101,7 +137,7 @@ The local check tests the selected renderers. Preview four styles, then render 1
 
 [Browse the prompts](docs/prompts/en.md) · [中文提示词](docs/prompts/zh.md) · [Open the offline prompt library](docs/prompts/index.html)
 
-The 60 style samples and two bonus films each have two prompts in each language. The reels link to their collections. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
+The 60 vertical style samples and two bonus films each have two prompts in each language. The reels link to their collections. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
 
 [Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 2.67 seconds, watch a porcelain flower rise between the doors of the scarf clasp. Follow the blue center and check that the stitched border bends with the fabric.
 
@@ -124,7 +160,7 @@ python scripts/studio.py assets/moon output/moon --speech none
 
 Voice options include your own WAV files, installed Windows voices and optional local Kokoro. The online speech backend requires explicit selection. The built-in soda voice tracks work offline once dependencies are installed. For other topics, the studio starts with music, effects and captions unless you choose narration. Run only trusted Python scene files.
 
-## Inside the three collections
+## Inside the three vertical collections
 
 ### Fantasy Express · 20 Three.js worlds
 
@@ -164,14 +200,14 @@ For offline viewing, download the full repository and open [docs/watch/index.htm
 
 Tested on Windows with Python 3.12. The portable font resolver also looks for Linux and macOS fonts. Different fonts may change text spacing. The artwork simulates materials such as clay, sand and cut paper in 2D. Narration uses offline Kokoro inference. Models, third-party binaries and fonts are separate from this repository. See the [MIT license](LICENSE) and the usage notes before distributing your own versions.
 
-[↑ Back to the films](#fantasy)
+[↑ Back to the films](#atlas)
 """
 
 ZH = """# AI 动画生成工作室
 
-[English](README.md) · **简体中文**　|　[魔幻 3D](#fantasy) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
+[English](README.md) · **简体中文**　|　[流动画册](#atlas) · [魔幻 3D](#fantasy) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
 
-**[▶ 连播全部 64 部作品](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
+**[▶ 流动画册 33 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)** · **[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
 
 @GALLERY@
 
@@ -179,7 +215,13 @@ ZH = """# AI 动画生成工作室
 
 ## 从看动画到制作动画
 
-用 Codex Skill **Pixel Explainer**、Python 和 Three.js 生成和精修竖屏动画。**60 种画风**涵盖 31 款科普动画、9 款奔月故事和 20 款魔幻 3D 短片。每款都有中英文版，连同混剪和番外共 **128 支视频**。
+用 Codex Skill **Pixel Explainer**、Python 和 Three.js 制作动画。四个系列共 **92 种画风**，中英文版连同混剪和番外共 **194 支视频**。
+
+### 流动画册 · 六秒横屏小故事
+
+参照[画风志](https://lhlgithub.github.io/frame-atlas/)的风格目录设计了 33 个原创镜头。编号 202 有两支，一支从列车上看山城，另一支看星仪里飞出金鱼。每支都有中英文片名和原创器乐配乐。立体材质由二维绘制和光影模拟，五支使用 AI 生成的原创底景配合程序动画。[中文提示词](docs/atlas/zh.md) · [英文提示词](docs/atlas/en.md) · [离线放映](docs/atlas/index.html) · [渲染指南](skills/pixel-explainer/references/atlas.md)
+
+安装好下方依赖后，在 Skill 目录运行 `python scripts/atlas.py render 104 202b --out wide --lang both` 即可生成两部双语样片。
 
 [下载 Skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [提示词编辑器](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh) · [MIT 许可](LICENSE)
 
@@ -208,7 +250,7 @@ python scripts/films.py gallery output
 
 [逐条看中文提示词](docs/prompts/zh.md) · [English prompts](docs/prompts/en.md) · [打开离线提示词库](docs/prompts/index.html)
 
-60 部画风样片和两部番外均提供中英文提示词，两支混剪可查看对应系列的提示词。做新片选 **生成**，修改现有镜头选 **精修**。想沿用画风另讲一个故事，点 **换主题**。复制改好的提示词到装有 Skill 的 Codex 会话，精修时一并提供原片或工程。
+竖屏系列的 60 部画风样片和两部番外均提供中英文提示词，两支混剪可查看对应系列的提示词。做新片选 **生成**，修改现有镜头选 **精修**。想沿用画风另讲一个故事，点 **换主题**。复制改好的提示词到装有 Skill 的 Codex 会话，精修时一并提供原片或工程。
 
 [试改第 51 款「青花龙宫」](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&mode=polish&id=51)。在 2.67 秒看围巾扣打开、瓷花升起。顺着钴蓝色花芯检查旋转中心，再看白色绣纹有没有紧跟布料的起伏。
 
@@ -231,7 +273,7 @@ python scripts/studio.py assets/moon output/moon --speech none
 
 可导入逐句 WAV，使用 Windows 本机语音或另装 Kokoro 离线模型。在线配音需显式选择。安装完依赖，内置汽水示例可离线播放和渲染。新题引擎默认提供音乐、音效和字幕，另选语音模式即可加入解说。请仅运行可信的场景代码。
 
-## 三个系列的制作细节
+## 三个竖屏系列的制作细节
 
 ### 幻境列车 · 20 种魔幻 3D 画风
 
@@ -263,7 +305,7 @@ python assets/fantasy/render.py output 54 --lang both
 
 [同屏对比科普画风](https://xpfasd2.github.io/ai-animation-studio/?lang=zh) · [31 款画风总览](skills/pixel-explainer/references/styles.jpg) · [中文字幕](docs/zh/captions.srt) · [光影番外源码](skills/pixel-explainer/assets/shadow)
 
-离线观看时，下载完整仓库，双击 [docs/watch/index.html](docs/watch/index.html)。保持 docs 目录结构不变，就能播放全部影片、切换语言和下载单片。
+离线观看时，下载完整仓库，双击 [docs/watch/index.html](docs/watch/index.html)。保持 docs 目录结构不变，就能播放竖屏影片、切换语言和下载单片。
 
 ## 构建与贡献
 
@@ -271,12 +313,12 @@ python assets/fantasy/render.py output 54 --lang both
 
 在 Windows 与 Python 3.12 下测试。程序也会查找 Linux 和 macOS 上的字体，替换字体后请检查排版。黏土、沙画、剪纸等材质均为二维程序模拟。旁白由本地 Kokoro 合成。仓库不含模型、第三方可执行文件和字体。发行自己的版本前请阅读 [MIT 许可](LICENSE) 与使用说明。
 
-[↑ 回到作品库](#fantasy)
+[↑ 回到作品库](#atlas)
 """
 
 
 def readme(lang):
-    return (ZH if lang == "zh" else EN).replace("@GALLERY@", gallery(lang))
+    return (ZH if lang == "zh" else EN).replace("@GALLERY@", widescreen(lang)+"\n\n"+gallery(lang))
 
 
 if __name__ == "__main__":

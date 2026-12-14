@@ -1,8 +1,70 @@
 # AI Animation Studio
 
-**English** · [简体中文](README.zh-CN.md)　|　[3D](#fantasy) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
+**English** · [简体中文](README.zh-CN.md)　|　[Moving Pictures](#atlas) · [3D](#fantasy) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
 
-**[▶ Play all 64 films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
+**[▶ 33 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)** · **[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
+
+<a id="atlas"></a>
+
+### Moving Pictures · 32 styles, 33 widescreen shorts
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=101&amp;lang=en"><img src="docs/atlas/101.webp" alt="A Passenger in the Basket" width="288"><br><strong>A Passenger in the Basket</strong></a><br><sub>101 · Contemporary Graphic Gouache Illustration<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/101.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/101.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=102&amp;lang=en"><img src="docs/atlas/102.webp" alt="First Song in the Snow" width="288"><br><strong>First Song in the Snow</strong></a><br><sub>102 · Handcrafted Textile Puppet Stop Motion<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/102.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/102.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=103&amp;lang=en"><img src="docs/atlas/103.webp" alt="The Pancake Waves Back" width="288"><br><strong>The Pancake Waves Back</strong></a><br><sub>103 · Handcrafted Clay Stop Motion Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/103.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/103.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=104&amp;lang=en"><img src="docs/atlas/104.webp" alt="A Whale Above the Cape" width="288"><br><strong>A Whale Above the Cape</strong></a><br><sub>104 · Surreal Naturalist Cinema<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/104.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/104.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=105&amp;lang=en"><img src="docs/atlas/105.webp" alt="Wings at Moss Spring" width="288"><br><strong>Wings at Moss Spring</strong></a><br><sub>105 · Bioluminescent Fantasy<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/105.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/105.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=106&amp;lang=en"><img src="docs/atlas/106.webp" alt="Between Two Breaths" width="288"><br><strong>Between Two Breaths</strong></a><br><sub>106 · Avant-garde Graphic Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/106.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/106.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=107&amp;lang=en"><img src="docs/atlas/107.webp" alt="A Caller in the Camellias" width="288"><br><strong>A Caller in the Camellias</strong></a><br><sub>107 · Dreamy Botanical Fantasy Illustration<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/107.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/107.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=108&amp;lang=en"><img src="docs/atlas/108.webp" alt="Antlers Under the Aurora" width="288"><br><strong>Antlers Under the Aurora</strong></a><br><sub>108 · Hand-Painted Luminous Forest<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/108.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/108.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=109&amp;lang=en"><img src="docs/atlas/109.webp" alt="The Moth and the Harlequin" width="288"><br><strong>The Moth and the Harlequin</strong></a><br><sub>109 · Vintage European Stylized Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/109.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/109.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=110&amp;lang=en"><img src="docs/atlas/110.webp" alt="Five Floating Lotuses" width="288"><br><strong>Five Floating Lotuses</strong></a><br><sub>110 · Ethereal Oriental Stylized 3D Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/110.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/110.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=111&amp;lang=en"><img src="docs/atlas/111.webp" alt="Moon on a Folded Boat" width="288"><br><strong>Moon on a Folded Boat</strong></a><br><sub>111 · Handcrafted Paper Cutout &amp; Collage Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/111.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/111.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=112&amp;lang=en"><img src="docs/atlas/112.webp" alt="The Lantern Ferry" width="288"><br><strong>The Lantern Ferry</strong></a><br><sub>112 · European Folk Sculpture Painting<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/112.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/112.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=113&amp;lang=en"><img src="docs/atlas/113.webp" alt="One Strawberry Short" width="288"><br><strong>One Strawberry Short</strong></a><br><sub>113 · Vintage Hand-drawn Cel Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/113.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/113.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=201&amp;lang=en"><img src="docs/atlas/201.webp" alt="Riding in Tandem" width="288"><br><strong>Riding in Tandem</strong></a><br><sub>201 · Risograph Color Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/201.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/201.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=202&amp;lang=en"><img src="docs/atlas/202.webp" alt="Apricot Valley Express" width="288"><br><strong>Apricot Valley Express</strong></a><br><sub>202 · European Painterly Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/202.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/202.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=202b&amp;lang=en"><img src="docs/atlas/202b.webp" alt="The Fish in the Orrery" width="288"><br><strong>The Fish in the Orrery</strong></a><br><sub>202b · European Painterly Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/202b.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/202b.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=203&amp;lang=en"><img src="docs/atlas/203.webp" alt="First Crossing at Cloud Bridge" width="288"><br><strong>First Crossing at Cloud Bridge</strong></a><br><sub>203 · Geometric Eastern Epic<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/203.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/203.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=204&amp;lang=en"><img src="docs/atlas/204.webp" alt="Two Sparks on the Bridge" width="288"><br><strong>Two Sparks on the Bridge</strong></a><br><sub>204 · Stylized Romantic 3D<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/204.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/204.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=205&amp;lang=en"><img src="docs/atlas/205.webp" alt="The Raven’s Key" width="288"><br><strong>The Raven’s Key</strong></a><br><sub>205 · Gothic Porcelain Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/205.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/205.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=206&amp;lang=en"><img src="docs/atlas/206.webp" alt="The Sea Inside the Sun" width="288"><br><strong>The Sea Inside the Sun</strong></a><br><sub>206 · Surreal Photomontage<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/206.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/206.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=207&amp;lang=en"><img src="docs/atlas/207.webp" alt="A Leap in Gold" width="288"><br><strong>A Leap in Gold</strong></a><br><sub>207 · Gilded Mineral-pigment Illustration<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/207.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/207.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=208&amp;lang=en"><img src="docs/atlas/208.webp" alt="Sunshine in Stereo" width="288"><br><strong>Sunshine in Stereo</strong></a><br><sub>208 · Moody Designer Toy 3D<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/208.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/208.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=209&amp;lang=en"><img src="docs/atlas/209.webp" alt="When Antlers Bloom" width="288"><br><strong>When Antlers Bloom</strong></a><br><sub>209 · Celtic Folklore Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/209.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/209.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=210&amp;lang=en"><img src="docs/atlas/210.webp" alt="Coastal Espresso" width="288"><br><strong>Coastal Espresso</strong></a><br><sub>210 · Retro Graphic Gouache<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/210.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/210.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=211&amp;lang=en"><img src="docs/atlas/211.webp" alt="On the Third Turn" width="288"><br><strong>On the Third Turn</strong></a><br><sub>211 · Tactile Sculpted Puppet Cinema<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/211.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/211.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=212&amp;lang=en"><img src="docs/atlas/212.webp" alt="A Sail in Spring" width="288"><br><strong>A Sail in Spring</strong></a><br><sub>212 · Elegant Eastern Brushwork<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/212.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/212.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=213&amp;lang=en"><img src="docs/atlas/213.webp" alt="Return to the Garden" width="288"><br><strong>Return to the Garden</strong></a><br><sub>213 · Persian Miniature Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/213.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/213.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=214&amp;lang=en"><img src="docs/atlas/214.webp" alt="Spring Lanterns" width="288"><br><strong>Spring Lanterns</strong></a><br><sub>214 · Classical Eastern Cel Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/214.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/214.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=215&amp;lang=en"><img src="docs/atlas/215.webp" alt="A Sleeve of Moonlight" width="288"><br><strong>A Sleeve of Moonlight</strong></a><br><sub>215 · Blue Silk Gongbi Fantasy<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/215.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/215.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=216&amp;lang=en"><img src="docs/atlas/216.webp" alt="A Bow from the Canopy" width="288"><br><strong>A Bow from the Canopy</strong></a><br><sub>216 · Backlit Storybook Fantasy<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/216.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/216.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&amp;lang=en"><img src="docs/atlas/217.webp" alt="A Pawful of Summer" width="288"><br><strong>A Pawful of Summer</strong></a><br><sub>217 · Botanical Gouache Tale<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/217.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/217.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=218&amp;lang=en"><img src="docs/atlas/218.webp" alt="A High Note in Gold" width="288"><br><strong>A High Note in Gold</strong></a><br><sub>218 · Mid-Century Western Cel Animation<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/218.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/218.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=219&amp;lang=en"><img src="docs/atlas/219.webp" alt="The Diadem and the Ermine" width="288"><br><strong>The Diadem and the Ermine</strong></a><br><sub>219 · Material-Rich Stylized 3D<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/219.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/219.mp4">EN</a></sub></td>
+</tr>
+</table>
 
 <a id="fantasy"></a>
 
@@ -146,7 +208,13 @@
 
 ## Make your own animation
 
-Generate vertical animations with the **Pixel Explainer** AI skill for Codex, powered by Python and Three.js. Explore **60 styles** across 31 science explainers, 9 Moonbound shorts and 20 fantasy worlds. The English and Chinese editions include **128 videos** with reels and bonus films.
+The **Pixel Explainer** skill creates animations with Python and Three.js. Explore **92 styles** in **194 videos** across the English and Chinese editions, including bonus films and reels.
+
+### Moving Pictures · Six seconds in widescreen
+
+The [Frame Atlas](https://lhlgithub.github.io/frame-atlas/) style index inspired 33 original scenes, including two takes on 202. Watch a whale pass a lighthouse or a brass orrery release a glowing fish. Each film opens with a localized title over an original instrumental cue. The drawings and shaded 2D puppets interpret the materials, including the 3D looks. Five films combine AI-generated backgrounds with animated geometry. [English prompts](docs/atlas/en.md) · [Chinese prompts](docs/atlas/zh.md) · [Offline player](docs/atlas/index.html) · [Render guide](skills/pixel-explainer/references/atlas.md)
+
+After installing the skill dependencies, run `python scripts/atlas.py render 104 202b --out wide --lang both` from the skill directory.
 
 [Download the skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [Prompt editor](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en) · [MIT license](LICENSE)
 
@@ -175,7 +243,7 @@ The local check tests the selected renderers. Preview four styles, then render 1
 
 [Browse the prompts](docs/prompts/en.md) · [中文提示词](docs/prompts/zh.md) · [Open the offline prompt library](docs/prompts/index.html)
 
-The 60 style samples and two bonus films each have two prompts in each language. The reels link to their collections. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
+The 60 vertical style samples and two bonus films each have two prompts in each language. The reels link to their collections. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
 
 [Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 2.67 seconds, watch a porcelain flower rise between the doors of the scarf clasp. Follow the blue center and check that the stitched border bends with the fabric.
 
@@ -198,7 +266,7 @@ python scripts/studio.py assets/moon output/moon --speech none
 
 Voice options include your own WAV files, installed Windows voices and optional local Kokoro. The online speech backend requires explicit selection. The built-in soda voice tracks work offline once dependencies are installed. For other topics, the studio starts with music, effects and captions unless you choose narration. Run only trusted Python scene files.
 
-## Inside the three collections
+## Inside the three vertical collections
 
 ### Fantasy Express · 20 Three.js worlds
 
@@ -238,4 +306,4 @@ For offline viewing, download the full repository and open [docs/watch/index.htm
 
 Tested on Windows with Python 3.12. The portable font resolver also looks for Linux and macOS fonts. Different fonts may change text spacing. The artwork simulates materials such as clay, sand and cut paper in 2D. Narration uses offline Kokoro inference. Models, third-party binaries and fonts are separate from this repository. See the [MIT license](LICENSE) and the usage notes before distributing your own versions.
 
-[↑ Back to the films](#fantasy)
+[↑ Back to the films](#atlas)

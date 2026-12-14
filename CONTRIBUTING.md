@@ -117,3 +117,17 @@ The local review player pairs the same film and language by timecode. Choose **P
 ```sh
 python tools/review.py before/science after/science before/story after/story review.html --fantasy before/3d after/3d --reels
 ```
+
+## Moving Pictures · 流动画册
+
+With the illustrated renderer dependencies installed, rebuild the 33 landscape films from the repository root. Keep the full-quality masters outside the website. The publishing tool creates smaller playback copies where needed, decodes the videos, extracts posters, builds animated covers and checks the bilingual manifest.
+
+在仓库根目录运行以下命令。母版保存在 build/wide，网页播放版与双语提示词位于 docs/atlas。只改提示词时可运行 `python tools/landscapes.py --text`，再更新首页和安装包。
+
+```sh
+python skills/pixel-explainer/scripts/atlas.py render all --out build/wide --lang both --jobs 3
+python tools/landscapes.py --masters build/wide
+python tools/readmes.py
+python tools/package.py
+python tools/audit.py
+```
