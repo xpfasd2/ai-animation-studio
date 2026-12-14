@@ -192,6 +192,13 @@ def moon(im, cx, cy, r, angle, tilt=0):
     # The sun vector is (-sin(angle),0,cos(angle)). Positive dot products
     # are sunlit, so the projected fraction equals (1+cos(angle))/2.
     light = (-x * math.cos(tilt) + y * math.sin(tilt)) * math.sin(angle) + z * math.cos(angle)
+    # Crater relief is most distinct at grazing angles. Keep the silhouette
+    # and exact light/shadow boundary on the geometric sphere.
+    if r >= 30:
+        gy, gx = np.gradient(tex.astype(float))
+        slope = gx * math.cos(tilt) - gy * math.sin(tilt)
+        relief = np.rint(slope * 1.5 * np.clip(1 - np.abs(light) * 1.9, 0, 1))
+        tex = np.clip(tex - relief.astype(np.int8), -3, 2)
     shade = np.where(z < 0.32, 1, np.where(z < 0.71, 2, 3))
     bright = np.where(light < 0.1, 1, np.where(light < 0.29, 2, np.where(light < 0.55, 3, 4)))
     indices = np.where(light > 1e-6, 6 + np.clip(bright + tex, 0, 5), np.clip(shade + tex, 0, 5))
@@ -219,9 +226,7 @@ def valley(d):
     for y0, amp, c in [(252, 18, "#87539a"), (259, 14, "#543f89"), (265, 10, "#423577")]:
         for x in range(W):
             y = round(
-                y0
-                + amp * (0.45 * math.sin(x * 0.079 + y0) + 0.55 * math.sin(x * 0.122))
-                + rng.random() * 2
+                y0 + amp * (0.45 * math.sin(x * 0.079 + y0) + 0.55 * math.sin(x * 0.122)) + rng.random() * 2
             )
             d.line((x, y, x, 280), fill=c)
     d.rectangle((0, 270, 215, 383), fill="#373f82")
@@ -389,7 +394,31 @@ def draw(shot, u, t):
     labels = []
     im, d = sky(scene == "fruit", t)
     if scene == "fruit":
+        # Two layers of fine clouds clear the observatory as the fruit swings in.
+        for band, base in enumerate((214, 231)):
+            for j in range(13):
+                x0 = round((j * 63 + 7 * t * (band + 1)) % 271) - 42
+                y0 = base + round(5 * math.sin(j * 59.8))
+                length = 9 + (j * 37) % 31
+                d.line((x0, y0, x0 + length, y0), "#9761ad" if band == 0 else "#df83ad")
+                d.line((x0 + 5, y0 - 1, x0 + length - 3, y0 - 1), "#754ea3" if band == 0 else "#c879a8")
         valley(d)
+        # A shooting star travels behind the moon on the opening beat.
+        v = (t - 0.12) / 1.12
+        if 0 < v < 1:
+            for j in range(30):
+                k = v - j * 0.0038
+                if 0 < k < 0.965:
+                    cx = round(207 - 130 * k)
+                    cy = round(70 + 57 * k + 4 * k * k)
+                    d.point((cx, cy), ("#fffee4", "#f8b4af", "#a898ec", "#7965b4")[j // 8])
+            spark(
+                d,
+                round(207 - 130 * v),
+                round(70 + 57 * v + 4 * v * v),
+                round(2 * math.sin(v * math.pi)),
+                ICE,
+            )
         # Tiny suspended reflections, a luminous lens cap and the ridge path.
         for i in range(22):
             x0 = round(68 + 17 * math.sin(53 * i + t * 0.74))
@@ -470,7 +499,20 @@ def draw(shot, u, t):
         # Line of sight links the planet to the same moon shown below.
         for k in range(20, 53, 6):
             rim(d, round(ex + k * math.cos(theta)), round(ey - k * math.sin(theta)), 1, ICE)
+        # A moving pulse follows the sightline from the orbiting Moon to Earth.
+        distance = 53 - 33 * ((t * 1.33) % 1)
+        vx, vy = math.cos(theta), -math.sin(theta)
+        for j, color in enumerate(("#fff9b2", "#a9dfff", "#6a94df")):
+            a = distance + j * 1.9
+            rim(d, round(ex + a * vx), round(ey + a * vy), 1, color)
         earth(im, ex, ey, 17, t)
+        d.arc(
+            (ex - 19, ey - 19, ex + 19, ey + 19),
+            -math.degrees(theta) - 14,
+            -math.degrees(theta) + 14,
+            "#fff3a1",
+            2,
+        )
         moon(im, mx, my, 13, math.pi / 2)
         labels.extend([(27, 168, "阳光", 8, GOLD), (ex, 191, "地球", 8, ICE)])
         d.line((24, 202, 192, 202), fill="#757bc5")

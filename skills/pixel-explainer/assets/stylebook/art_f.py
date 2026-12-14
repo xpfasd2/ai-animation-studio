@@ -548,6 +548,40 @@ def canpic(n):
 def tin(n, x, y, z, a, wet, t):
     start(x, y, z, a)
     put(canpic(n), -132, -240, 264, 480)
+    phase = t*tau/3
+    if n == 14:
+        # Light travels across cut faces inside the original leaded cells.
+        for side in (-1,1):
+            for j in range(7):
+                y1 = -145 + 50*j
+                power = (0.5+0.5*cos(phase*2 - j*0.82 + side))**3
+                shape([(114*side,y1-19),(89*side,y1),(111*side,y1-6)],f"{round(36+174*power):02x}fff5bd")
+                shape([(114*side,y1+19),(89*side,y1),(111*side,y1-6)],f"{round(65+114*power):02x}4cfff5")
+                if power > 0.45:
+                    light(110*side,y1-5,12*(power-0.45),t,side+j)
+        for j in range(28):
+            a1 = j*tau/28
+            power = max(0,cos(phase*2-a1))**5
+            if power>0.03:
+                circ(*xy(0,0,a1,86),3.1+power, f"{round(power*255):02x}ffdf61")
+    elif n == 15:
+        # Satin stitches glint in sequence across each lime segment.
+        for j in range(8):
+            turn = phase - j*pi/4
+            start(0,5,1,j*45)
+            seed = 0.5+0.5*cos(turn)
+            start(-4,-39+4*(j%2),1,-21)
+            for k in range(-3,4):
+                h = 7-0.52*k*k
+                stitch(k,-h,k,h,Floss if k<1 else "f8cb6e",1.35)
+            end()
+            for k in range(4):
+                start(0,0,1,8+3*k)
+                stitch(0,-16,0,-61,f"{round(34+184*seed**4):02x}fffbe2",1.9)
+                end()
+            end()
+    else:
+        flight(t)
     refine_first.finish(C, n, t, wet)
     if wet > 0:
         drop = gemdrop if n == 14 else threaddrop if n == 15 else wooddrop
@@ -688,14 +722,29 @@ def micro(n, idx, u, t):
         drop = gemdrop if n == 14 else threaddrop if n == 15 else wooddrop
         for x, r in [(135, 13), (178, 21), (362, 18), (402, 9)]:
             drop(x, base - r * q, r * q)
-        if a < 0.68:
-            r = (10 + 25 * ease(a * 1.7)) * q
-            gap = 63 - 37 * ease(a * 1.5)
-            for k in [-1, 1]:
-                drop(270 + gap * k, base - r, r)
-        else:
-            r = 49 + 2 * sin(a * 28)
-            drop(270, base - r, r)
+        start(0,base)
+        def cap(pos,r):
+            drop(pos,-r,r)
+            if r<7:
+                return
+            start(pos,-r,r/45)
+            if n==14:
+                x1 = 11*sin(t*3)
+                shape([(0,-39),(x1,11),(33,0)],"a641ddf1")
+                shape([(0,-39),(x1,11),(-32,0)],"86fffac5")
+                light(x1,11,11,t)
+            elif n==15:
+                for k in range(6):
+                    start(0,0,1,5+8*k)
+                    curve([(5,-28),(18,-13,16,0)],"aefff8d4",1.7)
+                    end()
+            else:
+                for j in range(3):
+                    y1 = j*6+4
+                    curve([(-24,y1),(0,y1+7,24,y1-4)],Pale,1.5)
+            end()
+        refine_first.fuse(C,cap,q,a,0.68,270,63,10,34,horizontal=True)
+        end()
         if idx == 5:
             text(270, base - 213, "水蒸气", 26, p)
             for k in range(3):
@@ -703,7 +752,7 @@ def micro(n, idx, u, t):
                 mol(
                     n,
                     216 + k * 55 + 9 * sin(f * 6),
-                    base - 176 + 109 * f,
+                    base - 176 + 66 * f,
                     0.55 - f * 0.23,
                     t * 66 + k * 46,
                 )
@@ -1276,15 +1325,24 @@ def woodcan():
     inkshape([(62, -85), (96, -92), (65, -80)], "d6a053")
     circ(60, -87, 4, Wood)
     circ(60, -82, 2, Aiz)
-    inkshape([(-18, 14), (-42, 31, -25, 90, 79, 119), (39, 83, 48, 28, 17, -8)], Pale)
-    for i in range(7):
-        curve([(-19 + 4 * i, 30), (1 + 4 * i, 83 - i * 5, 71 - i * 4, 111 - i * 9)], Aiz, 2.4)
-    seal(83, 57, "白鹤")
     for j in range(9):
         y = 115 + 5 * j
         curve([(-113, y), (-53, y - 32, 16, y + 29, 112, y - 11)], Pale if j % 3 else Aiz, 1.7)
     kai(0, 139, "波   汽   水", 27, Aiz, 4)
     kai(0, 139, "波   汽   水", 27, Pale, 0.63)
+
+
+def flight(t):
+    # The trailing wing pivots at the shoulder and opens at the tips.
+    a = t*tau/3
+    start(0,11,1,-7+8*cos(a))
+    C.scale(1,0.91+0.085*cos(a-0.35))
+    C.translate(0,-11)
+    inkshape([(-18, 14), (-42, 31, -25, 90, 79, 119), (39, 83, 48, 28, 17, -8)], Pale)
+    for i in range(7):
+        curve([(-19 + 4 * i, 30), (1 + 4 * i, 83 - i * 5, 71 - i * 4, 111 - i * 9)], Aiz, 2.4)
+    end()
+    seal(83, 57, "白鹤")
 
 
 def wooddrop(x, y, r):

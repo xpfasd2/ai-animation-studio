@@ -510,12 +510,22 @@ def rabbit(x, y, z, t, fog=None):
 def tin21(x, y, z, t, wet=1):
     start(x, y, z, 1.1 * sin(t * 3))
     line(0, 89, 42, 272, D, 3)
+    # A movable lantern throws a second cut edge on the silk screen.
+    dx=7+4*sin(1.3*t)
+    rect(-102+dx,-151,205,323,"56371622",0,24)
+    oval(dx,-145,94,20,"56371622")
     for j in range(2):
         rect(-103 + j * 7, -161 + j * 6, 206 - 14 * j, 325 - 12 * j, [D, V][j], 0, 25)
         oval(0, -152 + j * 2, 92 - j * 5, 20 - j * 3, [D, P][j])
         oval(0, 150, 92 - j * 8, 16 - j * 4, [D, V][j])
     oval(7, -152, 26, 9, D)
     oval(11, -154, 14, 4, P)
+    for side in (-1,1):
+        for j in range(7):
+            xx=side*(12+j*11)
+            yy=145-.00095*xx**2
+            oval(xx,yy,3.5,5.6,G if sin(t*3-.05*xx)>.46 else D)
+            circ(xx,yy,1.5,P)
     for y0 in [-127, 103]:
         for k in range(-4, 5):
             hexast(k * 21, y0 + 9, 10, P, V, D, 15)
@@ -582,6 +592,9 @@ def doll_atom(x, y, z, a):
     for i in [-1, 1]:
         line(0, 0, 31 * i, 24, D, 7)
         stud(31 * i, 24, 15, L, D, 2)
+        if z>1:
+            hexast(31*i,24,11,M,G,D,-2*a)
+            hinge(31*i,24,3.5)
     stud(0, 0, 23, V, D, 2)
     hexast(0, 0, 18, P, V, D)
     end()
@@ -636,7 +649,9 @@ def puppet(idx, u, t):
                 continue
             if idx == 3 and abs(x - 270) < lang(107, 130):
                 continue
-            if idx == 5 and abs(y - 342) < 27 and abs(x - 270) < 117:
+            if y<320 and x<161:
+                continue
+            if idx == 5 and ((abs(y - 342) < 30 and abs(x - 270) < 117) or 173<x<319):
                 continue
             doll_atom(x, y, 0.33, t * 49 + i)
         for j in range(19):
@@ -669,11 +684,16 @@ def puppet(idx, u, t):
                 for k in [-1, 1]:
                     bead21(245 + k * (54 - 30 * ease(v * 1.75)), 540 - r, r)
             else:
-                bead21(245, 492, 47 + sin(v * 50))
+                start(245,540)
+                flex=.24*(1-ease((v-.61)*4))*cos(48*(v-.61))
+                C.scale(1+flex,1/(1+flex))
+                bead21(0,-47,47)
+                end()
             if idx == 5:
                 kai(270, 342, lang("水汽凝成水珠", "Drops form"), 28, D)
                 for j in range(3):
-                    doll_atom(192 + 49 * j, 380 + (j * 61 + t * 83) % 84, 0.37, t * 64 + j)
+                    f=(j*.335+t*.92)%1
+                    doll_atom(245+(j-1)*(56-41*f),380+f*(87-32*ease(v*2)),.37*(1-ease((f-.72)*3.6)),t*64+j)
 
 
 # 22 wheel-thrown cobalt and porcelain
@@ -929,7 +949,12 @@ def vase(x, y, z, a, wet, t):
             continue
         bluebead(px, py, wet * (3.5 + 1.1 * (k % 5)))
     for k in range(2):
-        bluebead(82, -87 + 220 * ((t * 0.28 + k * 0.5) % 1), wet * 11)
+        flow=(t*.28+k*.5)%1
+        y0=-91+222*ease(flow)
+        r=wet*12*min(1,flow*8,(1-flow)*10)
+        for j in range(1,5):
+            bluebead(82+2*sin(j),y0-5*j,r*(.36-.06*j))
+        bluebead(82,y0,r)
     end()
 
 
@@ -938,6 +963,8 @@ def glazeatom(x, y, z, a):
     for k in [-1, 1]:
         line(0, 0, 33 * k, 25, J, 4)
         stud(33 * k, 25, 14, Q, B)
+        if z>1:
+            bluebud(33*k,25,.58,-a)
         circ(33 * k - 4, 21, 4, W)
     stud(0, 0, 24, B, N)
     circ(-4, -5, 15, "4d8ec9")
@@ -954,7 +981,9 @@ def ceramic(idx, u, t):
         for j in range(12):
             a = j * 2.399 + t * 0.39
             start(*xy(270, 470, a, 204 + 16 * sin(t * 2 + j)), 1, a * 57.3)
-            oval(0, 0, 6, 13, B if j % 2 else "f1b1a4")
+            C.scale(.25+.75*abs(cos(t*2+j)),1)
+            shape([(0,-14),(-13,-5,-4,10,0,14),(9,3,9,-10,0,-14)], B if j%2 else "df8986")
+            curve([(0,-12),(3,0,0,10)],Q,1.35)
             end()
     elif idx == 1:
         for j in range(2):
@@ -1021,9 +1050,11 @@ def ceramic(idx, u, t):
         for j in range(12):
             x = 218 + (j * 612 + t * 26) % 192
             y = 377 + (t * 23 + j * 791) % 211
-            if EN and idx == 3 and abs(x - 318) < 101 and abs(y - 553) < 24:
+            if idx==5 and (x<277 or 414<y<501):
                 continue
-            if idx == 3 and abs(x - 312) < 74 and abs(y - 461) < 91:
+            if idx == 3 and abs(x - 318) < 101 and abs(y - 553) < 24:
+                continue
+            if idx == 3 and abs(x - 312) < 94 and abs(y - 461) < 91:
                 continue
             if idx == 4 and x > 238 and y < 551:
                 continue
@@ -1055,7 +1086,13 @@ def ceramic(idx, u, t):
                 for k in [-1, 1]:
                     bluebead(199 + r, 472 + k * (40 - 18 * ease(v * 2)), r)
             else:
-                bluebead(239, 472 + 88 * ease((u - 0.72) * 3.54), 40)
+                yy=472+86*ease((u-.72)*3.54)
+                start(199,yy)
+                q=.16*(1-ease((u-.61)*4))*cos((u-.61)*42)
+                C.scale(1-q,1+q)
+                bluebead(40,0,40)
+                bluebud(48,7,.59,2*(yy-472))
+                end()
             if idx == 5:
                 rect(282, 428, 129, 58, N, 0, 29)
                 kai(346, 457, lang("汇成水滴", "Drops form"), lang(23, 18), W)
@@ -1388,11 +1425,13 @@ def urn(x, y, z, a, t, wet=1):
     for j in range(2):
         star(51*cos(1.3*t+j*pi),51*sin(1.3*t+j*pi),7+4*sin(j+3*t),"fff9b7")
     for side in (-1,1):
-        start(side*77,119,1,side*5*sin(t*3))
+        start(side*77,119,1,side*8*sin(t*3))
+        # Individual strands follow the beaded cord with a short lag.
         for n in range(7):
             circ(0,n*6,2.8,GOLD if n%2 else TEAL)
         for q in range(-3,4):
-            line(0,38,q*2,59-abs(q),Y if q%2 else O,2)
+            curve([(0,38),(q+side*3*sin(t*3-.35),49,
+                   q*2+side*7*sin(t*3-.8),62-abs(q))],Y if q%2 else O,2)
         stud(0,38,6,TEAL,Y)
         end()
     for j in range(26):
@@ -1412,6 +1451,9 @@ def mural_atom(x, y, z, a):
     for k in [-1, 1]:
         line(0, 0, 29 * k, 22, Y, 5)
         stud(29 * k, 22, 14, Z, X)
+        if z>1:
+            circ(29*k,22,10,O,.85)
+            hexast(29*k,22,9,O,GOLD,X,30)
     stud(0, 0, 20, O, Y)
     star(0, 0, 14, GOLD, 6, 0.6)
     end()
@@ -1477,6 +1519,10 @@ def scroll(idx, u, t):
         kai(271, 282, lang("罐外空气", "Air outside"), 25, Z)
         kai(270, 616, lang("汽水", "Soda"), 23, Z)
         if idx == 3:
+            # Gilded dotted nimbus, laid out like the medallion on the vessel.
+            for j in range(48):
+                angle=t*.17+j*tau/48
+                circ(270+103*cos(angle),392+86*sin(angle),2.8 if j%4==0 else 1.1,Y)
             mural_atom(270, 386, 2.1, 20 * sin(t))
             kai(270, 506, lang("水分子", "Water molecule"), 27, GOLD)
         if idx == 4:
@@ -1498,7 +1544,8 @@ def scroll(idx, u, t):
             if idx == 5:
                 kai(269, 356, lang("凝结", "Drops form"), lang(31, 23), Z)
                 for j in range(3):
-                    mural_atom(222 + j * 34, 396 + 82 * ((t + j * 0.33) % 1), 0.54, t * 41 + j)
+                    f=(t+j*.33)%1
+                    mural_atom(270+(j-1)*(47-30*f),396+(92-26*ease(p*2))*f,.54*(1-ease((f-.8)*5)),t*41+j)
             for x, r in [(135, 19), (176, 9), (351, 15), (393, 6)]:
                 gem(x, 543 - r * q, r * q)
             if p < 0.605:
@@ -1506,7 +1553,14 @@ def scroll(idx, u, t):
                 for k in [-1, 1]:
                     gem(270 + k * (44 - 24 * ease(p * 2)), 544 - r, r)
             else:
-                gem(270, 505, 39 + sin(t * 27))
+                start(270,544)
+                wave=.23*cos((p-.605)*50)*(1-ease((p-.605)*3.7))
+                C.scale(1+wave,1/(1+wave))
+                gem(0,-39,39)
+                for j in range(8):
+                    ang=t*.72+j*tau/8
+                    circ(21*cos(ang),-39+21*sin(ang),1.9,GOLD)
+                end()
         end()
         lotus(270, 745, 1.2)
     end()

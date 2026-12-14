@@ -1,3 +1,4 @@
+import {dispatch} from '../vol1/voyage.js'
 import * as T from 'three'
 import {
   V,
@@ -112,8 +113,16 @@ let steam = plumes(scene, S, engine.chimney)
 const soft = new T.PointLight(sw.light, .01, .92)
 soft.position.set(-.48, 1.49, .809);
 air.add(soft)
+const action = dispatch(49 + S, scene, train, air, rim, fill, soft)
+let track
 
 function camera(x, y, z, width, yaw, pitch, fov, roll = 0) {
+  const [slide,rise,sweep,zoom,bank] = track
+  x += slide
+  y += rise
+  yaw += sweep
+  width *= zoom
+  roll += bank
   cam.fov = fov
   const dist = width / (2 * cam.aspect * Math.tan(fov * pi / 360)),
     d = Math.cos(pitch) * dist
@@ -237,12 +246,14 @@ function view(t, i, j) {
   engine.tick(t, x)
   if (typeof rail === 'function') rail(t, x)
   air.position.set(-5.91 + .832 * (t - 3), 9.11 + .622 * Math.sin(t * 1.082), -9.678 + .564 * t)
+  air.rotation.y = 0
   air.rotation.z = .038 * Math.cos(t * 1.218)
   if (typeof aerostat === 'function') aerostat(t)
   person(t)
   const f = air.position
   const u = clamp((t - [0, 1.634, 3.201][i]) / [1.634, 1.567, 1.799][i])
   const k = .27 * u + .73 * s(u)
+  track = action.motion(t,i,u,k)
   let c = V(),
     radius
   if (i === 0) {
@@ -270,8 +281,9 @@ function view(t, i, j) {
   soft.intensity = i === 1 ? pick(.268, .157, .233, .322, .121, .162, .164, .237, .229, .214) : .016
   scene.fog.density = pick(.0068, .0055, .0077, .0064, .0065, .0079, .0068, .0085, .0086, .0069) * (i === 2 ?
     .681 : 1)
+  action.light(t,i,u)
   main.target.position.copy(c)
-  if (S === 9) rim.intensity = 5.11 + 2.2 * Math.pow(.5 + .5 * cos(t * 4.83), 8)
+
   let vec = V(...(i === 1 ? [-.682, .572, .73] : [-.682, .678, .57])).normalize().multiplyScalar(radius * 2.1)
   main.position.copy(c).add(vec)
   main.shadow.normalBias = radius * .00141

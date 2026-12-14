@@ -230,6 +230,13 @@ def bot(x, y, z, t, fog=None):
     def dot(a, b, r, k=3):
         circ(x + a * z, y + b * z, r * z, k)
 
+    # Two-pixel winding key, foreshortened as the frog hops.
+    if fog is None:
+        bx(-1,-25,3,14)
+        for side in (-1,1):
+            key=round(5*abs(cos(t*4)))
+            dot(side*key,-25,4)
+            dot(side*key,-25,2,0)
     bx(-17, -14, 35, 24)
     bx(-14, -16, 29, 30)
     bx(-14, -12, 29, 22, 1)
@@ -322,7 +329,13 @@ def lcd(n, i, u, t):
             pbox(l * 11 - 5, 229, 8, 3, 1)
         if i in (0, 7):
             pc(119, 142 + 4 * sin(4 * t), 1, t, 1)
-            bot(39, 195 - 19 * abs(sin(t * 3)), 1.5, t)
+            hop=abs(sin(t*3))
+            for k in (-1,1):
+                pbox(39 + 7*k - 12,219,round(24-8*hop),3,2)
+                if hop < .6:
+                    pbox(39+k*round(29+10*hop),212-round(hop*9),4,2)
+                    pbox(39+k*round(25+10*hop),217-round(hop*6),3,2)
+            bot(39, 195 - 19 * hop, 1.5, t)
             st(176, 86, "+1", 18, 3, True)
             for j in range(3):
                 plop(183 + 4 * sin(4 * t + j), 114 + (j * 38 + 41 * t) % 101, 5)
@@ -375,13 +388,23 @@ def lcd(n, i, u, t):
             y = 95 + j * 71 % 121
             if i == 4 and x >= 98:
                 continue
-            if EN and i == 5 and x > 99 and abs(y - 183) < 16:
+            if i == 5 and (abs(y-183)<16 or x<99 or abs(y-149)<15):
                 continue
             if i == 3 and 82 < x < 174 and 92 < y < 214:
                 continue
             atom(x, y, 3)
         if i == 3:
-            atom(132, 135 + 5 * sin(3 * t), 20)
+            for k in (-1,1):
+                for j in (-1,1):
+                    xx=132+k*(40+round(3*sin(t*5)))
+                    yy=135+j*36
+                    pbox(xx-9*(k>0),yy,11,2,2)
+                    pbox(xx,yy-9*(j>0),2,11,2)
+            yy=round(135+5*sin(3*t))
+            atom(132,yy,20)
+            pbox(122,yy-9,6,4,0)
+            pbox(127,yy-12,4,3,0)
+            pbox(136,yy+3,4,4,1)
             st(132, 191, lang("水分子", "H2O MOLECULE"), lang(15, 13))
         if i == 4:
             temp = round(26 - 20 * ease((u - 0.17) * 1.44))
@@ -410,7 +433,8 @@ def lcd(n, i, u, t):
                 plop(68, 151 + 39 * ease((v - 0.76) * 3.9), 22)
             if i == 5:
                 for j in range(3):
-                    atom(155 - 79 * ((t + j / 3) % 1), 149 + 9 * sin(3 * t + j), 4)
+                    f=(t+j/3)%1
+                    atom(169-76*f,149+9*sin(3*t+j),max(1,round(5*(1-f*f))))
                 st(150, 183, lang("合体成功", "MERGED!") if v >= 0.61 else lang("水滴 +1", "DROP +1"), 14)
     pbox(0, 234, 212, 44, 0)
     pbox(0, 235, 212, 2)
@@ -758,6 +782,10 @@ def tellycan(x, y, z, t, wet=1, ang=0):
     oval(7, -125, 15, 3, navy)
     pg([(-70, 21), (69, -87), (69, 4), (-69, 101)], hot)
     pg([(-69, 3), (69, -102), (69, -89), (-69, 17)], pearl)
+    # Cyan and crimson registration stripes share the can's diagonal.
+    for j in range(14):
+        for k in range(3):
+            disc(-61+9*j,24-6.83*j+5*k,2.2-k*.54,"af103f7d")
     for j in range(5):
         ln(-67,102+j*3,68,6+j*3,[lemon,hot,navy,pearl,laser][j],2.3)
     for j in range(8):
@@ -766,7 +794,7 @@ def tellycan(x, y, z, t, wet=1, ang=0):
         box(x0,-97,4,h,navy,1)
     for k in range(2):
         spin(-36+k*77,-69+138*k,8+4*sin(4*t+k),pearl)
-    xx=-59+14*cos(2*t)
+    xx=-49+8*cos(2*t)
     pg([(xx,-101),(xx+9,-100),(xx-4,92),(xx-10,93)],"59ffffff")
     tr(0, -3, 1, -15)
     text(0, 0, "ION", 53, pearl, "arialbi.ttf", navy, 11)
@@ -779,7 +807,11 @@ def tellycan(x, y, z, t, wet=1, ang=0):
         if abs(y1) < 44 and abs(x1) < 50:
             continue
         dot(x1, y1, wet * (j % 6 + 2))
-    dot(53, -65 + 157 * ((0.42 * t) % 1) ** 2, wet * 10)
+    f=(.42*t)%1
+    y0=-65+157*f*f
+    for j in range(1,5):
+        dot(55,y0-6*j,wet*(4-.7*j)*ease(f*4))
+    dot(55,y0,wet*10*ease(12*f)*ease(12*(1-f)))
     end()
 
 
@@ -853,14 +885,20 @@ def crt(idx, u, t):
             )
             xx = 175 + (rng.uniform(0, 298) - t * 29) % 290
             yy = 339 + rng.uniform(-40, 234)
-            if EN and idx == 5 and abs(yy - 420) < 40:
+            if idx == 5 and (xx<255 or abs(yy - 420) < 42):
                 continue
-            if EN and idx == 3 and abs(yy - 543) < 38:
+            if idx == 3 and abs(yy - 543) < 38:
                 continue
             if idx == 3 and 195 < xx < 427 and 325 < yy < 549 or idx == 4 and xx > 240:
                 continue
             mol(xx, yy, 5 + j % 4, t + j)
         if idx == 3:
+            for side in (-1,1):
+                for sign in (-1,1):
+                    xx,yy=311+side*106,402+sign*94
+                    pg([(xx-side*26,yy),(xx,yy),(xx,yy-sign*27)],laser,3)
+            focus=300+198*((t*.51)%1)
+            ln(211,focus,410,focus,"7767eaff",2)
             mol(311, 401, 41, 1.4 + sin(t * 4) * 0.46)
             text(313, 543, lang("水分子", "Water molecule"), 28, lemon)
         if idx == 4:
@@ -884,7 +922,13 @@ def crt(idx, u, t):
                 for k in [-1, 1]:
                     dot(153 + r, 419 + k * (48 - 23 * ease(v * 1.49)), r)
             else:
-                dot(198, 419 + 136 * ease((v - 0.7) * 3.5), 45)
+                yy=419+125*ease((v-.7)*3.5)
+                ln(155,418,155,yy,laser,3)
+                tr(153,yy)
+                recoil=.23*cos(49*(v-.66))*(1-ease((v-.66)*4.2))
+                G.scale(1-recoil,1+recoil)
+                dot(45,0,45)
+                end()
             if idx == 5:
                 text(
                     lang(340, 375),
@@ -1197,6 +1241,17 @@ def tank(x, y, z, t, wet=1):
     for j in range(16):
         a=tau*j/16+t*.7
         disc(36*cos(a),-93+36*sin(a),1.35,P if j%4 else Y)
+    # Embossed seams, retaining screws and a light on the pressed lid.
+    for side in (-1,1):
+        for y0 in (-166,-17):
+            for j in range(3):
+                xx=side*(50+8*j)
+                yy=y0-3*j
+                disc(xx,yy,3,D)
+                disc(xx,yy-.5,2.2,ICE)
+                ln(xx-1,yy-1.5,xx+1,yy+.5,D,1)
+    phi=t*1.4
+    oval(48*cos(phi),-220+21*sin(phi),6,2.3,P)
     oval(-47+5*cos(t*2),-92,4,72,"6fffee95")
     text(0, -29, "F I Z Z", 17, P, "arialbd.ttf")
     rng = Random(26)
@@ -1253,13 +1308,22 @@ def microfactory(i, t, u):
             disc(x0, y0, k % 6 + 2, "ffdc6a", 1.8)
         xx = 64 + (rng.uniform(0, 410) + t * 18) % 410
         yy = 344 + (k * 57 + t * 31) % 152
-        if EN and i == 5 and 143 < xx < 407 and yy < 377:
+        if i==5 and 143<xx<407 and (yy<377 or 185<xx<312):
             continue
         if i == 3 and 162 < xx < 409 or i == 4 and xx > 208:
             continue
         if k % 2 == 0:
             mol(xx, yy, 5 + k % 4, t + k)
     if i == 3:
+        # Twin inspection jaws approach, stop short of the molecule and retract.
+        for side in (-1,1):
+            xx=270+side*(122-18*ease(4*u)*(1-ease(4*u-3)))
+            box(xx-4,326,8,101,D,3)
+            box(xx-2,332,4,89,GRAY,2)
+            for yy in (328,425):
+                ln(xx,yy,xx-16*side,yy,D,8)
+                ln(xx,yy,xx-16*side,yy,Y,4)
+                disc(xx,yy,3,P)
         mol(270, 366, 45, 0.34 * sin(2 * t))
         text(270, 473, lang("水分子", "Water molecule"), 28, D)
     if i == 4:
@@ -1287,7 +1351,11 @@ def microfactory(i, t, u):
             for k in [-1, 1]:
                 dot(249 + k * (58 - 33 * ease(f * 1.67)), 517 - r, r)
         else:
-            dot(249, 469, 47)
+            tr(249,517)
+            flex=.19*(1-ease((f-.62)*4))*cos(43*(f-.62))
+            G.scale(1+flex,1/(1+flex))
+            dot(0,-47,47)
+            end()
         if i == 5:
             text(
                 275,
@@ -1300,7 +1368,8 @@ def microfactory(i, t, u):
                 5,
             )
             for k in range(3):
-                mol(224 + k * 28, 370 + (t * 73 + 31 * k) % 65, 9, t * 3 + k)
+                v=(t*.97+k/3)%1
+                mol(249+36*(k-1)*(1-v*.6),378+(75-31*ease(f*1.9))*v,9*(1-.8*v*v),t*3+k)
     for x in [47, 493]:
         for y in [274, 652]:
             disc(x, y, 7, D)

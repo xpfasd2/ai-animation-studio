@@ -1,4 +1,4 @@
 interface:
-  display_name: "Pixel Explainer"
-  short_description: "Animate explainers and 3D fantasy shorts in two languages"
+  display_name: "AI Animation Studio"
+  short_description: "Generate and refine bilingual 2D and 3D animations"
   default_prompt: "Use $pixel-explainer to choose a 2D or 3D style for my idea, preview the key shots and render both languages with an editable prompt."

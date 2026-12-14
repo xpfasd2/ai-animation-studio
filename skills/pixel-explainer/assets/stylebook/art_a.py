@@ -932,7 +932,15 @@ def macro(n, idx, u, t):
             continue
         elif idx == 3 and 231 < x < 461 and 300 < y < 586:
             continue
-        molecule(n, x, y, rng.uniform(8, 17), j + t)
+        r = rng.uniform(8, 17)
+        if idx == 5:
+            labels = ((275,277,68),(356,394,68)) if n == 2 else ((397,311,85),(382,583,108))
+            for tx,ty,width in labels:
+                r *= ease(max(abs(x-tx)-width,abs(y-ty)-23)/22)
+            if n != 2:
+                r *= ease((x-wall-72)/26)
+        if r > 0.5:
+            molecule(n, x, y, r, j + t)
     if idx == 3:
         x, y = [(334, 423), (270, 355), (336, 425)][n - 1]
         if n == 1:
@@ -960,28 +968,31 @@ def macro(n, idx, u, t):
         for j, offset in enumerate([24, 82, 122, 372, 432, 463]):
             r = (6 + 6 * (1 + sin(5 * j))) * cond
             if n == 2:
-                bead(n, offset, wall - r * 0.74, r)
+                bead(n, offset, wall - r * 0.95, r)
             else:
-                bead(n, wall + r * 0.72, 221 + offset, r)
+                bead(n, wall + r * 0.95, 221 + offset, r)
         for j in range(4):
             r = (t * 0.8 + j * 0.28) % 1
             if n == 2:
-                molecule(n, 201 + j * 29, 497 + r * 85, 13 - 7 * r, t + j)
+                molecule(n, 201 + j * 29, 468 + r * 62, 13 - 7 * r, t + j)
             elif n != 3 or idx != 4:
-                molecule(n, wall + 106 - 86 * r, 396 + j * 39, 12 - 7 * r, t + j)
-        vals = []
-        if f < 0.64:
-            vals = [
-                (184 + 44 * ease(f / 0.64), cond * (13 + 25 * ease(f / 0.54))),
-                (296 - 17 * ease(f / 0.64), cond * (11 + 19 * ease(f / 0.54))),
-            ]
+                molecule(n, wall + 117 - (45 if idx == 5 else 86) * r, 396 + j * 39, 12 - 7 * r, t + j)
+        A.save()
+        if n == 2:
+            A.translate(0,wall)
+            A.clipRect(sk.Rect.MakeLTRB(0,-180,540,0))
         else:
-            vals = [(253 + 163 * ease((f - 0.68) * 3.16), 49 + 3 * cos(t * 28))]
-        for y, r in vals:
+            A.translate(wall,220)
+            A.clipRect(sk.Rect.MakeLTRB(0,0,180,500))
+
+        def cap(pos, r):
             if n == 2:
-                bead(n, y, wall - r * 0.67, r)
+                bead(n, pos, -r*0.81, r)
             else:
-                bead(n, wall + r * 0.67, 220 + y, r)
+                bead(n, r*0.81, pos, r)
+
+        refine_first.fuse(A,cap,cond,f,0.64,249,58,12,34,0 if n == 2 else 163,n == 2)
+        A.restore()
         if idx == 5:
             if n == 2:
                 label(n, 275, 277, "水蒸气", 35)

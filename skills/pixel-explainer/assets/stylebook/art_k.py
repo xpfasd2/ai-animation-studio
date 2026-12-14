@@ -316,6 +316,9 @@ def peng(x, y, s, t, fog=None, side=1):
             18,
         )
         g.restore()
+    # Fold the tail around the knot, a beat behind the flippers.
+    tr(53,0,1,-11*sin(t*4-.83))
+    g.translate(-53,0)
     pie(
         [(53, 0), (37, 17), (51, 58), (68, 79), (76, 42)],
         ["c13338", "8c2d30", "ff6035", "ef3f2b", "d82c28"],
@@ -324,6 +327,7 @@ def peng(x, y, s, t, fog=None, side=1):
     )
     for y0 in [53, 61]:
         line(60, y0, 71, y0 - 7, "ffd365", 4)
+    g.restore()
     pie(
         [(-67, -15), (-70, 1), (-13, 22), (57, 8), (59, -13)],
         ["e83332", "de4830", "ff884c", "ff6037", "be3532"],
@@ -405,6 +409,10 @@ def can27(x, y, z, t, wet, rot=0):
         px=-81+j*16
         star(px,108,2.7+1.7*sin(t*4+j),SN)
     for a, b, h in [(-44, 40, 39), (34, 39, 65), (0, 73, 75)]:
+        tr(a,b)
+        g.scale(1,1+.07*sin(2.4*t+a*.025))
+        g.translate(-a,-b)
+        trace([(a-38,b+17),(a+6,b-h+4),(a+51,b+20)],"78302656")
         pie([(a - 44, b + 18), (a, b - h), (a + 47, b + 20)], ["e7f8ff", "61c4d9", "2869a8"], a - 4, b)
         trace(
             [
@@ -416,12 +424,15 @@ def can27(x, y, z, t, wet, rot=0):
             ],
             SN,
         )
+        line(a,b-h,a-4,b,"90ffffff",1.1)
+        g.restore()
     for j in range(3):
-        pts = [(-92 + 23 * i, 69 + j * 9 + (-1) ** i * 5) for i in range(9)]
+        pts = [(-92+23*i,69+j*9+(-1)**i*5+3*sin(t*3+i-j*.5)) for i in range(9)]
         trace(pts + [(92, 101), (-92, 101)], ["2581b4", "5bc1cf", "caf5ec"][j])
     for j in range(8):
         px=-81+23*j
-        trace([(px-8,71),(px,66),(px+7,71)],"f0fffb",1.4,False)
+        dy=3*sin(t*3+j+.5)
+        trace([(px-8,71+dy),(px,66+dy),(px+7,71+dy)],"f0fffb",1.4,False)
     for j in range(6):
         px=-70+8*j+3*sin(t+j)
         py=-12+23*sin(t*1.6+j)
@@ -545,7 +556,9 @@ def micro27(idx, u, t):
             continue
         if idx == 4 and x > 224:
             continue
-        if EN and idx == 5 and abs(x - 278) < 136 and abs(y - 335) < 39:
+        if idx==5 and (abs(x-278)<141 and abs(y-335)<48 or 166<x<375 and y>370):
+            continue
+        if y<304 and abs(x-269)<95:
             continue
         iceatom(x, y, 8 + rng.uniform(1, 5), t + j)
     if idx == 3:
@@ -578,7 +591,11 @@ def micro27(idx, u, t):
             for k in [-1, 1]:
                 gem(267 + k * (53 - 30 * smooth(q * 1.6)), 546 - d, d, t)
         else:
-            gem(267, 500, 43 + 2 * sin(t * 7), t)
+            fold=(1-smooth((q-.64)*4))*cos((q-.64)*42)
+            tr(267,548)
+            g.scale(1+.21*fold,1/(1+.21*fold))
+            gem(0,-44,43,t)
+            g.restore()
         if idx == 5:
             card(
                 278,
@@ -589,7 +606,8 @@ def micro27(idx, u, t):
                 SN,
             )
             for j in range(3):
-                iceatom(201 + 68 * j, 378 + (j * 42 + 97 * t) % 88, 12, t + j)
+                v=(t*.84+j/3)%1
+                iceatom(267+(j-1)*(64-51*v),389+(107-41*smooth(2*q))*v,12*(1-.85*v*v),t+j)
     g.restore()
     txt(270, 726, lang("折 叠 图    /    罐 壁 剖 面", "PAPER MODEL    /    CROSS SECTION"), 18, Q)
 
@@ -943,6 +961,10 @@ def wetink(x, y, r, t):
         [(-0.78, -0.24), (-0.1, 0.45, 0.46, 0.31, 0.8, 0.01), (0.55, 0.97, -0.6, 1.21, -0.78, -0.24)],
         "3184ed",
     )
+    if r>13:
+        drift=.11*sin(t*5)
+        trace([(-.54,.39),(-.32,.74,.34,.75,.52,.39)],CY,.065,False)
+        dot(.18+drift,.49,.063,WT)
     ellipse(-0.22, -0.42, 0.34, 0.19, WT)
     dot(0.43, 0.02, 0.13, WT)
     g.restore()
@@ -1005,7 +1027,7 @@ def can28(x, y, z, a, t, wet):
     line(46,64,70,42,WT,2)
     star(72,39,9+4*sin(5*t),LM)
     tr(-1, -71, 1, -8)
-    marker(0, -21, 0.71, -2, BL)
+    marker(0,-21,.71,-2+13*sin(t*4),BL)
     g.restore()
     tr(-5, 0, 1, -18)
     g.skew(-0.2, 0)
@@ -1103,7 +1125,7 @@ def spraylab(idx, u, t):
     for j in range(19):
         xx = -93 + (rng.random() * 270 - 31 * t) % 284
         yy = -119 + rng.random() * 296
-        if EN and ((idx == 3 and yy > 120) or (idx == 5 and abs(yy - 82) < 38)):
+        if (idx==3 and (yy>117 or -74<xx<189)) or (idx==5 and (abs(yy-90)<43 or xx<-34 or abs(yy)<31)):
             continue
         if (
             idx == 4
@@ -1147,7 +1169,18 @@ def spraylab(idx, u, t):
         else:
             y = -8 + 147 * smooth((h - 0.64) * 2.9)
             line(-123, -9, -123, y, "2bb2ca", 6)
-            wetink(-79, y, 48 + 2 * sin(t * 13), t)
+            beat=smooth((h-.59)*7)
+            if beat<1:
+                for j in range(-2,3):
+                    a=j*.56
+                    xx=-79+(62+25*beat)*cos(a)
+                    yy=y+(62+25*beat)*sin(a)
+                    line(xx,yy,xx+17*cos(a),yy+17*sin(a),BL,5*(1-beat)+.4)
+            tr(-127,y)
+            q=.22*(1-smooth((h-.59)*4))*cos((h-.59)*48)
+            g.scale(1-q,1+q)
+            wetink(48,0,48,t)
+            g.restore()
         if idx == 5:
             arrow(32, 1, 173, 0.89 + 0.15 * sin(t * 7), BL)
             tagtxt(
@@ -1175,7 +1208,10 @@ def drip(idx, u, t):
         tr(265, 685, 1, -5 + 3 * sin(t * 3))
         for x in [-163, 163]:
             tagellipse(x, 35, 24, 24, PI, 7)
-            dot(x, 35, 10, BL)
+            dot(x,35,10,BL)
+            for j in range(4):
+                a=j*tau/4+7*t
+                dot(x+15*cos(a),35+15*sin(a),3,WT)
         tagshape(
             [
                 (-236, -41),
@@ -1190,6 +1226,9 @@ def drip(idx, u, t):
             CY,
             6,
         )
+        for x0 in (-161,161):
+            for j in range(3):
+                line(x0+j*11-19,14,x0+j*11-9,2,BL,4)
         g.restore()
         monster(150 + 4 * sin(t * 4), 475 + 11 * cos(t * 5), 1.21, -12 + 4 * sin(t * 3), t)
         can28(351, 446 + 11 * sin(t * 4), 1.31, 12 + 3 * cos(t * 2), t, 1)

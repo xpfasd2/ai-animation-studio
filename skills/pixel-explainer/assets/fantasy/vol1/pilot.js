@@ -1,3 +1,4 @@
+import {performance as animatePilot} from './voyage.js'
 import * as T from 'three'
 import {
   group,
@@ -490,6 +491,7 @@ export function pilot(g, style) {
     }
   })
   let scope = group(body)
+  const pose = animatePilot(39 + S, body, g, scope, glass, gold, blink)
   for (let [z, r, len, c] of [
       [.024, .026, .044, ink],
       [.066, .02, .081, brass],
@@ -525,20 +527,25 @@ export function pilot(g, style) {
       nod = sin(lower * pi)
     root.rotation.set(.028 + .046 * sin(t * 3.87), .291, .024 * cos(t * 3.2))
     body.rotation.x = .113 + .048 * nod
-    neck.rotation.set(.137 - .221 * look + .091 * nod, .213 - .516 * look, -.026 + .073 * nod, 'YXZ')
-    let eye = V(.042, .012, F ? .148 : S === 1 || snow ? .116 : .111).multiplyScalar(H).add(head.position)
+    const {pitch,yaw,tilt,settle,hand} = pose(t)
+    neck.rotation.set(.137 - .221 * look + .091 * nod + pitch, .213 - .516 * look + yaw,
+      -.026 + .073 * nod + tilt, 'YXZ')
+    let eye = V(F ? 0 : .042, .012, F ? .148 : S === 1 || snow ? .116 : .111).multiplyScalar(H).add(head.position)
       .applyEuler(neck.rotation).add(neck.position)
     scope.position.copy(eye.lerp(V(-.099, .091, .269), lower));
     scope.position.z += .059 * nod
-    scope.rotation.set(.241 - .057 * lower + .078 * nod, .348 - .317 * lower - .114 * nod, 0, 'YXZ')
+    scope.position.y -= settle
+    scope.rotation.set(.241 - .101 * lower + .078 * nod + settle*2.67,
+      .348 - .317 * lower - .114 * nod, -.062*nod, 'YXZ')
     limbs[1](V(.034, -.042, .277).applyEuler(scope.rotation).add(scope.position))
-    limbs[0](V(-.296, -.027, .508))
+    limbs[0](hand())
     let a = scarfGeo.attributes.position
     for (let i = 0; i < a.count; i++) {
       let u = i % 31 / 30,
         v = Math.floor(i / 31) / 4 - .5
-      a.setXYZ(i, -.143 - u * .662, .295 + v * .089 + u * (.12 * sin(8 * u - 10 * t) + .053 * cos(12 * u -
-        17 * t) - .028), .144 - .248 * u + (.036 + .034 * v) * sin(13 * u - t * 9.1))
+      const gust = s((t-2.293-u*.17)/.219) - s((t-2.638-u*.17)/.348)
+      a.setXYZ(i, -.143 - u * .662, .295 + v * .089 + u * (.101*gust + .094 * sin(8 * u - 10 * t) + .044 * cos(12 * u -
+        17 * t) - .028), .144 - .248 * u + u * (.053 + .046 * v) * sin(13 * u - t * 9.1))
     }
     a.needsUpdate = true;
     scarfGeo.computeVertexNormals()

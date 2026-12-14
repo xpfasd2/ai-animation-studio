@@ -216,7 +216,7 @@ def can(im, x, bottom, z, t, wet):
         d.line((sx - 4, crest, sx + 4, crest), white)
         star(d, sx, crest, 2 + cos(phase) * 2)
     shine = ImageDraw.Draw(a)
-    centre=x
+    centre = x
     for stripe in range(3):
         x = 14 + round(70 * (0.5 + 0.49 * cos(phase + stripe * 0.078)))
         k = round(cos(phase * 2) * 2)
@@ -224,7 +224,7 @@ def can(im, x, bottom, z, t, wet):
             if 29 < x < 72 and y0 == 83:
                 continue
             shine.line((x, y0 + k, x + 1, y1 + k), ("#ffa854", "#ffc880", "#ff9649")[stripe])
-    x=centre
+    x = centre
     for bx, by, r, f in dots():
         if (
             (14 < bx < 81 and 48 < by < 79)
@@ -256,14 +256,20 @@ def can(im, x, bottom, z, t, wet):
             if yy > py + 4:
                 bead(d, 13, yy, round(2 * wet))
         bead(d, px, py, round(wetness * (2 + slide * 3)))
-        p = ((t + 0.24) % 3) / 3
-        y = 83 + round(88 * ease((p - 0.37) * 1.7))
+        p = (t / 3 + 0.16) % 1
+        y = 83 + round(88 * ease((p - 0.37) / 0.47))
         if y > 89:
             d.line((81, max(85, y - 29), 81, y - 1), "#ee5c43", 2)
         for j in [107, 130, 147]:
             if y < j - 3:
                 bead(d, 81, j, round(wet * 3))
-        bead(d, 81, y, round(wet * (4 + 3 * p) * min(1, (1 - p) * 13)))
+        # The bead gathers adjacent droplets, hangs at the rolled rim, then falls.
+        fall = sat((p - 0.84) / 0.16)
+        y += round(28 * fall * fall)
+        size = round(wet * (3 + 3 * p) * min(1, p * 14))
+        if size > 2 and fall > 0:
+            oval(d, 81, y - 3, size - 2, size + 1, "#82edff", "#274c80")
+        bead(d, 81, y, size)
         for j, (bx, by) in enumerate([(17, 97), (82, 55), (34, 40), (68, 138)]):
             star(d, bx - 1, by - 1, max(0, sin(t * 5.1 - j * 1.6)) ** 8 * 7 * wet, white)
     w, h = round(101 * z), round(197 * z)
@@ -292,6 +298,19 @@ def can(im, x, bottom, z, t, wet):
                     oval(sh, x0 + side * (3 + 14 * f), y0 - 8 * sin(2 * pi * f), 1, 1, white)
     a = a.resize((w, h), NN)
     im.paste(a, (ox, oy), a)
+    if wet > 0.45 and z < 1.22:
+        # Splash is in front of the rolled rim. Shorter arcs follow the first one.
+        q = (t / 3 + 0.16) % 1
+        if q < 0.15:
+            for j in range(5):
+                k = sat((q - j * 0.009) / 0.112)
+                if 0 < k < 1:
+                    dx = (-1 if j % 2 else 1) * (3 + (14 + j * 2) * k)
+                    dy = (16 - j * 2) * 4 * k * (1 - k)
+                    px, py = round(x + (32 + dx) * z), round(bottom + 2 - dy * z)
+                    bead(sh, px, py, 2 if j < 3 and k < 0.72 else 1)
+        if q > 0.98:
+            bead(sh, round(x + 31 * z), round(bottom - 2 * z), round(4 * wet))
 
 
 def hero(t, z=1):
@@ -431,10 +450,15 @@ def puddle(d, y, r, t):
         return
     cap(r - 6, "#0787df", 0.83)
     d.arc((74 - int(r * 0.7), y - r + 3, 74 + int(r * 0.7), y + r - 3), -85, -22, white, max(1, r // 6))
-    d.arc(
-        (74 - int(r * 0.65), y - r + 3, 74 + int(r * 0.65), y + r - 3), 24, 83, "#38fffa", max(1, r // 7)
-    )
+    d.arc((74 - int(r * 0.65), y - r + 3, 74 + int(r * 0.65), y + r - 3), 24, 83, "#38fffa", max(1, r // 7))
     oval(d, 74 + r * 0.46, y - r * 0.26, max(1, r // 12), max(1, r // 10), white)
+    if r >= 15:
+        # The lit surface of the sea refracts into a curved band inside the drop.
+        for i in range(3, round(r * 0.66)):
+            yy = y + round(0.12 * r + i * i / (r * 2.2) + 1.5 * sin(4 * t + i * 0.23))
+            d.line((74 + i, yy, 74 + i, yy + 2), "#19bdff")
+            if i % 6 < 4:
+                d.point((74 + i, yy), "#a8fcff")
     if r >= 10:
         # Refraction, a warm reflected edge and a drifting internal caustic.
         d.arc((74 - int(r * 0.69), y - r + 4, 74 + int(r * 0.69), y + r - 4), 49, 79, "#dbfffe", 2)
@@ -465,6 +489,12 @@ def macro(kind, u, t):
         if r > 2:
             d.point((x + 1, y + 1), "#ffda51")
     if chill:
+        # A thin layer of cooled air grows out from the wall, never into the drink.
+        for i in range(13):
+            dx = round(3.5 * i * chill)
+            opacity = round(61 * chill * (1 - i / 13) ** 2)
+            if opacity:
+                im.paste((30, 224, 255), (75 + dx, 0, 79 + dx, 384), Image.new("L", (4, 384), opacity))
         im.paste((61, 208, 255), (52, 0, 72, 384), Image.new("L", (20, 384), round(chill * 116)))
         for j in range(10):
             y = round(89 + j * 23 + 6 * sin(t * 4 + j))
@@ -508,13 +538,14 @@ def macro(kind, u, t):
         d.polygon([(149, ty), (154, ty - 3), (154, ty + 3)], col)
         if temp < 18:
             k = ease((chill - 0.42) * 4)
-            r=round(9*k)
+            r = round(9 * k)
             if r:
-                d.polygon([(177,249-round(r*1.63)),(177-r,250),(177+r,250)],"#45dbfc")
-                oval(d,177,251,r,r,"#45dbfc")
-                d.arc((177-r+1,252-r,177+r-1,250+r),30,139,"#158be2",2)
-                oval(d,174,248,1,2,white)
-                if r>7:star(d,181,246,3*max(0,sin(6*t))**5,white)
+                d.polygon([(177, 249 - round(r * 1.63)), (177 - r, 250), (177 + r, 250)], "#45dbfc")
+                oval(d, 177, 251, r, r, "#45dbfc")
+                d.arc((177 - r + 1, 252 - r, 177 + r - 1, 250 + r), 30, 139, "#158be2", 2)
+                oval(d, 174, 248, 1, 2, white)
+                if r > 7:
+                    star(d, 181, 246, 3 * max(0, sin(6 * t)) ** 5, white)
         oval(d, 139, 263, 10, 10, "#092045", "#acdffa", 2)
         oval(d, 139, 263, 6, 6, col)
         for j in range(131, 254, 10):
@@ -634,10 +665,10 @@ def glasses(t, u):
             dist = 26 + 6 * sin(j * 9)
             xx = x + round(dist * cos(ang))
             yy = y + round(dist * 0.79 * sin(ang))
-            r=round((1.1+.88*cos(j*15))*ease((fog-.3-j*.017)*3))
+            r = round((1.1 + 0.88 * cos(j * 15)) * ease((fog - 0.3 - j * 0.017) * 3))
             if r:
-                oval(d,xx,yy,r,r,"#b7effc","#579ac9")
-                d.point((xx-r+1,yy-r+1),white)
+                oval(d, xx, yy, r, r, "#b7effc", "#579ac9")
+                d.point((xx - r + 1, yy - r + 1), white)
         if fog > 0.56:
             bead(
                 d,

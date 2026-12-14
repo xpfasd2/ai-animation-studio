@@ -118,12 +118,23 @@ def draw(shot, u, t):
         xx, yy = floor[(k * 41) % 72]
         px, py = lamp[0] + (xx - lamp[0]) * f, lamp[1] + (yy - lamp[1]) * f
         disc(px, py, 0.45 + 1.25 * sin(f * pi) ** 2, "b6fffad6")
+    # An illuminated scale on the bench shows equal and opposite travel.
+    for j in range(-12, 13):
+        tick = j * 10
+        near = abs(tick + x)
+        bright = near <= 5
+        col = "0f7686" if bright else ("527e7a" if j % 3 == 0 else "8fb4a2")
+        wire((tick, 44, 0.4), (tick, 44 + (11 if j % 3 == 0 else 6), 0.4), col, 2.5 if bright else 1.2)
+    for shift in (-1, 1):
+        wire((shift * 120, 42, 0.5), (shift * 120, 56, 0.5), "155360", 2.2)
     # Project the moving end of the shadow onto the scale.
     if abs(x) > 2:
         for y in range(15, 49, 6):
             wire((-x, y, 0), (-x, y + 2, 0), "488a88", 1)
         oval(*iso(-x, 52, 1), 6, 3, "0e7e89")
         oval(*iso(-x, 52, 1), 3, 1.5, "93fff6")
+    for j in range(3, 0, -1):
+        oval(*shadow, 16 + j * 1.4, 8.3 + j * 0.8, "16142a3a")
     pg([iso(0, -8, 0), iso(-x, -16, 0), iso(-x, 16, 0), iso(0, 8, 0)], "14344e")
     oval(*shadow, 16, 8.3, "14344e")
     if i:
@@ -156,6 +167,17 @@ def draw(shot, u, t):
         arrow(lamp[0] + 56 * d, lamp[1] + 29 * d, 30 + (180 if d < 0 else 0), Y)
         arrow(*iso(-x, 76, 0), 30 + (180 if d > 0 else 0), "73f2e5")
     # Motor, reflector and emitter.
+    # Flexible supply cable hangs from the left stop and follows the trolley.
+    ax, ay = iso(-148, 0, 333)
+    bx, by = iso(x, 0, 333)
+    prev = (ax, ay)
+    for j in range(1, 25):
+        f = j / 24
+        sag = (14 + 0.095 * (111 - x)) * 4 * f * (1 - f)
+        pos = (ax + f * (bx - ax), ay + f * (by - ay) + sag)
+        ln(*prev, *pos, "23344d", 3.7)
+        ln(prev[0], prev[1] - 0.7, pos[0], pos[1] - 0.7, "84a8b7", 1)
+        prev = pos
     # Guided carriage moves over the rail. The engaged rollers turn with distance.
     for j in [-1, 1]:
         hub = iso(x + j * 13, 5, 343)
@@ -182,6 +204,11 @@ def draw(shot, u, t):
     for a in (35, 62, 118, 145):
         dx, dy = cos(a * pi / 180), sin(a * pi / 180)
         ln(xx + 21 * dx, yy + 21 * dy, xx + 29 * dx, yy + 29 * dy, "ffb01c", 3)
+    # A moving specular line remains on the lamp side of the cylinder.
+    side = 5.6 * x / (x * x + 340) ** 0.5
+    for z0, z1 in ((10, 14), (20, 24), (31, 115), (133, 141)):
+        a, b = iso(0, 0, z0)
+        ln(a + side, b, a + side, b - (z1 - z0), "fff0b9", 1.6)
     art.worker(-160, 21, 0, t, 1.03)
     art.worker(122, -78, 0, t + 0.6, 0.95)
     art.end()

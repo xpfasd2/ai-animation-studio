@@ -1,9 +1,9 @@
 ---
 name: pixel-explainer
-description: Create or localize short science and product explainer animations with Python, original procedural art, narration, captions and MP4. Use for visual mechanism demos, bilingual shorts, 8-bit animation, dialogue-free animated stories, stick figures, shot refinement, animation prompts, Three.js fantasy shorts, or the 60 Pixel Explainer styles. 用于科普短片、产品原理动画、像素动画、中英双语视频、火柴人故事、奔月计划、画风对比、动画精修、魔幻 3D、环球冒险和中英文提示词。
+description: AI Animation Studio, also known as Pixel Explainer. Create, refine or localize short science and product explainer animations with Python, original procedural art, narration, captions and MP4. Use for visual mechanism demos, bilingual shorts, 8-bit animation, dialogue-free animated stories, stick figures, shot refinement, animation prompts, Three.js fantasy shorts, or the 60 Pixel Explainer styles. 用于科普短片、产品原理动画、像素动画、中英双语视频、火柴人故事、奔月计划、画风对比、动画精修、魔幻 3D、环球冒险和中英文提示词。
 ---
 
-# Pixel Explainer · 科普动画片场
+# AI Animation Studio · AI 动画生成工作室
 
 Reply in the user's language. Resolve all paths in this file relative to the installed skill. Use a separate writable project and output directory for the user's work. Work through to playable films unless the request stops at concepts, a script, storyboards, or code.
 

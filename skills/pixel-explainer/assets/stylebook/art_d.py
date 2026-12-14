@@ -323,6 +323,21 @@ def tin(c, x, y, z, t, wet=1, angle=0):
     image(c, cherry_tin(), -132, -246, 264, 492)
     k = 76 * sin(1.75 * t)
     rect(c, -115, -172, 230, 356, lin(k - 45, 0, k + 45, 0, "00ff6268 15ffccaf 2dfdd199 00ff9c87"))
+    # A pair of strip lights tracks the rolled lip and the embossed cherry foil.
+    az = pi*0.5+0.92*sin(t*tau/3)
+    for j in (0,1):
+        a = az + j*0.12
+        x0, y0 = 100*cos(a), -216+13*sin(a)
+        line(c,x0-8,y0+cos(a),x0+8,y0-cos(a),"fff9d9",2.6-j)
+        if not j:
+            star(c,x0,y0,13*abs(cos(t*tau/3)))
+        x0,y0 = (-24,89) if j==0 else (23,103)
+        for d in (0,3):
+            refine_first.arc(c,x0,y0,24-d,24-d,206+42*sin(az+j),58,0xFFFFDFAD,1.2)
+        oval(c,x0+14*cos(a+pi),y0-13,4,2.2,snow)
+    for j in range(7):
+        a = j*6 + 1
+        line(c, a+4,41-a*0.17,a+9,36-a*0.14,"a6913a21",0.85)
     refine_first.finish(c, 9, t, wet)
     for xx, yy, r, f in dew():
         if wet > f * 0.7:
@@ -508,8 +523,11 @@ def studio9(c, idx, u, t):
             for j in range(13):
                 x = 197 + ((rng.random() * 360 - t * rng.uniform(20, 48)) % 365)
                 y = 263 + rng.random() * 407 + 26 * sin(t + j)
-                if idx != 4 or x < 290:
-                    h2o(c, x, y, rng.uniform(0.16, 0.43), t * 73 + j * 61)
+                size = rng.uniform(0.16, 0.43)
+                if idx == 5:
+                    size *= ease(max(abs(x-387)-105,abs(y-598)-25)/20)
+                if size > 0.01 and (idx != 4 or x < 261):
+                    h2o(c, x, y, size, t * 73 + j * 61)
             text(c, 56, 238, "汽水", 20, snow)
             text(c, 338, 238, "罐外空气", 23, Ice)
             if idx == 3:
@@ -535,17 +553,19 @@ def studio9(c, idx, u, t):
                 for y, r in [(301, 26), (610, 22), (678, 35), (368, 9)]:
                     drop(c, 153 + r * q, y, r * q, "blue")
                 v = u if idx == 5 else 0
-                if v < 0.62:
-                    r = (16 + 29 * ease(v * 1.76)) * q
-                    drop(c, 154 + r, 421 + ease(v * 1.6) * 52, r, "blue")
-                    drop(c, 154 + r, 538, r, "blue")
-                else:
-                    drop(c, 216, 504 + 202 * ease((v - 0.65) * 3), 62, "blue")
+                c.save()
+                c.translate(153,0)
+                def cap(pos,r):
+                    drop(c,r,pos,r,"blue")
+                    if r > 8:
+                        refine_first.arc(c,r,pos,r*0.82,r*0.82,128 + 38*sin(3*t),44,0xFFF9E2BC,1.4)
+                refine_first.fuse(c,cap,q,v,0.62,504,62,16,44,168)
+                c.restore()
                 if idx == 5:
                     for i in range(4):
                         h2o(
                             c,
-                            505 - 282 * ((t * 0.64 + i * 0.25) % 1),
+                            505 - 201 * ((t * 0.64 + i * 0.25) % 1),
                             447 + 35 * sin(t * 3 + i),
                             0.36,
                             t * 33 + i,
@@ -678,6 +698,20 @@ def dewprint(c, x, y, r):
 def green_can(c, x, y, z, wet, t, angle=0):
     group(c, x, y, z, angle)
     image(c, fruitcan(), -132, -241, 264, 482)
+    # Etched citrus blossom. The leaves use the same copperplate veins as the specimen.
+    for side in (-1,1):
+        group(c,side*5,-90,0.34,0 if side==1 else 180)
+        leaf(c,0,0,-5+6*sin(t*tau/3+side),1,side<0)
+        c.restore()
+    group(c,0,-90,1,10*sin(t*tau/3))
+    for j in range(5):
+        c.rotate(72)
+        oval(c,0,-8,5.4,8,paper)
+        oval(c,0,-8,5.4,8,Ink,0.9)
+        line(c,0,-4,0,-12,brass,0.8)
+    circ(c,0,0,4.5,"e3ad3b")
+    circ(c,0,0,4.5,Ink,1)
+    c.restore()
     refine_first.finish(c, 10, t, wet)
     for i, (a, b, r, phase) in enumerate(dew()):
         if abs(a) < 81 and -110 < b < 119 or i % 3 or b > 154:
@@ -917,6 +951,7 @@ def atlas(c, idx, u, t):
                 and 253 < y < 492
                 or idx == 4
                 and x > 256
+                or idx == 5 and (abs(y-403)<27 and x>277 or abs(y-254)<27 and abs(x-306)<70)
             ):
                 continue
             atom(c, x, y, 0.33 + 0.12 * sin(i), t * 52 + i * 16)
@@ -937,18 +972,21 @@ def atlas(c, idx, u, t):
             q = ease((u - 0.45) * 2.68) if idx == 4 else 1
             v = u if idx == 5 else 0
             for x, r in [(137, 12), (176, 21), (388, 23), (427, 11), (461, 8)]:
-                dewprint(c, x, 533 - r * q, r * q)
-            if v < 0.66:
-                r = q * (10 + 26 * ease(v * 1.56))
-                dx = 65 - 39 * ease(v * 1.56)
-                for k in [-1, 1]:
-                    dewprint(c, 274 + k * dx, 533 - r, r)
-            else:
-                dewprint(c, 274, 483, 50 + 2 * sin(30 * v))
+                dewprint(c, x, 526 - r * q, r * q)
+            c.save()
+            c.translate(0,526)
+            def cap(x,r):
+                dewprint(c,x,-r,r)
+                if r>8:
+                    for j in range(5):
+                        radius = r*(0.69 + 0.052*j)
+                        refine_first.arc(c,x,-r,radius,radius,14+j*3,100-j*2,0xA034654A,0.76)
+            refine_first.fuse(c,cap,q,v,0.66,274,65,10,35,horizontal=True)
+            c.restore()
             if idx == 5:
                 for j in range(3):
                     a = (t * 0.8 + j / 3) % 1
-                    atom(c, 205 + 66 * j + 14 * cos(a * 9), 290 + 154 * a, 0.52 - a * 0.18, 50 * t + j)
+                    atom(c, 196 + 44 * j + 10 * cos(a * 9), 290 + 133 * a, 0.52 - a * 0.18, 50 * t + j)
                 letter(c, 306, 254, "水蒸气", 24)
                 letter(c, 363, 403, "小水滴" if v < 0.66 else "汇成大滴", 22, ruby)
                 path(c, "M356 415L323 442L325 431M323 442L335 440", Ink, 1)

@@ -284,7 +284,7 @@ def kitten():
         part(im, 220 + 118 * k, 222, 49, 24, "ff8d77")
         for j in [0, 1]:
             part(im, 220 + 155 * k, 143 + j * 28, 41, 12, toffee, 5, -k * 12)
-            part(im, 220 + 164 * k, 219 + 24 * j, 69, 6, cocoa, 3, (-1) ** j * k * 11)
+
     part(im, 220, 208, 29, 20, cocoa)
     for x in [206, 234]:
         arc(im, x, 221, 31, 22, 0, 180, cocoa, 3)
@@ -298,6 +298,12 @@ def cat(im, x, y, t, gaze=0, glasses=None):
             part(im,x+k*(113+j*9),y+42+4*(j%2),4,5,cocoa)
         for j in range(2):
             part(im,x+k*(121+j*12),y-95,7,7,"ffdc90")
+        for j in range(2):
+            tilt = (-1)**j * 11 + 7 * sin(4*t + .8*j + k)
+            part(im,x+164*k,y+55+24*j-34*sin(tilt*pi/180),69,6,cocoa,3,round(k*tilt))
+        # The brows lift in slightly different phases.
+        brow = 5 * max(0, cos(t*3+k*.4))**4
+        part(im,x+78*k,y-27-brow,34,8,"9c4524",4,round(-k*(6+brow)))
     closed = abs(sin(t * 1.61 + 0.23)) < 0.12
     if glasses is not None:
         part(im, x, y + 7, 80, 11, black, 5)
@@ -364,6 +370,12 @@ def soda():
         part(a,121+70*cos(angle),183+70*sin(angle),4,4,"eeaf68")
     part(a, 121, 183, 19, 19, cream)
     part(a, 145, 114, 58, 26, "439f61", 0, 21)
+    part(a, 145, 114, 46, 3, "b8db75", 1, 21)
+    for j in (-1,0,1):
+        part(a,144+10*j,110-4*j,9,2,"a4d870",1,-31)
+    for k in (-1,1):
+        for j in range(6):
+            part(a,121+k*(74+5*sin(j)),238+11*j,5,5,"80ddc4")
     write(a, 121, 83, "P O M", 31, "256960", "arialbd.ttf")
     write(a, 121, 81, "P O M", 31, "fffbe1", "arialbd.ttf")
     write(a, 121, 279, "橙子汽水", 19, cream)
@@ -458,9 +470,15 @@ def claylab(im, idx, u, t):
             continue
         if idx == 4 and x > 198:
             continue
+        if idx==5 and (297<y<359 or 194<x<346):
+            continue
         molecule(x, y, 0.33, t * 2.3 + i)
     if idx == 3:
-        molecule(270, 354, 1.33 + 0.12 * sin(t * 4), 0.48 * sin(t * 2))
+        sh(im,270,445,117-17*sin(t*4),18,52)
+        molecule(270, 354 + 6*cos(3*t), 1.33 + 0.12 * sin(t * 4), 0.48 * sin(t * 2))
+        arc(im,270,354+6*cos(3*t),68,65,198,251,"ffc5a4",4)
+        for j in range(3):
+            arc(im,280,362+6*cos(3*t),26+j*7,26+j*7,13,70,"d84641",1.6)
         write(im, 270, 487, "水分子", 28, "245257")
     if idx == 4:
         tmp = 26 - round(20 * smooth((u - 0.22) * 1.52))
@@ -478,6 +496,8 @@ def claylab(im, idx, u, t):
         g = u if idx == 5 else 0
         for x, d in [(98, 38), (158, 19), (381, 38), (436, 19)]:
             snack(im, x, 549 - p * d * 0.5, d * p)
+        if p > 0:
+            sh(im,270,547,(147 - 64*smooth((g-.55)*8))*p,10,104)
         if g < 0.62:
             z = smooth(g * 1.8)
             d = (29 + 36 * z) * p
@@ -485,7 +505,12 @@ def claylab(im, idx, u, t):
                 snack(im, 270 + (59 - 31 * z) * k, 548 - d / 2, d)
         else:
             r = 93 + round(7 * sin(32 * g) * exp(-5 * (g - 0.62)))
-            snack(im, 270, 547 - r / 2, r)
+            # A few frames of squash and rebound, always planted against the wall.
+            off = round(18 * exp(-10*(g-.62)) * cos(38*(g-.62)))
+            drop=canvas(r+4,r+4)
+            snack(drop,r/2+2,r/2+2,r)
+            drop=drop.resize((2*(r+4+off),2*(r+4-off)),I.Resampling.BICUBIC)
+            paste(im,drop,270,547-(r-off)/2)
         if idx == 5:
             write(
                 im,
@@ -523,7 +548,9 @@ def clayfilm(idx, u, t):
             part(im, 416, 652, 113, 102, "ffa128")
             part(im, 434, 598, 56, 22, "54af57", 0, 28)
             for i in range(3):
-                snack(im, 90 + i * 47, 712 + i * 6, 22 - i * 4)
+                xx = 90 + i*47 + (28-8*i)*smooth(2*u-.25*i)
+                sh(im,xx,722+4*i,26-3*i,7,108)
+                snack(im,xx,712+i*6,22-i*4)
         elif idx == 1:
             cat(im, 264, 337, t, round(8 * sin(t * 1.8)))
             for j in [0, 1]:
@@ -716,6 +743,11 @@ def eye(im, x, y, w, h, t, iris):
         )
     for s, c in [(0.9, plum), (0.81, iris), (0.55, plum), (0.32, "482384")]:
         ell(im, a, y, h * s, h * s * z, c)
+    for j in range(24):
+        ang=j*tau/24+t*.41
+        reach=.39 if j%3 else .405
+        rule(im,[(a+h*r*cos(ang),y+h*r*sin(ang)*z) for r in (.29,reach)],
+             "3174bc" if j%3 else ivory,1.4)
     ell(im, a - h * 0.14, y - h * 0.15 * z, h * 0.15, h * 0.15 * z, ivory)
     twinkle(im, a + 11, y + 5, 5 * z, ivory)
 
@@ -787,6 +819,13 @@ def water(im, x, y, d):
 
 def tin2(im, x, y, z, rot, wet, t):
     a = delirium().copy()
+    # Reflections bow around the checkerboard before the eye and the beads.
+    film=canvas(240,394)
+    for base,width,ink in [(38,19,(255,238,196,88)),(61,6,(255,254,232,124)),(182,31,(44,8,60,75))]:
+        strip=[(base+9*sin(2*t)+.00045*(yy-170)**2,yy) for yy in range(53,341,7)]
+        D.Draw(film).polygon([(int(2*(xx+dx)),2*yy) for dx in (0,width)
+                             for xx,yy in (strip if dx==0 else strip[::-1])],fill=ink)
+    a.alpha_composite(film)
     eye(a, 120, 190, 121, 65, t, aqua)
     for j in range(22):
         angle=t*.74+j*tau/22
@@ -847,10 +886,18 @@ def dream(idx, u, t):
         y = 467 + 22 * cos(t * 2.26)
         for j in range(3):
             arc(im, x, y, 475 - j * 8, 143 + j * 7, 180, 360, [plum, lemon, plum][j], 5)
+        # Three moons pass behind the can, then return in front with depth scaling.
+        def moons(front):
+            for j in range(3):
+                phi=t*2.21-.22*j
+                depth=sin(phi)
+                if (depth>=0) == front:
+                    water(im,x+231*cos(phi),y+73*depth,(36-10*j)*(1+.23*depth))
+        moons(False)
         tin2(im, x, y, z, -11 + 10 * cos(t * 2), 1, t)
         for j in range(3):
             arc(im, x, y, 475 - j * 8, 143 + j * 7, 0, 180, [plum, lemon, plum][j], 5)
-        water(im, x + 231 * cos(t * 3.55), y + 74 * abs(sin(t * 3.55)), 39)
+        moons(True)
         for i in range(6):
             xx = 270 + 198 * (-1) ** i + 32 * cos(t * 2.8 + i * 4)
             water(im, xx, 599 + 74 * cos(t * 2 + i), 22 + i * 3)
@@ -920,6 +967,10 @@ def dream(idx, u, t):
             if 347 < y < 487:
                 cosmic_atom(im, x, y, 8.5, t + i)
         if idx == 3:
+            for j in range(36):
+                phi=j*tau/36+t*.42
+                d=5 if j%3 else 9
+                ell(im,270+103*cos(phi),427+83*sin(phi),d,d,mag if j%3 else lemon)
             cosmic_atom(im, 270, 421, 47, t * 1.4)
             write(im, 270, 706, "水分子", 30, ivory, "msyhbd.ttc", plum, 3)
         elif idx == 4:
@@ -940,7 +991,7 @@ def dream(idx, u, t):
                 )
             write(im, 270, 704, "水滴越聚越大", 28, ivory, "msyhbd.ttc", plum, 3)
         if idx > 3:
-            q = smooth((u - 0.39) * 2.16) if idx == 4 else 1
+            q = smooth((u - 0.51) * 2.81) if idx == 4 else 1
             f = u if idx == 5 else 0
             for x, r in [(186, 29), (371, 24), (404, 15)]:
                 water(im, x, 549 - q * r / 2, r * q)
@@ -949,10 +1000,23 @@ def dream(idx, u, t):
                 for j in [-1, 1]:
                     water(im, 270 + (50 - 26 * smooth(f * 1.66)) * j, 551 - d / 2, d)
             else:
-                water(im, 270, 510, 83 + 6 * sin(t * 9))
+                # A local portal opens in the merged drop and settles back to the rim.
+                stretch=18*exp(-10*(f-.63))*cos(46*(f-.63))
+                gem=canvas(100,100)
+                water(gem,50,50,83)
+                for j in range(2):
+                    ang=(t*148+j*180)%360
+                    arc(gem,50,45,52,46,ang,ang+107,lemon if j else mag,2.5)
+                twinkle(gem,50,45,11+4*sin(t*8),ivory)
+                gem=gem.resize((round(200+2*stretch),round(200-2*stretch)),I.Resampling.BICUBIC)
+                paste(im,gem,270,550-(100-stretch)*.415)
     for j in range(16):
         x = 270 + (-1) ** j * (157 + 48 * sin(8 * j) + 46 * cos(t * 0.59 + 5 * j))
-        twinkle(im, x, 226 + ((88 * j - t * 51) % 485), 3 + 10 * (0.5 + 0.5 * sin(t * 6 + j)) ** 4, ivory)
+        sy=226+((88*j-t*51)%485)
+        if idx in (3,4,5) and (x-270)**2+(sy-462)**2 < 196**2:
+            continue
+        if sy < 662 or idx in (0,2,7):
+            twinkle(im,x,sy,3+10*(.5+.5*sin(t*6+j))**4,ivory)
     s = [
         "冰汽水也会冒汗？",
         "哪一罐会湿？",

@@ -279,7 +279,14 @@ def sc(im, x, y, z, wet, t, rot):
         yy=141+7*sin(j*2+t*.7)
         flap=2.5+2*sin(6*t+j)
         ln(d,[(xx-5,yy-flap),(xx,yy),(xx+5,yy-flap)],32,1.5)
+    # Thin tracks scraped through the dunes. Leave a ridge of sand behind each gust.
     for j in range(3):
+        ridge=[(53+m*3,262+7*j+5*sin(m*.14+j*.7)) for m in range(55)]
+        ln(d,ridge,185-20*j,1.6)
+        for k in range(28):
+            f=(k*.179+.33*t+j*.43)%1
+            xx,yy=ridge[int(f*54)]
+            el(d,xx+sin(t*2+k)*2,yy-sin(pi*f)*(4+k%8),.6+k%3*.36,238)
         arc(d,137,362+j*5,97,10,10,170,231,1.3)
     star(d,105+39*sin(2*t),42,6+4*cos(t*3),255)
     r = Random(772)
@@ -435,6 +442,9 @@ def molecule(d, x, y, r, t):
         b = y + 1.44 * r * cos(p)
         ln(d, [(a, b), (x, y)], 251, max(1, r * 0.15))
         el(d, a, b, r * 0.56, 231)
+        if r>20:
+            arc(d,a,b,r*.47,r*.47,13,143,83,2)
+            el(d,a-4,b-6,r*.23,255)
     el(d, x, y, r, 253)
     el(d, x, y, r * 0.79, 111)
     el(d, x - 0.3 * r, y - 0.4 * r, r * 0.24, 248)
@@ -497,12 +507,16 @@ def amber(idx, u, t):
         for j in range(14):
             x = 98 + 335 * rng.random() + 9 * cos(j + t)
             y = 350 + (t * 21 + 167 * rng.random()) % 143
-            if EN and idx == 5 and abs(x - 270) < 126 and abs(y - 372) < 32:
+            if idx == 5 and abs(x - 270) < 126:
                 continue
             if idx == 3 and 171 < x < 368 or idx == 4 and x > 204:
                 continue
             molecule(d, x, y, 7 + 2 * sin(j + t), t + j)
         if idx == 3:
+            for j in range(135):
+                phi=t*.32+j*tau/135
+                radius=100+4*sin(phi*6)
+                el(d,270+radius*cos(phi),403+.86*radius*sin(phi),1.6 if j%5==0 else .95,209)
             molecule(d, 270, 404, 43, cos(t * 1.37) * 0.51)
             txt(d, 270, 514, lang("水分子", "Water molecule"), 25, 241)
         if idx == 4:
@@ -528,7 +542,8 @@ def amber(idx, u, t):
                 for k in [-1, 1]:
                     jewel(d, 266 + k * (45 - 22 * e(g * 1.8)), 550 - r, r)
             else:
-                jewel(d, 266, 509, 41 + sin(35 * g))
+                r=41+4*exp(-11*(g-.62))*sin(42*(g-.62))
+                jewel(d,266,550-r,r)
             if idx == 5:
                 txt(
                     d,
@@ -546,8 +561,9 @@ def amber(idx, u, t):
                     f = (j * 0.618 + t * (0.54 + 0.34 * sin(j))) % 1
                     if j % 4 == 0:
                         continue
-                    x = 267 + k * (72 - 48 * f) + sin(t * 2.8 + j * 4) * 20
-                    y = 390 + 117 * f + 11 * sin(j * 8)
+                    merge=e((g-.51)*6)
+                    x=266+k*(72-(46+16*merge)*f)+sin(t*2.8+j*4)*17*(1-.8*f)
+                    y=404+(118-28*e(g*1.8)-20*merge)*f+6*sin(j*8)
                     el(d, x, y, 1.02, rng.choice([93, 155, 205, 215, 241]))
     sweep(d, t)
     title = lang(
@@ -621,7 +637,8 @@ def halo(r, color, opacity):
 
 
 def light(im, x, y, r, color, op=146):
-    place(im, halo(round(r * 2), color, op), x, y)
+    if r >= .5:
+        place(im, halo(round(r * 2), color, op), x, y)
 
 
 def leaf(d, x, y, angle, size, c1, c2):
@@ -878,6 +895,16 @@ def bead(d, x, y, r):
 def luma(im, x, y, z, t, wet, rot=0):
     a = cylinder().copy()
     d = D.Draw(a)
+    # Bioluminescent veins carry a pulse up from the center to each leaf tip.
+    for k in (-1,1):
+        phi=-1.6+.68*k
+        for j in range(1,8):
+            xx=118+8*j*cos(phi)
+            yy=207+8*j*sin(phi)
+            reach=8*sin(j*pi/9)
+            ln(d,[(xx,yy),(xx+reach*sin(phi)+3*cos(phi),yy-reach*cos(phi)+3*sin(phi))],"#198c7b",1.45)
+        q=(.68*t+.23*k)%1
+        light(a,118+68*q*cos(phi),207+68*q*sin(phi),17,gold,138)
     # A luminous seed opens above the two leaves.
     for j in range(11):
         phi=tau*j/11+.5*t
@@ -901,7 +928,11 @@ def luma(im, x, y, z, t, wet, rot=0):
             continue
         bead(d, xx, yy, r)
     p = ((t + 0.27) / 3.5) % 1
-    bead(d, 199, 110 + 195 * e((p - 0.26) * 1.51), wet * (9 + 5 * p) * sin(pi * p) ** 0.25)
+    y0=110+195*e((p-.26)*1.51)
+    for j in range(5):
+        wake=e((y0-110)/44)*wet*(1-e((p-.87)*8))
+        bead(d,199+sin(j*2),y0-6*j,(5-.85*j)*wake)
+    bead(d,199,y0,wet*(9+5*p)*sin(pi*p)**.25)
     for j, (xx, yy) in enumerate([(42, 143), (59, 286), (159, 99), (175, 293), (86, 85)]):
         bead(d, xx, yy, 11 * wet)
         star(d, xx - 3, yy - 4, wet * max(0, cos(t * 5 + j * 1.23)) ** 9 * 15, "#ffffff")
@@ -945,6 +976,10 @@ def fairy(im, x, y, z, t, glasses=None):
             for k0 in range(5):
                 el(d,dx-27+13*k0,dy+3*sin(k0+t*12),1.8,"#50caac")
             arc(d, dx, dy + 5, 44, 12, 182, 355, "#61d9db", 2)
+            # Spars diverge from the wing root and flex with each stroke.
+            for ray in range(-2,3):
+                ln(d,[(dx-46*k,dy),(dx-7*k,dy+ray*2),
+                      (dx+(39-4*abs(ray))*k,dy+ray*(5+1.6*sin(t*18)))],"#78cdb8",.85)
     place(a, pixie(), 175, 126)
     for k in [-1, 1]:
         xx = 175 + k * 39
@@ -1018,6 +1053,8 @@ def forest(idx, u, t):
         x = (rng.random() * 540 + sin(i * 1.55 + t) * 19) % 540
         y = 205 + (rng.random() * 597 - t * rng.uniform(7, 31)) % 560
         r = 1.85 + 1.3 * sin(i * 5 + t * 2)
+        if idx in (3,4,5) and 153<x<402 and 224<y<692:
+            continue
         if i % 3 == 0:
             light(im, x, y, 18, gold, 119)
         el(d, x, y, r, gold if i % 3 else "#f8ffd8")
@@ -1076,7 +1113,7 @@ def forest(idx, u, t):
         for j in range(14):
             x = 90 + rng.random() * 346
             y = 301 + ((j * 74 + t * 17) % 153)
-            if EN and idx == 5 and abs(x - 270) < 143 and abs(y - 341) < 38:
+            if idx==5 and (abs(x-270)<84 or abs(x-270)<143 and abs(y-341)<42):
                 continue
             if idx == 3 and 148 < x < 402 or idx == 4 and x > 159:
                 continue
@@ -1084,7 +1121,10 @@ def forest(idx, u, t):
         txt(d, 137, 626, lang("罐壁", "Wall"), 19, "#faf895", "msyhbd.ttc", 1, ink)
         ln(d, [(117, 616), (104, 594)], gold, 1.5)
         if idx == 3:
-            fairy_atom(im, 271, 382, 51, 0.69 * sin(t * 1.86))
+            for j in range(33):
+                phi=.44*t+j*tau/33
+                el(d,271+112*cos(phi),382+91*sin(phi),2.1+1.35*sin(t*3-.52*j),glow)
+            fairy_atom(im,271,382,51,.69*sin(t*1.86))
             txt(d, 258, 503, lang("水分子", "Water molecule"), 25, gold, "msyhbd.ttc", 2, ink)
         if idx == 4:
             temp = 26 - round(20 * e((u - 0.21) * 1.6))
@@ -1109,7 +1149,8 @@ def forest(idx, u, t):
             f = e((u - 0.43) * 2.95) if idx == 4 else 1
 
             def wet(x, r):
-                y = 615 - (x - 50) * 0.285 - r
+                # The outer edge, not the center of the luminous stripe, supports the bead.
+                y=598-(x-50)*.285-r*1.04
                 light(im, x, y, r * 1.7, glow, 83)
                 bead(d, x, y, r)
 
@@ -1121,7 +1162,13 @@ def forest(idx, u, t):
                     for k in [-1, 1]:
                         wet(286 + (48 - 24 * e(g * 1.78)) * k, (10 + 21 * e(g * 2)) * f)
                 else:
-                    wet(286 - 77 * e((g - 0.6) * 2.58), 45)
+                    center=286-77*e((g-.66)*2.93)
+                    wet(center,45+3*exp(-11*(g-.62))*sin((g-.62)*47))
+                    if g>.7:
+                        for j in range(4):
+                            xx=284-12*j
+                            if xx>center+24:
+                                wet(xx,3+j*.65)
             if idx == 5:
                 txt(
                     d,
@@ -1138,7 +1185,10 @@ def forest(idx, u, t):
                 )
                 for i in range(4):
                     q = (i * 0.25 + t * 0.8) % 1
-                    fairy_atom(im, 265 + 41 * sin(i * 12 + t * 3), 388 + 108 * q, 14 - 5 * q, t * 2 + i)
+                    center=286-77*e((g-.66)*2.93)
+                    xx=center+(43-26*q)*sin(i*11+t*3)
+                    yy=387+q*(109-28*e(g*2)-24*e((g-.54)*10)+.28*(286-center))
+                    fairy_atom(im,xx,yy,13-10*q*q,t*2+i)
     title = lang(
         [
             "冰汽水也会冒汗？",

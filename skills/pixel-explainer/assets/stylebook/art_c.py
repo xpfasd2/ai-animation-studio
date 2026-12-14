@@ -395,6 +395,35 @@ def can(t, x, y, z, a, wet, p):
             ell(28, Y - 1, 10, 3, ink)
             ell(1, Y, 3, 2, ink)
             arc(0, Y, 107, 21, 58, 84, white, 3)
+    if p:
+        # Two folded citrus leaves, with their cast shadows pinned at the hinge.
+        for side in (-1,1):
+            tr(-4,-120,1,side*(17+4*sin(t*tau/3+side)))
+            C.scale(side,1)
+            leaf = "M 0 0 Q 19 -31 66 -11 Q 41 15 0 0 Z"
+            tr(1,4+1.4*cos(t*tau/3))
+            path(leaf,"67231122")
+            C.restore()
+            path(leaf,"cee782")
+            path("M 0 0 L 66 -11 Q 41 15 0 0 Z","61a85c")
+            ln(0,0,59,-10,cream,1.6)
+            for j in range(3):
+                xx = 13 + j*10
+                ln(xx,-xx/6,xx+8,-xx/6-8,"fff6ba",1)
+            C.restore()
+        for side in (-1,1):
+            for j in range(4):
+                h = 104+11*j
+                arc(68*side,h,23+j*3,13+j*2,195+11*sin(t*tau/3+j),133,"ded177",1.6)
+    else:
+        # Bright cloud banks are reflected only above the diagonal label.
+        tr(-28+27*cos(t*tau/3),-103,1,-4)
+        path("M -69 0 Q -63 -12 -38 -11 Q -27 -38 -8 -27 Q 6 -24 6 -10 Q 25 -24 38 -9 Q 60 -7 64 0 Z","92d9faff")
+        path("M -56 0 Q -35 -8 -27 -5 Q 1 -16 1 -4 Q 18 -7 34 0 Z","93ffffff")
+        ln(-51,5,36,5,"a4ffecc3",2)
+        C.restore()
+        x1 = 92*sin(t*tau/3)
+        gleam(x1,85-0.428*x1,13*abs(cos(t*tau/3)),white,16)
     refine_first.finish(C, 7 if p else 8, t, wet)
     if wet > 0:
         rng = Random(408)
@@ -757,18 +786,16 @@ def micro(idx, u, t, p):
             if -90 < y < 105:
                 continue
             r = cond * (10 + 6 * sin(k * 4) + g * 10)
-            bead(r * 0.7, y, r / 17, p)
+            bead(r * 0.82, y, r / (20 if p else 16), p)
         for k in range(3):
             a = (k * 0.33 + t * 0.79) % 1
-            mol(125 - a * 112, (-61, 35, 114)[k] - 7 * sin(a * pi), 0.38 - 0.22 * a, t * 71, p)
-        if g < 0.64:
-            for j in range(2):
-                r = (0.72 + 1.29 * ease(g * 1.87)) * cond
-                bead(13 * r, (-59 + j * 95) * (1 - ease((g - 0.3) * 2.58) * 0.72), r, p)
-        else:
-            y = -5 + 231 * ease((g - 0.7) * 3.4)
-            ln(3, -14, 3, y, "a2effc", 4)
-            bead(35, y, 2.69, p)
+            mol(125 - a * (53 if idx == 5 else 89), (-61, 35, 114)[k] - 7 * sin(a * pi), 0.38 - 0.22 * a, t * 71, p)
+        if g > 0.695:
+            y = -5 + 201 * ease((g - 0.695) / 0.295)
+            ln(3,-14,3,y,"a2effc",4)
+        def cap(pos, r):
+            bead(0.82*r, pos, r/(20 if p else 16), p)
+        refine_first.fuse(C,cap,cond,g,0.64,-5,52,12,34,201)
     C.restore()
     C.restore()
     if p:

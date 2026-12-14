@@ -364,13 +364,14 @@ def drip(c, wall, top, idx, u, t, k):
 
     for y, r in [(14, 12), (53, 21), (98, 8), (347, 19), (400, 14), (451, 28)]:
         bead(top + y, r * growth * (1 + 0.44 * q))
-    if q < 0.648:
-        bead(top + 175 + 45 * ease(q * 1.5), growth * (17 + 28 * ease(q * 1.82)))
-        bead(top + 287 - 12 * ease(q * 1.5), growth * (11 + 23 * ease(q * 1.82)))
-    else:
-        y = top + 247 + 245 * ease((q - 0.665) * 3)
-        line(c, wall + 3, top + 226, wall + 3, y, 0x81D6FF if k != 6 else 0x254DD1, 5)
-        bead(y, 53 + 4 * sin(37 * q))
+    if q > 0.703:
+        y = top + 247 + 191*ease((q - 0.703) / 0.287)
+        line(c, wall+3, top+239, wall+3, y, 0x81D6FF if k!=6 else 0x254DD1, 4)
+    c.save()
+    c.translate(wall,top)
+    wall = 0
+    refine_first.fuse(c,bead,growth,q,0.648,247,57,14,39,191)
+    c.restore()
 
 
 # 04 · Plotter paper, projection and sectional drafting
@@ -563,7 +564,11 @@ def blueprint(c, idx, u, t):
                 continue
             if idx == 4 and x > 272:
                 continue
-            mol(c, x, y, 8 + (ix % 3) * 2, t + ix, 4)
+            radius = 8 + ix % 3 * 2
+            if idx == 5:
+                for tx,ty in ((407,319),(392,627)):
+                    radius *= ease(max(abs(x-tx)-44,abs(y-ty)-17)/22)
+            mol(c, x, y, radius, t + ix, 4)
         if idx == 3:
             for i in range(3):
                 arc(c, 346, 442, 122, 120 * i + t * 18, 81, A, 1.3)
@@ -1020,7 +1025,8 @@ def swiss(c, idx, u, t):
                 continue
             if idx == 5 and 405 < j * 27 + 253 < 563 and x > 230:
                 continue
-            circ(c, x, 253 + j * 27 + sin(j + t) * 8, 4 + 7 * (j % 3), BLUE)
+            radius = (4 + 7 * (j % 3)) * ease((x - 190) / 23) if idx == 5 else 4 + 7 * (j % 3)
+            circ(c, x, 253 + j * 27 + sin(j + t) * 8, radius, BLUE)
         drip(c, 143, 253, idx, u, t, 6)
         c.restore()
         if idx == 4:

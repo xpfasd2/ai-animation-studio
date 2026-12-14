@@ -5,7 +5,7 @@ own transform, so macro and comparison shots preserve the same surface marks.
 """
 
 from functools import lru_cache
-from math import sin, cos, pi, tau
+from math import sin, cos, pi, tau, exp, sqrt, acos
 from random import Random
 import skia as sk
 
@@ -102,12 +102,69 @@ TINT = (
 )
 
 
+def _smooth(x):
+    x = min(1, max(0, x))
+    return x*x*(3 - 2*x)
+
+
+def fuse(c, paint, amount, phase, contact, center, gap, seed, size, run=0, horizontal=False):
+    """Local cross section. Paint each native bead at the wall, then relax the merged cap."""
+    if amount <= 0:
+        return
+    touch = contact - 0.10
+    if phase < contact:
+        grow = _smooth(phase / touch)
+        r = amount * (seed + (size - seed) * grow)
+        separation = gap + (size - gap) * grow
+        # From first contact to one silhouette, preserve the area of the union of two discs.
+        if phase > touch:
+            blend = _smooth((phase - touch) / (contact - touch))
+            separation = size * (1 - blend)
+            d = separation / size
+            overlap = acos(d) - d * sqrt(max(0, 1 - d*d))
+            r = size * sqrt(pi / (pi - overlap))
+            separation *= r / size
+        for k in (-1, 1):
+            paint(center + k * separation, r)
+        return
+    s = phase - contact
+    progress = _smooth((s - 0.055) / (0.99 - contact - 0.055))
+    drift = run * progress
+    # Deformation is anchored on the wall, including during the short capillary recoil.
+    stretch = 1 - 0.15 * sin(48*s) * exp(-13*s) + (0.12 * sin(pi*progress) if run else 0)
+    pos = center + drift
+    c.save()
+    if horizontal:
+        c.translate(pos, 0)
+        c.scale(stretch, 1 / stretch)
+        c.translate(-pos, 0)
+    else:
+        c.translate(0, pos)
+        c.scale(1 / stretch, stretch)
+        c.translate(0, -pos)
+    paint(pos, size * sqrt(2))
+    c.restore()
+
+
 def finish(c, n, t, wet):
     """Surface inks under the large drops. Never add water to the warm can."""
     color = TINT[n]
     a = t * tau / 3
     q = sin(a)
     if n == 1:
+        # Two-colour registration on the lightning cuts below the brand.
+        for side in (-1, 1):
+            c.save()
+            c.translate(51*side, 117)
+            c.scale(side, 1)
+            c.rotate(-14 + 7*sin(2*a))
+            bolt = [(-7,-15),(6,-19),(1,-4),(12,-5),(-6,19),(-2,3),(-12,5)]
+            c.drawPath(sk.Path().addPoly(bolt,True),_ink(0xFF271531,4))
+            poly(c,bolt,0xFFFFEA31)
+            c.restore()
+        for j in range(3):
+            x = 67*sin(a - 0.14*j)
+            star(c, x, 166 - 16*(x/106)**2, (12-3*j)*abs(cos(a)),0xFFFDFBEE)
         # Halftone edge and staggered white ink streaks.
         for k in (-1, 1):
             for j in range(10):
@@ -118,18 +175,61 @@ def finish(c, n, t, wet):
             y = -129 + 42 * q + off
             poly(c, [(-91, y + 8), (-37, y - 10), (-49, y + 1), (-91, y + 18)], 0xEEFFF6B7)
     elif n == 2:
+        # The landscape continues down to a sail and its broken reflection in the wash.
+        x = -16 + 24*sin(a)
+        y = 116 + 1.3*cos(2*a)
+        for k in range(6):
+            dx = (k*3)%5 + 3*cos(k+a*2)
+            c.drawLine(x-19+k+dx, y+6+k*3.5, x+17-1.8*k+dx, y+5.5+k*3.5, _ink(0x91234D50,1.2))
+        poly(c,[(x-27,y-4),(x+22,y-2),(x+28,y-5),(x+18,y+2),(x-15,y+2)],0xFF183F44)
+        c.drawLine(x,y,x-2,y-35,_ink(0xFF23494C,1.2))
+        sail = sk.Path().moveTo(x-3,y-34).quadTo(x-12,y-14,x-24,y-7).lineTo(x-3,y-6).close()
+        c.drawPath(sail,_ink(0xFFFFF2D1))
+        c.drawPath(sail,_ink(0xFF315054,0.9))
+        poly(c,[(x+1,y-25),(x+2,y-6),(x+15,y-6)],0xD9C55234)
+        for j in range(3):
+            xx = 7 + (j-1)*12 + 10*q
+            c.drawLine(xx-24, -110+j*6, xx+25, -110+j*6, _ink(0x8DFAF1D8,1.1))
         # Ink-wash ripples spreading into the lower landscape.
         for j in range(4):
             v = (t / 3 + j * 0.25) % 1
             arc(c, -13, 128, 9 + v * 72, 2 + v * 13, 9, 316, alpha(0x164740, 0.66 * (1 - v)), 1.12)
             arc(c, -13, 129, 8 + v * 72, 2 + v * 13, 34, 104, alpha(0xFFFBEA, 0.87 * (1 - v)), 1.4)
     elif n == 3:
+        # Dry chalk striations, then trace the cut edge with a hand-drawn stroke.
+        bolt = [(-7,-68),(24,-69),(2,-19),(36,-21),(-25,58),(-12,8),(-39,10)]
+        c.save()
+        c.clipPath(sk.Path().addPoly(bolt, True),doAntiAlias=True)
+        for j in range(27):
+            y = -59 + j*5
+            c.drawLine(-40,y+17,40,y-19,_ink(0x793E6957,0.7+j%3*0.4))
+        c.restore()
+        for j in range(3):
+            s = _smooth(((t/3)%1)*4.4 - j)
+            x,y = bolt[1+j]
+            xx,yy = bolt[2+j]
+            color = alpha(0xFFF8E1, min(1, (1-t/3%1)*6))
+            c.drawLine(x,y,x+s*(xx-x),y+s*(yy-y),_ink(color,2.5))
+            if 0<s<1:
+                star(c,x+s*(xx-x),y+s*(yy-y),9*sin(pi*s),color)
         for j in range(21):
             y = -137 + j * 13
             c.drawLine(-99, y, -87 + 0.3 * cos(j * 11), y - 6, _ink(0x79E9E2A3, 1.4))
         for j in range(3):
             arc(c, 0, 0, 74 + j * 4, 74 + j * 4, 60 + 17 * j + q * 30, 17 + j * 6, 0xDFFFD578, 1.8)
     elif n == 4:
+        # A dial on the emblem, with the same moving vernier as the section guide.
+        for j in range(36):
+            b = j*pi/18
+            r = 78 if j%3==0 else 72
+            c.drawLine(66*cos(b),7+66*sin(b),r*cos(b),7+r*sin(b),_ink(0xFFD8FDFF,1.4 if j%3==0 else 0.8))
+        for side in (-1,1):
+            c.save()
+            c.translate(0,7)
+            c.rotate(180*(side>0)+a*180/pi)
+            arc(c,0,0,81,81,-62,62,0xFFFFDB72,2.1)
+            poly(c,[(65,0),(81,4),(81,-4)],0xFFFFDB72)
+            c.restore()
         y = 127 * q
         for j in range(4):
             arc(c, 0, y - 5 * j, 106, 22, 0, 180, alpha(0xA0FFFF, 0.91 - j * 0.23), 1.5)
@@ -137,6 +237,15 @@ def finish(c, n, t, wet):
             c.drawLine(90 * k, y - 9, 90 * k, y + 9, _ink(0xFFFFD666, 2))
             c.drawCircle(k * 90, y, 3.5, _ink(0xFFFFDE66))
     elif n == 6:
+        # Reversed spot-colour bars in the diagonal band.
+        c.save()
+        c.rotate(-24.8)
+        c.translate(0,-22)
+        for i in range(5):
+            x = -32+i*16 + 43*q
+            h = 4 + 10*(0.5+0.5*cos(a*2-i*0.65))
+            c.drawRect(sk.Rect.MakeXYWH(x-4,-h,8,2*h),_ink(0xFFF5F0E5 if i<4 else 0xFFFF4020))
+        c.restore()
         for j in range(15):
             x, y = -88 + j * 12, -103
             c.drawLine(x, y, x, y - 3 - (j % 4 == 0) * 7, _ink(0xFF231B22, 1.75))
@@ -165,6 +274,19 @@ def finish(c, n, t, wet):
             shine(c, 149 * q, 0, 37, 154, 0xFFFABA, 0.23, 0.31)
             shine(c, 149 * q - 33, 0, 4, 154, 0xFFFAFF, 0.25, 0.31)
             c.restore()
+    if n == 5:
+        # Reflected skyline between the wordmark and the lower neon rim.
+        for i in range(20):
+            x = i*9 - 86
+            y = 139 - 10*(x/86)**2
+            h = 8 + (i*13)%23
+            col = 0xFF59FEFF if i < 9 else 0xFFFA75DB
+            c.drawRect(sk.Rect.MakeXYWH(x-3,y-h,7,h),_ink(0xD8140C3A))
+            c.drawLine(x-3,y-h,x+3,y-h,_ink(col,1.4))
+            for j in range(1,int(h/5)):
+                c.drawLine(x-2,y-5*j,x+1,y-5*j,_ink(alpha(col,0.55+0.45*sin(2*a+i+j)),1.4))
+        x = 83*q
+        star(c,x,139-10*(x/86)**2,11*abs(cos(a)),0xFFFFF8E8)
     if n == 11:
         for k in range(4):
             y = -174 + 88 * k + 23 * q

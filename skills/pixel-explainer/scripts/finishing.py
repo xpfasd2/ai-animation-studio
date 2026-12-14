@@ -1,5 +1,7 @@
 """Shot handoffs and type cues shared by the thirty illustrated condensation studies."""
 
+import re
+
 from PIL import Image, ImageDraw
 
 # Light sources sampled from the individual scenes. Favor reddish inks on light stocks.
@@ -29,9 +31,11 @@ WORDS = (
     "dew point",
     "vapor",
     "condenses",
+    "humid air",
     "air!",
     "air",
     "sealed",
+    "cools",
     "water",
     "drops",
     "cold",
@@ -47,10 +51,14 @@ WORDS = (
 def emphasis(draw, line, x, y, font, n):
     color = "#" + ACCENTS[n]
     for word in WORDS:
-        i = line.casefold().find(word.casefold())
+        if word.isascii():
+            match = re.search(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", line, re.I)
+            i = match.start() if match else -1
+        else:
+            i = line.find(word)
         if i >= 0:
             # Use the full line for kerning, then composite just the word's ink.
-            start = round(x - font.getlength(line) / 2 + font.getlength(line[:i]))
+            start = round(x - font.getlength(line) / 2 + font.getlength(line) - font.getlength(line[i:]))
             draw.text((start, y), line[i : i + len(word)], fill=color, font=font, anchor="lm")
             return
 
@@ -102,6 +110,11 @@ def handoff(pic, old, n, j, time):
             (radius + 5, "#" + ACCENTS[n], 9),
         ):
             rim.ellipse((x - size, y - size, x + size, y + size), outline=col, width=w)
+        # Specular crescents on the leading edge track the rotating lens.
+        for start, span in ((202, 44), (255, 9), (27, 19)):
+            angle = start + p * (37 if x < 600 else -37)
+            bounds = (x - radius - 7, y - radius - 7, x + radius + 7, y + radius + 7)
+            rim.arc(bounds, angle, angle + span, fill="#fffdf4ed", width=5)
         draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=255)
     out.paste(pic, mask=mask)
     return out

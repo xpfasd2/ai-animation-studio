@@ -281,6 +281,11 @@ def water(c, x, y, r, teal=False):
 def eyes(c, x, y, t, z=1):
     trans(c, x, y, z)
     q = 1 - 0.95 * ease((sin(t * 5.3) - 0.92) / 0.079)
+    if q<.16:
+        for k in (-1,1):
+            stroke(c,[(k*4,2),(k*17,-8,k*29,2)],K,3.8)
+        c.restore()
+        return
     c.scale(1, q)
     for k in [-1, 1]:
         dx = k * 17
@@ -301,7 +306,18 @@ def fizz(c, x, y, z, t, wet, dance=1, rev=1, glasses=False):
         tx = k * (59 + 29 * dance * swing)
         ty = 174 - 43 * dance * max(0, swing)
         stroke(c, [(k * 35, 93), (k * (56 + 18 * swing), 146 - 22 * swing, tx, ty - 11)], K, 16)
+        # A planted shoe compresses on the downbeat. The ink ticks follow its impact.
+        land = (ph / tau + (0.5 if k > 0 else 0)) % 1
+        if dance > 0.35:
+            oval(c, k * 68 + 29 * dance * beat, 192, 47 - 21 * max(0, swing), 4, "6e402026")
+            if land < .23:
+                q = land / .23
+                for j in (-1, 0, 1):
+                    xx, yy = tx + k * (61 + 18 * q), 180 + j * (12 + q * 9)
+                    line(c, xx, yy, xx + k * 15 * (1-q), yy + j * 5 * (1-q), K, 3 * (1-q) + .4)
         trans(c, tx, ty)
+        squash = .12 * dance * sin(pi * min(1, land * 8))
+        c.scale(1 + squash, 1 - squash)
         c.scale(k, 1)
         shoe(c, 0, 0, 1.22, -22 * dance * max(0, swing))
         c.restore()
@@ -328,6 +344,15 @@ def fizz(c, x, y, z, t, wet, dance=1, rev=1, glasses=False):
         (91, -93, 73, -113),
     ]
     shape(c, body, R, 5)
+    # Curved two-tone cel shadow, with a warm bounce from the boards.
+    shape(c, [(74,-107),(89,-92,89,-76),(95,64,87,94),(73,109),
+              (55,104),(78,65,76,-72),(76,-89,63,-104)], "ac352c", 0)
+    shape(c, [(-87,-70),(-79,-79,-68,-66),(-78,-30,-74,62),
+              (-88,64),(-93,32,-87,-70)], "f57549", 0)
+    stroke(c,[(-83,-55),(-85,-38,-84,-14)],"ffca82",3.3)
+    for j in range(11):
+        for m in range(2):
+            dot(c, 84 + 4*m, -51 + 10*j + m*4, 1.25, D)
     shape(c, [(-86, -74), (-47, -63, 40, -60, 90, -76), (90, -87), (42, -74, -52, -76, -83, -87)], Y, 2)
     shape(c, [(-91, 70), (-21, 84, 90, 70), (88, 96), (-87, 98)], D, 0)
     for k in [-1, 1]:
@@ -374,12 +399,16 @@ def fizz(c, x, y, z, t, wet, dance=1, rev=1, glasses=False):
         stroke(c, [(-15, 27), (-5, 21, 9, 23, 14, 28)], R, 5)
     for k in [-1, 1]:
         oval(c, k * 43, 7, 11, 6, "ff9e72")
+    # The knot stays pinned while the tails lag behind the dancer.
+    trans(c, 0, 67, 1, 7 * dance * sin(ph - .91))
+    c.translate(0, -67)
     shape(c, [(0, 65), (-32, 47, -45, 46, -40, 81), (0, 72), (33, 82, 45, 91, 41, 47)], Y, 3)
     for k in (-1,1):
         stroke(c,[(11*k,65),(28*k,61)],D,2)
         for j in range(3):
             dot(c,(22+j*6)*k,70,2.2,H)
             dot(c,(38+j*4)*k,6,1.15,D)
+    c.restore()
     star(c,56*sin(t*3),-107,6+3*beat,H)
     dot(c, 0, 67, 10, K)
     dot(c, 0, 67, 7, Y)
@@ -557,6 +586,12 @@ def toon_mol(c, x, y, z, a, t):
     dot(c, 0, 0, 24, B)
     dot(c, 0, 0, 24, K, 2.7)
     if z > 1:
+        for k in (-1, 1):
+            stroke(c,[(k*16,26),(k*26,38,k*38,26)],"e29b58",2)
+            oval(c,k*30,15,4,2.3,H)
+            oval(c,k*14,7,3.7,1.8,"f29366")
+        stroke(c,[(-16,13),(0,29,16,13)],"399798",2)
+        stroke(c,[(-17,-10),(-13,-17,-7,-18)],H,2.4)
         eyes(c, 0, -4, t, 0.32)
         stroke(c, [(-7, 8), (0, 15, 7, 8)], K, 2)
     else:
@@ -592,7 +627,9 @@ def section(c, idx, u, t):
         y = 341 + (187 * j + 33 * sin(t + j)) % 302
         if (idx == 3 and 226 < x < 437 and 345 < y < 595) or (idx == 4 and x > 244):
             continue
-        if EN and idx == 3 and y > 578:
+        if idx == 3 and y > 578:
+            continue
+        if idx == 5 and (x < 287 or 344 < y < 407 or 541 < y < 604 or 415 < y < 491):
             continue
         toon_mol(c, x, y, 0.37 + 0.07 * sin(t * 3 + j), 30 * sin(t * 2 + j), t)
     if idx == 3:
@@ -625,7 +662,11 @@ def section(c, idx, u, t):
                 water(c, 167 + r, 478 + k * (61 - 31 * ease(q * 1.52)), r)
         else:
             y = 478 + 155 * ease((q - 0.69) * 3.2)
-            water(c, 224, y, 53 + sin(t * 11) * 2)
+            recoil = 0.18 * math.exp(-14*(q-.63)) * cos(46*(q-.63))
+            trans(c,165,y)
+            c.scale(1 - recoil, 1 + recoil)
+            water(c, 58, 0, 53)
+            c.restore()
             for k in range(4):
                 a = (k - 1.5) * 0.62
                 line(c, 225 + 58 * cos(a), y + 64 * sin(a), 225 + 78 * cos(a), y + 86 * sin(a), R, 4)
@@ -1053,6 +1094,15 @@ def canister(c, x, y, z, t, wet, tilt=0, gears=True):
     for i, (a, r) in enumerate([(t * 0.35, 35), (t * 1.8, 56)]):
         line(c, 0, -12, r * sin(a), -12 - r * cos(a), G, 7)
         line(c, 0, -12, r * sin(a), -12 - r * cos(a), L if not i else C, 3)
+    # Blued steel sweep hand with a counterweight, four detents per second.
+    tick = 4 * t
+    angle = 9 * (int(tick) + ease((tick % 1) * 3))
+    trans(c, 0, -12, 1, angle)
+    line(c, 0, 18, 0, -67, G, 3.7)
+    line(c, 0, 18, 0, -67, "ff8a49", 1.65)
+    dot(c, 0, 18, 4.2, A, 2)
+    shape(c, [(0,-74),(-3,-63),(3,-63)],L,1,G)
+    c.restore()
     pin(c, 0, -12, 6)
     stroke(c,[(-70,-35),(-48,-91,18,-87)],"55fff9e5",4)
     stroke(c,[(-66,-27),(-42,-83,16,-81)],"76fff9e5",1.4)
@@ -1156,6 +1206,8 @@ def mech_micro(c, idx, u, t):
             continue
         if idx == 4 and xx > 214:
             continue
+        if idx == 5 and (xx < 273 or 344 < yy < 398 or 540 < yy < 596 or 429 < yy < 484):
+            continue
         atom(c, xx, yy, 0.33, t * 24 + j * 81)
     if idx == 3:
         for k in [-1, 1]:
@@ -1163,6 +1215,11 @@ def mech_micro(c, idx, u, t):
             rod(c, 322 + k * 98, 466, 322 + k * 53, 466 + 28 * sin(t * 2), 9)
         dot(c, 322, 464, 131, A, 1)
         dot(c, 322, 464, 123, L, 0.6)
+        for j in range(60):
+            angle = j * tau / 60 + t * .14
+            reach = 113 if j % 5 == 0 else 119
+            line(c, 123*cos(angle)+322, 123*sin(angle)+464,
+                 reach*cos(angle)+322, reach*sin(angle)+464, L if j%5==0 else A, 1.6 if j%5==0 else .85)
         atom(c, 322, 448, 2.25, 18 * sin(t * 2))
         text(c, 348 if EN else 322, 641 if EN else 632, "水分子", 24, L)
         line(c, 141, 543, 197, 602, L, 1.1)
@@ -1186,7 +1243,12 @@ def mech_micro(c, idx, u, t):
         else:
             y = 477 + 116 * ease((v - 0.68) * 3)
             line(c, 158, 479, 158, y, C, 4)
-            water(c, 208, y, 52, True)
+            trans(c, 156, y)
+            flex = .19*math.exp(-12*(v-.63))*cos(52*(v-.63))
+            c.scale(1-flex,1+flex)
+            water(c, 52, 0, 52, True)
+            stroke(c,[(12,-12),(22,-41,57,-39)],"bdfff5cd",2.4)
+            c.restore()
         if idx == 5:
             for j in range(3):
                 p = (t * 0.83 + j * 0.333) % 1

@@ -15,6 +15,7 @@ import dock
 import flourish
 import flyers
 import world
+import tide
 from dock import X, Y, Z
 from ink import (
     GOLD,
@@ -296,6 +297,7 @@ def perform(c, n, t, tags):
     q = (t - a) / (b - a)
     v, _z, w, d, _r = colors(n)
     # The second workshop tends one immaculate, stationary craft.
+    tide.footing(c, n, Z, 0, W[n - 31], -1, 1)
     flyers.draw(c, n, Z, 638, W[n - 31] * (0.94 if n != 31 else 1), 0, 0, t)
     detailing.embellish(c, n, Z, 638, W[n - 31] * (0.94 if n != 31 else 1), 0, 0, t, False)
     if n == 38:
@@ -321,6 +323,8 @@ def perform(c, n, t, tags):
         if t > a - 0.45:
             x += 1.5 * sin(93 * t)
             glow(c, x, y - 5, 64, v, smooth(a - 0.46, a, t) * 0.8)
+    if q < 1:
+        tide.footing(c, n, x, max(0, 638 - y), k, t - a, build)
     flourish.ignition(c, n, X, 638, t, t - a, j)
     plume(c, n, j, t, q)
     if j and t < END[j - 1] + 1.15:
@@ -597,7 +601,8 @@ def camera(t, n):
     ][n - 31]
     lock = sin(t * period)
     if n == 32:
-        lock = round(lock * 4) / 4
+        level = math.floor(lock * 4)
+        lock = (level + smooth(0.24, 0.76, lock * 4 - level)) / 4
     x += travel * lock
     zoom += shake * 0.006 + depth * (0.6 + 0.4 * lock)
     finish = smooth(33.6, 35.62, t)
@@ -677,6 +682,7 @@ def image(n, t, width=1080):
                 alpha(colors(n)[4], 0.135 + 0.085 * cos(i + t)),
                 1.1,
             )
+        tide.shimmer(c, n, t, y, dx, z, world.moon(n), TAKE, END, HITS, X)
     arts.finish(c, n, t, buf)
     # Only the names and the epilogue differ between language editions.
 
