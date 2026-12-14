@@ -46,11 +46,11 @@ def moonbound_table(lang):
     return "\n".join(rows)
 
 
-EN = """# Pixel Explainer
+EN = """# AI Animation Studio
 
 **English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Fantasy 3D](#fantasy) · [62 prompts](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
 
-Make vertical animations with Python and Three.js. Explore **60 styles** across 31 science explainers, 9 Moonbound shorts and 20 fantasy worlds. The English and Chinese editions include **128 videos** with reels and bonus films.
+Generate vertical animations with the **Pixel Explainer** AI skill for Codex, powered by Python and Three.js. Explore **60 styles** across 31 science explainers, 9 Moonbound shorts and 20 fantasy worlds. The English and Chinese editions include **128 videos** with reels and bonus films.
 
 <a id="fantasy"></a>
 ## Fantasy Express · 20 Three.js worlds
@@ -155,7 +155,7 @@ Voice options include your own WAV files, installed Windows voices and optional 
 | --- | --- | --- | --- |
 """
 
-ZH = """# Pixel Explainer · 动画片场
+ZH = """# AI Animation Studio · AI 动画生成工作室
 
 [English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [魔幻 3D](#fantasy) · [62 条提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
 

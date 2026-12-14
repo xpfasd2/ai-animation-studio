@@ -5,19 +5,19 @@ This directory is the repository root. The standalone installer is [docs/pixel-e
 以下命令供仓库所有者决定公开时使用。请保留 docs 下的科普展厅、docs/night 下的奔月计划和 docs/fantasy 下的魔幻 3D 展厅。三者共 60 种画风，含中英文成片、混剪及番外共 128 支视频。保留 docs/prompts 里的提示词库及中英文文字版。安装包位于 docs/pixel-explainer.zip。1080p 母版单独打包，适合用作 Release 附件。
 
 1. Review [LICENSE](LICENSE), [credits and notices](skills/pixel-explainer/NOTICES.md), author identity and the public examples. Confirm that the proposed license matches your intent. Run `python tools/audit.py`.
-2. Create an empty repository under the intended owner, for example `pixel-explainer`. Skip GitHub's README, license and ignore-file generators. Use your own signed-in GitHub account. Keep it private until you intend to publish.
+2. Create an empty repository under the intended owner, for example `ai-animation-studio`. Skip GitHub's README, license and ignore-file generators. Use your own signed-in GitHub account. Keep it private until you intend to publish.
 3. Use the existing local main branch if present. For an extracted source ZIP with no .git directory, first run the following once.
 
 ```sh
 git init -b main
 git add .
-git commit -m "Release Pixel Explainer with 60 bilingual animation styles"
+git commit -m "Release AI Animation Studio with 60 bilingual animation styles"
 ```
 
 4. In the repository root, replace OWNER and the repository name with the actual destination. If origin already exists, inspect it with `git remote -v` before pushing.
 
 ```sh
-git remote add origin https://github.com/OWNER/pixel-explainer.git
+git remote add origin https://github.com/OWNER/ai-animation-studio.git
 git push -u origin main
 ```
 

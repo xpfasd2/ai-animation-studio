@@ -1,4 +1,4 @@
-# Pixel Explainer · 动画片场
+# AI Animation Studio · AI 动画生成工作室
 
 [English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [魔幻 3D](#fantasy) · [62 条提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
 
