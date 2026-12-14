@@ -10,9 +10,11 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 _EN = {
@@ -258,9 +260,7 @@ def medallion(x, y, r, z=0):
     circ(0, 0, 100, K)
     for i in range(8):
         start(0, 0, 1, i * 45)
-        shape(
-            [(0, 0), (-24, -44, -33, -65, 0, -94), (33, -65, 24, -44, 0, 0)], ["cd3a5b", "ec7242"][i % 2]
-        )
+        shape([(0, 0), (-24, -44, -33, -65, 0, -94), (33, -65, 24, -44, 0, 0)], ["cd3a5b", "ec7242"][i % 2])
         shape([(0, -9), (-26, -62, 0, -82), (10, -57, 0, -9)], ["ff9861", "ffbf61"][i % 2])
         end()
     glass(0, 0, 20, G, 5)
@@ -548,36 +548,42 @@ def canpic(n):
 def tin(n, x, y, z, a, wet, t):
     start(x, y, z, a)
     put(canpic(n), -132, -240, 264, 480)
-    phase = t*tau/3
+    phase = t * tau / 3
     if n == 14:
         # Light travels across cut faces inside the original leaded cells.
-        for side in (-1,1):
+        for side in (-1, 1):
             for j in range(7):
-                y1 = -145 + 50*j
-                power = (0.5+0.5*cos(phase*2 - j*0.82 + side))**3
-                shape([(114*side,y1-19),(89*side,y1),(111*side,y1-6)],f"{round(36+174*power):02x}fff5bd")
-                shape([(114*side,y1+19),(89*side,y1),(111*side,y1-6)],f"{round(65+114*power):02x}4cfff5")
+                y1 = -145 + 50 * j
+                power = (0.5 + 0.5 * cos(phase * 2 - j * 0.82 + side)) ** 3
+                shape(
+                    [(114 * side, y1 - 19), (89 * side, y1), (111 * side, y1 - 6)],
+                    f"{round(36 + 174 * power):02x}fff5bd",
+                )
+                shape(
+                    [(114 * side, y1 + 19), (89 * side, y1), (111 * side, y1 - 6)],
+                    f"{round(65 + 114 * power):02x}4cfff5",
+                )
                 if power > 0.45:
-                    light(110*side,y1-5,12*(power-0.45),t,side+j)
+                    light(110 * side, y1 - 5, 12 * (power - 0.45), t, side + j)
         for j in range(28):
-            a1 = j*tau/28
-            power = max(0,cos(phase*2-a1))**5
-            if power>0.03:
-                circ(*xy(0,0,a1,86),3.1+power, f"{round(power*255):02x}ffdf61")
+            a1 = j * tau / 28
+            power = max(0, cos(phase * 2 - a1)) ** 5
+            if power > 0.03:
+                circ(*xy(0, 0, a1, 86), 3.1 + power, f"{round(power * 255):02x}ffdf61")
     elif n == 15:
         # Satin stitches glint in sequence across each lime segment.
         for j in range(8):
-            turn = phase - j*pi/4
-            start(0,5,1,j*45)
-            seed = 0.5+0.5*cos(turn)
-            start(-4,-39+4*(j%2),1,-21)
-            for k in range(-3,4):
-                h = 7-0.52*k*k
-                stitch(k,-h,k,h,Floss if k<1 else "f8cb6e",1.35)
+            turn = phase - j * pi / 4
+            start(0, 5, 1, j * 45)
+            seed = 0.5 + 0.5 * cos(turn)
+            start(-4, -39 + 4 * (j % 2), 1, -21)
+            for k in range(-3, 4):
+                h = 7 - 0.52 * k * k
+                stitch(k, -h, k, h, Floss if k < 1 else "f8cb6e", 1.35)
             end()
             for k in range(4):
-                start(0,0,1,8+3*k)
-                stitch(0,-16,0,-61,f"{round(34+184*seed**4):02x}fffbe2",1.9)
+                start(0, 0, 1, 8 + 3 * k)
+                stitch(0, -16, 0, -61, f"{round(34 + 184 * seed**4):02x}fffbe2", 1.9)
                 end()
             end()
     else:
@@ -609,9 +615,7 @@ def tin(n, x, y, z, a, wet, t):
 
 def mol(n, x, y, z, a):
     start(x, y, z, a)
-    pal = {14: (T, "ee4a5d", K), 15: ("f7e1b8", "ff886d", "122144"), 16: ("9bd0d1", "cc543e", "203145")}[
-        n
-    ]
+    pal = {14: (T, "ee4a5d", K), 15: ("f7e1b8", "ff886d", "122144"), 16: ("9bd0d1", "cc543e", "203145")}[n]
     for k in [-1, 1]:
         line(0, 0, k * 32, 25, pal[2], 9)
         line(0, 0, k * 32, 25, I, 4)
@@ -679,16 +683,17 @@ def micro(n, idx, u, t):
     for i in range(13):
         x = rng.uniform(115, 420) + 12 * cos(i + t)
         y = base - 26 - (rng.random() * 215 + t * 20) % 212
-        if idx == 3 and abs(x - 270) < 110 or idx == 4 and x > 177 or idx == 5 and y < base - 155:
+        if idx == 3 and abs(x - 270) < 132 or idx == 4 and x > 177 or idx == 5 and y < base - 155:
             continue
         mol(n, x, y, 0.27 + 0.07 * sin(i + t), t * 52 + i * 17)
     if idx == 3:
-        z = 1.87 + 0.15 * sin(t * 2)
-        mol(n, 270, base - 158, z, 14 * sin(t * 2))
+        z = 1.72 + 0.1 * sin(t * 2)
+        with closeup(C, n, t, 270, base - 158, 106):
+            mol(n, 270, base - 158, z, 14 * sin(t * 2))
         text(270, base - 44, "水分子", 24, p)
         for i in range(4):
             x, y = xy(270, base - 159, t * 0.44 + i * pi / 2, 109)
-            light(x, y, 15, t, i)
+            light(x, y, 15 * ease((82 - abs(y - base + 159)) / 26), t, i)
     if idx == 4:
         temp = 26 - round(20 * ease((u - 0.16) * 1.47))
         y = base - 240
@@ -722,28 +727,30 @@ def micro(n, idx, u, t):
         drop = gemdrop if n == 14 else threaddrop if n == 15 else wooddrop
         for x, r in [(135, 13), (178, 21), (362, 18), (402, 9)]:
             drop(x, base - r * q, r * q)
-        start(0,base)
-        def cap(pos,r):
-            drop(pos,-r,r)
-            if r<7:
+        start(0, base)
+
+        def cap(pos, r):
+            drop(pos, -r, r)
+            if r < 7:
                 return
-            start(pos,-r,r/45)
-            if n==14:
-                x1 = 11*sin(t*3)
-                shape([(0,-39),(x1,11),(33,0)],"a641ddf1")
-                shape([(0,-39),(x1,11),(-32,0)],"86fffac5")
-                light(x1,11,11,t)
-            elif n==15:
+            start(pos, -r, r / 45)
+            if n == 14:
+                x1 = 11 * sin(t * 3)
+                shape([(0, -39), (x1, 11), (33, 0)], "a641ddf1")
+                shape([(0, -39), (x1, 11), (-32, 0)], "86fffac5")
+                light(x1, 11, 11, t)
+            elif n == 15:
                 for k in range(6):
-                    start(0,0,1,5+8*k)
-                    curve([(5,-28),(18,-13,16,0)],"aefff8d4",1.7)
+                    start(0, 0, 1, 5 + 8 * k)
+                    curve([(5, -28), (18, -13, 16, 0)], "aefff8d4", 1.7)
                     end()
             else:
                 for j in range(3):
-                    y1 = j*6+4
-                    curve([(-24,y1),(0,y1+7,24,y1-4)],Pale,1.5)
+                    y1 = j * 6 + 4
+                    curve([(-24, y1), (0, y1 + 7, 24, y1 - 4)], Pale, 1.5)
             end()
-        refine_first.fuse(C,cap,q,a,0.68,270,63,10,34,horizontal=True)
+
+        refine_first.fuse(C, cap, q, a, 0.68, 270, 63, 10, 34, horizontal=True)
         end()
         if idx == 5:
             text(270, base - 213, "水蒸气", 26, p)
@@ -929,9 +936,7 @@ def threadcan():
         start(0, 5, 1, k * 45)
         for j in range(15):
             a = -pi / 2 + (j - 7) * 0.042
-            stitch(
-                *xy(0, 0, a, 10), *xy(0, 0, a, 66), ["f3e579", "bfda71", "c8ec87"][(j // 3 + k) % 3], 3
-            )
+            stitch(*xy(0, 0, a, 10), *xy(0, 0, a, 66), ["f3e579", "bfda71", "c8ec87"][(j // 3 + k) % 3], 3)
         end()
     circ(0, 5, 11, Floss)
     stitchleaf(-2, -84, 0.97, 59, "589871", "326858")
@@ -1303,9 +1308,7 @@ def woodcan():
     circ(0, -24, 92, Pale)
     circ(0, -24, 92, Aiz, 2.4)
     for i in range(8):
-        curve(
-            [(-82, -48 + 11 * i), (-30, -66 + 11 * i, 20, -21 + 11 * i, 82, -39 + 11 * i)], "f4b589", 1.5
-        )
+        curve([(-82, -48 + 11 * i), (-30, -66 + 11 * i, 20, -21 + 11 * i, 82, -39 + 11 * i)], "f4b589", 1.5)
     inkshape([(-42, 2), (-80, -28, -70, -116, -57, -136), (-47, -99, -3, -79, 24, -18), (-4, 3)], Pale)
     for i in range(6):
         a = -54 + i * 8
@@ -1334,10 +1337,10 @@ def woodcan():
 
 def flight(t):
     # The trailing wing pivots at the shoulder and opens at the tips.
-    a = t*tau/3
-    start(0,11,1,-7+8*cos(a))
-    C.scale(1,0.91+0.085*cos(a-0.35))
-    C.translate(0,-11)
+    a = t * tau / 3
+    start(0, 11, 1, -7 + 8 * cos(a))
+    C.scale(1, 0.91 + 0.085 * cos(a - 0.35))
+    C.translate(0, -11)
     inkshape([(-18, 14), (-42, 31, -25, 90, 79, 119), (39, 83, 48, 28, 17, -8)], Pale)
     for i in range(7):
         curve([(-19 + 4 * i, 30), (1 + 4 * i, 83 - i * 5, 71 - i * 4, 111 - i * 9)], Aiz, 2.4)
@@ -1411,9 +1414,7 @@ def portrait():
     for j in range(4):
         for x in [110, 388]:
             star(x + j * 16, 727 - j * 15, 13, "dc9959", 6, 0.46)
-    inkshape(
-        [(164, 640), (198, 601), (266, 664), (338, 599), (370, 636), (280, 753), (245, 753)], Pale, 4
-    )
+    inkshape([(164, 640), (198, 601), (266, 664), (338, 599), (370, 636), (280, 753), (245, 753)], Pale, 4)
     inkshape([(190, 596), (199, 565), (321, 566), (344, 600), (268, 682)], "edba88", 3)
     inkshape(
         [
@@ -1495,9 +1496,7 @@ def wavestage(idx, u, t):
             x = 202 + i * 43 + 14 * sin(t * 0.54 + i)
             y = 127 + 39 * sin(i * 5 + 0.23 * t)
             a = 4 * sin(t * 2.3 + i)
-            curve(
-                [(x - 12, y - 5 + a), (x, y - 4, x, y + 4), (x + 2, y - 3, x + 12, y - 5 + a)], Aiz, 1.85
-            )
+            curve([(x - 12, y - 5 + a), (x, y - 4, x, y + 4), (x + 2, y - 3, x + 12, y - 5 + a)], Aiz, 1.85)
     if idx in (0, 7):
         v = u if idx == 0 else 1 - u
         tin(16, 288, 457 + 9 * sin(t * 2.09), 0.946 + 0.038 * ease(v), 8 - 14 * ease(v), 1, t)

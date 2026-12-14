@@ -10,8 +10,10 @@ from PIL import Image
 
 if __package__:
     from .font_paths import font_path
+    from .vapor import closeup
 else:
     from font_paths import font_path
+    from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 
@@ -661,7 +663,8 @@ def puppet(idx, u, t):
         kai(270, 630, lang("汽水", "Soda"), 26, L)
         kai(108, 292, lang("空气", "Air"), 23, M)
         if idx == 3:
-            doll_atom(270, 395, 2.08, 14 * sin(2 * t))
+            with closeup(C, 21, t, 270, 395, 105):
+                doll_atom(270, 395, 1.83, 14 * sin(2 * t))
             kai(270, 503, lang("水分子", "Water molecule"), 27, D)
         if idx == 4:
             temp = 26 - round(20 * ease((u - 0.2) * 1.55))
@@ -1060,7 +1063,8 @@ def ceramic(idx, u, t):
                 continue
             glazeatom(x, y, 0.3, t * 30 + j * 90)
         if idx == 3:
-            glazeatom(319, 450, 1.58, 13 * cos(t * 2))
+            with closeup(C, 22, t, 319, 450, 87):
+                glazeatom(319, 450, 1.35, 13 * cos(t * 2))
             kai(318, 553, lang("水分子", "Water molecule"), lang(23, 20), N)
         if idx == 4:
             temp = 26 - round(20 * ease((u - 0.19) * 1.49))
@@ -1523,7 +1527,8 @@ def scroll(idx, u, t):
             for j in range(48):
                 angle=t*.17+j*tau/48
                 circ(270+103*cos(angle),392+86*sin(angle),2.8 if j%4==0 else 1.1,Y)
-            mural_atom(270, 386, 2.1, 20 * sin(t))
+            with closeup(C, 23, t, 270, 392, 105):
+                mural_atom(270, 386, 1.88, 20 * sin(t))
             kai(270, 506, lang("水分子", "Water molecule"), 27, GOLD)
         if idx == 4:
             tmp = 26 - round(20 * ease((u - 0.19) * 1.52))

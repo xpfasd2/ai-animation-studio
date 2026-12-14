@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { crosswind } from './crosswind.js'
 import {
   group,
   ball,
@@ -304,6 +305,7 @@ export function dispatch(id, scene, train, air, rim, fill, soft) {
   const bounce = new T.PointLight(edge, 0, 4.3, 2)
   scene.add(bounce)
   const visitor = miniature(scene, id)
+  const wind = crosswind(scene, train, id)
   const rimBase = rim.intensity,
     fillBase = fill.intensity
   // The return of the motif in the wide shot is deliberately off axis.
@@ -311,6 +313,7 @@ export function dispatch(id, scene, train, air, rim, fill, soft) {
   const flight = [miniature(air, id), miniature(air, id), miniature(air, id)]
 
   function light(t, shot, u) {
+    wind(t, shot)
     const flare = s((t - .71) / .58)
     const reply = s((t - 2.1) / .57) - s((t - 2.96) / .35)
     const gain = shot === 0 ? flare : shot === 1 ? reply : sin(pi * u)

@@ -165,6 +165,8 @@ def generate(key, lang, topic=None):
 def timing(key, lang, topic):
     """Keep the beat map separate from the imagery when changing subjects."""
     zh = lang == "zh"
+    # Only a preset uses the prop names, materials and timecodes in its cue.
+    cue = "" if topic else INDEX[key]["motion_" + lang]
     if key.isdigit() and int(key) >= 40:
         if topic:
             return (
@@ -174,10 +176,12 @@ def timing(key, lang, topic):
                 "In the wide shot reveal what it changed. Match travel direction and the lit side across cuts."
             )
         return (
-            "用同一件小物串起三个镜头。首镜跟着车灯出现，近景引导旅人的视线，末镜退到环境中。"
+            "车灯旁的小物引导旅人的视线。约 0.6 秒让机械鸟掠过列车，轮轨接触处带出碎光。"
+            "近景让飞鸟离开画面。4.2 秒从吊篮旁压翼转弯，片尾抬头爬升。" + cue
             if zh
-            else "Carry one small object through all three shots. Introduce it by the headlamp, let the traveler "
-            "follow it in close-up, then let it recede into the wide view."
+            else "Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train "
+            "around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the "
+            "gondola at 4.2 s and climb before the last frame. " + cue
         )
     if key.isdigit() and int(key) >= 31:
         if topic:
@@ -188,10 +192,13 @@ def timing(key, lang, topic):
                 "Complete the decisive move from 23–34.5. Hold the outcome for the last 1.5 seconds."
             )
         return (
-            "把接触影钉在平台上。离地时让它变宽变淡，水圈随后扩散。34.5 秒落到月缘，让反光短暂亮起再回稳。"
+            cue + "每次起飞让绕月的小物加速，经过月背时按月缘遮挡。离地时接触影变宽变淡，水圈随后扩散。"
+            "33.9 秒离座，34.5 秒落到月缘，站稳再举手。"
             if zh
-            else "Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. "
-            "At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles."
+            else cue
+            + " Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. "
+            "Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, "
+            "then raise a hand once balanced."
         )
     if topic:
         return (
@@ -202,21 +209,29 @@ def timing(key, lang, topic):
         )
     if key == "moon":
         return (
-            "把上方的月球位置和下方可见的亮面连到同一个角度变量。停在弦月时对照两幅图。"
+            "把上方的月球位置和下方可见的亮面连到同一个角度变量。" + cue
             if zh
-            else "Drive orbital position and the visible lit fraction with the same angle. Pause at a quarter moon and compare both views."
+            else "Drive orbital position and the visible lit fraction with the same angle. " + cue
         )
     if key == "shadow":
         return (
-            "用地面刻度标出影尖位置。灯经过柱顶正上方时影长最短，随后影子向另一侧伸出。"
+            cue + "灯经过柱顶正上方时影长最短，随后影子向另一侧伸出。"
             if zh
-            else "Mark the shadow tip against a floor scale. Minimize its length as the lamp passes overhead, then extend it to the opposite side."
+            else cue
+            + " Minimize the shadow length as the lamp passes overhead, then extend the shadow to the opposite side."
         )
+    if key == "00":
+        return cue
     return (
-        "10–14 秒建立罐内外的空间关系。19–23 秒先让两滴贴壁相触，再收拢液桥并减幅回弹。23 秒用镜片上的雾接住这个变化。"
+        "10 秒沿画风的轮廓打开特写。跟住右上方的一颗分子，约 11 秒放大回稳，13.4 秒向左下方收回。"
+        + cue
+        + "19–23 秒让两滴贴壁相触，合并回弹，再切到起雾的镜片。"
         if zh
-        else "Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, "
-        "close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds."
+        else "At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, "
+        "settle at full scale near 11 s and retreat down and left at 13.4 s. "
+        + cue
+        + " At 19–23 s let two beads "
+        "meet on the wall, merge and recoil. Match to fogging lenses."
     )
 
 
@@ -226,9 +241,8 @@ def prompt(key, lang, topic=None, mode="create"):
         raise ValueError(mode)
     item = INDEX[key]
     opening, look, finish = generate(key, lang, topic)
-    beats = timing(key, lang, topic)
     if mode == "create":
-        return "\n\n".join((opening, look, beats, finish))
+        return "\n\n".join((opening, look, timing(key, lang, topic), finish))
 
     zh = lang == "zh"
     name = item[lang]
@@ -242,16 +256,25 @@ def prompt(key, lang, topic=None, mode="create"):
         "Correct motion before adjusting materials."
     )
     if topic:
-        direction = look
-        review = (
-            "按原片时长调整下列节奏，保留原有主体和因果关系。"
+        match = (
+            "从原片里选一个能持续追踪的细节。沿原有动作找出它首次出现、变化最明显和回稳的时刻。"
+            "在这三个时刻检查主体是否都能和背景分开，保留原有的因果关系。"
             if zh
-            else "Fit the following beats to the original cut. Preserve its subject and the cause of the action."
+            else "Pick one detail already present in the footage. Track it from its first appearance through its "
+            "largest change to its settled pose. Separate it from the background at all three points and preserve "
+            "the original cause and effect."
         )
-        direction += (" " if not zh else "") + review + (" " if not zh else "") + beats
+        direction = look + (" " if not zh else "") + match
     else:
-        direction = item["polish_" + lang]
-    if key.isdigit() and int(key) >= 40:
+        direction = item["polish_" + lang] + "\n\n" + timing(key, lang, topic)
+    if topic:
+        check = (
+            "沿原片的切点或动作转折核对运动方向、遮挡和声画同步。有人物时检查视线。保留原片已有的语言和版本。"
+            if zh
+            else "Check motion direction, overlap and sound at the original cuts or turning points. "
+            "Check eyelines when a character appears. Keep the existing languages and editions. "
+        )
+    elif key.isdigit() and int(key) >= 40:
         check = (
             "在两个切点前后各看三帧，核对视线、遮挡、道具穿模与拟音。近景不压字。保留无字版和中英文题字版。"
             if zh
@@ -273,7 +296,7 @@ def prompt(key, lang, topic=None, mode="create"):
             "Keep captions off the evidence and leader lines. "
         )
     proof = (
-        "从新旧版本各取动作前、接触时和回稳后三帧，逐组对齐时间码，再按原速回看。交付精修 MP4、可编辑源码和前后对照，指出仍未解决的问题。"
+        "从新旧版本各取动作前、接触时和回稳后的画面，对齐时间码，再按原速回看。交付精修 MP4、可编辑源码和前后对照，指出仍未解决的问题。"
         if zh
         else "Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. "
         "Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues."

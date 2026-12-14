@@ -657,28 +657,33 @@ function cues() {
   if (film.id === 'moon') return [
     [0, '星谷', 'Valley'],
     [2.25, '阳光', 'Sunlight'],
-    [4.5, '地球视角', 'View from Earth']
+    [4.5, '地球视角', 'View from Earth'],
+    [6.25, '视线转动', 'Sightline']
   ];
   if (film.id === 'shadow') return [
     [0, '灯架', 'Lamp'],
     [3, '挡光', 'Light path'],
-    [6, '反向移动', 'Reverse']
+    [6, '反向移动', 'Reverse'],
+    [7.3, '刻度过零', 'Zero crossing']
   ];
   if (+film.id >= 40) return [
-    [0, '列车', 'Train'], [1.634, '旅人', 'Traveler'], [3.201, '远景', 'Vista']
+    [0, '列车', 'Train'], [0.4, '飞鸟', 'Flyby'], [1.634, '旅人', 'Traveler'],
+    [3.201, '远景', 'Vista'], [3.95, '压翼转向', 'Bank']
   ];
   if (+film.id >= 31) return [
     [0, '起点', 'Start'],
     [1.65, '首飞', 'First flight'],
+    [8.25, '绕月', 'Orbit'],
     [11.3, '起跳', 'Leap'],
     [19.2, '第五次', 'Fifth try'],
     [29.6, '冲刺', 'Ascent'],
-    [33.7, '抵达', 'Arrival']
+    [33.7, '离座落地', 'Landing']
   ];
   return [
     [0, '罐身', 'Surface'],
     [7.5, '放大', 'Close-up'],
-    [9.84, '微观', 'Vapor'],
+    [9.84, '微观转场', 'Reveal'],
+    [10.38, '分子特写', 'Molecule'],
     [14, '露点', 'Dew point'],
     [19, '合滴', 'Merger'],
     [22.87, '镜片', 'Lenses'],
@@ -821,6 +826,7 @@ async function load(position = 0) {
     moon: 9,
     shadow: 10
   })[film.id] || (+film.id >= 40 ? 5 : fps === 30 ? 36 : 30);
+  if (!(position > 0 && position < Number($('#seek').max))) position = 0;
   refresh();
   const chosen = $('#list [aria-current=true]');
   if (chosen) {
@@ -935,7 +941,7 @@ document.addEventListener('keydown', e => {
     seek(b.currentTime + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 1 : 1 / fps))
   }
 });
-if (FILMS.length) window.addEventListener('DOMContentLoaded', () => load());
+if (FILMS.length) window.addEventListener('DOMContentLoaded', () => load(Number(query.get('t'))));
 else error();
 </script>
 </body></html>

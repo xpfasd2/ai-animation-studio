@@ -119,7 +119,7 @@ def render(n, lang, directory, draft=False, clean=False):
         if not cover:
             pic = focus(pic, n, j, u)
             local = t - TIMES[j]
-            if j in (3, 6) and local < 0.25:
+            if j in (3, 6) and local < 0.375:
                 pic = handoff(pic, last_still(j - 1), n, j, local)
             for a, b, text in sub:
                 if a <= t < b:

@@ -8,6 +8,10 @@
 
 ## Choose a world · 选择画风
 
+At 0.60 s and 4.23 s, follow the same bird from the train into the wide shot. [Crosswind](../assets/fantasy/vol1/crosswind.js) sets wing profile, fan count, sweep and timing per world. At 2.47 s check that only the passenger and the clue draw the eye. When moving the train, move the wheel contact points with it.
+
+对照 0.60 秒与 4.23 秒，找出列车上空和吊篮旁的同一只鸟。在 [crosswind.js](../assets/fantasy/vol1/crosswind.js) 里逐款调整翼形、羽数、后掠角和振翅节奏。2.47 秒的近景把注意力留给旅人和线索。改动列车位置时，让碎光的起点跟随轮轨接触处。
+
 | ID | 中文 | English | Source · 工程 |
 | --- | --- | --- | --- |
 | 40 | 星环夜航 | Orbit at Night | [vol1](../assets/fantasy/vol1/look.js) · 01 |

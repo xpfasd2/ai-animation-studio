@@ -9,9 +9,11 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 EN_LABELS = {
@@ -324,20 +326,20 @@ def tin(c, x, y, z, t, wet=1, angle=0):
     k = 76 * sin(1.75 * t)
     rect(c, -115, -172, 230, 356, lin(k - 45, 0, k + 45, 0, "00ff6268 15ffccaf 2dfdd199 00ff9c87"))
     # A pair of strip lights tracks the rolled lip and the embossed cherry foil.
-    az = pi*0.5+0.92*sin(t*tau/3)
-    for j in (0,1):
-        a = az + j*0.12
-        x0, y0 = 100*cos(a), -216+13*sin(a)
-        line(c,x0-8,y0+cos(a),x0+8,y0-cos(a),"fff9d9",2.6-j)
+    az = pi * 0.5 + 0.92 * sin(t * tau / 3)
+    for j in (0, 1):
+        a = az + j * 0.12
+        x0, y0 = 100 * cos(a), -216 + 13 * sin(a)
+        line(c, x0 - 8, y0 + cos(a), x0 + 8, y0 - cos(a), "fff9d9", 2.6 - j)
         if not j:
-            star(c,x0,y0,13*abs(cos(t*tau/3)))
-        x0,y0 = (-24,89) if j==0 else (23,103)
-        for d in (0,3):
-            refine_first.arc(c,x0,y0,24-d,24-d,206+42*sin(az+j),58,0xFFFFDFAD,1.2)
-        oval(c,x0+14*cos(a+pi),y0-13,4,2.2,snow)
+            star(c, x0, y0, 13 * abs(cos(t * tau / 3)))
+        x0, y0 = (-24, 89) if j == 0 else (23, 103)
+        for d in (0, 3):
+            refine_first.arc(c, x0, y0, 24 - d, 24 - d, 206 + 42 * sin(az + j), 58, 0xFFFFDFAD, 1.2)
+        oval(c, x0 + 14 * cos(a + pi), y0 - 13, 4, 2.2, snow)
     for j in range(7):
-        a = j*6 + 1
-        line(c, a+4,41-a*0.17,a+9,36-a*0.14,"a6913a21",0.85)
+        a = j * 6 + 1
+        line(c, a + 4, 41 - a * 0.17, a + 9, 36 - a * 0.14, "a6913a21", 0.85)
     refine_first.finish(c, 9, t, wet)
     for xx, yy, r, f in dew():
         if wet > f * 0.7:
@@ -426,14 +428,14 @@ def h2o(c, x, y, z, a):
 @lru_cache(4)
 def lightmap(layer):
     # Keep expensive gradient fields in a fixed coordinate space.
-    sf,c=plate()
-    if layer=="air":
+    sf, c = plate()
+    if layer == "air":
         rect(c, 0, 0, 540, 960, rad(347, 489, 505, "4f244c 2f1031 110b1e 080614"))
-    elif layer=="shade":
+    elif layer == "shade":
         rect(c, 0, 0, 540, 270, lin(0, 0, 0, 270, "ff110312 ec170517 00170812"))
-    elif layer=="mist":
-        circ(c,64,64,64,rad(64,64,64,"6affc7aa 00ffd7aa"))
-    elif layer=="wall":
+    elif layer == "mist":
+        circ(c, 64, 64, 64, rad(64, 64, 64, "6affc7aa 00ffd7aa"))
+    elif layer == "wall":
         rect(c, 0, 200, 127, 536, lin(0, 0, 126, 0, "460b2c b80039 f23548 580324"))
     return sf.makeImageSnapshot()
 
@@ -479,7 +481,12 @@ def studio9(c, idx, u, t):
         for j in range(54):
             x, y = rng.uniform(0, 544), (rng.uniform(0, 960) - t * rng.uniform(6, 25)) % 960
             rr = rng.uniform(1, 13)
-            c.drawImageRect(lightmap("mist"), R(0,0,256,256),R(x-rr,y-rr,rr*2,rr*2),sk.SamplingOptions(sk.FilterMode.kLinear))
+            c.drawImageRect(
+                lightmap("mist"),
+                R(0, 0, 256, 256),
+                R(x - rr, y - rr, rr * 2, rr * 2),
+                sk.SamplingOptions(sk.FilterMode.kLinear),
+            )
         if idx == 6:
             for s in [-1, 1]:
                 x = 270 + s * 120
@@ -524,14 +531,19 @@ def studio9(c, idx, u, t):
                 x = 197 + ((rng.random() * 360 - t * rng.uniform(20, 48)) % 365)
                 y = 263 + rng.random() * 407 + 26 * sin(t + j)
                 size = rng.uniform(0.16, 0.43)
+                if idx == 3:
+                    size *= ease(max(abs(x - 334) - 135, abs(y - 653) - 49) / 23)
+                    size *= ease(max(abs(x - 338) - 99, abs(y - 238) - 24) / 20)
+                    size *= ease((((x - 334) ** 2 + (y - 446) ** 2) ** 0.5 - 152) / 18)
                 if idx == 5:
-                    size *= ease(max(abs(x-387)-105,abs(y-598)-25)/20)
+                    size *= ease(max(abs(x - 387) - 105, abs(y - 598) - 25) / 20)
                 if size > 0.01 and (idx != 4 or x < 261):
                     h2o(c, x, y, size, t * 73 + j * 61)
             text(c, 56, 238, "汽水", 20, snow)
             text(c, 338, 238, "罐外空气", 23, Ice)
             if idx == 3:
-                h2o(c, 334, 446, 2.5 + sin(t * 2) * 0.26, -14 + 17 * sin(t * 2.1))
+                with closeup(c, 9, t, 334, 446, 151):
+                    h2o(c, 334, 446, 2.3 + sin(t * 2) * 0.18, -14 + 17 * sin(t * 2.1))
                 text(c, 334, 638, "水分子", 33, snow, "Microsoft YaHei+")
                 text(c, 334, 676, "H 2 O", 18, Vanilla, "Arial+")
                 line(c, 132, 614, 132, 690, Vanilla, 2)
@@ -554,12 +566,16 @@ def studio9(c, idx, u, t):
                     drop(c, 153 + r * q, y, r * q, "blue")
                 v = u if idx == 5 else 0
                 c.save()
-                c.translate(153,0)
-                def cap(pos,r):
-                    drop(c,r,pos,r,"blue")
+                c.translate(153, 0)
+
+                def cap(pos, r):
+                    drop(c, r, pos, r, "blue")
                     if r > 8:
-                        refine_first.arc(c,r,pos,r*0.82,r*0.82,128 + 38*sin(3*t),44,0xFFF9E2BC,1.4)
-                refine_first.fuse(c,cap,q,v,0.62,504,62,16,44,168)
+                        refine_first.arc(
+                            c, r, pos, r * 0.82, r * 0.82, 128 + 38 * sin(3 * t), 44, 0xFFF9E2BC, 1.4
+                        )
+
+                refine_first.fuse(c, cap, q, v, 0.62, 504, 62, 16, 44, 168)
                 c.restore()
                 if idx == 5:
                     for i in range(4):
@@ -596,12 +612,14 @@ def svg(s):
 
 def draw(n, idx, u, t):
     pixels = np.empty((1920, 1080, 4), np.uint8)
-    sf = sk.Surface(pixels, colorType=sk.ColorType.kBGRA_8888_ColorType, alphaType=sk.AlphaType.kPremul_AlphaType)
+    sf = sk.Surface(
+        pixels, colorType=sk.ColorType.kBGRA_8888_ColorType, alphaType=sk.AlphaType.kPremul_AlphaType
+    )
     c = sf.getCanvas()
     c.scale(2, 2)
     (studio9 if n == 9 else atlas)(c, idx, u, t)
     refine_first.scene(c, n, idx, u, t)
-    result = Image.frombytes("RGB",(1080,1920),pixels,"raw","BGRX")
+    result = Image.frombytes("RGB", (1080, 1920), pixels, "raw", "BGRX")
     if n == 10:
         result.paste((116, 83, 35), (0, 0, 1080, 1920), stock())
     return result
@@ -699,18 +717,18 @@ def green_can(c, x, y, z, wet, t, angle=0):
     group(c, x, y, z, angle)
     image(c, fruitcan(), -132, -241, 264, 482)
     # Etched citrus blossom. The leaves use the same copperplate veins as the specimen.
-    for side in (-1,1):
-        group(c,side*5,-90,0.34,0 if side==1 else 180)
-        leaf(c,0,0,-5+6*sin(t*tau/3+side),1,side<0)
+    for side in (-1, 1):
+        group(c, side * 5, -90, 0.34, 0 if side == 1 else 180)
+        leaf(c, 0, 0, -5 + 6 * sin(t * tau / 3 + side), 1, side < 0)
         c.restore()
-    group(c,0,-90,1,10*sin(t*tau/3))
+    group(c, 0, -90, 1, 10 * sin(t * tau / 3))
     for j in range(5):
         c.rotate(72)
-        oval(c,0,-8,5.4,8,paper)
-        oval(c,0,-8,5.4,8,Ink,0.9)
-        line(c,0,-4,0,-12,brass,0.8)
-    circ(c,0,0,4.5,"e3ad3b")
-    circ(c,0,0,4.5,Ink,1)
+        oval(c, 0, -8, 5.4, 8, paper)
+        oval(c, 0, -8, 5.4, 8, Ink, 0.9)
+        line(c, 0, -4, 0, -12, brass, 0.8)
+    circ(c, 0, 0, 4.5, "e3ad3b")
+    circ(c, 0, 0, 4.5, Ink, 1)
     c.restore()
     refine_first.finish(c, 10, t, wet)
     for i, (a, b, r, phase) in enumerate(dew()):
@@ -948,16 +966,18 @@ def atlas(c, idx, u, t):
                 and (y < 285 or y > 460)
                 or idx == 3
                 and 146 < x < 398
-                and 253 < y < 492
+                and 250 < y < 518
                 or idx == 4
                 and x > 256
-                or idx == 5 and (abs(y-403)<27 and x>277 or abs(y-254)<27 and abs(x-306)<70)
+                or idx == 5
+                and (abs(y - 403) < 27 and x > 277 or abs(y - 254) < 27 and abs(x - 306) < 70)
             ):
                 continue
             atom(c, x, y, 0.33 + 0.12 * sin(i), t * 52 + i * 16)
         if idx == 3:
-            atom(c, 270, 342, 2.04, 13 * sin(t * 2))
-            letter(c, 270, 472, "水分子", 26)
+            with closeup(c, 10, t, 270, 360, 115):
+                atom(c, 270, 342, 2.04, 13 * sin(t * 2))
+            letter(c, 270, 488, "水分子", 26)
             oval(c, 270, 369, 112, 90, brass, 0.6)
         elif idx == 4:
             temp = 26 - round(ease((u - 0.21) * 1.6) * 20)
@@ -974,14 +994,18 @@ def atlas(c, idx, u, t):
             for x, r in [(137, 12), (176, 21), (388, 23), (427, 11), (461, 8)]:
                 dewprint(c, x, 533 - r * q, r * q)
             c.save()
-            c.translate(0,533)
-            def cap(x,r):
-                dewprint(c,x,-r,r)
-                if r>8:
+            c.translate(0, 533)
+
+            def cap(x, r):
+                dewprint(c, x, -r, r)
+                if r > 8:
                     for j in range(5):
-                        radius = r*(0.69 + 0.052*j)
-                        refine_first.arc(c,x,-r,radius,radius,14+j*3,100-j*2,0xA034654A,0.76)
-            refine_first.fuse(c,cap,q,v,0.66,274,65,10,35,horizontal=True)
+                        radius = r * (0.69 + 0.052 * j)
+                        refine_first.arc(
+                            c, x, -r, radius, radius, 14 + j * 3, 100 - j * 2, 0xA034654A, 0.76
+                        )
+
+            refine_first.fuse(c, cap, q, v, 0.66, 274, 65, 10, 35, horizontal=True)
             c.restore()
             if idx == 5:
                 for j in range(3):

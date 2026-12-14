@@ -386,7 +386,34 @@ def earth(im, x, y, r, t):
     for a, b, l in [(-10, -7, 12), (-13, -5, 8), (2, 3, 11), (0, 4, 8), (-8, 11, 6)]:
         offset = round(2 * math.sin(t * 0.47 + b))
         d.line((x + a + offset, y + b, x + a + l + offset, y + b), "#d9fdff", width=2)
+    # The sunlight in the orbital diagram comes from the left. Keep the same
+    # terminator on the planet as on the little Moon, even when the view turns.
+    night = im.crop((x, y - r, x + r + 1, y + r + 1))
+    half = np.array(night)
+    v, h = np.mgrid[-r : r + 1, 0 : r + 1]
+    lit = v * v + h * h <= r * r
+    dark = half.astype(float) * (0.23, 0.24, 0.43) + (16, 8, 35)
+    edge = np.clip((h + 0.5) / 2.6, 0, 1)[:, :, None]
+    half[lit] = (half * (1 - edge) + dark * edge)[lit]
+    im.paste(Image.fromarray(half), (x, y - r))
+    for i, (a, b) in enumerate(((4, -10), (9, -7), (11, -5), (9, 1), (6, 9), (7, 10))):
+        d.point((x + a, y + b), "#ffd985" if math.cos(t * 3 + i) > 0 else "#e28d72")
     d.arc((x - r - 2, y - r - 2, x + r + 2, y + r + 2), 134, 244, "#9edfff", 1)
+
+
+def viewfinder(im, ex, ey, mx, my, theta):
+    # The two tangents bound what the observer on Earth can see. They rotate
+    # with the sightline, independently of the horizontal sunlight arrows.
+    cx, cy = math.cos(theta), -math.sin(theta)
+    ox, oy = ex + 18 * cx, ey + 18 * cy
+    a = 13 * 13 / 49
+    b = math.sqrt(13 * 13 - a * a)
+    tips = [(round(mx - a * cx - side * b * cy), round(my - a * cy + side * b * cx)) for side in (-1, 1)]
+    layer = ImageDraw.Draw(im, "RGBA")
+    origin = (round(ox), round(oy))
+    layer.polygon([origin, *tips], fill=(107, 224, 255, 47))
+    for end in tips:
+        layer.line([origin, end], fill=(165, 232, 255, 136))
 
 
 def draw(shot, u, t):
@@ -489,6 +516,7 @@ def draw(shot, u, t):
         theta = math.radians(23 + 106 * q)
         ex, ey = 111, 164
         mx, my = round(ex + 67 * math.cos(theta)), round(ey - 67 * math.sin(theta))
+        viewfinder(im, ex, ey, mx, my, theta)
         for k in range(7, 176, 6):
             d.arc((ex - 67, ey - 67, ex + 67, ey + 67), -k - 3, -k, "#8392d7", 1)
         for k in range(23, round(math.degrees(theta)) - 6, 2):
@@ -519,6 +547,18 @@ def draw(shot, u, t):
         for k in [25, 191]:
             spark(d, k, 202, 2, "#a7c8ff")
         moon(im, 108, 254, 43, theta)
+        # Fine engraved sights surround the magnified disk. Mark the two
+        # ends of the curved terminator without painting over the lunar face.
+        for sign in (-1, 1):
+            for j in range(-3, 4):
+                a = sign * math.pi / 2 + j * 0.155
+                x1 = 108 + round(46 * math.cos(a))
+                y1 = 254 + round(46 * math.sin(a))
+                r = 49 if j == 0 else 47
+                d.line(
+                    (x1, y1, 108 + round(r * math.cos(a)), 254 + round(r * math.sin(a))),
+                    GOLD if j == 0 else "#968bca",
+                )
         labels.extend(
             [
                 (34, 254, "地面视角", 8, ICE, "small"),

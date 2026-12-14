@@ -11,9 +11,11 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 _EN = {
@@ -205,9 +207,7 @@ def ease(t):
 
 @cache(None)
 def typeface(f):
-    return s.Typeface.MakeFromFile(
-        font_path(f + (".ttc" if f in ("msyhbd", "msyh", "simsun") else ".ttf"))
-    )
+    return s.Typeface.MakeFromFile(font_path(f + (".ttc" if f in ("msyhbd", "msyh", "simsun") else ".ttf")))
 
 
 @cache(128)
@@ -386,9 +386,7 @@ def office():
         rect(x, 110, 14, 539, K)
     rect(0, 493, 540, 8, K)
     for j in range(4):
-        shape(
-            [(0, 534 - 35 * j), (540, 628 - 35 * j), (540, 641 - 35 * j), (0, 547 - 35 * j)], "4328282b"
-        )
+        shape([(0, 534 - 35 * j), (540, 628 - 35 * j), (540, 641 - 35 * j), (0, 547 - 35 * j)], "4328282b")
     shape([(0, 0), (540, 0), (540, 176), (0, 302)], K)
     for j in range(3):
         shape([(0, 266 + j * 29), (540, 145 + j * 29), (540, 161 + j * 29), (0, 284 + j * 29)], K)
@@ -454,24 +452,24 @@ def fmark(n, x, y, q, t):
         C(0, 0, 67, W)
         C(0, 0, 60, K)
         # The eight blades move around their individual pivots as the iris closes.
-        stop = (0.5 + 0.5*cos(phase-2.65))**8
+        stop = (0.5 + 0.5 * cos(phase - 2.65)) ** 8
         for j in range(8):
-            push(0, 0, 1, j * 45 + 21*stop)
-            shape([(0,-56),(39,-40),(12,3),(-18,-9)],W)
-            seg(0,-55,35,-39,"a19b8e",1.6)
-            seg(0,-55,31-9*stop,-12,K,2.3)
+            push(0, 0, 1, j * 45 + 21 * stop)
+            shape([(0, -56), (39, -40), (12, 3), (-18, -9)], W)
+            seg(0, -55, 35, -39, "a19b8e", 1.6)
+            seg(0, -55, 31 - 9 * stop, -12, K, 2.3)
             pop()
         for j in range(8):
-            push(0,0,1,j*45 + 21*stop)
-            seg(-3,-56,28-13*stop,-9,K,1.75)
+            push(0, 0, 1, j * 45 + 21 * stop)
+            seg(-3, -56, 28 - 13 * stop, -9, K, 1.75)
             pop()
-        C(0,0,30-13*stop,K)
-        C(0,0,21-12*stop,W)
-        C(0,0,11-6*stop,R)
+        C(0, 0, 30 - 13 * stop, K)
+        C(0, 0, 21 - 12 * stop, W)
+        C(0, 0, 11 - 6 * stop, R)
         for j in range(12):
-            a = j*pi/6
-            seg(62*cos(a),62*sin(a),67*cos(a),67*sin(a),K,1.5)
-        star(-6,-4,13*stop,W)
+            a = j * pi / 6
+            seg(62 * cos(a), 62 * sin(a), 67 * cos(a), 67 * sin(a), K, 1.5)
+        star(-6, -4, 13 * stop, W)
     if n == 12:
         C(0, 0, 75, "ff8c65")
         for j in range(5):
@@ -481,24 +479,24 @@ def fmark(n, x, y, q, t):
                 (-97, 26),
                 (-50, -57, 13, -31, 57, 3),
                 (85, 7),
-                (98, -24+13*sin(phase*2)),
-                (101, 29+9*sin(phase*2-0.6)),
+                (98, -24 + 13 * sin(phase * 2)),
+                (101, 29 + 9 * sin(phase * 2 - 0.6)),
                 (72, 47),
                 (5, 68, -85, 58),
             ],
             "09223e",
         )
         shape([(-88, 31), (-49, 50, 15, 40, 53, 5), (55, 28), (0, 66, -61, 59, -88, 31)], "d3ffe8")
-        E(-44,11,6,6-5.5*max(0,cos(phase-4))**35,T)
+        E(-44, 11, 6, 6 - 5.5 * max(0, cos(phase - 4)) ** 35, T)
         # A breath fans out from the blowhole, then falls under gravity.
         for j in range(9):
-            v = (t/1.5 + 0.061*j)%1
-            side = 1 if j%2 else -1
-            x1 = -23 + side*(19+j*2)*v
-            y1 = -28 - (112+5*j)*v*(1-v)
-            E(x1,y1,3.5*sin(pi*v),5*sin(pi*v),"e3fff9")
-        for side in (-1,1):
-            shape([(-23,-27),(-22,-55+5*sin(phase*2),-23+side*15,-53)],W,2.4)
+            v = (t / 1.5 + 0.061 * j) % 1
+            side = 1 if j % 2 else -1
+            x1 = -23 + side * (19 + j * 2) * v
+            y1 = -28 - (112 + 5 * j) * v * (1 - v)
+            E(x1, y1, 3.5 * sin(pi * v), 5 * sin(pi * v), "e3fff9")
+        for side in (-1, 1):
+            shape([(-23, -27), (-22, -55 + 5 * sin(phase * 2), -23 + side * 15, -53)], W, 2.4)
         shape([(-48, 53), (-21, 80), (3, 53)], B)
     if n == 13:
         C(0, 0, 89, V)
@@ -506,20 +504,20 @@ def fmark(n, x, y, q, t):
         C(0, 0, 76, "e48f42")
         # Interlaced lariat and chasing specular on the brass pins.
         for j in range(44):
-            push(0,0,1,j*360/44)
-            seg(77,-4,84,2,"ba5e30",5.4)
-            seg(76,-4,83,2,"ffe195",2.8)
+            push(0, 0, 1, j * 360 / 44)
+            seg(77, -4, 84, 2, "ba5e30", 5.4)
+            seg(76, -4, 83, 2, "ffe195", 2.8)
             pop()
         star(0, 0, 72, V, 6, 0.44, pi / 6)
         C(0, 0, 32, V)
         C(0, 0, 33, W, 2)
         for i in range(6):
-            a = pi/6 + i*pi/3
-            x1,y1 = 68*cos(a),68*sin(a)
-            C(x1,y1,7,V)
-            C(x1,y1,6,A)
-            C(x1-1.8,y1-2.2,2.7,W)
-            star(x1-2,y1-2,16*max(0,cos(a-phase*2))**8,"fff6c4")
+            a = pi / 6 + i * pi / 3
+            x1, y1 = 68 * cos(a), 68 * sin(a)
+            C(x1, y1, 7, V)
+            C(x1, y1, 6, A)
+            C(x1 - 1.8, y1 - 2.2, 2.7, W)
+            star(x1 - 2, y1 - 2, 16 * max(0, cos(a - phase * 2)) ** 8, "fff6c4")
         txt(0, 0, "W", 33, A, "georgiab")
     pop()
 
@@ -612,8 +610,8 @@ def can(n, x, y, z, t, wet=1, a=0):
     g.drawImageRect(
         canart(n), s.Rect.MakeXYWH(-124, -228, 248, 462), s.SamplingOptions(s.FilterMode.kLinear)
     )
-    clip(-108,-146,216,276)
-    fmark(n,0,(-21,-11,-4)[n-11],(0.91,0.90,0.92)[n-11],t)
+    clip(-108, -146, 216, 276)
+    fmark(n, 0, (-21, -11, -4)[n - 11], (0.91, 0.90, 0.92)[n - 11], t)
     pop()
     refine_first.finish(g, n, t, wet)
     rng = Random(n)
@@ -769,16 +767,18 @@ def film_drops(n, i, u, t, x, y, k=1):
         droplet(n, r * q + 2, yy, r * q)
     if v > 0.685:
         y0 = 138 * ease((v - 0.685) / 0.305)
-        seg(3,-20,3,y0,"70dbf6f2",6)
-    def cap(pos,r):
-        droplet(n,1.01*r,pos,r)
-        if n==11 and r>10:
-            for j in (-1,1):
-                y1 = pos + r*(j*0.12+0.12*sin(t*2))
-                seg(0.34*r,y1,1.72*r,y1-r*0.24,"8afff7e7",0.075*r)
-        elif n==13 and r>10:
-            star(0.71*r,pos-0.38*r,r*(0.22+0.18*cos(t*6)),W)
-    refine_first.fuse(g,cap,q,v,0.63,0,65,8,37,138)
+        seg(3, -20, 3, y0, "70dbf6f2", 6)
+
+    def cap(pos, r):
+        droplet(n, 1.01 * r, pos, r)
+        if n == 11 and r > 10:
+            for j in (-1, 1):
+                y1 = pos + r * (j * 0.12 + 0.12 * sin(t * 2))
+                seg(0.34 * r, y1, 1.72 * r, y1 - r * 0.24, "8afff7e7", 0.075 * r)
+        elif n == 13 and r > 10:
+            star(0.71 * r, pos - 0.38 * r, r * (0.22 + 0.18 * cos(t * 6)), W)
+
+    refine_first.fuse(g, cap, q, v, 0.63, 0, 65, 8, 37, 138)
     if b:
         for k in range(4):
             f = (t * 0.64 + k * 0.25) % 1
@@ -813,14 +813,19 @@ def micro11(i, u, t):
     for j in range(14):
         x = 178 + ((39 * j - 21 * t) % 278)
         y = 275 + ((111 * j + t * 7) % 360)
-        if (i == 4 and x > 231) or (i == 3 and 227 < x < 415 and 334 < y < 552) or (i == 5 and x>238 and (abs(y-380)<30 or abs(y-544)<30)):
+        if (
+            (i == 4 and x > 231)
+            or (i == 3 and 199 < x < 441 and 266 < y < 612)
+            or (i == 5 and x > 238 and (abs(y - 380) < 30 or abs(y - 544) < 30))
+        ):
             continue
         atom(11, x, y, 0.32, 114 * j + t * 31)
     tag(11, 107, 286, "汽水", 20)
     tag(11, 349, 292, "罐外空气", 23)
     if i == 3:
         a = 1.85 + 0.18 * sin(t * 3)
-        atom(11, 317, 421, a, 22 * sin(t * 2))
+        with closeup(g, 11, t, 317, 442, 105):
+            atom(11, 317, 421, a, 22 * sin(t * 2))
         C(317, 442, 96, W, 1)
         tag(11, 317, 580, "水分子", 28)
         seg(150, 565, 164, 613, R, 2)
@@ -1149,7 +1154,8 @@ def scan(i, u, t):
             push(268, 365, 1, t * 14 + 9 * k)
             seg(106, 0, 122 if k % 5 == 0 else 113, 0, T, 2 if k % 5 == 0 else 0.8)
             pop()
-        atom(12, 267, 351, 1.85 + 0.11 * sin(t * 3), -11 + 21 * sin(t))
+        with closeup(g, 12, t, 267, 365, 99):
+            atom(12, 267, 351, 1.85 + 0.11 * sin(t * 3), -11 + 21 * sin(t))
         tag(12, 270, 492, "水分子", 25)
     if i == 4:
         temp = heat(u)
@@ -1165,12 +1171,24 @@ def scan(i, u, t):
         q = ease((u - 0.45) * 2.86) if i == 4 else 1
         for x, r in [(85, 11), (128, 22), (177, 10), (383, 26), (458, 14)]:
             droplet(12, x, 538 - r * q, r * q)
-        push(0,538)
-        def cap(pos,r):
-            droplet(12,pos,-r,r)
-            for j in (0,1):
-                refine_first.arc(g,pos,-r,r*(0.64+0.1*j),r*(0.64+0.1*j),-59+14*sin(4*t),54,0xBFF6FFEC,1.5)
-        refine_first.fuse(g,cap,q,u if i==5 else 0,0.66,270,56,11,36,horizontal=True)
+        push(0, 538)
+
+        def cap(pos, r):
+            droplet(12, pos, -r, r)
+            for j in (0, 1):
+                refine_first.arc(
+                    g,
+                    pos,
+                    -r,
+                    r * (0.64 + 0.1 * j),
+                    r * (0.64 + 0.1 * j),
+                    -59 + 14 * sin(4 * t),
+                    54,
+                    0xBFF6FFEC,
+                    1.5,
+                )
+
+        refine_first.fuse(g, cap, q, u if i == 5 else 0, 0.66, 270, 56, 11, 36, horizontal=True)
         pop()
         if i == 5:
             for j in range(3):
@@ -1591,7 +1609,8 @@ def wanted(i, u, t):
             continue
         atom(13, xx, yy, 0.32, t * 53 + j * 37)
     if i == 3:
-        atom(13, 47, -22, 1.58 + 0.16 * sin(t * 3), 15 * sin(2 * t))
+        with closeup(g, 13, t, 47, -11, 91):
+            atom(13, 47, -22, 1.58 + 0.16 * sin(t * 3), 15 * sin(2 * t))
         C(47, -11, 95, V, 1)
         txt(47, 120, "水分子", 26, V)
         seg(-93, 62, -66, 90, V, 2)

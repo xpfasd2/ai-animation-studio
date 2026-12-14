@@ -13,7 +13,7 @@ Generate vertical animations with the **Pixel Explainer** AI skill for Codex, po
 
 [Open the 3D gallery locally](docs/fantasy/index.html) · [All 20 styles](docs/fantasy/styles.jpg) · [Scene and sound guide](skills/pixel-explainer/references/fantasy.md) · [Edit a prompt](docs/prompts/index.html)
 
-A train crosses the frame. A traveler lowers a telescope. The camera pulls back to reveal a flying machine and its world. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
+A mechanical bird passes above the train. A traveler lowers a telescope. At 4.2 seconds, look beside the gondola to catch the bird banking into a climb. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
 
 <details>
 <summary>Watch the 20 films in either language and copy a brief</summary>
@@ -58,7 +58,7 @@ The last command renders the built-in Paper Cranes scene into clean, zh and en. 
 <a id="moonbound"></a>
 ## Moonbound · Nine ways to reach the Moon
 
-The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. The characters never speak. Their moving name tags and the closing message change with the language.
+The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. Trace the object circling the Moon, then watch the rider jump at 33.9 seconds. The characters never speak. Their moving name tags and the closing message change with the language.
 
 [![All nine Moonbound styles, from Moonlit Sticks to Astral Express](docs/night/en.webp)](docs/night/en/reel.mp4)
 
@@ -134,7 +134,7 @@ Voice options include your own WAV files, installed Windows voices and optional 
 
 ## Gallery
 
-31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Jump to 14 seconds to compare the dew point diagrams or 23 seconds to see how the characters react to foggy glasses.
+31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Watch a burst, porcelain petals and pixel steps frame a single molecule at 10 seconds. Compare dew point diagrams at 14 seconds and fogging glasses at 23 seconds.
 
 | ID | Style | English | 中文 |
 | --- | --- | --- | --- |

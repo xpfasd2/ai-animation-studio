@@ -2,6 +2,10 @@
 
 [English](#english) · [简体中文](#chinese)
 
+For styles 01–30, inspect 10.13 s for the [aperture](../scripts/finishing.py), then 10.39, 11.58 and 13.75 s for the [molecule](../assets/stylebook/vapor.py) entering, settling and leaving the close-up. Check both languages. Leave space for longer labels when scaling the subject. In style 00, inspect the liquid bridge on the outside wall at 21.4 s.
+
+01–30 号先看 10.13 秒的[转场轮廓](../scripts/finishing.py)，再对照 10.39、11.58、13.75 秒[分子特写](../assets/stylebook/vapor.py)的进场、回稳与退出。中英文都要看，放大主体时给较长的标签留出空间。00 号重点检查 21.4 秒罐外的液桥。
+
 ## English
 
 ### Draft the last frame first

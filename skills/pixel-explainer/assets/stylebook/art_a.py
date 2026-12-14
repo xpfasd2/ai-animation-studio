@@ -11,9 +11,11 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 EN_LABELS = {
@@ -933,12 +935,19 @@ def macro(n, idx, u, t):
         elif idx == 3 and 231 < x < 461 and 300 < y < 586:
             continue
         r = rng.uniform(8, 17)
+        if idx == 3:
+            if n == 2:
+                r *= ease(max(abs(x - 270) - 130, abs(y - 507) - 26) / 22)
+                r *= ease(max(abs(x - 104) - 76, abs(y - 301) - 22) / 16)
+            else:
+                r *= ease(max(abs(x - 334) - 129, abs(y - 573) - 25) / 22)
+                r *= ease(max(abs(x - 331) - 100, abs(y - 657) - 23) / 19)
         if idx == 5:
-            labels = ((275,277,68),(356,394,68)) if n == 2 else ((397,311,85),(382,583,108))
-            for tx,ty,width in labels:
-                r *= ease(max(abs(x-tx)-width,abs(y-ty)-23)/22)
+            labels = ((275, 277, 68), (356, 394, 68)) if n == 2 else ((397, 311, 85), (382, 583, 108))
+            for tx, ty, width in labels:
+                r *= ease(max(abs(x - tx) - width, abs(y - ty) - 23) / 22)
             if n != 2:
-                r *= ease((x-wall-72)/26)
+                r *= ease((x - wall - 72) / 26)
         if r > 0.5:
             molecule(n, x, y, r, j + t)
     if idx == 3:
@@ -951,7 +960,8 @@ def macro(n, idx, u, t):
         if n == 3:
             circle(x, y, 111, H, 1.5)
             circle(x + 4, y - 4, 115, H, 1)
-        molecule(n, x, y, 63 + 4 * sin(t * 4), t * 1.23)
+        with closeup(A, n, t, x, y, (127, 107, 115)[n - 1]):
+            molecule(n, x, y, 63 + 4 * sin(t * 4), t * 1.23)
         label(n, x, y + 151, "水分子", 37)
         if n == 2:
             label(n, 104, 301, "罐外空气")
@@ -979,19 +989,19 @@ def macro(n, idx, u, t):
                 molecule(n, wall + 117 - (45 if idx == 5 else 86) * r, 396 + j * 39, 12 - 7 * r, t + j)
         A.save()
         if n == 2:
-            A.translate(0,wall)
-            A.clipRect(sk.Rect.MakeLTRB(0,-180,540,0))
+            A.translate(0, wall)
+            A.clipRect(sk.Rect.MakeLTRB(0, -180, 540, 0))
         else:
-            A.translate(wall,220)
-            A.clipRect(sk.Rect.MakeLTRB(0,0,180,500))
+            A.translate(wall, 220)
+            A.clipRect(sk.Rect.MakeLTRB(0, 0, 180, 500))
 
         def cap(pos, r):
             if n == 2:
-                bead(n, pos, -r*0.81, r)
+                bead(n, pos, -r * 0.81, r)
             else:
-                bead(n, r*0.81, pos, r)
+                bead(n, r * 0.81, pos, r)
 
-        refine_first.fuse(A,cap,cond,f,0.64,249,58,12,34,0 if n == 2 else 163,n == 2)
+        refine_first.fuse(A, cap, cond, f, 0.64, 249, 58, 12, 34, 0 if n == 2 else 163, n == 2)
         A.restore()
         if idx == 5:
             if n == 2:

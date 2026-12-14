@@ -6,8 +6,10 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .vapor import pickup
 else:
     from font_paths import font_path
+    from vapor import pickup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 _EN = {
@@ -474,11 +476,19 @@ def claylab(im, idx, u, t):
             continue
         molecule(x, y, 0.33, t * 2.3 + i)
     if idx == 3:
-        sh(im,270,445,117-17*sin(t*4),18,52)
-        molecule(270, 354 + 6*cos(3*t), 1.33 + 0.12 * sin(t * 4), 0.48 * sin(t * 2))
-        arc(im,270,354+6*cos(3*t),68,65,198,251,"ffc5a4",4)
+        z, dx, dy, turn = pickup(t)
+        x, y = 270 + dx*101, 354 + dy*101 + 6*cos(3*t)
+        sh(im, x, 445, (117-17*sin(t*4))*z, 18*z, round(52*z))
+        for side in (-1, 1):
+            for j in range(3):
+                a = j * .37 - .58
+                r = z * (101 + 6*cos(4*t-j))
+                d = max(2, round(z*(12-2*j)))
+                part(im, x+side*r*cos(a), y+r*sin(a), d, d, "fff5a2" if j==1 else "fff9eb")
+        molecule(x, y, z*(1.33 + 0.12*sin(t*4)), 0.48*sin(t*2) - turn*pi/180)
+        arc(im,x,y,68*z,65*z,198,251,"ffc5a4",4*z)
         for j in range(3):
-            arc(im,280,362+6*cos(3*t),26+j*7,26+j*7,13,70,"d84641",1.6)
+            arc(im,x+10*z,y+8*z,(26+j*7)*z,(26+j*7)*z,13,70,"d84641",max(.7,1.6*z))
         write(im, 270, 487, "水分子", 28, "245257")
     if idx == 4:
         tmp = 26 - round(20 * smooth((u - 0.22) * 1.52))
@@ -971,7 +981,14 @@ def dream(idx, u, t):
                 phi=j*tau/36+t*.42
                 d=5 if j%3 else 9
                 ell(im,270+103*cos(phi),427+83*sin(phi),d,d,mag if j%3 else lemon)
-            cosmic_atom(im, 270, 421, 47, t * 1.4)
+            z, dx, dy, turn = pickup(t)
+            for j in range(2):
+                theta = t*.42 + pi*j
+                x, y = 270+103*cos(theta), 427+83*sin(theta)
+                ell(im, x, y, 28, 28, lemon)
+                ell(im, x, y, 20, 20, mag)
+                ell(im, x+4*cos(t*4), y+4*sin(t*4), 10, 10, plum)
+            cosmic_atom(im, 270+110*dx, 421+110*dy, 47*z, t*1.4-turn*.03)
             write(im, 270, 706, "水分子", 30, ivory, "msyhbd.ttc", plum, 3)
         elif idx == 4:
             temp = 26 - round(20 * smooth((u - 0.21) * 1.6))

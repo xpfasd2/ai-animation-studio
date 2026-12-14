@@ -10,8 +10,10 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .vapor import closeup, pickup
 else:
     from font_paths import font_path
+    from vapor import closeup, pickup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 
@@ -390,7 +392,7 @@ def lcd(n, i, u, t):
                 continue
             if i == 5 and (abs(y-183)<16 or x<99 or abs(y-149)<15):
                 continue
-            if i == 3 and 82 < x < 174 and 92 < y < 214:
+            if i == 3 and 74 < x < 195 and 91 < y < 214:
                 continue
             atom(x, y, 3)
         if i == 3:
@@ -400,11 +402,16 @@ def lcd(n, i, u, t):
                     yy=135+j*36
                     pbox(xx-9*(k>0),yy,11,2,2)
                     pbox(xx,yy-9*(j>0),2,11,2)
-            yy=round(135+5*sin(3*t))
-            atom(132,yy,20)
-            pbox(122,yy-9,6,4,0)
-            pbox(127,yy-12,4,3,0)
-            pbox(136,yy+3,4,4,1)
+            z, dx, dy, _ = pickup(t)
+            xx, yy = round(132+38*dx), round(135+38*dy+5*sin(3*t))
+            for side in (-1, 1):
+                for j in range(5):
+                    w = 3 + round(5*(.5+.5*sin(t*5-j)))
+                    pbox(132+side*43-(w if side<0 else 0), 119+j*8, w, 4, 2)
+            atom(xx, yy, round(20*z))
+            pbox(xx-10*z,yy-9*z,max(1,round(6*z)),max(1,round(4*z)),0)
+            pbox(xx-5*z,yy-12*z,max(1,round(4*z)),max(1,round(3*z)),0)
+            pbox(xx+4*z,yy+3*z,max(1,round(4*z)),max(1,round(4*z)),1)
             st(132, 191, lang("水分子", "H2O MOLECULE"), lang(15, 13))
         if i == 4:
             temp = round(26 - 20 * ease((u - 0.17) * 1.44))
@@ -899,7 +906,8 @@ def crt(idx, u, t):
                     pg([(xx-side*26,yy),(xx,yy),(xx,yy-sign*27)],laser,3)
             focus=300+198*((t*.51)%1)
             ln(211,focus,410,focus,"7767eaff",2)
-            mol(311, 401, 41, 1.4 + sin(t * 4) * 0.46)
+            with closeup(G, 25, t, 311, 401, 95):
+                mol(311, 401, 36, 1.4 + sin(t * 4) * 0.46)
             text(313, 543, lang("水分子", "Water molecule"), 28, lemon)
         if idx == 4:
             temp = 26 - round(20 * ease((u - 0.25) * 1.58))
@@ -1324,7 +1332,8 @@ def microfactory(i, t, u):
                 ln(xx,yy,xx-16*side,yy,D,8)
                 ln(xx,yy,xx-16*side,yy,Y,4)
                 disc(xx,yy,3,P)
-        mol(270, 366, 45, 0.34 * sin(2 * t))
+        with closeup(G, 26, t, 270, 366, 87):
+            mol(270, 366, 37, 0.34 * sin(2 * t))
         text(270, 473, lang("水分子", "Water molecule"), 28, D)
     if i == 4:
         temp = 26 - round(20 * ease((u - 0.24) * 1.58))

@@ -1,6 +1,7 @@
 """Shot handoffs and type cues shared by the thirty illustrated condensation studies."""
 
 import re
+from math import cos, sin, tau
 
 from PIL import Image, ImageDraw
 
@@ -93,11 +94,60 @@ def focus(pic, n, j, u):
     )
 
 
+def cut_edge(n, x, y, radius, p):
+    """Trace the edge of the magnifier in the drawing language of its plate."""
+    angle = -0.35 + 0.58 * p
+    if n in (1, 28):
+        # Printed bursts, including the short rays between long ones.
+        return [
+            (x + radius * (1 if k % 2 else 1.26) * cos(a), y + radius * (1 if k % 2 else 1.26) * sin(a))
+            for k in range(32)
+            for a in (k * tau / 32 + angle,)
+        ]
+    if n in (4, 5, 6, 11, 14, 18, 26, 27):
+        sides = {4: 6, 5: 8, 6: 4, 11: 8, 14: 10, 18: 12, 26: 6, 27: 5}[n]
+        length = radius / cos(tau / (2 * sides))
+        return [
+            (x + length * cos(a), y + length * sin(a))
+            for k in range(sides)
+            for a in (angle + tau * k / sides,)
+        ]
+    if n in (24, 25):
+        block = 30 if n == 24 else 18
+        if radius <= block:
+            return [
+                (x + i * block // 2, y + j * block // 2) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+            ]
+        points = []
+        for k in range(240):
+            a = k * tau / 240
+            pos = (x + block * round(radius * cos(a) / block), y + block * round(radius * sin(a) / block))
+            if points and points[-1] == pos:
+                continue
+            if points:
+                points.append((pos[0], points[-1][1]))
+            points.append(pos)
+        return points
+    # Round petals on ceramic and paper. Fibrous or liquid edges elsewhere.
+    petals = {7: 8, 10: 6, 15: 10, 19: 6, 21: 8, 22: 5, 23: 8, 30: 7}.get(n)
+    points = []
+    for k in range(144):
+        a = k * tau / 144
+        wave = (
+            0.069 * cos(petals * (a - 0.6 * angle))
+            if petals
+            else 0.03 * sin(3 * a + 6 * p) + 0.022 * cos(5 * a - 4 * p)
+        )
+        dist = radius * (1.08 + wave)
+        points.append((round(x + dist * cos(a)), round(y + dist * sin(a))))
+    return points
+
+
 def handoff(pic, old, n, j, time):
     """An optical iris at the change of scale, then a pair of apertures for the glasses."""
-    if time >= 0.25:
+    if time >= 0.375:
         return pic
-    p = ease((time + 0.018) / 0.268)
+    p = ease((time + 0.022) / 0.397)
     mask = Image.new("L", pic.size)
     draw = ImageDraw.Draw(mask)
     out = old.copy()
@@ -105,6 +155,16 @@ def handoff(pic, old, n, j, time):
     centres = [(546, 939)] if j == 3 else [(329, 913), (751, 913)]
     radius = (1195 if j == 3 else 1110) * p
     for x, y in centres:
+        if j == 3:
+            # All outlines are outside the reveal, so even at partial overlap
+            # the incoming molecular model stays entirely unobstructed.
+            points = cut_edge(n, x, y, radius, p)
+            draw.polygon(points, fill=255)
+            contour = points + points[:1]
+            rim.line(contour, fill="#13213cb0", width=35, joint="curve")
+            rim.line(contour, fill="#" + ACCENTS[n], width=24, joint="curve")
+            rim.line(contour, fill="#fffde8", width=7, joint="curve")
+            continue
         for size, col, w in (
             (radius + 17, "#" + ACCENTS[n] + "74", 3),
             (radius + 5, "#" + ACCENTS[n], 9),
@@ -115,6 +175,13 @@ def handoff(pic, old, n, j, time):
             angle = start + p * (37 if x < 600 else -37)
             bounds = (x - radius - 7, y - radius - 7, x + radius + 7, y + radius + 7)
             rim.arc(bounds, angle, angle + span, fill="#fffdf4ed", width=5)
+        # Engraved dots on each lens travel in opposite directions, meeting
+        # at the bridge. The mask trims all detail inside the two lenses.
+        for i in range(12):
+            a = tau * (i / 12 + (p - 0.5) * (0.12 if x < 600 else -0.12))
+            px, py = x + (radius + 17) * cos(a), y + (radius + 17) * sin(a)
+            r = 5 if i % 3 else 8
+            rim.ellipse((px - r, py - r, px + r, py + r), fill="#fff9d9", outline="#" + ACCENTS[n], width=3)
         draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=255)
     out.paste(pic, mask=mask)
     return out

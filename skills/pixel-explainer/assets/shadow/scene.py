@@ -90,6 +90,24 @@ def arrow(x, y, angle, col):
     art.end()
 
 
+def paired_scales(x):
+    # Identical scales on the overhead rail and the workbench. Each carriage
+    # has its own colour. The pointers meet at zero when the lamp is overhead.
+    for pos, level, y, col in ((x, 345, -10, "ffd859"), (-x, 1, 60, "4cf4df")):
+        start, stop = iso(-127, y, level), iso(127, y, level)
+        ln(*start, *stop, "273f53", 6)
+        ln(*iso(0, y, level), *iso(pos, y, level), col, 3.5)
+        for j in range(-12, 13, 2):
+            xx, yy = iso(j * 10, y, level)
+            delta = 4 if j % 6 == 0 else 2
+            ln(xx - 0.5 * delta, yy + 0.866 * delta, xx + 0.5 * delta, yy - 0.866 * delta, D, 1.3)
+        xx, yy = iso(pos, y, level)
+        disc(xx, yy, 8, D)
+        disc(xx, yy, 6, col)
+        disc(xx, yy, 2.7, D)
+        disc(xx - 2, yy - 3, 1.4, P)
+
+
 def draw(shot, u, t):
     pixels = static().copy()
     _surface = art.setCanvas(pixels)
@@ -110,6 +128,10 @@ def draw(shot, u, t):
     slope = lambda p: (p[0] - lamp[0]) / (p[1] - lamp[1])
     pg([lamp, min(floor, key=slope), max(floor, key=slope)], "4affee7d")
     pg(floor, "58ffed8a")
+    # Broader cone in the penumbra, with a bright centre on the moving axis.
+    for j in range(6):
+        r = 57 - 8 * j
+        pg([lamp, iso(x * 0.55 - r, 0, 0), iso(x * 0.55 + r, 0, 0)], "0afffbd3")
     # Smooth falloff around the foot, with stationary scale lines showing through.
     for k in range(7):
         oval(*iso(x * 0.37, 0, 0), 118 - 13 * k, 58 - 6 * k, "0affeb91")
@@ -133,12 +155,13 @@ def draw(shot, u, t):
             wire((-x, y, 0), (-x, y + 2, 0), "488a88", 1)
         oval(*iso(-x, 52, 1), 6, 3, "0e7e89")
         oval(*iso(-x, 52, 1), 3, 1.5, "93fff6")
+    paired_scales(x)
     for j in range(3, 0, -1):
         oval(*shadow, 16 + j * 1.4, 8.3 + j * 0.8, "16142a3a")
     pg([iso(0, -8, 0), iso(-x, -16, 0), iso(-x, 16, 0), iso(0, 8, 0)], "14344e")
     oval(*shadow, 16, 8.3, "14344e")
     if i:
-        q = ease(u / 0.37) if i == 1 else 1
+        q = ease((u - 0.27) / 0.28) if i == 1 else 1
         for j in range(int(14 * q)):
             p = j / 14
             a, b = tip
@@ -146,7 +169,7 @@ def draw(shot, u, t):
             ln(a + dx * p, b + dy * p, a + dx * (p + 0.032), b + dy * (p + 0.032), "177f94", 3)
         if q > 0.98:
             oval(*shadow, 21, 11, "178a9d", 2.5)
-            phase = (t * 0.89) % 1
+            phase = ((u - 0.55) * 2.5 if i == 1 else u * 3) % 1
             disc(a + dx * phase, b + dy * phase, 4.1, "125568")
             disc(a + dx * phase, b + dy * phase, 2.4, "74ffe7")
     # Fixed red post.
@@ -186,6 +209,10 @@ def draw(shot, u, t):
         a = x * 0.1 + j * pi
         ln(hub[0] - 3 * cos(a), hub[1] - 3 * sin(a), hub[0] + 3 * cos(a), hub[1] + 3 * sin(a), P, 1.8)
     block(x - 13, -12, 323, 26, 24, 22, P, B, D)
+    hub = iso(x, 0, 345)
+    disc(*hub, 6, D)
+    disc(*hub, 4, Y)
+    disc(*hub, 1.6, "fffaca")
     for j in range(3):
         h = iso(x + 6 * j - 5, 12, 335)
         disc(*h, 1.8, "ffe076" if (int(8 * t) + j) % 3 else "84fef5")

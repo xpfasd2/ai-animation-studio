@@ -10,8 +10,10 @@ from functools import lru_cache as cache
 
 if __package__:
     from .font_paths import font_path
+    from .vapor import closeup
 else:
     from font_paths import font_path
+    from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 
@@ -562,7 +564,8 @@ def micro27(idx, u, t):
             continue
         iceatom(x, y, 8 + rng.uniform(1, 5), t + j)
     if idx == 3:
-        iceatom(270, 388, 53 + 3 * sin(t * 4), t)
+        with closeup(g, 27, t, 270, 388, 106):
+            iceatom(270, 388, 53 + 3 * sin(t * 4), t)
         txt(277, 519, lang("水分子", "Water molecule"), 25, Q)
     if idx == 4:
         temp = 26 - round(20 * smooth((u - 0.22) * 1.6))
@@ -1140,7 +1143,8 @@ def spraylab(idx, u, t):
             continue
         spraymol(xx, yy, 9 + 3 * cos(t + j), t + j)
     if idx == 3:
-        spraymol(55, 2, 66, t * 1.68)
+        with closeup(g, 28, t, 55, 2, 136):
+            spraymol(55, 2, 66, t * 1.68)
         tagtxt(52, 174, lang("水分子", "Water molecule"), 31, WT)
     if idx == 4:
         temp = 26 - round(20 * smooth((u - 0.2) * 1.62))

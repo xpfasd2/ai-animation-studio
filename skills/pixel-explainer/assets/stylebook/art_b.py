@@ -10,9 +10,11 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 EN_LABELS = {
@@ -365,12 +367,12 @@ def drip(c, wall, top, idx, u, t, k):
     for y, r in [(14, 12), (53, 21), (98, 8), (347, 19), (400, 14), (451, 28)]:
         bead(top + y, r * growth * (1 + 0.44 * q))
     if q > 0.703:
-        y = top + 247 + 191*ease((q - 0.703) / 0.287)
-        line(c, wall+3, top+239, wall+3, y, 0x81D6FF if k!=6 else 0x254DD1, 4)
+        y = top + 247 + 191 * ease((q - 0.703) / 0.287)
+        line(c, wall + 3, top + 239, wall + 3, y, 0x81D6FF if k != 6 else 0x254DD1, 4)
     c.save()
-    c.translate(wall,top)
+    c.translate(wall, top)
     wall = 0
-    refine_first.fuse(c,bead,growth,q,0.648,247,57,14,39,191)
+    refine_first.fuse(c, bead, growth, q, 0.648, 247, 57, 14, 39, 191)
     c.restore()
 
 
@@ -565,14 +567,18 @@ def blueprint(c, idx, u, t):
             if idx == 4 and x > 272:
                 continue
             radius = 8 + ix % 3 * 2
+            if idx == 3:
+                radius *= ease(max(abs(x - 349) - 113, abs(y - 621) - 21) / 20)
+                radius *= ease(max(abs(x - 357) - 98, abs(y - 699) - 21) / 20)
             if idx == 5:
-                for tx,ty in ((407,319),(392,627)):
-                    radius *= ease(max(abs(x-tx)-44,abs(y-ty)-17)/22)
+                for tx, ty in ((407, 319), (392, 627)):
+                    radius *= ease(max(abs(x - tx) - 44, abs(y - ty) - 17) / 22)
             mol(c, x, y, radius, t + ix, 4)
         if idx == 3:
             for i in range(3):
                 arc(c, 346, 442, 122, 120 * i + t * 18, 81, A, 1.3)
-            mol(c, 346, 442, 51, 2 + 0.43 * sin(1.5 * t), 4)
+            with closeup(c, 4, t, 346, 442, 123):
+                mol(c, 346, 442, 51, 2 + 0.43 * sin(1.5 * t), 4)
             label(c, 349, 621, "水分子", 26, Y)
             poly(c, [(165, 610), (207, 659), (243, 659)], Y, 1.2, 1, False)
             label(c, 277, 659, "罐壁", 19, Y)
@@ -774,7 +780,8 @@ def nightmicro(c, idx, u, t):
             glow(c, x, y, 32, L, 0.46)
             circ(c, x, y, 4, L)
             c.restore()
-        mol(c, 270, 437, 84, 1.2 + sin(t * 1.36) * 0.61, 5)
+        with closeup(c, 5, t, 270, 437, 178):
+            mol(c, 270, 437, 84, 1.2 + sin(t * 1.36) * 0.61, 5)
         for i in range(10):
             ang = i * tau / 10 + t * 0.18
             mol(c, 270 + 230 * cos(ang), 432 + 237 * sin(ang), 11 + 2 * sin(t + i), ang + t, 5)
@@ -915,9 +922,7 @@ def scan(c, t, m):
     c.save()
     c.clipPath(body)
     for i, col in enumerate((CREAM, INK, CREAM)):
-        poly(
-            c, [(-118, -25 + 37 * i), (118, -134 + 37 * i), (118, -98 + 37 * i), (-118, 11 + 37 * i)], col
-        )
+        poly(c, [(-118, -25 + 37 * i), (118, -134 + 37 * i), (118, -98 + 37 * i), (-118, 11 + 37 * i)], col)
     c.restore()
     arc(c, 0, 169, 95, 0, 180, INK, 6, 1, 24)
     oval(c, 0, -176, 95, 21, INK)
@@ -1009,8 +1014,9 @@ def swiss(c, idx, u, t):
             theta = i * tau / 17 + t * 0.24
             x = 272 + 235 * cos(theta)
             y = 481 + 214 * sin(theta)
-            mol(c, x, y, 7 + i % 3, t + i, 6)
-        mol(c, 270, 446, 96 + sin(t * 4) * 3, 1.2 + 0.43 * cos(t * 2), 6)
+            mol(c, x, y, (7 + i % 3) * ease(max(abs(x - 267) - 110, abs(y - 647) - 22) / 18), t + i, 6)
+        with closeup(c, 6, t, 270, 446, 178):
+            mol(c, 270, 446, 83 + sin(t * 4) * 3, 1.2 + 0.43 * cos(t * 2), 6)
         label(c, 267, 647, "水分子", 24, INK)
     elif idx in (4, 5):
         # Orthogonal solid ribbons serve as both the liquid and the section edge.

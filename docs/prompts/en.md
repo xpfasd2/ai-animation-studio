@@ -23,7 +23,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Echo the pull tab in the curve of an orange slice. Stagger the sailboat, rippling sun glitter and palm leaves. Pin one bead to the can, let it gather smaller drops and accelerate, then send ripples over the wet table. Keep pixel edges crisp and let the merged drop recoil before sliding.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> Carry the framing marks into a dial around the molecule. At 21.4 s widen the neck between the two droplets while keeping their projected area steady. Spread mist from the bridge of the glasses toward the temples.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -34,6 +34,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 00 (Pixel Beach) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Let the right bead stretch over the rolled seam before it falls. Send a few short arcs across the wet table at contact. From 19 to 23 seconds, bend a thin stripe of reflected sea inside the merged bead. Step back one frame to check that the splash waits for contact and the liquid stays outside.
+>
+> Carry the framing marks into a dial around the molecule. At 21.4 s widen the neck between the two droplets while keeping their projected area steady. Spread mist from the bridge of the glasses toward the temples.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -50,7 +52,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Wrap the halftone around the can with increasingly tight dots near its edge. Use a two-beat white ink flash against a thick keyline. Frame a single molecule with a comic burst on the push-in. Hold the second glint until the drops touch, clear of the arrow.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open the close-up with a jagged burst. As the molecule settles, flare two black-edged red bolts with their tips pointing out. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -61,6 +63,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 01 (Pop Art) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Flank the soda label with two yellow bolts outlined in black. Send three white stars of diminishing size along the lower yellow curve. Around 21 seconds, bring the heavy outlines of the drops together. Let them resolve into a single contour before it slides, keeping the ink on the air side of the wall.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open the close-up with a jagged burst. As the molecule settles, flare two black-edged red bolts with their tips pointing out. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -77,7 +81,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Reserve bare paper for the brightest strip of metal. Lock the paper grain while mist slides past distant ridges and birds cross a vermilion sun. Taper the wet trail and separate vapor from the wall with ink density. Let one ink ring dissolve in the lower landscape at the end.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Use a soft ink contour for the reveal. Taper the dry brush arcs at both sides and place vermilion dots in the gaps. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -88,6 +92,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 02 (Ink Wash) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Set an ivory sail and a small vermilion jib against the hills on the can. Break the boat’s reflection into six strokes that shift apart as the hull rocks. Around 21 seconds, let two beads meet on the horizontal wall and settle after a small wobble. Keep their bases on the ink line.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Use a soft ink contour for the reveal. Taper the dry brush arcs at both sides and place vermilion dots in the gaps. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -104,7 +110,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Vary chalk pressure between the main contour and the construction lines. Leave a break in the lit rim of each bead with a few grains of chalk beside it. Fan the leader lines out around the molecule. Keep temperature figures legible and the chalkboard texture locked between frames.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Vary the pressure of the chalk ticks on two short arcs. Let a yellow chalk dot pass along each as the molecule comes into focus. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -115,6 +121,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 03 (Chalkboard) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Hatch the yellow lightning bolt diagonally. Trace its bends in three white chalk strokes, carrying a pinpoint of light around each corner. Check the close-up for stray hatching outside the shape. Around 21 seconds, bring the two circular outlines into contact and let the merged outline spring back once.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Vary the pressure of the chalk ticks on two short arcs. Let a yellow chalk dot pass along each as the molecule comes into focus. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -131,7 +139,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Anchor scale with a dark blue grid and run dimension lines outside the silhouette. Align the cans at their bases. Match a tick on the can to its cross section, track the outer drop with a small circular marker and wait for the pointer to cross the dew-point line before the first beads appear.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open a hexagonal aperture. Slide yellow cursors along cyan arcs while the scale stays fixed to the blueprint. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -142,6 +150,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 04 (Blueprint) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Build a ring of long and short ticks around the label, with two gold pointers turning half a revolution apart. On the push-in, check that their tips still meet the scale and clear the lettering. Around 21 seconds, merge the two drop sections. Anchor the flat edge to the wall through the recoil.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open a hexagonal aperture. Slide yellow cursors along cyan arcs while the scale stays fixed to the blueprint. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -158,7 +168,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Set the city in violet with cyan edge light on the shoulder and a thin magenta reflection opposite. Stagger the signs in depth. Let highlights follow the turning cylinder. Dim the skyline on the push-in so the molecule and the droplet against the outer wall draw the eye.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Cut through an octagonal window. Slide a white star along each pink arc and keep its luminous halo outside the core. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -169,6 +179,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 05 (Neon City) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Echo the night skyline along the lower curve of the can. Stagger the window lights, cyan on the left and pink on the right. Run a star along the curve, keeping a gap below the flavor line. Around 21 seconds, check that the blue and violet shading contracts with the merging drops.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Cut through an octagonal window. Slide a white star along each pink arc and keep its luminous halo outside the core. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -185,7 +197,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Use one grid for the oval rim, red diagonal and cobalt dots. Let both cans slide into alignment and hold. Mark a single droplet contact with a solid disk, leaving separate fields of white space for the arrow and the headline. Return to the original diagonal in the last shot.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Enter through a tilted square. Stagger the red and black bars along one baseline and leave clear space around the central geometry. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -196,6 +208,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 06 (Swiss Grid) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Set four reversed bars and one vermilion bar in the black diagonal stripe. Slide them along it as their heights change in sequence. On the close-up, check that the bars remain parallel and inside the stripe. Around 21 seconds, join the two blue semicircles and hold briefly before the drop slides.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Enter through a tilted square. Stagger the red and black bars along one baseline and leave clear space around the central geometry. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -212,7 +226,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Separate foreground leaves, the can and the sun into three paper planes. Light from the upper left and soften shadows with distance between sheets. Offset edges on the push-in. Give each drop a dark paper backing and a pale arc, then merge the two silhouettes into one.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Reveal the close-up through a paper rosette. Unfold four arcs in succession as the molecule settles, leaving slivers of space between layers. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -223,6 +237,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 07 (Cut Paper) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Fold two bicolored paper leaves above the orange seal. Fix their stems and stagger the tips, letting each shadow separate as the paper lifts. Echo the movement in the gold ripples below. Around 21 seconds, check that the two blue folds resolve into one and move with the drop.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Reveal the close-up through a paper rosette. Unfold four arcs in succession as the molecule settles, leaving slivers of space between layers. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -239,7 +255,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Model the cylinder in three cel-shaded tones. Hold the bright plane between passing clouds. Track from the rim to the outer wall, reflecting sky color in the beads. As the glasses fog, preserve a hard highlight along each lens so its outline remains clear.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Skim a white glint along each pale blue arc. Shorten the reflections as the molecule approaches the cold surface. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -250,6 +266,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 08 (Cel Animation) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Flatten the seaside clouds into two crisp reflections drifting across the blue shoulder. Send a separate glint down the orange stripe, clear of the lettering. Around 21 seconds, merge the drops against the tilted wall. Stretch the recoil along that slope and check for a continuous point of contact.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Skim a white glint along each pale blue arc. Shorten the reflections as the molecule approaches the cold surface. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -266,7 +284,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Slide a broad strip light across brushed metal, keep pinprick highlights on the cherries and lower the plinth reflection by a stop. Follow a transparent bead refracting the red label. During coalescence, show the curved rim of light and the thin wet track behind it.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Carry warm can reflections into the molecular view. Keep a bright point on the tip of each stretching rose-copper arc. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -277,6 +295,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 09 (Liquid Metal) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Track two short light reflections around the rolled rim. Sweep a gold arc across each embossed cherry in turn. In the macro shot around 21 seconds, pick up a warm reflection inside the blue bead. Check that the arc stays within its curved surface through the merge, recoil and slide.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Carry warm can reflections into the molecular view. Keep a bright point on the tip of each stretching rose-copper arc. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -293,7 +313,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Compose the cut lemon, veins and brass leaders as a natural history plate. Settle the magnifier before showing the outer wall. Keep the dry paper still. Vary hatch density for shadow and clear liquid, and place labels near their structure, clear of leader intersections.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Sprout paired leaves and tiny red berries on each side of the molecule. Retract them before they reach the specimen label. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -304,6 +324,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 10 (Field Guide) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Place a five-petaled flower above the lemon label, with an ochre center and finely engraved leaves. Turn the petals and leaves slightly, preserving the space above the name. Around 21 seconds, shade the lower rim of the merging drop with five shortening arcs. Keep the base on the horizontal wall.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Sprout paired leaves and tiny red berries on each side of the molecule. Retract them before they reach the specimen label. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -320,7 +342,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Use the detective’s gaze to lead to the sealed tab. Let rain fall beyond the window while a narrow beam crosses the chilled rim. Reserve a single warm accent for the clue in close-up. Match the fogged lens to a bead in the same screen position on the can.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Expose intermittent film perforations inside an octagonal finder. Keep the red pointers just clear of the molecule as they pass each white mark. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -331,6 +353,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 11 (Film Noir) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Turn the label into an eight-blade camera iris. Close it and reopen it around a fixed red center. Around 21 seconds, catch two slanting reflections from the blinds in the drops. Check frame by frame that just one pair remains after the merge and that the bands deform with the surface.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Expose intermittent film perforations inside an octagonal finder. Keep the red pointers just clear of the molecule as they pass each white mark. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -347,7 +371,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Separate the passing shoal, jellyfish and refracted light outside the porthole from the cabin air. Keep the can inside the observation cabin, with no water crossing the glass. After the small submersible illuminates the chilled surface, shift attention to the vapor on the air side.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Light two sea-green sonar arcs. Extend each tick briefly as the sweep passes, then restore its original length. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -358,6 +382,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 12 (Deep Dive) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Blink the whale’s eye and give the two ends of its tail fin a slight timing offset. Fan the spout into small arcs of spray against the printed sun. Around 21 seconds, let two arcs of light at the upper right quiver with the merged drop inside the cabin. Keep the bright rim above the wall.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Light two sea-green sonar arcs. Extend each tick briefly as the sweep passes, then restore its original length. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -374,7 +400,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Backlight the canyon and draw an amber rim along the shoulder. Bounce a tumbleweed lightly across the boards against steady distant cliffs. Break the warm palette with one cold blue bead. Lose the horizon as the camera follows it, then match a speck on the lens back to the sunset.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Echo the wooden sign with three gold stars on each flank of the molecule. Stagger their pulses so the grain stays visible. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -385,6 +411,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 13 (Western Sunset) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Twist diagonal rope strands around the badge and pass a white reflection from one brass stud to the next. Check the push-in for a steady center letter and rope that stays registered. Around 21 seconds, stretch the star reflection briefly as the drops merge, then follow it down the wall on the wanted poster.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Echo the wooden sign with three gold stars on each flank of the molecule. Stagger their pulses so the grain stays visible. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -401,7 +429,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Separate jewel tones with dark lead strips and hold the rose window still. Light adjoining panes in sequence. Refract two neighboring colors in the droplets. During the merge, reshape only the liquid, keeping the glass seams continuous.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open a ten-sided window and set two-tone lozenges in the side arcs. Anchor the glints in the glass and keep the leading continuous. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -412,6 +440,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 14 (Stained Glass) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Split each triangular side panel into gold and turquoise facets and light them in vertical sequence. Turn the small beads around the seal from turquoise to gold in a traveling wave. Around 21 seconds, shift the inner junction of the diamond as the drops unite. Pause to check that every facet stays inside the rim.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open a ten-sided window and set two-tone lozenges in the side arcs. Anchor the glints in the glass and keep the leading continuous. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -428,7 +458,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Lock the indigo weave while running stitches build the silhouette. Give the drop volume with two stitch directions and let a small section of the hoop catch light near the moving needle. Ease the loose thread back into position. Leave the digits clear at phone size.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Cross a pale thread over ochre stitches on the arc. Send one highlight along the seam as the molecule settles into the fabric. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -439,6 +469,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 15 (Indigo Stitch) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Sew a pale seed into each of the eight lime segments. Pass a satin gleam around the wedges, checking the close-up for seeds that stay sewn in place. Around 21 seconds, draw the drops into one. Curve the bright threads over its surface and let the stitched border tighten as it settles.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Cross a pale thread over ochre stitches on the arc. Send one highlight along the seam as the molecule settles into the fabric. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -455,7 +487,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Frame the vermilion seal and can with indigo waves. Stagger crest and foam by half a beat, keeping the wood grain fixed to the paper. Keep condensation sharp. As the loupe takes over, rhyme the arc of a breaking wave with the edge of the forming bead.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Break the woodcut waves into short strokes on each side of the molecule. Stagger the crests and draw the droplets back to the engraved edge. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -466,6 +498,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 16 (Woodblock Waves) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Pivot the crane’s lower wing at the shoulder and let the tip follow a beat later. Carry the carved feather lines with it and check that the vermilion seal and product name remain legible. Around 21 seconds, join the drops and let three pale wave lines inside the bead recoil and settle with it.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Break the woodcut waves into short strokes on each side of the molecule. Stagger the crests and draw the droplets back to the engraved edge. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -482,7 +516,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Animate the glove, shoe and can with different degrees of elasticity. Compress before the lift, follow through at the wrist and settle the notes on foot contact. Hold the character’s stare for a beat when the lenses fog so the visual joke has time to land.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Extend three beat marks on either side of the incoming molecule. Time them to its recoil, leaving the musicians’ silhouettes clear. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -493,6 +527,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 17 (Rubber Hose) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Give the red can a warm reflected edge and a band of dark red halftone. Flatten each shoe on contact and shorten the ink marks beside it. Pin the bow tie at its knot so the ends lag. At about 21.5 seconds, let the merged drop rebound against the vertical wall before sliding down.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Extend three beat marks on either side of the incoming molecule. Time them to its recoil, leaving the musicians’ silhouettes clear. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -509,7 +545,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Bring up the footlights in sequence and rotate the brass gears around fixed axles. Let the arm settle after grasping the can. Move the dial before droplets appear. Slow the mechanism at the end to give the condensation a full beat of attention.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Move through a twelve-sided brass dial. Sweep diamond pointers over the scale with their polished edges facing the stage light. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -520,6 +556,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 18 (Clockwork Stage) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Give the brass dial an orange-red hand with a round counterweight. Advance it in four short ticks per second. From 10 to 14 seconds, turn a ring of long and short graduations around the molecule. Keep the merged bead pinned to the wall as its curved reflection rebounds with the outer edge.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Move through a twelve-sided brass dial. Sweep diamond pointers over the scale with their polished edges facing the stage light. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -536,7 +574,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Use soft light to reveal small clay impressions. Let the kitten notice the citrus before its ears and paw react in turn. Ground the can with a darker contact patch and change the shape of a rolling bead. Preserve deliberate stop-motion timing and a steady set.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Bring two trios of cream clay pellets forward with the molecule. Narrow the soft contact shadow as it rises. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -547,6 +585,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 19 (Clay Cat) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Pose the cat at twelve steps per second, slightly offsetting its brows and whiskers. Press pale veins into the leaf on the orange slice. In close-up, give the clay molecule fine fingerprint ridges and a shadow that changes with height. When the beads meet, widen the new drop against the surface and let it settle back to round.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Bring two trios of cream clay pellets forward with the molecule. Narrow the soft contact shadow as it rises. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -563,7 +603,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Float the can past a planetary arc. Turn the eye toward one drop while the star dial stays readable. Match an orbital ring to the molecule close-up. The dreamscape can turn upside down, but maintain a clear distinction between the outside of the cold can and the drink.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Track the molecule with two orbiting eyes. Move the pupils inside their rings and keep the central model clear as the eyes swing out. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -574,6 +614,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 20 (Surreal Dream) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Bow two highlights around the checkerboard can and compress the iris markings as the eye blinks. Orbit one large bead and two smaller ones around the can. Hide them on the far side and enlarge them as they come forward. After 21.5 seconds, turn a tiny star and arcs inside the merged drop, keeping them within its outline.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Track the molecule with two orbiting eyes. Move the pupils inside their rings and keep the central model clear as the eyes swing out. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -590,7 +632,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Pivot the rabbit puppet at the rod joint and let the ear tips follow the paw. Swing the tassels back a beat later against a steady cloth screen. Backlight a rim on each droplet before they join. Keep the paper cutouts clear of captions.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Cut through a paper rosette and unfold five red petals at a time. Keep the dark green flower centres pinned to the two arcs. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -601,6 +643,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 21 (Shadow Play) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Move the lantern gently so the can casts an offset edge on the screen. Light the pierced holes along its foot in sequence. At 10 seconds, show the floral rivets turning with the molecule, each anchored at its own center. Keep the entire squash and rebound of the merged bead above the wall.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Cut through a paper rosette and unfold five red petals at a time. Keep the dark green flower centres pinned to the two arcs. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -617,7 +661,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Wrap two washes of cobalt blossom around the porcelain. Send a thin glaze reflection across the petals and catch it in a sliding drop. Match the close-up on the same blue sprig. The motif must stay attached as the reflection moves.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open the porcelain close-up with a five-petal cut. Turn small cobalt blossoms on twin arcs to foreshadow the flower reflected in the bead. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -628,6 +672,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 22 (Blue Porcelain) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Turn the petals at the edge of the plate almost edge-on, then reveal their fine center lines again. Stagger two falling beads on the right shoulder of the can, each with a tapering blue trail. Around 21.5 seconds, catch a plum blossom in the merged bead. Rotate the reflection as the bead rolls down after rebounding.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open the porcelain close-up with a five-petal cut. Turn small cobalt blossoms on twin arcs to foreshadow the flower reflected in the bead. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -644,7 +690,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Separate mineral blue foregrounds from ochre frescoes. Trail the turning figure with a scarf that moves from shoulder to tip. Glint at the folds, follow the curve into a bead and keep the old plaster steady. Leave the temperature scale uncovered.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Lay two gilded arcs beside the molecule. Keep their gold rims aligned with the flying ribbons as the inlays turn to their ochre faces. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -655,6 +701,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 23 (Dunhuang) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Swing the beaded cords on the vessel like pendulums. Let the gold threads bend back a beat later, anchored at the clasp. From 10 to 14 seconds, turn a dotted gold halo around the floral molecule. Broaden the merged drop at its base and carry the small ring of gold dots back to round as it settles.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Lay two gilded arcs beside the molecule. Keep their gold rims aligned with the flying ribbons as the inlays turn to their ochre faces. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -671,7 +719,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Depress the arcade button before the robot jumps. Flick a small reflection across the bezel. Use two lit dots to predict a merger and one larger dot after contact. Check for stale sprites and read the pixel type against the LCD texture.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Grow the opening in whole pixel steps and light the side bars in increments. Check that the black contours stay grid-aligned as the image changes scale. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -682,6 +730,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 24 (Pocket Arcade) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Spin the winding key on the frog's head as it hops. Shorten its shadow in the air and kick up square dust marks on landing. At 10 seconds, bracket the molecule with four corners and make the glints from whole pixels. Shrink incoming molecules as they approach the bead and keep the score below clear.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Grow the opening in whole pixel steps and light the side bars in increments. Check that the black contours stay grid-aligned as the image changes scale. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -698,7 +748,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Vignette the curved glass. Offset the color bars briefly on a cut and lock the broadcast before the explanation begins. Draw a steady bright rim on the bead. Check for color fringes on letters, flickering scan lines and snow over the scale.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Sweep a point across the monitor’s curved scales. Restore the yellow ticks as soon as the interference clears. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -709,6 +759,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 25 (Analog TV) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Lay three rows of progressively finer print dots along the diagonal stripe. Draw a short tail behind the accelerating bead on the right. From 10 to 14 seconds, scan a narrow line across the framed molecule, above its name. Let the merged bead draw a fine bright track down the vertical wall.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Sweep a point across the monitor’s curved scales. Restore the yellow ticks as soon as the interference clears. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -725,7 +777,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Drive the rollers, belt and can base along the same isometric axis. Let the worker pause before the needle enters the cold range. Dim the pipes as the camera closes on the gauge. Check its reading, roller direction and contact shadow.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Cut into the work cell through a hexagon. Move red pointers along blue gauges while preserving the clearance between fixture and part. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -736,6 +788,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 26 (Isometric Factory) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Fit slotted fasteners at both ends of the can and send a small glint around its elliptical lid. From 10 to 14 seconds, bring the inspection jaws in from either side, pause, then retract. Leave visible clearance around the molecule. Let the merged drop bulge sideways and settle while its base stays on the inspection surface.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Cut into the work cell through a hexagon. Move red pointers along blue gauges while preserving the clearance between fixture and part. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -752,7 +806,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Hinge the penguin’s head and flippers along folded planes. Exchange light across a crease as it tilts its head, keeping both feet grounded. Preserve a faceted glint when drops merge. Recede the paper mountains and check the folds for clipping.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open through a folded pentagon. Show a light and a dark face on each paper diamond and keep its edge visible as the fold closes. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -763,6 +817,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 27 (Polar Origami) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Pivot the penguin's scarf tail at the knot, just behind the flippers. Open the three paper peaks gently from their bases, with a narrow cast shadow under each ridge. Lift the zigzag waves in succession. At about 21.6 seconds, squeeze the two faceted beads together and preserve the sharp creases throughout the rebound.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Open through a folded pentagon. Show a light and a dark face on each paper diamond and keep its edge visible as the fold closes. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -779,7 +835,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Have the monster track the bead before lifting a brow. Keep spray texture inside broad outlines and add a few paint flecks only on impact. Quiet the wall on the close-up. Make it easy to tell painted specks from water molecules.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Spread a jagged silhouette across the frame. Angle black spray-painted wedges outwards and pulse magenta droplets at their tips. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -790,6 +846,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 28 (Monster Graffiti) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Spin the white studs on the skateboard wheels and rock the smiley on the can's shoulder to the beat. Keep the central lettering legible. At about 21.4 seconds, burst five short black strokes outward as the beads meet. Let the strokes thin away before the larger drop descends along the wall.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Spread a jagged silhouette across the frame. Angle black spray-painted wedges outwards and pulse magenta droplets at their tips. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -806,7 +864,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Backlight amber dune crests against a quiet palace silhouette. Delay the owl’s wing tips and let sand fall down the contours to a dark line below the can. Clear a space for the close-up so drifting sand cannot be mistaken for droplets.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Lift the molecule from the sand. Thin out its granular wake and keep the silhouette curved as the close-up recedes. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -817,6 +875,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 29 (Sand Art) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Scrape three undulating lines below the palace on the can. Let grains skip along the ridges, clear of the lettering. From 10 to 14 seconds, encircle the molecule with a fine dotted sand halo. Narrow the two streams as the beads merge, aiming their tips at the top of the drop so its bright rim remains visible.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Lift the molecule from the sand. Thin out its granular wake and keep the silhouette curved as the close-up recedes. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -833,7 +893,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Light the mushroom gills in sequence. Stagger fireflies in depth and ease one toward a bead, bending its reflection over the surface. Subdue other lights during condensation. Check the silhouette, impact point and lettering against the glow.
 >
-> Establish the two sides of the wall at 10–14 seconds. At 19–23 seconds bring the beads into contact, close the liquid bridge and damp the recoil. Match to fog on the lenses at 23 seconds.
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Stagger the glow of the tiny stars flanking the molecule. Reserve the brightest pulse for the settling pose and dim it before the cut. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Let reflections follow the curved surface. Keep the beads outside so the sealed can never appears to leak. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -844,6 +904,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 30 (Luminous Forest) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Send two staggered pulses of light along the leaves on the can. Flex the fairy's wing veins with each stroke. After 21.5 seconds, roll the large bead down the slope to the left, leaving tiny beads behind. Shift the incoming molecules toward its new position and keep the bead tangent to the bright edge.
+>
+> At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, settle at full scale near 11 s and retreat down and left at 13.4 s. Stagger the glow of the tiny stars flanking the molecule. Reserve the brightest pulse for the settling pose and dim it before the cut. At 19–23 s let two beads meet on the wall, merge and recoil. Match to fogging lenses.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -860,7 +922,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Convey hesitation and resolve with spare limbs against moonlight. Crouch before jumping, trail both feet and bend the knees at touchdown. Let the observer look up after liftoff. Keep a visible gap between each head and the moving label.
 >
-> Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles.
+> Tilt each of the satellite’s two solar panels on its own hinge while keeping the body steady. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
 
@@ -871,6 +933,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 31 (Moonlit Sticks) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Line up the broken silver path on the water with the Moon. At 2 seconds soften the little rocket’s contact shadow as it lifts, then spread rings from below the pad. Widen the wake for the final launch at 30 seconds. Check that both reflections settle with the camera.
+>
+> Tilt each of the satellite’s two solar panels on its own hinge while keeping the body steady. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Step through weight shifts, foot contact and shadows. Keep labels attached to their characters. Check that follow-through decays as the camera settles. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -887,7 +951,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Reveal the angular robot and craft with a phosphor sweep. Leave a short decaying trace under acceleration and break the line as lift fails. Watch the visor and controls during a full radar pass to keep the pilot legible.
 >
-> Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles.
+> Follow the orbiting echo with four tracking brackets. Accelerate it on launch, then shrink it away to make space for the jump. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
 
@@ -898,6 +962,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 32 (Phosphor Radar) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Give the tracking shot a short glide into each radar lock. Snap green reflections to four-unit rows. At 5 seconds start the first ring directly under the platform. Step across each lock to check that the pilot, reflection and scale share the same motion.
+>
+> Follow the orbiting echo with four tracking brackets. Accelerate it on launch, then shrink it away to make space for the jump. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Step through weight shifts, foot contact and shadows. Keep labels attached to their characters. Check that follow-through decays as the camera settles. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -914,7 +980,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Set gold scales against deep red lacquer and ripple a highlight along the spine. Fold the rabbit’s ears on contact. Bow the koi before the tail flick and swing the tassel last. Check the saddle connection. Save gold dust for the leap and arrival.
 >
-> Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles.
+> Orbit a gilt swallow around the red Moon. Fold the wrist before the wingtips on the upstroke and mask the feathers as they pass behind the disk. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
 
@@ -925,6 +991,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 33 (Gilded Koi) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Break the amber moon path into rippled flecks. Soften the koi’s contact shadow at takeoff and let a gold ring follow its tail off the pad. At the 12.5-second boarding beat, separate reflected lanterns from the lit scales and keep the ear tips in silhouette.
+>
+> Orbit a gilt swallow around the red Moon. Fold the wrist before the wingtips on the upstroke and mask the feathers as they pass behind the disk. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Step through weight shifts, foot contact and shadows. Keep labels attached to their characters. Check that follow-through decays as the camera settles. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -941,7 +1009,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Layer snowy ridges in soft pastel shapes. Tilt the balloon into the wind, swing the basket next and lift the scarf tips last. Puff snow outward on landing. Check the ropes at the basket corners and the pale figures against the clouds.
 >
-> Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles.
+> Angle the paper kite across the lunar rim. Let its two bows sway in sequence and clear the sky before the rider jumps. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
 
@@ -952,6 +1020,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 34 (Pastel Ascent) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > In the pale snow palette, use a cool shadow to show how far the basket has lifted. At 8 seconds spread mint ripples beneath it, dimmer than the snow highlights. Inspect two frames on either side of takeoff and keep the basket base legible against cloud.
+>
+> Angle the paper kite across the lunar rim. Let its two bows sway in sequence and clear the sky before the rider jumps. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Step through weight shifts, foot contact and shadows. Keep labels attached to their characters. Check that follow-through decays as the camera settles. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -968,7 +1038,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Hatch the hull and clouds at different densities. Spin up the propeller before pitching the airship upward, with a delayed wobble in the top hat. Frame the pale hull against the dark sun. Check for shimmering lines and a clipped brim.
 >
-> Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles.
+> Run two meshing gears around a tilted orbit in opposite spins. Check that the teeth disappear behind the lunar disk. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
 
@@ -979,6 +1049,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 35 (Etched Airship) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Echo the eclipsed sun with a broken umber path. Vary short engraved strokes across the crests. Dissipate the airship’s ground shadow as it lifts at 19.5 seconds. At phone width, inspect the overlap of hatch marks and ripples for a distinct hull silhouette.
+>
+> Run two meshing gears around a tilted orbit in opposite spins. Check that the teeth disappear behind the lunar disk. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Step through weight shifts, foot contact and shadows. Keep labels attached to their characters. Check that follow-through decays as the camera settles. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -995,7 +1067,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Bank an orange biplane across diagonal bands of teal. Drop the inside wing before changing course and draw the wake along the path already flown. Raise the checkered flag at the finish. Check wing overlap and cockpit position through the turn.
 >
-> Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles.
+> Bank a paper plane across the sunset-coloured disk, narrowing its silhouette through the turn. Fade it after the final launch accelerates. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
 
@@ -1006,6 +1078,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 36 (Air Rally) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Cast an amber path below the orange sun. As the wheels clear the deck let the first ripple answer the contrail. Give the final launch at 30 seconds a wider crest. Check the bright lines inside the checkered border so the biplane’s diagonal reads first.
+>
+> Bank a paper plane across the sunset-coloured disk, narrowing its silhouette through the turn. Fade it after the final launch accelerates. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Step through weight shifts, foot contact and shadows. Keep labels attached to their characters. Check that follow-through decays as the camera settles. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1022,7 +1096,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Build the ray from translucent cartilage and membranes. Pass a wave from the leading edge to each fin tip. Tuck the diver’s legs and release bubbles that rise independently. Keep jellyfish distant. Check joint readability through the overlapping fins.
 >
-> Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles.
+> Stagger three silver fish along a tilted orbit. Restore the rim light only as each tail emerges from behind the Moon. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
 
@@ -1033,6 +1107,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 37 (X-Ray Manta) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Space cyan flecks farther apart toward the viewer. At 8 seconds let the manta’s fin roots lead its lift and let the ripples spread beneath the platform a beat later. Check rising bubbles, lateral ripples and trailing fin tips separately. Keep the diver’s grip and seat readable.
+>
+> Stagger three silver fish along a tilted orbit. Restore the rim light only as each tail emerges from behind the Moon. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Step through weight shifts, foot contact and shadows. Keep labels attached to their characters. Check that follow-through decays as the camera settles. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1049,7 +1125,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Frame the ride with gilded tendrils and open the buds from bottom to top. Fold the fairy’s wings for the leap and spread them after settling. Let leaves spring back along the curve. Check clearance between wings, vines and labels near the arch.
 >
-> Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles.
+> Orbit a green dragonfly first. On the final ascent, open blossoms along the travelled arc of the vine and leave each bloom where it opened. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
 
@@ -1060,6 +1136,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 38 (Art Nouveau) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Anchor the reflection to the honey disc over the arch. Make near glints wider than distant ones. After the 12.5-second lift, pass ripples through the reflected foliage in sequence. Check that curling stems, thin wings and nameplates stay distinct against the gold tracery.
+>
+> Orbit a green dragonfly first. On the final ascent, open blossoms along the travelled arc of the vine and leave each bloom where it opened. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Step through weight shifts, foot contact and shadows. Keep labels attached to their characters. Check that follow-through decays as the camera settles. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1076,7 +1154,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Anchor the astrolabe hub and turn the dial and planets in separate layers. Lay each rail ahead of the engine and keep the wheels on the bend. Delay the conductor’s hat detail through the turn. Ease the glow at the station and inspect the rail joints.
 >
-> Anchor the shadow to the platform. Soften and widen it at liftoff before the rings spread. At 34.5 seconds, land on the lunar rim and briefly brighten the reflection before it settles.
+> Take a ringed planet around the Moon with the front arc crossing its face. Lay sleepers behind the climbing train and lock each one to the curved track. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
 
@@ -1087,6 +1165,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 39 (Astral Express) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Lay a violet path below the orrery. At 30 seconds lift the engine first and soften its wheel shadow, then guide the carriages along the same arc. Catch a brief wash of moonlight on the water at 34.5 seconds. Once the camera settles, check that the path still points to the lunar center.
+>
+> Take a ringed planet around the Moon with the front arc crossing its face. Lay sleepers behind the climbing train and lock each one to the curved track. Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, then raise a hand once balanced.
 >
 > Step through weight shifts, foot contact and shadows. Keep labels attached to their characters. Check that follow-through decays as the camera settles. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1103,7 +1183,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Run the indigo engine along a golden musical staff, trailing violet steam across a ringed planet. As the traveler lowers the telescope, two stars gleam in a glossy dark face while brass rings turn on different axes. Pull back to the balloon with a crescent motif above the train. Pan a rising electric piano phrase right and end on a sparkling arpeggio.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Fan the violet comet feathers across the rings. Hold a hairline of gold as they turn away from the light.
 >
 > Leave the close-up clear. End on “Follow the rings into night.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1114,6 +1194,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 40 (Orbit at Night) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > About a second into the tracking shot, lift a violet planet from the nearer headlamp. Tilt its twin gold rings around the globe. At 2.5 seconds, carry it up beside the traveler’s cheek and let the gaze follow. Check that the globe hides the far arcs of both rings and both starry eyes stay readable.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Fan the violet comet feathers across the rings. Hold a hairline of gold as they turn away from the light.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1130,7 +1212,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Trail a plume of black ink from the engine across a red bridge. Hang lanterns against pale mountain ridges. As the traveler lowers the telescope to reveal a fox mask, sweep a red scarf through the white space and swing the tassels at the cheeks. Echo the vermilion sun on the painted balloon. Let a bamboo flute pick up a sliding plucked note.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Pass the scarlet beak above the stack. Fold and fan the ink feathers, keeping a fine dark edge against the pale mountains.
 >
 > Leave the close-up clear. End on “One brushstroke, a thousand peaks.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1141,6 +1223,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 41 (Vermilion Peaks) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > At the one-second mark, release a vermilion plum blossom from the lamp. Split each of its five petals into two lobes and leave the stamens white. Let the bloom pass below the fox mask before the chin lifts. Keep the white center visible against the red sun and pin the gloved palm to the rail as the shoulders turn.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Pass the scarlet beak above the stack. Fold and fan the ink feathers, keeping a fine dark edge against the pale mountains.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1157,7 +1241,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Send a cyan engine past inverted crystal points and match the gleam of the bridge to the traveler’s crown. Rotate its facets as the telescope drops and a turquoise scarf brushes the violet collar. Pull back to a faceted crystal balloon under the aurora. Reverse a glass scale across each cut and let the high harmonics fade first.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Bank crystal vanes against the aurora. Send the cyan glint from the shoulder to the tips.
 >
 > Leave the close-up clear. End on “The crystals catch the sky.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1168,6 +1252,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 42 (Aurora Crystals) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Spin a snow crystal above the engine as the camera tilts up. Set six icy branches around a faceted violet center. Around 2.5 seconds, carry it from the scarf’s upper right edge toward the cheek. In slow motion, track one tip through the turn and check that the glow leaves both eyes clear.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Bank crystal vanes against the aurora. Send the cyan glint from the shoulder to the tips.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1184,7 +1270,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Carry the headlamp through shafts of underwater light as coral slips below the wheels. Pulse the traveler’s pink jellyfish bell as the telescope lowers and let the tentacles follow a beat later. Pull back as a luminous shoal banks beneath the giant jellyfish. Roll off the treble in the rail sounds and sweep whale calls across the stereo field.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Undulate the pink and blue fins slowly. Trail the shoulder by a beat and keep the jellyfish bells distinct.
 >
 > Leave the close-up clear. End on “Lanterns of the deep.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1195,6 +1281,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 43 (Dreaming Deep) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Float a clear bubble up from the headlamp, with a white glint on one side and a pink reflection on the other. After 2.5 seconds, let it drift up past the jellyfish’s shoulder and draw the gaze upward. Keep the water visible through the bubble and separate the near and distant bubbles as the camera pulls back.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Undulate the pink and blue fins slowly. Trail the shoulder by a beat and keep the jellyfish bells distinct.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1211,7 +1299,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Race a red and yellow engine under an arch on a checkerboard bridge. Match the wheel to the traveler’s single rainbow iris. Slide the pupil toward the center as the telescope lowers. Pull back to a cube balloon, floating stairs and spinning blocks. Trade hollow wooden knocks with a bouncing bass line.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Build the wings from red and blue tiles. Reveal their yellow leading edges in sequence to separate the bird from the blocks.
 >
 > Leave the close-up clear. End on “Through the next loop.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1222,6 +1310,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 44 (Geometric Worlds) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Spin a red block with round pips up from the lamp. Carry a thin highlight over its rounded edges. On the cut to the one-eyed traveler, center the eyepiece on the iris. Bring the block past the shoulder around 2.5 seconds. Follow a pip around a corner to check that it stays attached to its face.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Build the wings from red and blue tiles. Reveal their yellow leading edges in sequence to separate the bird from the blocks.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1238,7 +1328,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Send a dark green engine between towering clocks, with brass gears counterrotating in front. As the windup owl lowers the telescope, turn its eye gears in opposite directions and spin the key on its head. Pull back as the hands of a pocket watch balloon sweep the dial. Reverse a glockenspiel phrase before the hour chimes.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Offset seven copper vanes like a folding fan. Preserve thin gaps against the clockwork as the bird banks.
 >
 > Leave the close-up clear. End on “Turn back one tick.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1249,6 +1339,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 45 (Gilded Hours) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Tilt up with the train as a small gear rises from its lamp in front of the clock. Give it twelve teeth and four dark green spokes. Around 2.5 seconds, tip the owl’s head toward it. Check that the spokes turn with the teeth and the passing gear leaves both eyes clear.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Offset seven copper vanes like a folding fan. Preserve thin gaps against the clockwork as the bird banks.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1265,7 +1357,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Thread a green engine between towering red mushrooms. Braid vines beneath the bridge and line its edge with tiny caps. As the sprite lowers the telescope, sway the sprout on its mushroom hat and orbit a firefly near its cheek. Pull back to a mushroom canopy carrying the basket through the grove. Leave birds and wind audible between harp notes.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Beat the moss-green fins quickly. Keep the red inlay legible as the tips pass the luminous caps.
 >
 > Leave the close-up clear. End on “Follow the fireflies.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1276,6 +1368,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 46 (Firefly Grove) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > A second in, lift a green-headed firefly from the lamp. Concentrate the yellow-green light in its abdomen. As it passes the sprite’s shoulder, send a gust from the scarf knot to the trailing tip. Look for wings pivoting at the back and a clear expression under the cap, even at peak glow.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Beat the moss-green fins quickly. Keep the red inlay legible as the tips pass the luminous caps.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1292,7 +1386,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Glide a pink train along a marshmallow bridge through candy rings. Stagger the bunny’s long ears as it lowers the telescope, keeping the sprinkles on its forehead visible. Pull back as a blue sky whale flaps its fins between lollipops and doughnuts. Float two pitch slides over a lilting three-beat rhythm.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Expose a mint edge under the raised pink wings. Sweep the tail through a long arc beyond the gondola.
 >
 > Leave the close-up clear. End on “Catch a ride on a cloud whale.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1303,6 +1397,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 47 (Cloudwhale Candy) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > In the second half of the tracking shot, send up a pink candy with a gold wrapper flaring at both ends. Around 2.5 seconds, tilt the bunny’s head toward it and give the telescope a small rebound before it settles. Keep both white bands fixed to the candy and leave space between it and the bunny’s eyes.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Expose a mint edge under the raised pink wings. Sweep the tail through a long arc beyond the gondola.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1319,7 +1415,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Drive a black and red engine over lava, with sparks below and floating rocks above. As the traveler lowers the telescope, ripple the sharp crest feathers and hold a glint of gold in each eye. Pull back to the phoenix beating its wings below an eclipsed sun. Lift brass over low drums and carry a long call through the choir.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Fan out seven flame-coloured vanes and close the outermost tips last during the turn.
 >
 > Leave the close-up clear. End on “From embers, wings.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1330,6 +1426,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 48 (Phoenix Rising) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > A second in, lift a crimson and gold feather out of the lamplight. Lead with the quill and rock the barbs to either side. At 2.7 seconds, raise the traveler’s chin while keeping the near glove on the rail. Give the craft a steeper climb on the pullback and keep the loose feather, crest and eclipse legible as separate shapes.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Fan out seven flame-coloured vanes and close the outermost tips last during the turn.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1346,7 +1444,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Track a sapphire engine past a rose window, with jeweled petals set in gold along the bridge. Hinge the traveler’s mosaic wings at their roots as the telescope lowers. Pull back to reveal a flying rose window beneath vaulted arches. Let the organ and a wordless choir answer each other in the echo.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Alternate blue and magenta glass facets in the light. Keep a continuous gold silhouette against the window.
 >
 > Leave the close-up clear. End on “Through a window of stars.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1357,6 +1455,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 49 (Stained Glass Sky) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Release a miniature rose window from the near headlight. Set eight alternating red and blue panes in a gold ring. After the cut, spin it upward past the traveler’s shoulder. At three seconds, check the outlines of ring and wings. Keep both eyes clear and the bright hub on the axis of rotation.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Alternate blue and magenta glass facets in the light. Keep a continuous gold silhouette against the window.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1373,7 +1473,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Race the engine along a wall of books as open volumes slip past the camera. When the bookworm lowers the telescope, reveal its eyes behind round glasses. Swing the mortarboard tassel and flutter its paper shoulders independently. Pull back as the wings on either side of a giant book flap gently. Weave page turns between harp and celesta.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Echo turning pages in ivory and brown feathers. Delay the tips behind the elbow as the wings skim the shelves.
 >
 > Leave the close-up clear. End on “Turn the page. Take flight.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1384,6 +1484,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 50 (Cloud Library) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Open a tiny book in front of the lamp. Swing the covers at the spine and carry the gold lines with the pages. At 2.6 seconds, tip the bookworm’s head to follow it through the round glasses. Step through the turn and check that the pages meet at the spine and the resting glove stays on the same spot on the rail.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Echo turning pages in ivory and brown feathers. Delay the tips behind the elbow as the wings skim the shelves.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1400,7 +1502,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Carry a porcelain engine across a lotus pool. Echo the cobalt scrolls on the bridge along the pagoda eaves. As the little dragon lowers the telescope, sway its whiskers beside a narrow glaze highlight. Pull back to a slowly rotating blue and white gourd. Let a drop of water ring into a ceramic chime before the flute enters.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Bank the cobalt bird past the tower to expose white glaze and gold edges. Reserve the close-up for the dragon and flower.
 >
 > Leave the close-up clear. End on “A sweep of blue over the pond.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1411,6 +1513,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 51 (Porcelain Palace) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Lift a porcelain flower from the lamp, with cobalt inlaid in each of six white petals. Turn the flower slowly against the pagoda roof. Around 2.5 seconds, carry it past the little dragon’s cheek. Pause at the steepest tilt and check that the blue inlays sit within their white rims and the dragon’s eyes stay clear.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Bank the cobalt bird past the tower to expose white glaze and gold edges. Reserve the close-up for the dragon and flower.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1427,7 +1531,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Send a cyan-trimmed black engine along glowing rails past staggered magenta towers. When the screen-faced cat lowers the telescope, animate the light bars in its eyes in sequence. Pull back as the cat-shaped craft crosses a striped sunset. Place short electronic sweeps over a pulsing bass.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Fold four neon vanes in a quick turn. Keep their cyan edges distinct against the magenta circuitry.
 >
 > Leave the close-up clear. End on “Chase the neon sunset.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1438,6 +1542,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 52 (Neon Circuits) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > At one second, lift a magenta chip from the headlight. Turn its cyan center and four rows of pins with the casing. In close-up, let the screen cat shift its gaze before raising its chin. Check that all three pins on each side stay attached and the light bars in the eyes read clearly as the chip passes.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Fold four neon vanes in a quick turn. Keep their cyan edges distinct against the magenta circuitry.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1454,7 +1560,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Run a black and gold engine between obelisks, flashing turquoise bridge ornaments through dusty air. As the jackal lowers the telescope, rotate the sun disk between its ears. Pull back to a scarab spreading its wings before a pyramid. Follow a plucked oud phrase in the wind with low drums and a horn call.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Sweep emerald vanes past the sandstone tiers. Reveal a gold leading edge and separate the tail from the temple.
 >
 > Leave the close-up clear. End on “Golden wings above the dunes.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1465,6 +1571,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 53 (Temple of Sands) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > As the camera moves toward the side of the train, launch a turquoise scarab. Swing its gold wing plates from hinges at the shell. At 2.7 seconds, let the jackal raise its chin with the beetle’s climb. Keep the wing roots attached. On the pullback, preserve the size difference between the nearby beetles and the giant craft.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Sweep emerald vanes past the sandstone tiers. Reveal a gold leading edge and separate the tail from the temple.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1481,7 +1589,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Send a red and white engine through a folded valley above a row of paper points. As the crane lowers the telescope, hinge its wings along the creases, trading light and shadow across each plane. Pull back to a giant crane carrying the basket through a flock. Lift soft paper rustles through a rising zheng, harp and flute phrase.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Bank hard on three folded paper vanes. Keep red and white facets joined at the same crease on the upstroke.
 >
 > Leave the close-up clear. End on “One sheet, a thousand cranes.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1492,6 +1600,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 54 (Paper Cranes) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > In the second half of the first shot, lift a small paper crane from the lamp. Flap its white triangular wings along the center fold to show the red corners. At 2.5 seconds, let the larger crane cock its head toward the visitor. Keep the wings joined and the little red beak clear of the traveler’s eyes.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Bank hard on three folded paper vanes. Keep red and white facets joined at the same crease on the upstroke.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1508,7 +1618,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Run a purple engine under strings of warm stage lights, with pumpkins glowing beneath the bridge. Tip the pumpkin traveler’s top hat as the telescope lowers and let a little ghost peek around the brim. Pull back to a pumpkin airship before violet curtains. Set a creaking floorboard and a wordless operatic trill against an organ waltz.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Turn the orange edge of each purple wing into the light against the curtain. Route the tail clear of the pale spirits.
 >
 > Leave the close-up clear. End on “Curtain up at midnight.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1519,6 +1629,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 55 (Ghost Theatre) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Float a white ghost with three rounded scallops up beside the purple engine. At 2.5 seconds, drift it past the pumpkin traveler’s shoulder, below its companion at the hat brim. Pause there to check that the two ghosts have distinct silhouettes and the traveler’s glowing eyes are unobstructed.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Turn the orange edge of each purple wing into the light against the curtain. Route the tail clear of the pale spirits.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1535,7 +1647,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Run a golden engine past daisies and hexagonal cells. Flash petals beneath the wheels. When the bee lowers the telescope, offset the two antennae and flutter the thin wings rapidly. Pull back to a bee-shaped craft rising through an amber swarm. Pan the wing buzz across a nimble xylophone figure.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Flutter short amber fins rapidly. Offset the pale tips from the honeycomb openings.
 >
 > Leave the close-up clear. End on “Follow the flowers home.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1546,6 +1658,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 56 (Amber Hive) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Lift a small bee above the lamp. Fit two dark bands around the amber abdomen and beat the white wings faster than the body rises. After 2.5 seconds, tip the traveler’s head to follow. Check the bands as the bee banks. On the pullback, separate the bees in depth and stagger their wingbeats.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Flutter short amber fins rapidly. Offset the pale tips from the honeycomb openings.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1562,7 +1676,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Thread a dark green engine between layers of bamboo above a line of red lanterns. As the panda lowers the telescope, sway a leaf at the brim of its straw hat and float fireflies out of the shadows. Pull back as two lamps swing out of step beside the panda craft. Place wooden taps and bird calls between long flute tones.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Dip the bamboo-green feathers and lift them again. Retain a gold line against the bamboo shadows and let the tail follow the curve.
 >
 > Leave the close-up clear. End on “Lanterns lead. Moonlight follows.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1573,6 +1687,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 57 (Moonlit Bamboo) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > A second in, catch a bamboo leaf in the draft above the engine. Join its dark green planes with a pale central vein. In close-up, let the tip pass the panda’s shoulder before the gaze rises. Check that the vein reaches the tip throughout the turn and the glove stays planted on the rail.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Dip the bamboo-green feathers and lift them again. Retain a gold line against the bamboo shadows and let the tail follow the curve.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1589,7 +1705,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Drive an ice-blue engine between floating rune stones over a zigzag bridge. When the stag lowers the telescope, catch its branching antlers and silver cheek in a flash. Pull back to a winged metal mask with a glowing bolt on its brow. Follow each of three flashes with a delayed roll of thunder.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Angle four dark blue facets across the storm. Check the cyan tips at the brightest flash.
 >
 > Leave the close-up clear. End on “Into the lightning.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1600,6 +1716,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 58 (Thunder Peak) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > As the camera rounds the engine, lift a small lightning bolt from the near lamp. Give the zigzag visible thickness. At 2.7 seconds, raise the stag’s gaze to follow the blue bolt past its shoulder. Keep the forks of the antlers distinct in the backlight. As the camera retreats, let the craft climb above the train.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Angle four dark blue facets across the storm. Check the cyan tips at the brightest flash.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1616,7 +1734,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Follow a dark blue engine along a floral bridge among rose-colored domes. Spread the peacock’s fan as the telescope lowers, opening gaps between the gold-rimmed eyespots. Retreat above the gardens as the giant peacock craft turns its fan. Drift petals past the lens and answer syncopated tabla strokes with sitar slides.
 >
-> Carry one small object through all three shots. Introduce it by the headlamp, let the traveler follow it in close-up, then let it recede into the wide view.
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Fan seven teal feathers and catch the light on their gold tips in sequence. Climb once clear of the gondola.
 >
 > Leave the close-up clear. End on “A thousand eyes in bloom.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
@@ -1627,6 +1745,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style 59 (Peacock Garden) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Turn a single peacock feather up from the lamp. Layer emerald, gold and deep blue into an eyespot at the tip. Around 2.5 seconds, lift it past the shoulder on screen right and cue a small tilt of the traveler’s head. Check that the three layers turn together and the feather stays clear of the peacock’s eyes against the fan.
+>
+> Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the gondola at 4.2 s and climb before the last frame. Fan seven teal feathers and catch the light on their gold tips in sequence. Climb once clear of the gondola.
 >
 > Check gaze, intersections, occlusion and Foley three frames either side of both cuts. Leave faces clear and keep a clean cut plus both title editions. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1643,7 +1763,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Match the curve of a banana to a crescent over a valley with dimmer reflections. Hold the sunlight direction fixed in the overhead view and attach craters to the Moon. Synchronize the view from Earth and check the lit fraction against the orbit.
 >
-> Drive orbital position and the visible lit fraction with the same angle. Pause at a quarter moon and compare both views.
+> Drive orbital position and the visible lit fraction with the same angle. From 4.5 s keep Earth lit on the left. Rotate the sight cone along the two tangents to the Moon. Check that sunlight remains horizontal across the quarter phase.
 >
 > Verify claims and qualify the example. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -1654,6 +1774,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style moon (Moon Phases) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Send a meteor behind the Moon as two cloud layers drift at different speeds. From 2.25 seconds inspect crater relief at the terminator. Keep the light boundary tied to the Sun. Trace a pulse along the sightline to Earth and compare the lower phase view with the orbital position.
+>
+> Drive orbital position and the visible lit fraction with the same angle. From 4.5 s keep Earth lit on the left. Rotate the sight cone along the two tangents to the Moon. Check that sunlight remains horizontal across the quarter phase.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 
@@ -1670,7 +1792,7 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 >
 > Turn the trolley rollers with the travel of the lamp. Keep the light on its bracket and the orange post fixed. Extend a guide through the post tip to the shadow tip. Track the lamp overhead, checking that the shadow retracts to the foot and grows on the other side.
 >
-> Mark the shadow tip against a floor scale. Minimize its length as the lamp passes overhead, then extend it to the opposite side.
+> Light a yellow travel indicator on the rail and a cyan one in reverse on the bench. Finish the solid ray at the post tip before extending the dotted guide to the end of the shadow. Minimize the shadow length as the lamp passes overhead, then extend the shadow to the opposite side.
 >
 > Verify claims and qualify the example. Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s at 24 fps with matching narration and captions, SRT files and source.
 
@@ -1681,6 +1803,8 @@ Choose **Create** for a new film. Expand **Polish** to work on an existing clip 
 > Use $pixel-explainer style shadow (Light and Shadow) to polish this film. Save the original and work in a project copy. Mark the timecode of the least readable moment. Preserve the framing intent, shot lengths, soundtrack and languages. Correct motion before adjusting materials.
 >
 > Pin one end of the cable to the left stop and let the trolley pull the other end taut. Move the post’s highlight toward the lamp. Review the reversal from 6 to 10 seconds. The shadow tip must cross zero with the lamp overhead, then travel in the opposite direction.
+>
+> Light a yellow travel indicator on the rail and a cyan one in reverse on the bench. Finish the solid ray at the post tip before extending the dotted guide to the end of the shadow. Minimize the shadow length as the lamp passes overhead, then extend the shadow to the opposite side.
 >
 > Check the explanation on mute, then match the key words of each narration to the action. Keep captions off the evidence and leader lines. Compare the same three frames in both versions, just before the action, at contact and after settling. Replay at normal speed. Return the refined MP4s, editable source and a before/after comparison. Note any remaining issues.
 

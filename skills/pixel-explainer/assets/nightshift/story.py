@@ -10,6 +10,7 @@ import skia as s
 
 import actors
 import arts
+import courier
 import detailing
 import dock
 import flourish
@@ -140,6 +141,26 @@ def seeds(n=0):
     return [[rng.random() for _ in range(7)] for _ in range(110)]
 
 
+@lru_cache(54)
+def markers(n, j):
+    """Emit at equal arc distances. Sleepers and leaves keep their world positions."""
+    x, y, _ = fly(n, j, 0)
+    items = [(0, x, y)]
+    spacing = 8 if n in (31, 39) else 11
+    count = 256
+    pending = spacing
+    for i in range(1, count + 1):
+        xx, yy, _ = fly(n, j, i / count)
+        step = math.hypot(xx - x, yy - y)
+        while pending <= step:
+            u = pending / step
+            items.append(((i - 1 + u) / count, mix(x, xx, u), mix(y, yy, u)))
+            pending += spacing
+        pending -= step
+        x, y = xx, yy
+    return items
+
+
 def plume(c, n, j, t, q):
     # Older exhaust expands, detaches and drifts. Other worlds use beads, petals or ribbons.
     v, z, w, d, r = colors(n)
@@ -149,68 +170,99 @@ def plume(c, n, j, t, q):
     start = max(0, (age - last) / duration)
     if q <= 0 or start >= 1:
         return
-    end = sat(q)
     pts = []
-    N = 30 if j < 5 else 61
-    for m in range(N + 1):
-        f = m / N
-        a = start + (end - start) * f
-        x, y, b = fly(n, j, a)
+    weights = []
+    end = sat(q)
+    strength = 1 - smooth(duration, duration + (1.2 if j == 5 else 0.88), age)
+    if strength <= 0:
+        return
+    for m, (a, x, y) in enumerate(markers(n, j)):
+        if a < start or a > end:
+            continue
         dt = age - a * duration
-        pts.append((x + dt * 4 * sin(3 * a + t), y))
-    if n == 31:
-        for m, (x, y) in enumerate(pts):
-            f = m / N
-            dt = age - (start + (end - start) * f) * duration
-            a = sat(1 - dt / last)
-            size = (4 + (1 - f) * 12) * (1 - 0.36 * smooth(1, 4, age))
-            if j == 5:
-                size *= 1.6
-            oval(c, x, y, size, size * 1.19, alpha(0xFFA3ACC4, a * 0.22))
-            if m % 3 == 0:
-                glow(c, x + 8 * sin(7 * m + t), y, size * 1.8, w, 0.48 * a)
-    elif n in (38, 39):
-        # Vine / stairway of illuminated sleepers.
+        k = strength * smooth(0, 0.079, dt) * (1 - smooth(last * 0.67, last, dt))
+        if n == 31:
+            # Each puff grows in place, then curls off the axis with the wind.
+            size = (5 + 12 * dt**0.52) * (1 if j == 5 else 0.78)
+            density = max(0, 1 - dt / last) ** 1.6 * k * (0.67 + 0.21 * sin(55 * a + dt))
+            bx = x + dt * (3.5 + 4 * sin(a * 21 + dt)) + 4 * sin(12 * a + t)
+            by = y - 6 * dt
+            glow(c, bx, by, size * 1.7, r, 0.35 * density)
+            oval(c, bx, by, size, size * 0.86, alpha(0xFFA3ACC4, 0.17 * density))
+            oval(c, bx - size * 0.41, by - size * 0.31, size * 0.51, size * 0.63, alpha(w, 0.19 * density))
+            if dt < 0.48:
+                glow(c, bx, by, 14, GOLD, density * (1 - dt / 0.48))
+            continue
+        if n not in (38, 39):
+            x += dt * 3.5 * sin(3 * a + t)
+        pts.append((x, y))
+        weights.append((m, k, dt))
+    if n != 31 and pts:
+        x, y, _ = fly(n, j, end)
+        pts.append((x, y))
         if n == 38:
-            stroke(c, pts, 0xFF23342B, 12)
-            stroke(c, pts, 0xFF8CAC43, 6)
-            for m, (x, y) in enumerate(pts[1::3]):
-                a = (-1) ** m
-                at(c, x, y, 1, 18 * a + sin(m + t) * 9)
-                oval(c, 10 * a, -4, 14, 6, r)
-                line(c, 0, 0, 21 * a, -5, v, 1)
-                c.restore()
-                if m % 3 == 0:
-                    star(c, x, y, 9, z)
+            stroke(c, pts, alpha(0xFF23342B, strength), 11)
+            stroke(c, pts, alpha(0xFF8CAC43, strength), 6)
+            stroke(c, pts, alpha(0xFFE3DD76, strength * 0.86), 1.1)
+        elif n == 39:
+            # Offset both rails perpendicular to the local tangent, even on bends.
+            for side in (-1, 1):
+                rail = []
+                for i, (px, py) in enumerate(pts):
+                    x0, y0 = pts[max(i - 1, 0)]
+                    x1, y1 = pts[min(i + 1, len(pts) - 1)]
+                    b = math.atan2(y1 - y0, x1 - x0)
+                    rail.append((px - 5 * side * sin(b), py + 5 * side * cos(b)))
+                stroke(c, rail, alpha(d, strength), 4.6)
+                stroke(c, rail, alpha(r, strength), 2.2)
         else:
-            for m, (x, y) in enumerate(pts[:-1]):
-                xx, yy = pts[m + 1]
+            for i, opacity in ((10, 0.12), (4, 0.28), (1.45, 0.84)):
+                stroke(c, pts, alpha(v if n != 36 else w, opacity * strength), i)
+            if n in (32, 33, 37):
+                ribbon = [
+                    (x + 11 * sin(m * 0.32 + t * 4), y + 5 * cos(m * 0.49 + t))
+                    for (x, y), (m, _, _) in zip(pts, weights)
+                ]
+                if len(ribbon) > 1:
+                    stroke(c, ribbon, alpha(z, strength), 1.7)
+        for i, (m, k, dt) in enumerate(weights):
+            if k < 0.01:
+                continue
+            x, y = pts[i]
+            xx, yy = pts[i + 1]
+            if n == 38 and m % 2 == 0:
+                side = 1 if m % 4 else -1
+                rot = math.degrees(math.atan2(yy - y, xx - x)) + 90
+                at(c, x, y, k, rot + side * (13 + 7 * sin(t + m)))
+                c.scale(side, 1)
+                oval(c, 10, -4, 14, 6, r)
+                line(c, 0, 0, 21, -5, v, 1)
+                c.restore()
+                if m % 6 == 0:
+                    at(c, x, y, k * smooth(0.035, 0.34, dt), m * 7)
+                    for _ in range(5):
+                        oval(c, 0, 4.5, 3.1, 5.3, z)
+                        c.rotate(72)
+                    circ(c, 0, 0, 3, w)
+                    c.restore()
+            elif n == 39 and m % 2 == 0:
                 b = math.atan2(yy - y, xx - x)
-                if m % 2 == 0:
-                    line(c, x - 9 * sin(b), y + 9 * cos(b), x + 9 * sin(b), y - 9 * cos(b), v, 2.1)
-            for a in (-4, 4):
-                stroke(c, [(x + a, y) for x, y in pts], alpha(r, 0.94), 2.4)
-    else:
-        for i in (10, 4, 1.4):
-            stroke(c, pts, alpha(v if n != 36 else w, {10: 0.1, 4: 0.25, 1.4: 0.72}[i]), i)
-        if n in (33, 37, 32):
-            stroke(
-                c,
-                [
-                    (x + 12 * sin(m * 0.31 + t * 5), y + 6 * cos(m * 0.5 + t))
-                    for m, (x, y) in enumerate(pts)
-                ],
-                z,
-                1.8,
-            )
-        for m, (x, y) in enumerate(pts):
-            x += sin(47 * m + t) * 17
-            if n == 37 or n == 34:
-                circ(c, x, y, 2 + 3 * sin(m) ** 2, alpha(v, 0.77), 1)
-            elif n == 33:
-                oval(c, x, y, 2, 4, v)
-            elif m % 3 == 0:
-                star(c, x, y, 4, v, t * 56)
+                line(c, x - 9 * sin(b), y + 9 * cos(b), x + 9 * sin(b), y - 9 * cos(b), alpha(v, k), 2.1)
+                if m % 6 == 0:
+                    star(c, x, y, 6 * k, w)
+            elif n not in (38, 39):
+                x += sin(47 * m + dt) * 15
+                if n in (34, 37):
+                    y -= 14 * dt
+                    bubbles = k * (2 + 3 * sin(m) ** 2)
+                    circ(c, x, y, bubbles, alpha(v, k * 0.87), 1)
+                    circ(c, x - 0.47 * bubbles, y - 0.48 * bubbles, k, w)
+                elif n == 33:
+                    at(c, x, y, k, 33 * sin(2 * dt + m))
+                    oval(c, 0, 0, 2.1, 4.5, v)
+                    c.restore()
+                elif m % 3 == 0:
+                    star(c, x, y, k * 5.5, v, t * 56)
     if q < 1:
         x, y, a = fly(n, j, q)
         k = ksize(n, j, q)
@@ -248,7 +300,7 @@ def burst(c, n, x, y, u, num=1, final=False):
     p = 1 - (1 - dr) ** 3
     b = sat(u * 5)
     a = sat(1 - u / 0.6)
-    glow(c, x, y, 181 + 60 * b, hot, a * 0.82)
+    glow(c, x, y, (110 if final else 181) + 60 * b, hot, a * 0.82)
     for j, (l, f, h, g, m, k, q) in enumerate(seeds(num + 1)[:62]):
         ang = tau * l
         dx = cos(ang)
@@ -285,7 +337,7 @@ def burst(c, n, x, y, u, num=1, final=False):
             )
     if a:
         circ(c, x, y, 5 + b * 83, alpha(v, a * 0.73), 1.2)
-        star(c, x, y, 92 * a, w, 38)
+        star(c, x, y, (24 if final else 92) * a, w, 38)
         glow(c, x, y, 81, w, a)
         if not final:
             rect(c, 0, 0, 540, 960, alpha(w, sat(1 - u * 9) * 0.34))
@@ -376,9 +428,7 @@ def perform(c, n, t, tags):
                 )
         pos = actors.pose(c, n, who, action, t, phase, xx, yy, face, scale)
         if tag:
-            tags.append(
-                (who, pos[0], pos[1] - [35, 40, 54, 42, 51, 44, 44, 46, 43][n - 31] * scale)
-            )
+            tags.append((who, pos[0], pos[1] - [35, 40, 54, 42, 51, 44, 44, 46, 43][n - 31] * scale))
 
     if t < 1.27:
         dude(0, "run", 0, 1.27, 267 - 36 * smooth(0, 1.12, t), face=-1)
@@ -432,12 +482,34 @@ def perform(c, n, t, tags):
             radius *= 1.23
         desty = y - radius * cos(rot * pi / 180)
         destx = x + radius * sin(rot * pi / 180)
-        if not final and t >= 14.24:
+        if final and t >= 33.9:
+            # Dismount in the last 18 frames. The rider, not the vehicle, meets the rim.
+            progress = sat((t - 33.9) / 0.6)
+            phase = 3.9 / 4.5
+            px, py, ra = fly(n, 5, phase)
+            initial = ksize(n, 5, phase)
+            rad = radius * initial / k
+            px += rad * sin(ra * pi / 180)
+            py -= rad * cos(ra * pi / 180)
+            mx, my, mr = world.moon(n)
+            target = my - mr + 3
+            size = 0.365 if n in (33, 34, 36, 37, 38, 39) else 0.415
+            height = 20 + 0.28 * abs(py - target)
+            dude(
+                0,
+                "bail",
+                33.9,
+                34.5,
+                mix(px, mx, ease(progress)),
+                mix(py, target, progress) - 4 * height * progress * (1 - progress),
+                1,
+                mix(0.72 * initial, size, ease(progress)),
+                False,
+            )
+        elif not final and t >= 14.24:
             e = smooth(14.24, 15.18, t)
             px, py, ra = fly(n, 3, (14.24 - 12.5) / 3)
-            rad = (
-                ht * ksize(n, 3, 0.58) * [1, 0.80, 0.72, 0.99, 0.86, 0.75, 0.69, 0.95, 0.83][n - 31]
-            )
+            rad = ht * ksize(n, 3, 0.58) * [1, 0.80, 0.72, 0.99, 0.86, 0.75, 0.69, 0.95, 0.83][n - 31]
             rad *= {32: 0.93, 33: 1.16, 35: 1.13, 36: 1.23, 37: 0.95, 38: 0.81}.get(n, 1)
             px += rad * sin(ra * pi / 180)
             py -= rad * cos(ra * pi / 180)
@@ -534,7 +606,7 @@ def perform(c, n, t, tags):
         landing = smooth(34.5, 34.81, t)
         # Plant the feet on the lit rim with a short settling bounce.
         foot = y - radius + 3 - 8 * sin(landing * pi)
-        oval(c, x, foot, 15 * landing, 3, 0xAB0D1324)
+        oval(c, x, y - radius + 3, 15 - 5 * sin(landing * pi), 3, 0xAB0D1324)
         dude(
             0,
             "cheer",
@@ -543,7 +615,7 @@ def perform(c, n, t, tags):
             x,
             foot,
             1,
-            mix(0.07, 0.365 if n in (33, 34, 36, 37, 38, 39) else 0.415, landing),
+            0.365 if n in (33, 34, 36, 37, 38, 39) else 0.415,
             False,
         )
 
@@ -584,9 +656,9 @@ def camera(t, n):
             k = smooth(p[0], t1[0], t)
             zoom, x, y = [mix(p[j], t1[j], k) for j in [1, 2, 3]]
             break
-    shake = sum(6.3 * math.exp(-6.6 * (t - b)) for b in END[:-1] if b < t) + 3 * smooth(
-        29.88, 30, t
-    ) * (1 - smooth(30, 31.3, t))
+    shake = sum(6.3 * math.exp(-6.6 * (t - b)) for b in END[:-1] if b < t) + 3 * smooth(29.88, 30, t) * (
+        1 - smooth(30, 31.3, t)
+    )
     # Variations on the same cuts. The compass drifts, the radar locks in steps.
     depth, travel, period = [
         (0, 0, 1),
@@ -628,9 +700,7 @@ def image(n, t, width=1080):
     ratio = width / 540
     h = round(width * 16 / 9)
     buf = np.empty((h, width, 4), dtype="uint8")
-    sf = s.Surface(
-        buf, colorType=s.ColorType.kBGRA_8888_ColorType, alphaType=s.AlphaType.kPremul_AlphaType
-    )
+    sf = s.Surface(buf, colorType=s.ColorType.kBGRA_8888_ColorType, alphaType=s.AlphaType.kPremul_AlphaType)
     c = sf.getCanvas()
     c.scale(ratio, ratio)
     c.save()
@@ -639,6 +709,7 @@ def image(n, t, width=1080):
     c.scale(z, z)
     world.draw(c, n, t)
     arts.sky(c, n, t)
+    courier.orbit(c, n, t, world.moon(n), TAKE)
     dock.site(c, n, t)
     tags = []
     perform(c, n, t, tags)

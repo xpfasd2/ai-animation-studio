@@ -61,7 +61,7 @@ Generate vertical animations with the **Pixel Explainer** AI skill for Codex, po
 
 [Open the 3D gallery locally](docs/fantasy/index.html) · [All 20 styles](docs/fantasy/styles.jpg) · [Scene and sound guide](skills/pixel-explainer/references/fantasy.md) · [Edit a prompt](docs/prompts/index.html)
 
-A train crosses the frame. A traveler lowers a telescope. The camera pulls back to reveal a flying machine and its world. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
+A mechanical bird passes above the train. A traveler lowers a telescope. At 4.2 seconds, look beside the gondola to catch the bird banking into a climb. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
 
 <details>
 <summary>Watch the 20 films in either language and copy a brief</summary>
@@ -87,7 +87,7 @@ The last command renders the built-in Paper Cranes scene into clean, zh and en. 
 <a id="moonbound"></a>
 ## Moonbound · Nine ways to reach the Moon
 
-The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. The characters never speak. Their moving name tags and the closing message change with the language.
+The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. Trace the object circling the Moon, then watch the rider jump at 33.9 seconds. The characters never speak. Their moving name tags and the closing message change with the language.
 
 [![All nine Moonbound styles, from Moonlit Sticks to Astral Express](docs/night/en.webp)](docs/night/en/reel.mp4)
 
@@ -155,7 +155,7 @@ Voice options include your own WAV files, installed Windows voices and optional 
 
 ## Gallery
 
-31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Jump to 14 seconds to compare the dew point diagrams or 23 seconds to see how the characters react to foggy glasses.
+31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Watch a burst, porcelain petals and pixel steps frame a single molecule at 10 seconds. Compare dew point diagrams at 14 seconds and fogging glasses at 23 seconds.
 
 | ID | Style | English | 中文 |
 | --- | --- | --- | --- |
@@ -176,7 +176,7 @@ ZH = """# AI Animation Studio · AI 动画生成工作室
 
 [打开本地 3D 展厅](docs/fantasy/index.html) · [画风总览](docs/fantasy/styles.jpg) · [场景和声音指南](skills/pixel-explainer/references/fantasy.md) · [改写提示词](docs/prompts/index.html)
 
-列车驶过桥面，旅人放下望远镜，镜头拉远，飞行器和整座世界一起出现。每支 5 秒短片都有独立的三维角色、场景、材质、配乐和合成拟音。展厅可切换列车、人物与远景。中英文版分别绘制片名和末镜短句，中段人物特写无字。两版都保留无对白配乐。
+机械鸟掠过车头，旅人放下望远镜。约 4.2 秒，留意吊篮旁的翅膀，看看它怎样转弯爬升。每支 5 秒短片都有独立的三维角色、场景、材质、配乐和合成拟音。展厅可切换列车、人物与远景。中英文版分别绘制片名和末镜短句，中段人物特写无字。两版都保留无对白配乐。
 
 <details>
 <summary>展开 20 款中英文成片与对应提示词</summary>
@@ -202,7 +202,7 @@ python assets/fantasy/render.py output 54 --lang both
 <a id="moonbound"></a>
 ## 奔月计划 · 九种奔向月亮的方式
 
-实践派先动手，完美派反复改图纸。谁先到达月亮？每支短片用 36 秒讲完六次试飞。角色全程无对白，动作、原创配乐和拟音带着故事往前走。跟随角色移动的名牌和片尾文字都有中英文版。
+实践派先动手，完美派反复改图纸。谁先到达月亮？每支短片用 36 秒讲完六次试飞。先找找绕月的小物，再看第 33.9 秒旅人怎样跳到月亮上。角色全程无对白，动作、原创配乐和拟音带着故事往前走。跟随角色移动的名牌和片尾文字都有中英文版。
 
 [![从月夜火柴人到星盘列车，奔月计划九款画风](docs/night/zh.webp)](docs/night/zh/reel.mp4)
 
@@ -271,7 +271,7 @@ python scripts/studio.py assets/moon output/moon --speech none
 <a id="gallery"></a>
 ## 双语作品库
 
-31 种画风各有两套完整的画面标注、旁白和字幕。第 14 秒适合比较露点图解，第 23 秒可以看不同角色戴上起雾的眼镜。
+31 种画风各有两套完整的画面标注、旁白和字幕。从第 10 秒看漫画爆框、青花花瓣和掌机方格怎样引出一颗水分子。第 14 秒对比露点图解，第 23 秒看眼镜起雾。
 
 | 编号 | 画风 | 中文 | English |
 | --- | --- | --- | --- |

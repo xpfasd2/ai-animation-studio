@@ -8,8 +8,10 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .vapor import closeup
 else:
     from font_paths import font_path
+    from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 _EN = {
@@ -272,18 +274,18 @@ def water(c, x, y, r, teal=False):
         dot(c, 0, -0.12, 0.72, "218f99")
         oval(c, -0.25, -0.38, 0.3, 0.17, H)
         dot(c, 0.42, 0.22, 0.12, L)
-    if r>9:
-        dot(c,.31,-.18,.088,H)
-        stroke(c,[(.09,.77),(.42,.77,.61,.48)],H,.07)
+    if r > 9:
+        dot(c, 0.31, -0.18, 0.088, H)
+        stroke(c, [(0.09, 0.77), (0.42, 0.77, 0.61, 0.48)], H, 0.07)
     c.restore()
 
 
 def eyes(c, x, y, t, z=1):
     trans(c, x, y, z)
     q = 1 - 0.95 * ease((sin(t * 5.3) - 0.92) / 0.079)
-    if q<.16:
-        for k in (-1,1):
-            stroke(c,[(k*4,2),(k*17,-8,k*29,2)],K,3.8)
+    if q < 0.16:
+        for k in (-1, 1):
+            stroke(c, [(k * 4, 2), (k * 17, -8, k * 29, 2)], K, 3.8)
         c.restore()
         return
     c.scale(1, q)
@@ -310,13 +312,13 @@ def fizz(c, x, y, z, t, wet, dance=1, rev=1, glasses=False):
         land = (ph / tau + (0.5 if k > 0 else 0)) % 1
         if dance > 0.35:
             oval(c, k * 68 + 29 * dance * beat, 192, 47 - 21 * max(0, swing), 4, "6e402026")
-            if land < .23:
-                q = land / .23
+            if land < 0.23:
+                q = land / 0.23
                 for j in (-1, 0, 1):
                     xx, yy = tx + k * (61 + 18 * q), 180 + j * (12 + q * 9)
-                    line(c, xx, yy, xx + k * 15 * (1-q), yy + j * 5 * (1-q), K, 3 * (1-q) + .4)
+                    line(c, xx, yy, xx + k * 15 * (1 - q), yy + j * 5 * (1 - q), K, 3 * (1 - q) + 0.4)
         trans(c, tx, ty)
-        squash = .12 * dance * sin(pi * min(1, land * 8))
+        squash = 0.12 * dance * sin(pi * min(1, land * 8))
         c.scale(1 + squash, 1 - squash)
         c.scale(k, 1)
         shoe(c, 0, 0, 1.22, -22 * dance * max(0, swing))
@@ -345,28 +347,44 @@ def fizz(c, x, y, z, t, wet, dance=1, rev=1, glasses=False):
     ]
     shape(c, body, R, 5)
     # Curved two-tone cel shadow, with a warm bounce from the boards.
-    shape(c, [(74,-107),(89,-92,89,-76),(95,64,87,94),(73,109),
-              (55,104),(78,65,76,-72),(76,-89,63,-104)], "ac352c", 0)
-    shape(c, [(-87,-70),(-79,-79,-68,-66),(-78,-30,-74,62),
-              (-88,64),(-93,32,-87,-70)], "f57549", 0)
-    stroke(c,[(-83,-55),(-85,-38,-84,-14)],"ffca82",3.3)
+    shape(
+        c,
+        [
+            (74, -107),
+            (89, -92, 89, -76),
+            (95, 64, 87, 94),
+            (73, 109),
+            (55, 104),
+            (78, 65, 76, -72),
+            (76, -89, 63, -104),
+        ],
+        "ac352c",
+        0,
+    )
+    shape(
+        c,
+        [(-87, -70), (-79, -79, -68, -66), (-78, -30, -74, 62), (-88, 64), (-93, 32, -87, -70)],
+        "f57549",
+        0,
+    )
+    stroke(c, [(-83, -55), (-85, -38, -84, -14)], "ffca82", 3.3)
     for j in range(11):
         for m in range(2):
-            dot(c, 84 + 4*m, -51 + 10*j + m*4, 1.25, D)
+            dot(c, 84 + 4 * m, -51 + 10 * j + m * 4, 1.25, D)
     shape(c, [(-86, -74), (-47, -63, 40, -60, 90, -76), (90, -87), (42, -74, -52, -76, -83, -87)], Y, 2)
     shape(c, [(-91, 70), (-21, 84, 90, 70), (88, 96), (-87, 98)], D, 0)
     for k in [-1, 1]:
         line(c, k * 81, -34, k * 82, 25, D if k > 0 else "ff9973", 4)
     # Show lights and two-tone dots wrap around the tap dancer.
     for j in range(13):
-        x0=13*j-78
-        y0=86-x0*x0*.001
-        dot(c,x0,y0,3.8,K)
-        dot(c,x0,y0,2.9,H if (j+int(4*t))%3==0 else Y)
-    for k in (-1,1):
+        x0 = 13 * j - 78
+        y0 = 86 - x0 * x0 * 0.001
+        dot(c, x0, y0, 3.8, K)
+        dot(c, x0, y0, 2.9, H if (j + int(4 * t)) % 3 == 0 else Y)
+    for k in (-1, 1):
         for j in range(6):
-            line(c,k*(58-10*j),-80+j*.92,k*(54-10*j),-73+j*.85,R,2)
-        star(c,k*59,44,6+2*sin(ph+k),H)
+            line(c, k * (58 - 10 * j), -80 + j * 0.92, k * (54 - 10 * j), -73 + j * 0.85, R, 2)
+        star(c, k * 59, 44, 6 + 2 * sin(ph + k), H)
     oval(c, 0, 108, 81, 13, K)
     oval(c, 0, 105, 82, 10, W)
     oval(c, 0, 105, 82, 10, K, 4)
@@ -400,16 +418,16 @@ def fizz(c, x, y, z, t, wet, dance=1, rev=1, glasses=False):
     for k in [-1, 1]:
         oval(c, k * 43, 7, 11, 6, "ff9e72")
     # The knot stays pinned while the tails lag behind the dancer.
-    trans(c, 0, 67, 1, 7 * dance * sin(ph - .91))
+    trans(c, 0, 67, 1, 7 * dance * sin(ph - 0.91))
     c.translate(0, -67)
     shape(c, [(0, 65), (-32, 47, -45, 46, -40, 81), (0, 72), (33, 82, 45, 91, 41, 47)], Y, 3)
-    for k in (-1,1):
-        stroke(c,[(11*k,65),(28*k,61)],D,2)
+    for k in (-1, 1):
+        stroke(c, [(11 * k, 65), (28 * k, 61)], D, 2)
         for j in range(3):
-            dot(c,(22+j*6)*k,70,2.2,H)
-            dot(c,(38+j*4)*k,6,1.15,D)
+            dot(c, (22 + j * 6) * k, 70, 2.2, H)
+            dot(c, (38 + j * 4) * k, 6, 1.15, D)
     c.restore()
-    star(c,56*sin(t*3),-107,6+3*beat,H)
+    star(c, 56 * sin(t * 3), -107, 6 + 3 * beat, H)
     dot(c, 0, 67, 10, K)
     dot(c, 0, 67, 7, Y)
     for i, (xx, yy, r) in enumerate(
@@ -587,11 +605,11 @@ def toon_mol(c, x, y, z, a, t):
     dot(c, 0, 0, 24, K, 2.7)
     if z > 1:
         for k in (-1, 1):
-            stroke(c,[(k*16,26),(k*26,38,k*38,26)],"e29b58",2)
-            oval(c,k*30,15,4,2.3,H)
-            oval(c,k*14,7,3.7,1.8,"f29366")
-        stroke(c,[(-16,13),(0,29,16,13)],"399798",2)
-        stroke(c,[(-17,-10),(-13,-17,-7,-18)],H,2.4)
+            stroke(c, [(k * 16, 26), (k * 26, 38, k * 38, 26)], "e29b58", 2)
+            oval(c, k * 30, 15, 4, 2.3, H)
+            oval(c, k * 14, 7, 3.7, 1.8, "f29366")
+        stroke(c, [(-16, 13), (0, 29, 16, 13)], "399798", 2)
+        stroke(c, [(-17, -10), (-13, -17, -7, -18)], H, 2.4)
         eyes(c, 0, -4, t, 0.32)
         stroke(c, [(-7, 8), (0, 15, 7, 8)], K, 2)
     else:
@@ -635,7 +653,8 @@ def section(c, idx, u, t):
     if idx == 3:
         for k in [-1, 1]:
             note(c, 336 + 111 * k, 422 + 18 * sin(t * 6 + k), 18 * k, 0.8, R)
-        toon_mol(c, 336, 444 + 11 * cos(t * 6), 2.55, 13 * sin(t * 6), t)
+        with closeup(c, 17, t, 336, 444, 114):
+            toon_mol(c, 336, 444 + 11 * cos(t * 6), 2.55, 13 * sin(t * 6), t)
         tag(c, 335, 611, "水分子", 23)
         line(c, 150, 587, 184, 636, K, 3)
         text(c, 212, 656, "罐壁", 18, K)
@@ -662,8 +681,8 @@ def section(c, idx, u, t):
                 water(c, 167 + r, 478 + k * (61 - 31 * ease(q * 1.52)), r)
         else:
             y = 478 + 155 * ease((q - 0.69) * 3.2)
-            recoil = 0.18 * math.exp(-14*(q-.63)) * cos(46*(q-.63))
-            trans(c,165,y)
+            recoil = 0.18 * math.exp(-14 * (q - 0.63)) * cos(46 * (q - 0.63))
+            trans(c, 165, y)
             c.scale(1 - recoil, 1 + recoil)
             water(c, 58, 0, 53)
             c.restore()
@@ -1080,14 +1099,14 @@ def still_can():
 def canister(c, x, y, z, t, wet, tilt=0, gears=True):
     trans(c, x, y, z, tilt)
     c.drawImageRect(still_can(), s.Rect.MakeXYWH(-113, -203, 226, 395))
-    for sign in (-1,1):
-        trans(c,sign*68,-111,.78)
-        gear(c,0,0,13,9,sign*71*t)
+    for sign in (-1, 1):
+        trans(c, sign * 68, -111, 0.78)
+        gear(c, 0, 0, 13, 9, sign * 71 * t)
         c.restore()
     for j in range(48):
-        a=j*tau/48
-        dot(c,81*cos(a),-12+81*sin(a),1.6,H if j==int(t*8)%48 else L)
-    dot(c,0,-12,38,"9f9e733a",1)
+        a = j * tau / 48
+        dot(c, 81 * cos(a), -12 + 81 * sin(a), 1.6, H if j == int(t * 8) % 48 else L)
+    dot(c, 0, -12, 38, "9f9e733a", 1)
     if gears:
         gear(c, -21, -14, 24, 14, 45 * t)
         gear(c, 18, -3, 19, 10, 4 - 63 * t)
@@ -1101,12 +1120,12 @@ def canister(c, x, y, z, t, wet, tilt=0, gears=True):
     line(c, 0, 18, 0, -67, G, 3.7)
     line(c, 0, 18, 0, -67, "ff8a49", 1.65)
     dot(c, 0, 18, 4.2, A, 2)
-    shape(c, [(0,-74),(-3,-63),(3,-63)],L,1,G)
+    shape(c, [(0, -74), (-3, -63), (3, -63)], L, 1, G)
     c.restore()
     pin(c, 0, -12, 6)
-    stroke(c,[(-70,-35),(-48,-91,18,-87)],"55fff9e5",4)
-    stroke(c,[(-66,-27),(-42,-83,16,-81)],"76fff9e5",1.4)
-    star(c,77*cos(t),-12+77*sin(t),6,H)
+    stroke(c, [(-70, -35), (-48, -91, 18, -87)], "55fff9e5", 4)
+    stroke(c, [(-66, -27), (-42, -83, 16, -81)], "76fff9e5", 1.4)
+    star(c, 77 * cos(t), -12 + 77 * sin(t), 6, H)
     rng = Random(74)
     for j in range(25):
         f = (j * 0.318 + t * 0.24) % 1
@@ -1168,9 +1187,9 @@ def dial(c, x, y, r, val):
     brass(c, 0, 0, 110)
     dot(c, 0, 0, 90, "f6dca3")
     for j in range(8):
-        pin(c,98*sin(j*tau/8),98*cos(j*tau/8),3)
-    dot(c,0,0,38,"af945d",1.6)
-    dot(c,0,0,34,"af945d",.7)
+        pin(c, 98 * sin(j * tau / 8), 98 * cos(j * tau / 8), 3)
+    dot(c, 0, 0, 38, "af945d", 1.6)
+    dot(c, 0, 0, 34, "af945d", 0.7)
     for j in range(31):
         a = (j - 15) * pi / 24
         col = T if j < 18 else R
@@ -1202,7 +1221,7 @@ def mech_micro(c, idx, u, t):
         yy = 325 + (j * 51 + 10 * sin(j + t)) % 294
         if idx == 3 and (xx - 321) ** 2 + (yy - 458) ** 2 < 155**2:
             continue
-        if EN and idx == 3 and yy > 585:
+        if idx == 3 and yy > 585:
             continue
         if idx == 4 and xx > 214:
             continue
@@ -1216,11 +1235,19 @@ def mech_micro(c, idx, u, t):
         dot(c, 322, 464, 131, A, 1)
         dot(c, 322, 464, 123, L, 0.6)
         for j in range(60):
-            angle = j * tau / 60 + t * .14
+            angle = j * tau / 60 + t * 0.14
             reach = 113 if j % 5 == 0 else 119
-            line(c, 123*cos(angle)+322, 123*sin(angle)+464,
-                 reach*cos(angle)+322, reach*sin(angle)+464, L if j%5==0 else A, 1.6 if j%5==0 else .85)
-        atom(c, 322, 448, 2.25, 18 * sin(t * 2))
+            line(
+                c,
+                123 * cos(angle) + 322,
+                123 * sin(angle) + 464,
+                reach * cos(angle) + 322,
+                reach * sin(angle) + 464,
+                L if j % 5 == 0 else A,
+                1.6 if j % 5 == 0 else 0.85,
+            )
+        with closeup(c, 18, t, 322, 464, 113):
+            atom(c, 322, 448, 2.25, 18 * sin(t * 2))
         text(c, 348 if EN else 322, 641 if EN else 632, "水分子", 24, L)
         line(c, 141, 543, 197, 602, L, 1.1)
         text(c, 194, 626, "罐壁", 17, L)
@@ -1244,10 +1271,10 @@ def mech_micro(c, idx, u, t):
             y = 477 + 116 * ease((v - 0.68) * 3)
             line(c, 158, 479, 158, y, C, 4)
             trans(c, 156, y)
-            flex = .19*math.exp(-12*(v-.63))*cos(52*(v-.63))
-            c.scale(1-flex,1+flex)
+            flex = 0.19 * math.exp(-12 * (v - 0.63)) * cos(52 * (v - 0.63))
+            c.scale(1 - flex, 1 + flex)
             water(c, 52, 0, 52, True)
-            stroke(c,[(12,-12),(22,-41,57,-39)],"bdfff5cd",2.4)
+            stroke(c, [(12, -12), (22, -41, 57, -39)], "bdfff5cd", 2.4)
             c.restore()
         if idx == 5:
             for j in range(3):

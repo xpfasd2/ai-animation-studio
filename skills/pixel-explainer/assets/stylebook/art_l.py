@@ -9,8 +9,10 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .vapor import pickup
 else:
     from font_paths import font_path
+    from vapor import pickup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
 
@@ -509,15 +511,22 @@ def amber(idx, u, t):
             y = 350 + (t * 21 + 167 * rng.random()) % 143
             if idx == 5 and abs(x - 270) < 126:
                 continue
-            if idx == 3 and 171 < x < 368 or idx == 4 and x > 204:
+            if idx == 3 and 140 < x < 398 or idx == 4 and x > 204:
                 continue
             molecule(d, x, y, 7 + 2 * sin(j + t), t + j)
         if idx == 3:
             for j in range(135):
                 phi=t*.32+j*tau/135
                 radius=100+4*sin(phi*6)
-                el(d,270+radius*cos(phi),403+.86*radius*sin(phi),1.6 if j%5==0 else .95,209)
-            molecule(d, 270, 404, 43, cos(t * 1.37) * 0.51)
+                el(d,270+radius*cos(phi),408+.74*radius*sin(phi),1.6 if j%5==0 else .95,209)
+            z, dx, dy, turn = pickup(t)
+            for sign in (-1, 1):
+                for j in range(25):
+                    phi = .42*sin(2*t) - .018*j
+                    x, y = 270+sign*111*cos(phi), 403+sign*95*sin(phi)
+                    el(d,x,y,4.5-.15*j,253-j*6)
+                    el(d,x+3*sin(9*j),y-6*cos(7*j),1.5-j*.04,218)
+            molecule(d, 270+dx*97, 404+dy*97, 43*z, cos(t*1.37)*.51-turn*pi/180)
             txt(d, 270, 514, lang("水分子", "Water molecule"), 25, 241)
         if idx == 4:
             temp = 26 - round(20 * e((u - 0.2) * 1.52))
@@ -1124,7 +1133,14 @@ def forest(idx, u, t):
             for j in range(33):
                 phi=.44*t+j*tau/33
                 el(d,271+112*cos(phi),382+91*sin(phi),2.1+1.35*sin(t*3-.52*j),glow)
-            fairy_atom(im,271,382,51,.69*sin(t*1.86))
+            z, dx, dy, turn = pickup(t)
+            for sign in (-1,1):
+                angle = .54*sin(2*t)
+                x,y = 271+sign*123*cos(angle),382+sign*109*sin(angle)
+                light(im,x,y,28,"#ffcc41",114)
+                star(d,x,y,10+5*cos(6*t),gold)
+                el(d,x,y,3,"#ffffff")
+            fairy_atom(im,271+dx*108,382+dy*108,51*z,.69*sin(t*1.86)-turn*pi/180)
             txt(d, 258, 503, lang("水分子", "Water molecule"), 25, gold, "msyhbd.ttc", 2, ink)
         if idx == 4:
             temp = 26 - round(20 * e((u - 0.21) * 1.6))

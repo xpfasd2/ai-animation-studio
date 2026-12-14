@@ -20,6 +20,7 @@ from ink import (
     path,
     poly,
     rect,
+    smooth,
     star,
 )
 from PIL import Image, ImageChops
@@ -121,6 +122,8 @@ def sky(c, n, t):
         for j in range(7):
             xx = ((j * 229 + 304 - t * 7 + 21 * sin(t * 0.31 + j)) % 751) - 86
             yy = 428 - (j * 71 + t * 8) % 438
+            # Let the upper school drift with the current before the landing.
+            xx += 116 * smooth(30, 34, t) * (1 - smooth(150, 310, yy))
             at(c, xx, yy, 0.32 + (j * 21 % 12) * 0.068, 17 * sin(t * 0.74 + j))
             v = 0xFFBCFFFF
             a = 1 + 0.1 * sin(t * 5 + j)
@@ -345,6 +348,4 @@ def finish(c, n, t, buf):
         wheel(c, 270, 1080, 212, 7 * t, 0x98F9CA70, 0xFFFED786, 120)
         wheel(c, 270, 1080, 191, -4 * t, 0xB8F9CA70, 0xFFFED786)
     if n in (32, 33, 35, 36, 39):
-        c.drawImageRect(
-            edges(n), s.Rect.MakeXYWH(0, 0, 540, 960), s.SamplingOptions(s.FilterMode.kLinear)
-        )
+        c.drawImageRect(edges(n), s.Rect.MakeXYWH(0, 0, 540, 960), s.SamplingOptions(s.FilterMode.kLinear))

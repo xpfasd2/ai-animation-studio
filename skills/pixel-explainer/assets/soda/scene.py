@@ -320,6 +320,20 @@ def hero(t, z=1):
     leaf(d, 34, 265, -1.5)
     leaf(d, 35, 272, 0.87)
     citrus(d, 34, 267, 22)
+    # Narrow shoreline colours reflect in the wet wood. The broken highlights
+    # share the impact time and centre of the falling bead on the right rim.
+    p = (t / 3 + 0.16) % 1
+    for j in range(10):
+        xx = 132 + round(3 * sin(1.9 * t + 0.7 * j))
+        w = round((29 - j) * (1 - (j / 10) ** 2) ** 0.5)
+        yy = 289 + j
+        d.line((xx - w, yy, xx + w, yy), (60, 69, 111, 98))
+        d.line((xx - w + 1, yy, xx + w - 1, yy), (255, 187, 61, 143) if j % 2 else (255, 226, 148, 146))
+        if j in (3, 5, 7):
+            d.line((xx + w - 11, yy, xx + w, yy), "#fff7d0")
+    if p < 0.24:
+        w = round(2 + 18 * p / 0.24)
+        d.arc((140 - w, 291, 140 + w, 298), 18, 155, (255, 255, 245, round(255 * (1 - p / 0.24))))
     # Backlit juice cells and small beads left by the freshly sliced orange.
     for i in range(5):
         a = t * tau / 3 + i * 1.26
@@ -473,6 +487,69 @@ def puddle(d, y, r, t):
     star(d, round(74 + r * 0.63), round(y - r * 0.55), max(0, sin(t * 6)) ** 6 * r * 0.28, white)
 
 
+def inspection_lens(im, t, u):
+    # Match the framing marks at the end of the push-in. Keep all of the
+    # moving ticks outside the model so they cannot look like extra atoms.
+    d = ImageDraw.Draw(im, "RGBA")
+    radius = 42 + round(10 * (1 - ease(u * 5)))
+    x, y = 146, 171
+    oval(d, x, y, radius, radius, (4, 31, 75, 176), "#287790", 2)
+    for i in range(4):
+        a = 90 * i + t * 23
+        d.arc((x - radius, y - radius, x + radius, y + radius), a, a + 49, "#87faff", 2)
+        d.arc(
+            (x - radius + 4, y - radius + 4, x + radius - 4, y + radius - 4), a + 29, a + 48, "#418fbc", 1
+        )
+        for j in range(4):
+            phi = (a + 60 + 6 * j) * pi / 180
+            r = radius + 1
+            size = 4 if j == 0 else 2
+            d.line(
+                (
+                    round(x + r * cos(phi)),
+                    round(y + r * sin(phi)),
+                    round(x + (r + size) * cos(phi)),
+                    round(y + (r + size) * sin(phi)),
+                ),
+                "#ffe07a" if not j else "#739cc5",
+            )
+    d.arc((x - 32, y - 32, x + 32, y + 32), 211, 257, "#76bdd7", 2)
+
+
+def joined_drop(d, progress):
+    # Interpolate the two tangent caps into one continuous profile. Rescale
+    # the rows so the projected area stays steady as the neck fills in.
+    q = ease(progress)
+    mid = 204
+    half = 38 - 11 * q
+    rows = []
+    for j in range(-round(half), round(half) + 1):
+        h = j / half
+        offset = (h + 1) * 38
+        top = max(0, 20**2 - (offset - 20) ** 2)
+        low = max(0, 18**2 - (offset - 58) ** 2)
+        r = ((1 - q) * max(top, low) + q * 27**2 * max(0, 1 - h * h)) ** 0.5
+        rows.append((round(mid + 3 * q + j), r))
+    factor = 0.84 * pi * (20**2 + 18**2) / (2 * sum(r for _, r in rows))
+    for y, r in rows:
+        edge = 74 + max(1, round(r * factor))
+        d.line((74, y, edge, y), "#087ac8")
+        d.line((74, y, min(edge, 76), y), "#10ade0")
+        if edge > 79:
+            d.line((edge - 4, y, edge - 2, y), "#0f9be9")
+        d.line((edge - 1, y, edge, y), "#a2ffff")
+        if 173 + 11 * q < y < 187 + 10 * q or 207 < y < 212 - 4 * q:
+            d.line((edge - 3, y, edge - 2, y), white)
+        if edge > 84:
+            sy = 188 + 22 * q if y < 205 else 226 - 16 * q
+            if 0 <= y - sy < 3:
+                d.line((77, y, edge - 5, y), "#19bdff")
+            if 0 <= y - sy < 1:
+                d.line((78, y, edge - 7, y), "#a8fcff")
+    oval(d, 83 + 3 * q, 182 + 18 * q, 2, 2, white)
+    star(d, 75 + round(19 * q), 205, 4 * sin(pi * q), white)
+
+
 def macro(kind, u, t):
     im = macro_bg().copy()
     d = ImageDraw.Draw(im)
@@ -515,10 +592,8 @@ def macro(kind, u, t):
     labels = [(24, 92, "汽水", 10, "#ffe069"), (143, 92, "罐外空气", 10, "#c9ffff")]
     if not b and not c:
         a = 1 + 0.07 * sin(t * 4)
+        inspection_lens(im, t, u)
         molecule(d, 146, 171, 1.3 + sin(t * 1.8) * 0.57, 3.45 * a)
-        for i in range(4):
-            start = round(i * 90 + t * 23)
-            d.arc((106, 131, 186, 211), start, start + 50, "#87faff")
         labels.extend([(145, 229, "水分子", 12, "#8dfffa"), (145, 246, "H2O", 9, "#fffdda")])
         d.line((61, 239, 62, 265, 87, 276), ink, 3)
         d.line((61, 239, 62, 265, 87, 276), milk, 1)
@@ -579,21 +654,16 @@ def macro(kind, u, t):
                 t * 5 + i,
                 1.13 - f * 0.54,
             )
-        if g < 0.645:
-            approach = ease((g - 0.22) / 0.425)
+        if g < 0.565:
+            approach = ease((g - 0.22) / 0.345)
             puddle(d, 170 + 17 * approach, p * (8 + 12 * ease(g * 1.94)), t)
             puddle(d, 224, p * (9 + 9 * ease(g * 2)), t)
-            if b and g > 0.557:
-                bridge = ease((g - 0.557) / 0.088)
-                w = round(3 + 15 * bridge)
-                d.polygon(
-                    [(74, 199), (74 + w, 199), (74 + w - 2, 206), (74 + w, 214), (74, 214)], "#0887dd"
-                )
-                d.line((74 + w, 199, 74 + w - 2, 206, 74 + w, 214), "#9dfaff", 2)
+        elif g < 0.645:
+            joined_drop(d, (g - 0.565) / 0.08)
         else:
             yy = 207 + 152 * ease((g - 0.69) * 3.12)
             d.rectangle((74, 192, 77, round(yy)), "#18c2e3")
-            puddle(d, yy, 27 + 4 * cos((g - 0.645) * 65) * max(0, 1 - (g - 0.645) * 6), t)
+            puddle(d, yy, 27 + 4 * sin((g - 0.645) * 65) * max(0, 1 - (g - 0.645) * 6), t)
             if g < 0.743:
                 kr = round(5 + 29 * ease((g - 0.645) * 10.3))
                 d.arc((74 - kr, 207 - kr, 74 + kr, 207 + kr), -70, 70, "#b9faff", 1)
@@ -640,9 +710,16 @@ def glasses(t, u):
         oval(d, x, y, 44, 39, (18, 101, 156, 78), ink, 6)
         oval(d, x, y, 37, 32, None, "#fffdf1", 1)
         d.arc((x - 42, y - 37, x + 42, y + 37), 208, 300, "#5d5980", 2)
+        # Warm breath reaches the bridge first. Advance the mist across each
+        # lens in mirrored columns, clipping the cloud to the inner ellipse.
         fog = ease((u - 0.16) * 1.85)
-        for r in [35, 31, 25, 18]:
-            oval(d, x, y, r, r * 0.86, (211, 250, 255, round((180 if r == 35 else 64) * fog)))
+        for j in range(-35, 36):
+            h = round(30 * (1 - (j / 35) ** 2) ** 0.5)
+            q = ease((fog * 1.58 - (j + 35) / 89 + 0.05 * sin(j * 0.41)) / 0.78)
+            v = x + k * j
+            d.line((v, y - h, v, y + h), (222, 251, 255, round(197 * q)))
+            if 0.05 < q < 0.96:
+                d.line((v, y - h, v, y + h), (237, 255, 255, round(54 * sin(pi * q))))
         rng = Random(x)
         for j in range(188):
             ang = rng.random() * tau

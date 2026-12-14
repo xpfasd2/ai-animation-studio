@@ -1,5 +1,9 @@
 # Moonbound · 奔月计划
 
+In [courier.py](../assets/nightshift/courier.py), the companion speeds up with each launch. Check the far pass against the lunar mask at full resolution. It clears the scene by 33.56 s. Step through 33.9–34.5 s to check seat release, foot contact and the final balance before the wave.
+
+[courier.py](../assets/nightshift/courier.py) 让绕月的小物随起飞加速。按原尺寸检查月缘对远侧轮廓的遮挡。小物在 33.56 秒前退出。逐帧回看 33.9–34.5 秒的离座和落脚，确认站稳再举手。
+
 Use `python scripts/brief.py 33 --lang en` from the skill root to print the Gilded Koi brief. [flourish.py](../assets/nightshift/flourish.py) draws the takeoff accents and arrival motifs. Review character contact before adding these details.
 
 可用 `python scripts/brief.py 33 --lang zh` 获取朱金漆鲤的分镜提示词。调试登乘和落地时先看接触点，再单独调整起飞、抵达时的装饰动作。
