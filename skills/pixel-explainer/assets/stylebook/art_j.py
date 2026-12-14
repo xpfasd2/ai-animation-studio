@@ -512,6 +512,13 @@ def gridmask():
     return Image.fromarray(a)
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     if n == 24:
         return lcd(n, idx, u, t)

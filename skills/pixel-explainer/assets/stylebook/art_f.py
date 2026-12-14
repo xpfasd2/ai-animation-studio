@@ -811,6 +811,13 @@ def grain(n):
     return Image.fromarray(np.uint8(np.clip(a, 0, 104)))
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     global C
     C = None

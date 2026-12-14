@@ -605,6 +605,13 @@ def svg(s):
     return p
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     pixels = np.empty((1920, 1080, 4), np.uint8)
     sf = sk.Surface(

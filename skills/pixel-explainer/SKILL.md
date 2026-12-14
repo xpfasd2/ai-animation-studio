@@ -1,6 +1,6 @@
 ---
 name: pixel-explainer
-description: AI Animation Studio. Create and refine short 2D and Three.js animations, generate bilingual MP4s and shot briefs, or compare two cuts at matching times. 用于科普、产品原理动画、奔月故事、魔幻 3D、批量生成双语视频、逐镜精修和新旧版对照。
+description: AI Animation Studio. Create and refine 2D and Three.js shorts, render bilingual MP4s, write shot briefs, build offline screening rooms or compare cuts. 用于科普和产品动画、奔月故事、魔幻 3D、双语批渲、逐镜精修、离线放映和新旧版对照。
 ---
 
 # AI Animation Studio · AI 动画生成工作室
@@ -11,18 +11,20 @@ Answer in the user's language. Resolve commands below from this skill directory.
 
 - **Select a style or write a prompt.** List all 60 styles and the two extras with `python scripts/films.py list`. Filter by title or series. Print a creation brief with `python scripts/brief.py 51 --lang zh`. Use `--mode polish` for a revision, or `--mode shot` for one short, timecoded check. Only the standard library is needed.
 - **Render a built-in sample or a mixed batch.** Use `scripts/films.py` below. The [batch guide](references/batch.md) covers IDs, language variants, output paths, browser selection, resuming and visual comparisons. Keep the numeric ID when comparing versions.
+- **Review files that already exist.** Use `python scripts/films.py gallery OUTPUT --before PREVIOUS --lang en`. Omit `--before` for a single batch. Open `OUTPUT/screening-room.html` for playback, boards, shot loops and prompts. This reads existing folders without rendering. For a single pair of movies, use `compare` for the timecodes and difference report.
 - **Animate a different topic.** Start with `python scripts/brief.py 04 --topic "Why a pencil looks bent in water" --lang en`. A topic changes the brief. The bundled renderers still draw the original scenes. Create the new plan and actual geometry, motion and labels in a working copy. Never deliver a retitled sample as a new subject.
 - **Polish an existing animation.** Inspect the original and keep a baseline. Read the [shot checklist](references/field-guide.md). Identify the least legible action, then check the lead-in, contact and recovery. Anchor hands, feet, joints and shadows in scene coordinates. Preserve duration, languages, sound and unrelated shots unless the request changes them. Re-render affected variants and inspect both cuts at normal speed and on matched frames. With only a flattened movie, distinguish edits to the supplied pixels from reconstruction of the source scene.
 - **Localize.** Preserve scene IDs and timing. Translate labels, titles, artwork containing text, dialogue, numbers and captions. See the [English](assets/soda/en.json) and [Chinese](assets/soda/plan.json) plans. Confirm that changing language keeps the same action in view.
 
 ## Preview, render and compare
 
-Use Python 3.12 in the same environment throughout. Install `scripts/requirements.txt` for the illustrated sets. For fantasy, install `assets/fantasy/requirements.txt` and use Edge or `python -m playwright install chromium`. On Ubuntu the illustrated renderer uses libgl1 and libegl1. Install a local CJK font such as Noto Sans CJK SC for Chinese.
+Use the same Python 3.12 environment throughout. Before a large render, run `python scripts/films.py doctor 22 31-32 moon` with the requested IDs. It checks only the selected renderers and makes no installations. Install `scripts/requirements.txt` for the illustrated sets. For fantasy, install `assets/fantasy/requirements.txt` and use Edge or `python -m playwright install chromium`. On Ubuntu the illustrated renderer uses libgl1 and libegl1. Install a local CJK font such as Noto Sans CJK SC for Chinese.
 
 ```sh
 python scripts/films.py draft 22 31-32 moon --out draft
 python scripts/films.py render 22 31-32 moon --out first --lang both --resume
-python scripts/films.py compare first/zh/22.mp4 revised/zh/22.mp4 --out review --at 20.9 21.3 21.65
+python scripts/films.py gallery first --lang zh
+python scripts/films.py compare first/zh/22.mp4 revised/zh/22.mp4 --out review --at 15.42 16.8 17.62
 ```
 
 The comparison needs two real, matching cuts. Omit `--at` to find the largest visual change automatically. Review the selected times with the audio and captions. A difference score measures change, not improvement. Use fresh output paths when preserving an earlier cut. The selected language controls the film. 3D previews are text-free boards.

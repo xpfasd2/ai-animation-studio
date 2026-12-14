@@ -1,5 +1,9 @@
 # Moonbound · 奔月计划
 
+Follow the spring plunger in [ratchet.py](../assets/nightshift/ratchet.py) at 25.2, 26.2 and 27.2 s. Check the hammer contact before the gear turns. The crank pin should remain on the connecting rod as the camera moves.
+
+在 25.2、26.2、27.2 秒看锤头和弹簧压头接触，再看棘轮转动。镜头推近时检查偏心销和连杆是否扣紧，反向齿轮是否按锤击节奏停稳。
+
 In [salvage.py](../assets/nightshift/salvage.py) the loose part breaks free at 5.52 s. Track it through the catch (6.56 s), release (7.18 s) and fit (7.60 s). Verify that the elbow yields under its weight and that the part follows the vehicle once attached.
 
 从 5.52 秒零件脱落开始，跟到 6.56 秒接住、7.18 秒抛回、7.60 秒装好。逐帧看手肘有没有随重量下沉，掌心和零件有没有错位，装好后零件有没有跟着飞行器移动。

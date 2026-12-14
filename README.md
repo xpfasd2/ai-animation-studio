@@ -159,13 +159,15 @@ Generate vertical animations with the **Pixel Explainer** AI skill for Codex, po
 ```sh
 python -m pip install -r scripts/requirements.txt
 python scripts/films.py list
+python scripts/films.py doctor 21 30-32
 python scripts/films.py draft 21 30-32 --out boards
 python scripts/films.py render 21 30-32 --out output --lang both --jobs 2 --resume
+python scripts/films.py gallery output --lang en
 ```
 
-Preview four styles, then render 1080 × 1920 masters in `output/en` and `output/zh` with matching prompts in `output/briefs`. Repeat with `--resume` to skip verified work. Try `python scripts/brief.py 22 --mode shot --lang en` for a single timing note. Compare two exports with `python scripts/films.py compare before.mp4 after.mp4 --out review`. Open `review/compare.html` to play them in sync. See the [batch guide](skills/pixel-explainer/references/batch.md). Local rendering requires no API key.
+The local check tests the selected renderers. Preview four styles, then render 1080 × 1920 masters in `output/en` and `output/zh` with matching prompts in `output/briefs`. Open `output/screening-room.html` for offline playback, shot loops and editable briefs. Add `--before older-output` to the gallery command to compare matching editions side by side. Repeat the render with `--resume` to skip verified work. Try `python scripts/brief.py 22 --mode shot --lang en` for a single timing note. Compare two exports with `python scripts/films.py compare before.mp4 after.mp4 --out review`. Open `review/compare.html` to play them in sync. See the [batch guide](skills/pixel-explainer/references/batch.md). Local rendering requires no API key.
 
-> $pixel-explainer Compare the left side of the cans in Shadow Play and Luminous Forest at 1.4 and 2.9 seconds. Follow the largest droplet. Keep its shadow attached as it gathers two smaller drops. Render both films with the bundled English narration.
+> $pixel-explainer Track one vapor molecule in 19 Clay Cat and 30 Luminous Forest. Show it rebounding near 15.4 seconds and settling on the cooler wall at 16.8 seconds. Keep the temperature visible and deliver an offline gallery with both English films.
 
 > $pixel-explainer Make a 20-second explainer about why a pencil looks bent in water. Draw the rays crossing the waterline in blueprint style 04. Render English and Mandarin versions with captions and music.
 
@@ -175,7 +177,7 @@ Preview four styles, then render 1080 × 1920 masters in `output/en` and `output
 
 The 60 style samples and two bonus films each have two prompts in each language. The reels link to their collections. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
 
-[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 4.13 seconds, follow the wing hinges on the gondola. Keep the ceramic feathers clear of the rigging as the bird banks. Compare the pose in both cuts.
+[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 2.67 seconds, watch a porcelain flower rise between the doors of the scarf clasp. Follow the blue center and check that the stitched border bends with the fabric.
 
 From the skill directory, print a brief with the following commands. The rendering commands below produce videos.
 

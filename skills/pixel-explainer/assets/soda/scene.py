@@ -628,6 +628,59 @@ def joined_drop(d, progress, t, elapsed=0, descent=0):
     star(d, 75 + round(19 * q), cy, 4 * sin(pi * q), white)
 
 
+def dew_gauge(d, temp, chill, t):
+    """A live glass capillary with a brass collar at the example dew point."""
+    color = "#65fbff" if temp < 18 else "#ffaf48"
+    # Reverse the drawing transform for the live level. The readout is rounded.
+    level = round(264 - 4.7 * (26 - 20 * chill))
+    dew = round(264 - 4.7 * 18)
+    d.rounded_rectangle((117, 108, 209, 296), 9, "#071532", "#12659a")
+    d.rounded_rectangle((119, 109, 207, 293), 8, "#0b2246", "#51afd0")
+    for x in (124, 202):
+        for y in (114, 287):
+            oval(d, x, y, 2, 2, "#b58043", "#522e38")
+            d.line((x - 1, y, x + 1, y - 1), "#fff2a9")
+    d.rounded_rectangle((126, 118, 151, 278), 11, "#040e2d", "#324471")
+    d.rounded_rectangle((133, 124, 145, 261), 6, "#17355a", "#80ccff")
+    d.line((135, 131, 135, 256), "#5485b7", 2)
+    d.line((144, 135, 144, 258), "#305487")
+    d.rectangle((136, level, 142, 264), "#1a95e1" if temp < 18 else "#dd5327")
+    d.rectangle((137, level, 140, 264), color)
+    d.line((138, level + 1, 138, 259), "#f3fcff")
+    d.line((135, level - 1, 137, level, 141, level, 143, level - 1), white)
+    d.line((134, 136, 134, 151), "#e3fdff")
+    for j in range(1, 30):
+        yy = round(264 - j * 4.7)
+        d.line((128 if j % 5 == 0 else 130, yy, 132, yy), "#94bed6")
+    for radius, shade in [(12, "#3c5181"), (11, "#88cde7"), (10, "#17345b"), (8, color)]:
+        oval(d, 139, 263, radius, radius, shade)
+    oval(d, 136, 260, 2, 2, white)
+    d.arc((132, 256, 146, 270), 36, 137, "#318bcc" if temp < 18 else "#db6338", 2)
+    d.rounded_rectangle((155, 120, 204, 163), 4, "#051731", "#235381")
+    for x in range(150, 202, 5):
+        d.line((x, dew, x + 2, dew), yellow)
+    d.line((125, dew, 132, dew), yellow, 2)
+    d.line((145, dew, 150, dew), yellow, 2)
+    d.polygon([(146, level), (152, level - 3), (152, level + 3)], color)
+    # A spring-loaded marker snaps against its stop as the column crosses.
+    on = ease((chill - .40) * 12)
+    ax = 197 + round(4 * on)
+    oval(d, ax, dew, 4, 4, "#04162a", "#cd954d")
+    oval(d, ax, dew, 2, 2, "#7deafa" if on > .5 else "#ce6c39")
+    # A submerged seascape appears behind the first condensate icon.
+    for r, shade in [(21, "#05132a"), (20, "#986333"), (19, "#ffd176"), (17, "#153260")]:
+        oval(d, 177, 248, r, r, shade)
+    for j in range(-15, 16):
+        w = int((16**2 - j*j)**.5)
+        water = 7 - 8*on + 1.6*sin(t*3.8 + j*.31)
+        y0 = round(max(-w, water))
+        if y0 < w:
+            d.line((177+j, 248+y0, 177+j, 248+w), "#144f8c")
+            d.point((177+j, 248+y0), "#63e1ed")
+    d.arc((160, 231, 194, 265), 201, 254, "#e4ffff")
+    return color
+
+
 def macro(kind, u, t):
     im = macro_bg().copy()
     d = ImageDraw.Draw(im)
@@ -680,15 +733,7 @@ def macro(kind, u, t):
     if c:
         # Illustrative measured wall temperature; no universal threshold.
         temp = round(26 - 20 * chill)
-        ty = round(264 - 4.7 * temp)
-        dy = round(264 - 4.7 * 18)
-        col = "#54faff" if temp < 18 else "#ffa345"
-        d.rounded_rectangle((119, 110, 207, 294), 7, fill="#092045", outline="#497399", width=1)
-        d.rounded_rectangle((132, 127, 146, 268), 7, "#122c52", "#bcecff", 2)
-        d.rectangle((136, ty, 142, 265), col)
-        d.line((137, ty + 1, 137, 261), "#eaffff")
-        d.line((135, ty, 143, ty), white)
-        d.polygon([(149, ty), (154, ty - 3), (154, ty + 3)], col)
+        col = dew_gauge(d, temp, chill, t)
         if temp < 18:
             k = ease((chill - 0.42) * 4)
             r = round(9 * k)
@@ -699,16 +744,10 @@ def macro(kind, u, t):
                 oval(d, 174, 248, 1, 2, white)
                 if r > 7:
                     star(d, 181, 246, 3 * max(0, sin(6 * t)) ** 5, white)
-        oval(d, 139, 263, 10, 10, "#092045", "#acdffa", 2)
-        oval(d, 139, 263, 6, 6, col)
-        for j in range(131, 254, 10):
-            d.line((133, j, 135, j), "#afcee0")
-        for j in range(126, 204, 6):
-            d.line((j, dy, j + 3, dy), yellow)
         labels.extend(
             [
-                (175, 131, "罐壁", 9),
-                (175, 150, f"{temp}°C", 13, col),
+                (179, 131, "罐壁", 9),
+                (179, 150, f"{temp}°C", 13, col),
                 (176, 194, "露点", 9, yellow),
                 (176, 210, "18°C", 11, yellow),
                 (174, 277, "示例", 8, "#bdd6ef"),

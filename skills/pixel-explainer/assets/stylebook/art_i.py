@@ -211,6 +211,13 @@ def speckle(n):
     return Image.fromarray(np.uint8(np.clip(q, 0, 69)))
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     global C
     arr = scenery(n, idx).copy()

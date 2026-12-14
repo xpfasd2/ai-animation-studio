@@ -41,7 +41,8 @@ def check_bundle():
         if p.is_file() and "__pycache__" not in p.parts
     }
     with zipfile.ZipFile(SITE / "pixel-explainer.zip") as z:
-        for member in ("scripts/films.py", "scripts/compare_films.py", "references/batch.md"):
+        for member in ("scripts/films.py", "scripts/compare_films.py", "references/batch.md",
+                       "scripts/doctor.py", "scripts/gallery.py", "scripts/gallery.html"):
             need("pixel-explainer/" + member in files, f"Missing batch skill file {member}")
         need(z.testzip() is None, "Corrupt ZIP member")
         need(set(z.namelist()) == set(files), "Rebuild docs/pixel-explainer.zip with tools/package.py")
@@ -103,6 +104,15 @@ def check_showcase():
 
 def check_prompts():
     folder = SITE / "prompts"
+    directions = json.loads((SKILL / "assets/directions.json").read_text("utf8"))
+    need(len(directions) == len({row["id"] for row in directions}) == 62, "Gallery cue count")
+    for row in directions:
+        key = row["id"]
+        duration = {"moon": 9, "shadow": 10}.get(key, 30 if key < "31" else 36 if key < "40" else 5)
+        start, point, end = row["focus"]
+        need(0 <= start < point < end <= duration, f"Shot loop outside timeline for {key}")
+        for lang in ("en", "zh"):
+            need(bool(row["shot_" + lang].strip()), f"Missing {lang} shot note for {key}")
     need((folder / "prompts.js").read_text("utf8") == library(), "Run tools/prompts.py")
     need("prompts.js" in (folder / "index.html").read_text("utf8"), "Prompt gallery")
     for lang in ("en", "zh"):

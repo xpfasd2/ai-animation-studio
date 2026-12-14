@@ -618,6 +618,13 @@ def amber(idx, u, t):
     return a.convert("RGB")
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     return (amber if n == 29 else forest)(idx, u, t)
 

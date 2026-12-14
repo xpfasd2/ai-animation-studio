@@ -90,6 +90,49 @@ def arrow(x, y, angle, col):
     art.end()
 
 
+def tracking_table(lamp_x):
+    """The belt drives both the brass pinion and the shadow-tip carriage."""
+    offset = -lamp_x
+    # A strip of white ceramic tiles makes the silhouette readable. Graduations
+    # on both edges continue beneath the mechanism at the central zero.
+    for w, h, shade in ((149, 33, "85a189"), (148, 31, "375d63"),
+                        (146, 28, "d5eaca"), (144, 25, "fffad6")):
+        pg([iso(a*w, b*h, 0) for a, b in ((-1,-1),(1,-1),(1,1),(-1,1))], shade)
+    for j in range(-14, 15):
+        near = abs(10*j-offset) < 5
+        for k in (-1, 1):
+            length = 8 if j % 3 == 0 else 4
+            wire((10*j, k*25, .1), (10*j, k*(25-length), .1),
+                 "00a884" if near else "75978a", 3 if near else 1.6)
+    # A rotating pinion set into a fixed enamel annulus. Its teeth track
+    # displacement along the rack instead of turning when the lamp rests.
+    for radius, color in ((44, "7536443d"), (42, "142f49"), (39, "f5b74b"),
+                          (36, "ffe9a1"), (32, "245b65")):
+        oval(*iso(0, 0, .4), radius, radius*.57735, color)
+    for i in range(24):
+        a = i*pi/12
+        def radial(r, angle):
+            return iso(r*cos(angle), r*sin(angle), .65)
+        ln(*radial(28, a), *radial(32 if i%3 else 34, a), "c2f4cf", 1.7)
+        b = a + lamp_x/21
+        pg([radial(r, b+c) for r,c in [(18,-.112),(22,-.063),(22,.063),(18,.112)]],"ffbc39")
+    oval(*iso(0,0,.8), 23.7, 13.7, "ec8c2b")
+    oval(*iso(0,0,.9), 21, 12.1, "ffe468")
+    for k in range(6):
+        b = pi*k/3 + lamp_x/21
+        oval(*radial(14, b), 3.7, 2.1, D)
+    # The sliding fork always indicates the far edge of the geometric ray.
+    # Open away from the base as the shadow grows, then park flush at zero.
+    amount = ease((abs(offset)-15)/34)
+    for side in (-1,1):
+        start = 24*side
+        throat = (24-9*amount)*side
+        wire((offset,start,1),(offset,throat,1), D, 6)
+        wire((offset,start,1.8),(offset,throat,1.8), "30e8c5", 3)
+        oval(*iso(offset, start, 2), 6, 3.46, D)
+        oval(*iso(offset, start, 2.4), 3, 1.73, "83ffde")
+
+
 def reader(offset):
     """A belt-driven cursor runs on the bench rail, aligned with the shadow tip."""
     # Both pulleys see exactly the same belt displacement.
@@ -257,6 +300,7 @@ def draw(shot, u, t):
         xx, yy = floor[(k * 41) % 72]
         px, py = lamp[0] + (xx - lamp[0]) * f, lamp[1] + (yy - lamp[1]) * f
         disc(px, py, 0.45 + 1.25 * sin(f * pi) ** 2, "b6fffad6")
+    tracking_table(x)
     # An illuminated scale on the bench shows equal and opposite travel.
     for j in range(-12, 13):
         tick = j * 10
@@ -292,6 +336,8 @@ def draw(shot, u, t):
             disc(a + dx * phase, b + dy * phase, 2.4, "74ffe7")
     # Fixed red post.
     pipe(0, 0, 0, 13, 7, GRAY, B, D)
+    # Two polished brass bands catch the moving lamp at the post's foot.
+    pipe(0, 0, 6, 11, 3, "ffe88a", "ffb64a", "bd6326")
     pipe(0, 0, 7, 8, 139, Y, O, "ba392c")
     for z in (15, 25, 117, 127):
         pipe(0, 0, z, 8.2, 5, Y, Y, "ef8f29")

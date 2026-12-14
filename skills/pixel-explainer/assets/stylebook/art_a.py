@@ -1018,6 +1018,13 @@ def top(n, idx):
     return picture(heading, n, idx, 0)
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     global A
     arr = np.empty((1920, 1080, 4), dtype=np.uint8)

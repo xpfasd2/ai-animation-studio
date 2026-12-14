@@ -45,7 +45,7 @@ def build(
             raise FileNotFoundError(str(missing[0]))
         if files[0].samefile(files[2]):
             raise ValueError("Use different input folders for each version")
-        row = {k: item[k] for k in ("id", "en", "zh")}
+        row = {k: item[k] for k in ("id", "en", "zh", "focus")}
         for lang in ("zh", "en"):
             row["polish_" + lang] = prompt(key, lang, mode="polish")
         for field, folder in (("before", old), ("after", new)):
@@ -66,7 +66,8 @@ def build(
                 raise FileNotFoundError(str(missing[0]))
             if clips[0].samefile(clips[2]):
                 raise ValueError("Use different input folders for each version")
-            row = dict(id=id_, zh=zh, en=en, stem="reel", poster=poster)
+            row = dict(id=id_, zh=zh, en=en, stem="reel", poster=poster,
+                       focus=[14.45, 16.8, 18.84] if id_ == "R1" else [24.84, 26.27, 28.4])
             for field, folder in (("before", old), ("after", new)):
                 relative = os.path.relpath(folder.resolve(), output.resolve().parent)
                 row[field] = quote(Path(relative).as_posix(), safe="/.")

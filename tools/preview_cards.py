@@ -52,10 +52,10 @@ SHOTS = {
     "37": (29.63, 720, 108),
     "38": (29.46, 720, 98),
     "39": (29.58, 720, 100),
-    "R2": (5.96, 684, 150),
-    "R1": (20.42, 624, 0),
-    "moon": (2.55, 664, -14),
-    "shadow": (7.61, 720, 0),
+    "R2": (25.45, 688, 148),
+    "R1": (15.86, 638, 0),
+    "moon": (5.96, 666, -7),
+    "shadow": (7.44, 718, 24),
 }
 SHOTS.update({str(n): (1.74, 720, 36) for n in range(40, 60)})
 
@@ -85,12 +85,14 @@ def extract(item, shot, count):
 def render(item):
     key = item["id"]
     if item["seconds"] == 5:
-        # Cut from the traveler to the gondola as its wings unfold.
-        frames = extract(item, SHOTS[key], 8) + extract(item, (3.61, 662, -24), 7)
-        durations = [310] + [125] * 6 + [210] + [125] * 6 + [390]
+        # Hold the portrait before the cut to the wings. The clasp opens during the hold.
+        frames = extract(item, SHOTS[key], 11) + extract(item, (3.78, 662, -24), 6)
+        durations = [240] + [125] * 9 + [240] + [125] * 5 + [330]
     elif key.isdecimal():
-        # Establish the style before cutting in to the catch or coalescing drops.
-        detail = (5.98, 600, 166) if int(key) >= 31 else (20.83, 584, 0)
+        # Establish the style before cutting in to the workbench or dew point.
+        detail = (25.63, 672, 165) if int(key) >= 31 else (16.63, 650, 0)
+        if key == "00":
+            detail = (16.63, 640, -24)
         frames = extract(item, SHOTS[key], 7) + extract(item, detail, 8)
         durations = [290] + [125] * 5 + [210] + [125] * 7 + [340]
     else:

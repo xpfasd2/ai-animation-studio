@@ -1061,6 +1061,13 @@ def swiss(c, idx, u, t):
     label(c, 505, 920, "H2O", 20, INK, "arialbd.ttf", 1)
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     surf, c = plate(CREAM)
     [blueprint, neon, swiss][n - 4](c, idx, u, t)

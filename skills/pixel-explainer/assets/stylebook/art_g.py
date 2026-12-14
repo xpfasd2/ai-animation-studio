@@ -785,6 +785,13 @@ def backdrop(n, mode):
     return arr
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     a = backdrop(n, 0 if n == 17 else int(idx in (3, 4, 5))).copy()
     sf = s.Surface(a, s.ColorType.kRGBA_8888_ColorType, s.AlphaType.kPremul_AlphaType)

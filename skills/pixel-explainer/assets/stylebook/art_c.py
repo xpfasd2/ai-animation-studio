@@ -1006,6 +1006,13 @@ def plate(p, m):
     return page.makeImageSnapshot().toarray(colorType=s.ColorType.kBGRA_8888_ColorType)
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     global C
     p = n == 7

@@ -868,6 +868,13 @@ def grain(n):
     return Image.fromarray(q)
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     global g
     g = None

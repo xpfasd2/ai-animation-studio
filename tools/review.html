@@ -664,12 +664,7 @@ function jump(n) {
 // Keep each pair on the same source clock, including the two montage cuts.
 let focusLoop = !query.has('t') && query.get('focus') !== '0';
 function focusRange() {
-  if (film.id === 'moon') return [2.26, 4.48];
-  if (film.id === 'shadow') return [6.2, 9.45];
-  if (film.id === '00') return [20.8, 22.68];
-  if (+film.id >= 40) return [3.25, 4.97];
-  if (+film.id >= 31 || film.id === 'R2') return [4.42, 8.38];
-  return [20.24, 22.15];
+  return [film.focus[0], film.focus[2]];
 }
 function setFocus(enabled) {
   focusLoop = enabled;
@@ -685,14 +680,14 @@ function setFocus(enabled) {
 function cues() {
   if (film.id === 'R2') return [
     [0, '起点', 'Start'], [6.52, '接轮', 'Catch'], [7.56, '装轮', 'Refit'], [8, '漆鲤', 'Koi'], [13.9, '开伞', 'Canopy'], [16, '飞艇', 'Airship'],
-    [24, '飞鲼', 'Manta'], [29.6, '放倒支臂', 'Release'], [32, '列车', 'Train'], [34.5, '抵达', 'Landing']
+    [24, '飞鲼', 'Manta'], [26.27, '锤击', 'Ratchet'], [29.6, '放倒支臂', 'Release'], [32, '列车', 'Train'], [34.5, '抵达', 'Landing']
   ];
   if (film.id === 'moon') return [
     [0, '星谷', 'Valley'],
     [0.83, '望远镜调焦', 'Focus'],
     [2.25, '阳光', 'Sunlight'], [3.12, '环形山', 'Crater'],
     [4.5, '地球视角', 'View from Earth'],
-    [6.25, '视线转动', 'Sightline']
+    [6.25, '视线转动', 'Sightline'], [6.62, '亮面比例', 'Illumination']
   ];
   if (film.id === 'shadow') return [
     [0, '灯架', 'Lamp'],
@@ -700,11 +695,11 @@ function cues() {
     [4.3, '侧视图', 'Side view'],
     [6, '反向移动', 'Reverse'],
     [7.3, '刻度过零', 'Zero crossing'],
-    [8.25, '传动带', 'Belt'], [8.5, '追踪影尖', 'Spotters']
+    [8.25, '传动带', 'Belt'], [8.5, '影尖滑叉', 'Sliding fork']
   ];
   if (+film.id >= 40) return [
     [0, '列车', 'Train'], [0.4, '飞鸟', 'Flyby'], [1.24, '珐琅窗', 'Relief'], [1.634, '旅人', 'Traveler'],
-    [1.98, '落到手套', 'Perch'], [2.45, '镜面倒影', 'Reflection'],
+    [1.98, '落到手套', 'Perch'], [2.45, '镜面倒影', 'Reflection'], [film.focus[1], '围巾扣', 'Locket'],
     [3.201, '远景', 'Vista'], [3.95, '压翼转向', 'Bank'], [4.13, '吊篮展翼', 'Wingbeat']
   ];
   if (+film.id >= 31) return [
@@ -716,6 +711,7 @@ function cues() {
     [13.9, '抓绳开伞', 'Canopy'],
     [15.05, '屈膝着地', 'Touchdown'],
     [19.2, '第五次', 'Fifth try'],
+    [film.focus[1], '锤击传动', 'Ratchet'],
     [29.6, '放倒支臂', 'Release'],
     [30.24, '图纸飞起', 'Drafts lift'],
     [33.7, '离座落地', 'Landing']
@@ -726,7 +722,7 @@ function cues() {
     [7.5, '放大', 'Close-up'],
     [9.84, '微观转场', 'Reveal'],
     [10.38, '分子特写', 'Molecule'],
-    [14, '露点', 'Dew point'],
+    [14, '露点', 'Dew point'], [film.focus[1], '降温', 'Cooling'], [17.62, '凝结', 'Condensation'],
     [19, '合滴', 'Merger'], [21.3, '液桥', 'Liquid bridge'],
     [22.87, '镜片', 'Lenses'],
     [24.9, '滑落水痕', 'Clear trail'],

@@ -446,24 +446,19 @@ def earth(im, x, y, r, t):
     rim(d, x, y, r + 1, "#8bfaff")
     rim(d, x, y, r, "#3473e5")
     rim(d, x - 3, y - 2, r - 4, "#43c6fb")
-    for i in range(-r + 2, r - 1):
-        for j in range(-r + 2, r - 1):
-            dx, dy = i / r, j / r
-            if dx * dx + dy * dy > 0.88:
-                continue
-            q = (
-                math.sin(dx * 8 + dy * 3)
-                + math.cos(dy * 9)
-                + math.sin(dy * 5 - dx * 7)
-                + 0.35 * math.sin(dy * 21 - dx * 11 + t * 0.52)
-            )
-            if q > 0.38:
-                d.point((x + i, y + j), "#99ef8d" if dx < 0 else "#42c292")
-            elif dx > 0.3:
-                d.point((x + i, y + j), "#2852a5")
-    for a, b, l in [(-10, -7, 12), (-13, -5, 8), (2, 3, 11), (0, 4, 8), (-8, 11, 6)]:
-        offset = round(2 * math.sin(t * 0.47 + b))
-        d.line((x + a + offset, y + b, x + a + l + offset, y + b), "#d9fdff", width=2)
+    # Project the surface and a faster cloud deck on a polar globe. The
+    # diagram looks down on the orbit. Daylight remains fixed on the left.
+    v, h = np.mgrid[-r:r+1, -r:r+1] / r
+    depth = np.sqrt(np.maximum(0, 1 - h*h - v*v))
+    phi = np.arctan2(v, h) - .72 * t
+    coast = np.cos(5*phi + 7*depth) + .8*np.sin(3*phi - 15*depth) + .43*np.sin(11*phi + 18*depth)
+    clouds = np.cos(7*(phi - .19*t) - 27*depth) + .6*np.sin(4*phi + 32*depth - t)
+    tone = np.where(coast > .42, 3, np.where(coast > .14, 2, np.where(depth > .54, 0, 1)))
+    tone = np.where(clouds > 1.02, 4, tone)
+    tone = np.where((depth < .24) | (depth > .98), 5, tone)
+    colors = np.array([(37,108,221), (39,180,233), (68,215,186),
+                       (169,236,123), (229,255,254), (123,239,255)], np.uint8)
+    im.paste(Image.fromarray(colors[tone]), (x-r, y-r), Image.fromarray((depth > 0).astype('uint8')*255))
     # The sunlight in the orbital diagram comes from the left. Keep the same
     # terminator on the planet as on the little Moon, even when the view turns.
     night = im.crop((x, y - r, x + r + 1, y + r + 1))
@@ -474,9 +469,36 @@ def earth(im, x, y, r, t):
     edge = np.clip((h + 0.5) / 2.6, 0, 1)[:, :, None]
     half[lit] = (half * (1 - edge) + dark * edge)[lit]
     im.paste(Image.fromarray(half), (x, y - r))
-    for i, (a, b) in enumerate(((4, -10), (9, -7), (11, -5), (9, 1), (6, 9), (7, 10))):
-        d.point((x + a, y + b), "#ffd985" if math.cos(t * 3 + i) > 0 else "#e28d72")
+    for j, i in zip(*np.where((coast > .34) & (coast < .62) & (depth > .25))):
+        if i > r + 3:
+            d.point((x + int(i) - r, y + int(j) - r), "#ffcf7a")
     d.arc((x - r - 2, y - r - 2, x + r + 2, y + r + 2), 134, 244, "#9edfff", 1)
+
+
+def illumination(d, theta):
+    """Read the lit fraction of the projected disk, including at quadrature."""
+    fraction = (1 + math.cos(theta)) / 2
+    x, y = 181, 226
+    rim(d, x, y, 20, "#24204d")
+    rim(d, x, y, 19, "#0e133a")
+    for i in range(41):
+        a = math.radians(135 + i * 6.75)
+        def point(radius):
+            return (round(x + radius*math.cos(a)), round(y + radius*math.sin(a)))
+        d.line((point(15 if i % 5 == 0 else 17), point(18)),
+               "#fff4aa" if i/40 <= fraction else "#535c98")
+    d.arc((x-13,y-13,x+13,y+13),135,135+270*fraction,"#f8b255",2)
+    a = math.radians(135 + 270*fraction)
+    rim(d, round(x+16*math.cos(a)), round(y+16*math.sin(a)), 2, GOLD)
+    # Five rows of hand-drawn pixel digits stay sharp at the native scale.
+    glyphs = ("75557", "26227", "71747", "71717", "55711", "74717",
+              "74757", "71122", "75757", "75717", "51245")
+    for k, n in enumerate(str(round(100*fraction)) + "%"):
+        for row, mask in enumerate(glyphs[10 if n == "%" else int(n)]):
+            for j in range(3):
+                if int(mask) & (4 >> j):
+                    xx, yy = x-10 + k*8 + 2*j, y-4 + row*2
+                    d.rectangle((xx, yy, xx+1, yy+1), "#ffe495" if k == 2 else "#f7f9ff")
 
 
 def viewfinder(im, ex, ey, mx, my, theta):
@@ -667,6 +689,7 @@ def draw(shot, u, t):
             spark(d, k, 202, 2, "#a7c8ff")
         moon(im, 108, 254, 43, theta)
         phase_dial(d, ex, ey, theta, mx, my)
+        illumination(d, theta)
         labels.extend(
             [
                 (34, 254, "地面视角", 8, ICE, "small"),

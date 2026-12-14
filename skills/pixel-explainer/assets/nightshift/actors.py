@@ -11,6 +11,7 @@ from math import cos, hypot, pi, radians, sin, sqrt
 import skia as sk
 
 import canopy
+import ratchet
 
 INK = 0xFF121522
 PAPER = 0xFFFFFEFA
@@ -647,6 +648,18 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0, wrist=None):
         foot0 = (-17.0 - 8 * push, -4.0)
         foot1 = (13 + 9 * push, -4.0)
         arms = (_mix((10, 36), (27, 27), push), _mix((-3, 37), (29, 33), push))
+    elif action == "rivet":
+        # In the mirrored 230,672 work pose, the flat hammer face is
+        # directly over the piston at 175,638. Both follow its travel.
+        stroke, travel = ratchet.strike(t)
+        crouch = _ease((t - ratchet.START) / .24) * (1 - _ease((t - 27.5) / .34))
+        lower = _mix(lower, (-13, -42 + 4 * stroke + travel * 0.5), crouch)
+        lean = (30 + 15 * stroke) * crouch
+        nod = (17 - 11 * stroke) * crouch
+        foot0, foot1 = _mix(foot0, (-26, -4), crouch), _mix(foot1, (18, -4), crouch)
+        hammer = 16 + 74 * stroke
+        arms = (_mix((1, 34), (22, 31), crouch), (2, 40))
+        wind = 0.5 + 0.5 * stroke
     elif action == "build":
         hit = sin(2 * pi * u * 3 - 0.7)
         stroke = 0.5 + 0.5 * hit
@@ -893,6 +906,8 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0, wrist=None):
     if arms is None:
         arms = ((8 + 3 * breath, 39), (-6 - 2 * breath, 38))
     h0, h1 = (_plus(shoulder, a) for a in arms)
+    if action == "rivet":
+        h1 = _mix(h1, (33 + 5 * stroke, -65 + 23 * stroke + travel), crouch)
     if wrist is not None:
         wrist.append((x + face * scale * h1[0], y + scale * h1[1]))
     c.save()
@@ -924,10 +939,17 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0, wrist=None):
     if plan is not None:
         _plan(c, shoulder[0] + plan[0], shoulder[1] + plan[1], plan[2], col, t)
     if hammer is not None:
-        _hammer(c, h1, hammer, col)
+        if action == "rivet":
+            c.save()
+            c.translate(*h1)
+            c.scale(crouch, crouch)
+            _hammer(c, (0, 0), hammer, col)
+            c.restore()
+        else:
+            _hammer(c, h1, hammer, col)
         # Small chips leave the hammer head on each strike.
         age = ((u * 3 - 0.7 / (2 * pi)) - 0.25) % 1
-        if age < 0.56:
+        if action != "rivet" and age < 0.56:
             f = age / 0.56
             origin = _plus(h1, _polar(hammer, 18))
             for k in range(5):

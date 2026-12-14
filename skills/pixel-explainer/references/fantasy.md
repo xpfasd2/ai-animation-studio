@@ -1,5 +1,9 @@
 # Fantasy Express · 幻境列车
 
+Watch the bird land and the two doors of the [scarf clasp](../assets/fantasy/vol1/locket.js) open. Compare 1.96, 2.37 and 2.67 s. During the lift, the pin stays centered and the embroidery follows the fabric. Check that the hands, bird and face remain clear.
+
+在 1.96、2.37、2.67 秒依次检查机械鸟落掌、双扇扣打开、微雕升起。看主轴是否偏移，围巾绣线是否跟着布面弯曲，双扇扣不能遮住手套、飞鸟和面部。
+
 Inspect the wide shot at 3.62, 4.13 and 4.67 s. [airsails.js](../assets/fantasy/vol1/airsails.js) attaches articulated wings to the gondola. Check hinge contact, delayed motion toward the tips, cable clearance and the outline against the scenery as the camera pulls back.
 
 在 3.62、4.13 和 4.67 秒看吊篮展翼。检查翼根铰链是否扣紧，翼尖是否稍后跟上，拉远时翼片是否穿过吊索或被背景吞没。用 `python scripts/brief.py 51 --mode shot --lang zh` 查看青花翼的检查要点。

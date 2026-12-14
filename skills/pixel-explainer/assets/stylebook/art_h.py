@@ -606,6 +606,13 @@ def clayfilm(idx, u, t):
     return im
 
 
+if __package__:
+    from .cooling import cooling
+else:
+    from cooling import cooling
+
+
+@cooling
 def draw(n, idx, u, t):
     return (clayfilm if n == 19 else dream)(idx, u, t).convert("RGB")
 

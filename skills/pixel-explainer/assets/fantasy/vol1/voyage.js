@@ -2,6 +2,7 @@ import * as T from 'three'
 import { crosswind, messenger } from './crosswind.js'
 import { escapement } from './escapement.js'
 import { airsails } from './airsails.js'
+import { locket } from './locket.js'
 import {
   group,
   ball,
@@ -402,11 +403,13 @@ export function performance(id, body, g, scope, glass, gold, blink) {
   }
   const eyes = blink.filter(o => o.isObject3D).map(o => [o, o.position.clone()])
   const deliver = messenger(g, scope, id, gold)
+  const clasp = locket(body, id, miniature)
   const image = miniature(scope, id)
   image.root.position.z = .56
   return t => {
     const grip = V(-.174, 1.078, .858)
     const {bow, flex, send, open} = deliver(t, grip)
+    clasp(t)
     image.root.visible = open > .001
     if (image.root.visible) {
       image.tick(t)

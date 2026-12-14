@@ -16,6 +16,7 @@ import detailing
 import dock
 import flourish
 import flyers
+import ratchet
 import salvage
 import world
 import tide
@@ -409,6 +410,8 @@ def perform(c, n, t, tags):
         if tm <= t < tm + 1.66:
             burst(c, n, *HITS[h], t - tm, h)
 
+    if ratchet.START <= t < ratchet.END:
+        ratchet.draw(c, n, t)
     palm = []
 
     def dude(who, action, start, end, xx, yy=Y, face=1, scale=1, tag=True):
@@ -573,7 +576,7 @@ def perform(c, n, t, tags):
             face=1 if t < 24.06 else -1,
         )
     elif t < 27.84:
-        dude(0, "build", 24.84, 27.84, 230, face=-1)
+        dude(0, "rivet", ratchet.START, 27.84, 230, face=-1)
     elif t < 28.48:
         dude(0, "point", 27.84, 28.48, 229, face=-1)
     if 4.4 < t < 8.4:
@@ -701,6 +704,13 @@ def camera(t, n):
         lock = (level + smooth(0.24, 0.76, lock * 4 - level)) / 4
     x += travel * lock
     zoom += shake * 0.006 + depth * (0.6 + 0.4 * lock)
+    if ratchet.START < t < ratchet.END:
+        # Keep the tool face in shot while the pilot crouches, then widen
+        # to include the boarding move. The two labels stay in world space.
+        q = smooth(ratchet.START, 25.85, t) * (1 - smooth(27.47, ratchet.END, t))
+        x = mix(x, 149 + 8 * lock, q)
+        y = mix(y, 576, q)
+        zoom = mix(zoom, 1.39 + depth * 0.5, q)
     finish = smooth(33.6, 35.62, t)
     y = mix(y, 0, finish)
     zoom = mix(zoom, 1.095, finish)

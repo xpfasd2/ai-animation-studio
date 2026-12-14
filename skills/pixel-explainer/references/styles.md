@@ -1,5 +1,9 @@
 # Soda 00–30 · 汽水系列 31 种画风
 
+Track one molecule through [cooling.py](../assets/stylebook/cooling.py). On styles 01–30, step through the rebound at 15.42 s, the return around 16.8 s and the first line of beads at 17.62 s. Keep the trail on the air side of the wall. Style 00 has a glass column and brass marker in [scene.py](../assets/soda/scene.py).
+
+01–30 号在 15.42 秒看暖壁回弹，16.8 秒前后看冷壁附着，17.62 秒看第一排细珠。注意墙面的实际朝向，分子轨迹要留在空气一侧。00 号改看液柱越过示例露点后舷窗内出现的水滴。
+
 At 20.9, 21.3 and 21.65 s, follow the neck that forms between two drops. In 01–30, [meniscus.py](../assets/stylebook/meniscus.py) joins the contours, preserves the projected area during recoil and uses the palette of the shot. Keep the diagram leader on the merged drop. In 00, check the two reflected horizons as the bead slides.
 
 对照 20.9、21.3 和 21.65 秒。01–30 号检查两颗小水珠怎样接触、连成一体再回弹。看水珠轮廓有没有跳变，标签引线有没有指偏。00 号另看两道海面倒影如何汇到一起。

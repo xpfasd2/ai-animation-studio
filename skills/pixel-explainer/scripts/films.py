@@ -188,6 +188,15 @@ def main():
     commands = ap.add_subparsers(dest="mode", required=True)
     listing = commands.add_parser("list", help="Filter the bilingual catalog by name, number or series")
     listing.add_argument("query", nargs="?", default="all")
+    check = commands.add_parser("doctor", help="Test the selected renderers locally without installing packages")
+    check.add_argument("ids", nargs="*", default=["all"])
+    check.add_argument("--browser", choices=["auto", "edge", "chromium"], default="auto")
+    check.add_argument("--software", action="store_true")
+    room = commands.add_parser("gallery", help="Build an offline bilingual gallery in an output folder")
+    room.add_argument("folder", type=Path)
+    room.add_argument("ids", nargs="*", default=["all"], help="Optional presets or ranges")
+    room.add_argument("--before", type=Path, help="An earlier batch with the same folder layout")
+    room.add_argument("--lang", choices=["zh", "en"], default="zh", help="Initial interface language")
     for name in ("draft", "render"):
         cmd = commands.add_parser(name, help="Storyboard only" if name == "draft" else "Export preset MP4s")
         cmd.add_argument("ids", nargs="+", help="IDs, ranges, titles or groups: science moonbound fantasy bonus all")
@@ -205,6 +214,16 @@ def main():
     compare.add_argument("--at", type=float, nargs="+", help="Optional timestamps in seconds")
     opts = ap.parse_args()
     try:
+        if opts.mode in ("doctor", "gallery"):
+            keys = list(dict.fromkeys(k for token in opts.ids for k in resolve(token)))
+            if opts.mode == "doctor":
+                from doctor import run
+                if not run(keys, opts.browser, opts.software):
+                    raise SystemExit(1)
+            else:
+                from gallery import gallery
+                print(gallery(opts.folder, keys, FAMILY, opts.before, opts.lang))
+            return
         if opts.mode == "compare":
             dependencies([])
             from compare_films import compare
