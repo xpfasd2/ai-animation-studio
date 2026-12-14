@@ -1,0 +1,152 @@
+:root {
+  color-scheme: dark;
+  --base: #101313;
+  --text: #f3f8f6;
+  --soft: #a7b4b0;
+  --line: #ffffff22;
+  --mint: #93f2d2;
+  --mono: "SFMono-Regular", Consolas, monospace;
+  --head: clamp(58px, 8vh, 74px);
+  --pad: clamp(16px, 3.6vh, 42px);
+  --film: min(48vw, calc((100vh - var(--head) - var(--pad) * 2 - 58px) * .5625), 540px);
+  background: var(--base);
+  color: var(--text);
+  font: 16px/1.4 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+@supports (height: 100svh) {
+  :root {--film: min(48vw, calc((100svh - var(--head) - var(--pad) * 2 - 58px) * .5625), 540px)}
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body, h1, h2, p {margin: 0}
+body {overflow-x: clip}
+button, input, a {font: inherit; color: inherit; touch-action: manipulation}
+button, a {cursor: pointer; text-decoration: none; background: none; border: none; padding: 0}
+button, a, label, header, .transport, .byline, .tools, .toolbar, .locale {display: flex; align-items: center}
+button, a {justify-content: center; transition: color .16s, background .16s, border-color .16s}
+button:focus-visible, a:focus-visible, video:focus-visible {outline: 2px solid var(--mint); outline-offset: 2px}
+svg {display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; flex: none}
+header {height: var(--head); padding: 0 max(4vw, (100vw - 1360px) / 2); gap: 22px; background: #101313cc; border-bottom: 1px solid #ffffff13}
+.brand {gap: 11px; font-weight: 700; font-size: 18px; letter-spacing: -.025em; margin-right: auto}
+.brand svg {height: 26px; width: 32px; fill: var(--mint); stroke: none}
+.locale {background: #202524; border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 2px}
+.locale button {border-radius: 6px; font-size: 13px; font-weight: 600; width: 48px; min-height: 27px; color: var(--soft)}
+.locale button[aria-pressed=true] {background: #38443f; color: var(--mint)}
+#github {color: var(--soft)}
+#github svg {width: 24px; height: 24px}
+main {
+  display: grid;
+  grid-template-columns: var(--film) minmax(0, 464px);
+  grid-template-rows: auto minmax(0, 1fr) 44px;
+  grid-template-areas: "film info" "film queue" "tools queue";
+  width: min(93%, calc(var(--film) + 464px + clamp(28px, 5vw, 92px)));
+  margin: var(--pad) auto;
+  height: calc(var(--film) * 16 / 9 + 58px);
+  gap: 14px clamp(28px, 5vw, 92px);
+}
+.screen {grid-area: film; position: relative; min-height: 0}
+#glow {position: absolute; z-index: -1; inset: 2%; background-size: cover; background-position: center; filter: blur(80px) saturate(1.25); opacity: .25}
+video {display: block; width: 100%; height: 100%; background: #050606; aspect-ratio: 9 / 16; border-radius: 16px; object-fit: contain; box-shadow: 0 0 0 1px #ffffff18, 0 18px 54px #0005}
+#sound, #retry {padding: 7px 12px; gap: 7px; font-size: 14px; font-weight: 600; border: 1px solid #93f2d266; background: #233c34; color: var(--mint); border-radius: 9px}
+#sound svg {width: 17px; height: 17px}
+#retry {position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); white-space: nowrap}
+.info {grid-area: info; padding: min(1.4vh, 15px) 0 8px}
+.byline {gap: 13px; font-size: 12px; color: var(--soft); font-weight: 600; letter-spacing: .11em; text-transform: uppercase}
+#gallery {gap: 4px; color: var(--mint)}
+#gallery svg {width: 15px; height: 15px}
+#id {font: 13px/1.1 var(--mono); border-left: 1px solid var(--line); padding-left: 13px}
+#jump {display: none; margin-left: auto; gap: 7px; font: 13px var(--mono); padding-block: 8px; margin-block: -8px}
+#jump svg {width: 16px; height: 16px}
+h1 {margin: .24em 0 .58em; font-size: clamp(30px, min(4vw, 5.3vh), 46px); letter-spacing: -.046em; line-height: 1.13; text-wrap: balance}
+html:lang(zh) h1 {letter-spacing: .01em}
+.transport, .tools {gap: 10px}
+.tools {grid-area: tools}
+.tools a, #prev, #next {min-height: 43px; border-radius: 10px; font-size: 14px; font-weight: 600; gap: 8px; background: #ffffff08; border: 1px solid var(--line)}
+.tools a {flex: 1 0 auto; font-size: 13px; min-height: 42px; gap: 7px}
+.tools svg {width: 17px; height: 17px}
+#prev {width: 45px}
+#next {background: var(--mint); border-color: transparent; color: #0d2720; padding: 0 18px 0 23px}
+.transport svg {stroke-width: 2; width: 18px}
+#auto {gap: 10px; margin-left: auto; min-height: 42px; font-size: 14px; color: var(--soft)}
+#auto i {display: block; padding: 3px; width: 35px; border-radius: 16px; background: #57615f}
+#auto i::before {content: ""; display: block; width: 15px; height: 15px; background: #101313; border-radius: 50%; transition: transform .18s}
+#auto[aria-checked=true] i {background: var(--mint)}
+#auto[aria-checked=true] i::before {transform: translateX(14px)}
+section {grid-area: queue; display: flex; flex-direction: column; border-top: 1px solid var(--line); min-height: 0}
+.toolbar {padding: clamp(12px, 2vh, 22px) 0; gap: 10px}
+h2 {font-size: 17px; letter-spacing: -.015em}
+#count, time {color: var(--soft); font: 13px var(--mono); white-space: nowrap}
+label {margin-left: auto; width: 46%; max-width: 192px; gap: 7px; color: var(--soft); border-radius: 8px; border: 1px solid var(--line); padding: 0 10px; background: #0002}
+label svg {width: 15px; height: 15px}
+label:focus-within {border-color: var(--mint)}
+#find {outline: none; border: none; background: none; height: 34px; min-width: 0; width: 100%; color: var(--text); font-size: 13px; padding: 0}
+#find::placeholder {color: #93a09c}
+#list {overflow-y: auto; scrollbar-width: thin; scrollbar-color: #52615d transparent; padding-right: 6px; overscroll-behavior: contain}
+#list a {display: grid; grid-template-columns: 36px 1fr auto; gap: 13px; padding: 7px 14px 7px 8px; border: 1px solid transparent; border-radius: 10px; margin-bottom: 3px}
+#list a:focus-visible {outline-offset: -2px}
+#list [aria-current=true] {background: #94efcf12; border-color: #94efcf54; color: var(--mint)}
+#list img {display: block; width: 36px; height: 56px; border-radius: 5px; object-fit: cover; background: #282e2e}
+#list b {font-weight: 600; font-size: 15px}
+#list small {display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--soft)}
+#list [aria-current=true] time {color: var(--mint)}
+#empty {font-size: 14px; color: var(--soft); text-align: center; margin: 30px auto}
+@media (hover: hover) {
+  .locale button:hover, #github:hover, #gallery:hover, #auto:hover {color: white}
+  #list a:hover, .tools a:hover, #prev:hover, #sound:hover {background: #ffffff14}
+  #next:hover {background: #bcffe8}
+}
+@media (min-width: 530px) and (max-height: 580px) {
+  :root {--head: 46px; --pad: 8px; --film: max(143px, calc((100svh - 62px) * .5625))}
+  main {
+    height: calc(var(--film) * 16 / 9);
+    grid-template-areas: "film info" "film tools" "film queue";
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 8px 24px;
+    width: min(96%, calc(var(--film) + 488px))
+  }
+  .tools a, #prev, #next, #auto {min-height: 36px}
+  h1 {font-size: 23px; margin: 4px 0 9px}
+  .info {padding: 0}
+  .toolbar {padding: 6px 0}
+  #sound {font-size: 12px; padding: 6px 8px}
+}
+@media (max-width: 529px), (max-width: 700px) and (min-height: 581px) {
+  :root {--head: 54px; --film: min(90vw, max(170px, calc((100vh - 253px) * .5625)))}
+  @supports (height: 100svh) {
+    :root {--film: min(90vw, max(170px, calc((100svh - 253px) * .5625)))}
+  }
+  header {padding: 0 14px; gap: 8px}
+  .brand {gap: 7px; font-size: 16px}
+  .brand svg {width: 24px}
+  #github {display: none}
+  .locale button {min-height: 27px; width: 39px; font-size: 12px}
+  main {display: flex; flex-direction: column; gap: 11px; height: auto; width: min(100% - 28px, 500px); margin: 10px auto 0}
+  .screen {width: var(--film); align-self: center}
+  video {height: auto; border-radius: 12px}
+  .info {padding: 0}
+  .byline {font-size: 11px; gap: 8px; letter-spacing: .07em}
+  #id {padding-left: 8px}
+  #jump {display: flex}
+  h1 {font-size: 25px; margin: 4px 0 9px}
+  #auto {font-size: 13px; gap: 8px}
+  #next {padding: 0 12px}
+  .tools a, #prev, #next {min-height: 41px}
+  section {margin-top: 7px; padding-bottom: env(safe-area-inset-bottom)}
+  #list {overflow: visible; padding-right: 0}
+  label {width: 50%}
+  #find {font-size: 16px}
+  #find::placeholder {font-size: 13px}
+}
+@media (max-width: 600px) {
+  #sound {width: 34px; height: 34px; padding: 0}
+  #sound span {display: none}
+}
+@media (max-width: 350px) {
+  .brand {font-size: 14px; gap: 5px}
+  .brand svg {width: 19px}
+  header {gap: 6px; padding: 0 10px}
+}
+@media (prefers-reduced-motion: reduce) {
+  * {transition: none !important}
+}

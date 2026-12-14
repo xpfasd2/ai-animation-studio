@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101313">
+<meta name="description" content="Play the AI Animation Studio collection in English or Chinese. Watch the films, download MP4s and open their prompts.">
+<title>Watch · AI Animation Studio</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="watch.css">
+<script defer src="catalog.js"></script>
+<script defer src="watch.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/xpfasd2/ai-animation-studio">
+    <svg viewBox="0 0 36 28" aria-hidden="true"><path d="M0 26 8 2h6L6 26H0Zm10 0L18 2h6L16 26Zm11 0 7-22 8 12Z"/></svg>
+    AI Animation Studio
+  </a>
+  <button id="sound" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Zm13 0q3 3 0 6m3-9q6 6 0 12"/></svg>
+    <span data-i="sound"></span>
+  </button>
+  <div class="locale">
+    <button lang="en" data-lang="en">EN</button>
+    <button lang="zh" data-lang="zh">中文</button>
+  </div>
+  <a id="github" href="https://github.com/xpfasd2/ai-animation-studio" aria-label="GitHub">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21.4v-3.2c0-1 .15-1.8.8-2.4C6.5 15.5 4 14 4 10c0-1.6.5-2.9 1.6-4-.3-1-.2-2.4.2-3.4 1.2-.1 2.4.4 3.5 1.1a12 12 0 0 1 5.4 0c1.1-.7 2.3-1.2 3.5-1.1.4 1 .5 2.4.2 3.4 1.1 1.1 1.6 2.4 1.6 4 0 4-2.5 5.5-5.8 5.8.65.6.8 1.4.8 2.4v3.2M9 19c-5.1 1.6-4.1-2.8-6.6-3.2"/></svg>
+  </a>
+</header>
+<main>
+  <div class="screen">
+    <div id="glow" aria-hidden="true"></div>
+    <video id="video" playsinline controls preload="metadata"></video>
+    <button id="retry" hidden data-i="retry"></button>
+  </div>
+  <div class="info">
+    <div class="byline">
+      <a id="gallery"><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+      <span id="id"></span>
+      <button id="jump" aria-controls="list">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h2m4 0h10M2 10h2m4 0h10M2 15h2m4 0h10"/></svg>
+        <span></span>
+      </button>
+    </div>
+    <h1 aria-live="polite"></h1>
+    <div class="transport">
+      <button id="prev" aria-keyshortcuts="ArrowLeft">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14 0L9 12l10-7Z"/></svg>
+      </button>
+      <button id="next" aria-keyshortcuts="ArrowRight">
+        <span data-i="next"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg>
+      </button>
+      <button id="auto" role="switch" aria-checked="true"><span data-i="auto"></span><i></i></button>
+    </div>
+  </div>
+  <div class="tools">
+    <a id="prompt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m8 0h8"/></svg>
+      <span></span>
+    </a>
+    <a id="download" download>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      <span data-i="download"></span>
+    </a>
+  </div>
+  <section>
+    <div class="toolbar">
+      <h2 data-i="playlist"></h2>
+      <span id="count"></span>
+      <label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="find" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+      </label>
+    </div>
+    <nav id="list"></nav>
+    <p id="empty" hidden data-i="empty"></p>
+  </section>
+</main>
+<noscript>Enable JavaScript to play the collection. 请启用 JavaScript 播放影片。</noscript>
+</body>
+</html>

@@ -4,6 +4,12 @@ Use Python 3.12 from the repository root. The scripts assume the Python files an
 
 在仓库根目录运行命令，建议使用 Python 3.12 虚拟环境。请仅运行可信项目。先检查一支预览，再批量渲染。科普母版保存在 masters 目录，奔月母版另存到 OUT，展示页使用 docs 下的压缩副本。
 
+## README previews and playlist · 首页动图与播放列表
+
+After replacing videos under `docs`, run `python tools/preview_cards.py` to rebuild the animated WebPs. For just a few films, pass their IDs, for example `python tools/preview_cards.py 40 51 R2`. Check the framing in both READMEs. Edit the shot times and crops in `tools/preview_cards.py` and the shared order in `tools/showcase.py`. Run `python tools/readmes.py` to regenerate both READMEs and the playlist, then `python tools/audit.py` to verify the links and media.
+
+替换展示视频后，运行 `python tools/preview_cards.py` 更新全部动图，也可以在命令后加编号，只更新指定作品。检查两种语言的封面效果。在 `tools/preview_cards.py` 调整截取时间和范围，在 `tools/showcase.py` 调整顺序。运行 `python tools/readmes.py` 同步生成中英文首页和播放列表，再用 `python tools/audit.py` 检查链接和文件。
+
 ## Fantasy 3D · 魔幻 3D 40–59
 
 Use a separate directory for these 5 s, 30 fps masters. The first run can use `--browser edge` with a local Edge installation. See the [3D guide](skills/pixel-explainer/references/fantasy.md) for the scene mapping.

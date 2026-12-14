@@ -1,5 +1,6 @@
 """Validate links, media checksums and the independently installable skill ZIP."""
 
+from html import unescape
 from pathlib import Path
 import hashlib
 import json
@@ -10,8 +11,11 @@ from urllib.parse import unquote
 from PIL import Image
 
 if __package__:
+    from . import readmes, showcase
     from .prompts import library, booklet
 else:
+    import readmes
+    import showcase
     from prompts import library, booklet
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,6 +66,39 @@ def check_links():
         need((SITE / name).is_file(), name)
 
 
+def check_showcase():
+    watch = SITE / "watch"
+    for name in ("index.html", "watch.css", "watch.js", "catalog.js"):
+        need((watch / name).is_file(), f"Missing watch/{name}")
+    need((watch / "catalog.js").read_text("utf8") == showcase.catalog(), "Run tools/readmes.py")
+    films = list(showcase.films())
+    ids = {film["id"] for film in films}
+    need(len(ids) == len(films) == 64, "Expected 64 distinct films in the watch queue")
+    previews = watch / "previews"
+    need({p.stem for p in previews.glob("*.webp")} == ids, "Watch preview IDs")
+    for key in sorted(ids):
+        path = previews / f"{key}.webp"
+        with Image.open(path) as im:
+            need(im.format == "WEBP" and im.size == (200, 250) and im.n_frames > 1, str(path))
+            for frame in range(im.n_frames):
+                im.seek(frame)
+                im.load()
+    for lang, name in (("en", "README.md"), ("zh", "README.zh-CN.md")):
+        text = (ROOT / name).read_text("utf8")
+        need(text == readmes.readme(lang), f"Run tools/readmes.py to update {name}")
+        gallery, marker, _ = text.partition('<a id="start"></a>')
+        cards = re.findall(r"<td\b[^>]*>(.*?)</td>", gallery, re.S)
+        need(marker and len(cards) == len(films), f"{name}: expected 64 cards before #start")
+        for film, card in zip(films, cards):
+            key = film["id"]
+            player = f"{showcase.PUBLIC}watch/?id={key}&lang={lang}"
+            direct = {showcase.PUBLIC + film[v + "Path"].removeprefix("../") for v in ("en", "zh")}
+            links = [unescape(url) for url in re.findall(r'<a href="([^"]+)"', card)]
+            need(len(links) == 3 and links[0] == player and set(links[1:]) == direct, f"{name}: links for {key}")
+            need(f'src="docs/watch/previews/{key}.webp"' in card, f"{name}: cover for {key}")
+    print("OK: 64 animated covers, 64 player links and 128 MP4 links per README")
+
+
 def check_prompts():
     folder = SITE / "prompts"
     need((folder / "prompts.js").read_text("utf8") == library(), "Run tools/prompts.py")
@@ -88,7 +125,7 @@ def check_media():
             need(im.is_animated and im.n_frames > 1, "README animation")
         for key in ids:
             movie = f"{lang}/{key}.mp4"
-            need(f"docs/{movie}" in page, movie)
+            need(showcase.PUBLIC + movie in page, movie)
             p = SITE / movie
             row = rows[movie]
             need(row["sha256"] == hashlib.sha256(p.read_bytes()).hexdigest(), f"Checksum: {movie}")
@@ -137,7 +174,7 @@ def check_stories():
             cover.verify()
     for path in [ROOT / "README.md", ROOT / "README.zh-CN.md"]:
         text = path.read_text(encoding="utf8")
-        need(all(f"docs/night/{file}" in text for file in rows), str(path))
+        need(all(f"{showcase.PUBLIC}night/{file}" in text for file in rows), str(path))
     print("OK: Moonbound, 20 films, 9 styles in two languages")
 
 
@@ -178,7 +215,7 @@ def check_fantasy():
         need(preview.n_frames == 48, "Fantasy preview frames")
     for path in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
         text = path.read_text("utf8")
-        need(all(f"docs/fantasy/{movie}" in text for movie in expected), str(path))
+        need(all(f"{showcase.PUBLIC}fantasy/{movie}" in text for movie in expected), str(path))
     for path in (
         "render.py",
         "requirements.txt",
@@ -211,6 +248,7 @@ if __name__ == "__main__":
     check_prompts()
     check_bundle()
     check_links()
+    check_showcase()
     check_media()
     check_stories()
     check_fantasy()
