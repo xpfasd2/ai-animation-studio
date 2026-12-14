@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 
-def add_prompts(archive, prefix, moonbound=False):
+def add_prompts(archive, prefix, moonbound=False, *, fantasy=False):
     """Keep only the prompt records whose posters and films ship with this player."""
     source = DOCS / "prompts"
     data = (source / "prompts.js").read_text(encoding="utf-8-sig").strip()
@@ -22,12 +22,18 @@ def add_prompts(archive, prefix, moonbound=False):
         if moonbound
         else {f"{i:02}" for i in range(31)} | {"moon", "shadow"}
     )
+    if fantasy:
+        wanted = {str(i) for i in range(40, 60)}
     included = [row for row in records if row["id"] in wanted]
     if len(included) != len(wanted) or {row["id"] for row in included} != wanted:
         raise ValueError("Missing or duplicate prompt records")
     for row in included:
         for lang in ("zh", "en"):
-            if not row[lang] or not row["prompt_" + lang].strip() or row["topic_" + lang].count("__TOPIC__") != 1:
+            if (
+                not row[lang]
+                or not row["prompt_" + lang].strip()
+                or row["topic_" + lang].count("__TOPIC__") != 1
+            ):
                 raise ValueError(f"Empty prompt for {row['id']} ({lang})")
     archive.write(source / "index.html", prefix + "prompts/index.html", compress_type=ZIP_DEFLATED)
     archive.writestr(
@@ -55,14 +61,18 @@ def make(base, report, out):
             if name == "index.html":
                 # The science-only archive stands on its own without Moonbound.
                 page = p.read_text(encoding="utf8")
-                page = "\n".join(line for line in page.splitlines() if 'id="moonbound"' not in line)
+                page = "\n".join(
+                    line
+                    for line in page.splitlines()
+                    if 'id="moonbound"' not in line and 'id="fantasy"' not in line
+                )
                 page = page.replace(
-                    "Explore 40 animation styles with Pixel Explainer. Compare 31 science explainers and nine Moonbound shorts",
+                    "Explore 60 animation styles with Pixel Explainer. Compare 31 science explainers, nine Moonbound shorts and 20 fantasy 3D films",
                     "Explore 31 science explainers and two bonus films",
                 )
                 z.writestr(root + name, page, compress_type=ZIP_DEFLATED)
                 continue
-            if name.startswith(("night/", "prompts/")):
+            if name.startswith(("night/", "prompts/", "fantasy/")):
                 continue
             if p.suffix == ".mp4":
                 p = base / name

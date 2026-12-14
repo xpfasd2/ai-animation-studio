@@ -1,7 +1,8 @@
 'use strict';
 const copy = {
   en: {
-    moonbound: 'Moonbound · 9 shorts',
+    fantasy: 'Fantasy 3D · 20',
+    moonbound: 'Moonbound · 9',
     studio: 'Prompt Studio',
     filmPrompt: 'Prompt ↗',
     more: 'More experiments',
@@ -43,7 +44,8 @@ const copy = {
     reelName: 'Showreel'
   },
   zh: {
-    moonbound: '奔月计划 · 9 部短片',
+    fantasy: '魔幻 3D · 20 部',
+    moonbound: '奔月计划 · 9 部',
     studio: '提示词工坊',
     filmPrompt: '提示词 ↗',
     more: '换个问题试试',
@@ -111,6 +113,7 @@ const promptUrl = id => 'prompts/index.html?lang=' + lang + (id ? '&id=' + id : 
 
 function render() {
   document.documentElement.lang = lang;
+  if ($('#fantasy')) $('#fantasy').href = 'fantasy/index.html?lang=' + lang;
   if ($('#moonbound')) $('#moonbound').href = 'night/index.html?lang=' + lang;
   $('#prompts').href = promptUrl();
   document.title = 'Pixel Explainer · ' + t('can') + ' ' + t('worlds');

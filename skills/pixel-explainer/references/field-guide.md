@@ -19,6 +19,12 @@ Write the answer a viewer should be able to give after one silent viewing. For t
 
 **Choose the right scale.** Follow one object across the cut. A stairwell echo needs a floor plan and a delayed return path. A towel absorbing a spill needs a close-up of gaps between fibers. For a product comparison, ask for a section drawing, test conditions and measured values before naming a model. If those are missing, demonstrate a generic mechanism and leave out performance numbers.
 
+### Direct a five-second 3D study
+
+> Use $pixel-explainer to reinterpret [new subject] in the visual language of [40–59]. Identify one feature of its silhouette, one light response and one secondary motion. Follow a moving object, cut to a reaction, then pull back to reveal something that changes the reading of the first shot. Rebuild the models and score. Keep foreground movement faster than distant landmarks, preserve eye contact through the close-up and clear both text overlays from the face. Make the clean and two titled edits.
+
+Use [the fantasy guide](fantasy.md) to find the scene files. For topic transfer, try `python scripts/brief.py 54 --lang en --topic "The journey of a seed"`.
+
 ### Six prompts to adapt
 
 Pick a visual treatment with `python scripts/brief.py 22 --lang en`. The brief includes art direction, timing and delivery. Run commands from the skill folder. Add `--topic "How windows fog up"` for a subject-independent art brief focused on the new question. A different subject needs its own scene code.
@@ -73,6 +79,12 @@ Compare the same times and framing at full size and at 360 pixels wide. Check a 
 **逐条核对事实。** 每条结论记下直接来源、适用条件及对应的画面动作。可用[美国地质调查局的日常实例](https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle)核对凝结场景，用[美国国家气象局的露点说明](https://www.weather.gov/source/zhu/ZHU_Training_Page/definitions/dry_wet_bulb_definition/dry_wet_bulb.html)区分罐壁温度和空气露点。画面上的 18°C 要标为示例。再试一个反例，空气干燥到露点低于罐壁温度时，原本干燥的罐壁应该保持干燥。
 
 **选能看清机制的尺度。** 转场前后留住同一个参照物。讲楼梯间的回声，可以俯看楼层平面，画出声音折返的路径和延迟。讲毛巾吸水，可以跟着一滴水钻进纤维间隙。做具体产品对比前，先索取剖面图、测试条件和实测值。资料不足时画通用原理，省去型号和性能数字。
+
+### 设计五秒魔幻 3D 试片
+
+> 用 $pixel-explainer 的[40 至 59 号画风]为[新主题]创作短片。选出这款画风最有辨识度的剪影、材质受光和次级动作各一处。跟拍一个移动物体，切近看反应，拉远时揭示一件能让观众重新理解开场的事。重做三维模型和配乐。近景移动快于远处地标，特写时视线要连贯，题字避开角色脸部。交付无字版与中英文题字版。
+
+参考[魔幻 3D 指南](fantasy.md)定位源文件。换题示例为 `python scripts/brief.py 54 --lang zh --topic "种子的旅行"`。
 
 ### 六条可直接改写的提示词
 

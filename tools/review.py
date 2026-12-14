@@ -10,12 +10,18 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "skills/pixel-explainer/assets/directions.json"
 
 
-def build(science_before, science_after, story_before, story_after, output, partial=False):
+def build(science_before, science_after, story_before, story_after, output, partial=False, fantasy=None):
     items = []
     for item in json.loads(BOOK.read_text(encoding="utf8")):
         key = item["id"]
-        night = key.isdigit() and int(key) >= 31
-        old, new = (story_before, story_after) if night else (science_before, science_after)
+        if key.isdigit() and int(key) >= 40:
+            if not fantasy:
+                continue
+            old, new = fantasy
+        elif key.isdigit() and int(key) >= 31:
+            old, new = story_before, story_after
+        else:
+            old, new = science_before, science_after
         files = [p / lang / (key + ".mp4") for p in (old, new) for lang in ("en", "zh")]
         files.extend(new / lang / (key + ".jpg") for lang in ("en", "zh"))
         missing = [p for p in files if not p.is_file()]
@@ -46,4 +52,7 @@ if __name__ == "__main__":
     for field in ("science_before", "science_after", "story_before", "story_after", "output"):
         parser.add_argument(field, type=Path)
     parser.add_argument("--partial", action="store_true", help="Preview complete pairs during rendering")
+    parser.add_argument(
+        "--fantasy", nargs=2, type=Path, metavar=("BEFORE", "AFTER"), help="Include the fantasy 3D volumes"
+    )
     build(**vars(parser.parse_args()))

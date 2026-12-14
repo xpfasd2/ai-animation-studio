@@ -256,6 +256,9 @@ html[lang=zh] .stamp {
   .collections a {gap: 5px; font-size: 13px}
   .collections svg {width: 18px}
 }
+@media (max-width: 690px) {
+  .collections {justify-content:center}
+}
 @media (max-width: 400px) {
   .collections a {font-size: 12px}
   .collections svg {width: 16px}

@@ -8,6 +8,7 @@ import zipfile
 import ast
 from urllib.parse import unquote
 from PIL import Image
+
 if __package__:
     from .prompts import library, booklet
 else:
@@ -67,7 +68,7 @@ def check_prompts():
     need("prompts.js" in (folder / "index.html").read_text("utf8"), "Prompt gallery")
     for lang in ("en", "zh"):
         need((folder / f"{lang}.md").read_text("utf8") == booklet(lang), f"Outdated {lang} prompts")
-    print("OK: 42 film briefs in English and Chinese, interactive gallery data and Markdown")
+    print("OK: 62 film briefs in English and Chinese, interactive gallery data and Markdown")
 
 
 def check_media():
@@ -140,10 +141,77 @@ def check_stories():
     print("OK: Moonbound, 20 films, 9 styles in two languages")
 
 
+def check_fantasy():
+    home = SKILL / "assets/fantasy"
+    site = SITE / "fantasy"
+    keys = {str(i) for i in range(40, 60)}
+    entries = json.loads((ROOT / "fantasy-checks.json").read_text("utf8"))
+    expected = {f"{lg}/{key}.mp4" for lg in ("zh", "en") for key in keys}
+    need(len(entries) == 40 and {r["file"] for r in entries} == expected, "Expected 20 pairs of 3D films")
+    need(len({r["sha256"] for r in entries}) == 40, "Duplicate 3D movie")
+    need(
+        {p.relative_to(site).as_posix() for p in site.glob("*/*.mp4")} == expected,
+        "Unexpected gallery video",
+    )
+    tracks = {}
+    for row in entries:
+        path = site / row["file"]
+        need(
+            path.stat().st_size == row["bytes"] < 50_000_000
+            and hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"],
+            str(path),
+        )
+        need(
+            (row["frames"], row["fps"], row["format"], row["seconds"]) == (150, 30, "720x1280", 5),
+            str(path),
+        )
+        tracks.setdefault(path.stem, set()).add(row["audio_sha256"])
+        for angle in ("", "-train", "-wide"):
+            with Image.open(path.with_name(path.stem + angle + ".jpg")) as poster:
+                need(poster.size == (450, 800), str(path))
+                poster.verify()
+    need(
+        all(len(v) == 1 for v in tracks.values()) and len({next(iter(v)) for v in tracks.values()}) == 20,
+        "Expected one distinct soundtrack per fantasy world",
+    )
+    with Image.open(site / "preview.webp") as preview:
+        need(preview.n_frames == 48, "Fantasy preview frames")
+    for path in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+        text = path.read_text("utf8")
+        need(all(f"docs/fantasy/{movie}" in text for movie in expected), str(path))
+    for path in (
+        "render.py",
+        "requirements.txt",
+        "score.py",
+        "foley.py",
+        "three/LICENSE",
+        "three/build/three.core.js",
+        "three/build/three.module.js",
+        "three/examples/jsm/geometries/RoundedBoxGeometry.js",
+    ):
+        need((home / path).is_file(), path)
+    for vol in ("vol1", "vol2", "vol3"):
+        for filename in (
+            "index.html",
+            "pilot.js",
+            "bridge.js",
+            "balloon.js",
+            "look.js",
+            "valley.js",
+            "loco.js",
+            "sound.py",
+        ):
+            need((home / vol / filename).is_file(), vol + "/" + filename)
+    need("../prompts/prompts.js" in (site / "index.html").read_text("utf8"), "Fantasy catalog")
+    need("fantasy/index.html" in (SITE / "index.html").read_text("utf8"), "Missing Fantasy link")
+    print("OK: Fantasy Express, 20 3D scenes, 40 videos, 20 scores and 120 shot posters")
+
+
 if __name__ == "__main__":
     check_prompts()
     check_bundle()
     check_links()
     check_media()
     check_stories()
+    check_fantasy()
     print("OK: local links, catalog, posters, README animations, skill archive, subtitles and video hashes")

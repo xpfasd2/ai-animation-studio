@@ -18,6 +18,22 @@ MOONBOUND = [
 ]
 
 
+def fantasy_table(lang):
+    data = json.loads((ROOT / "skills/pixel-explainer/assets/directions.json").read_text(encoding="utf8"))
+    rows = []
+    for item in data:
+        key = item["id"]
+        if not key.isdigit() or not 40 <= int(key) < 60:
+            continue
+        zh = f"[中文](docs/fantasy/zh/{key}.mp4)"
+        en = f"[EN](docs/fantasy/en/{key}.mp4)"
+        first, second = (zh, en) if lang == "zh" else (en, zh)
+        label = "提示词" if lang == "zh" else "Brief"
+        brief = f"[{label}](docs/prompts/{lang}.md#p-{key})"
+        rows.append(f"| {key} | {item[lang]} | {first} | {second} | {brief} |")
+    return "\n".join(rows)
+
+
 def moonbound_table(lang):
     rows = []
     for number, zh, en in MOONBOUND:
@@ -29,11 +45,42 @@ def moonbound_table(lang):
         rows.append(f"| {number} | {name} | {left} | {right} |")
     return "\n".join(rows)
 
+
 EN = """# Pixel Explainer
 
-**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [42 prompts](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Fantasy 3D](#fantasy) · [62 prompts](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
 
-Make vertical animations in Python with this Codex skill. Explore **40 styles** across 31 science explainers and 9 new story shorts. The English and Chinese editions include **88 videos** with reels and bonus films.
+Make vertical animations with Python and Three.js. Explore **60 styles** across 31 science explainers, 9 Moonbound shorts and 20 fantasy worlds. The English and Chinese editions include **128 videos** with reels and bonus films.
+
+<a id="fantasy"></a>
+## Fantasy Express · 20 Three.js worlds
+
+[![Twenty travelers in four groups of five](docs/fantasy/preview.webp)](docs/fantasy/styles.jpg)
+
+[Open the 3D gallery locally](docs/fantasy/index.html) · [All 20 styles](docs/fantasy/styles.jpg) · [Scene and sound guide](skills/pixel-explainer/references/fantasy.md) · [Edit a prompt](docs/prompts/index.html)
+
+A train crosses the frame. A traveler lowers a telescope. The camera pulls back to reveal a flying machine and its world. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
+
+<details>
+<summary>Watch the 20 films in either language and copy a brief</summary>
+
+| ID | Style | English | 中文 | Prompt |
+| --- | --- | --- | --- | --- |
+@FANTASY@
+
+</details>
+
+After unpacking the skill, run these commands from the pixel-explainer folder. If you have Microsoft Edge, you can skip the Chromium installation and pass `--browser edge` when rendering.
+
+```sh
+python -m pip install -r assets/fantasy/requirements.txt
+python -m playwright install chromium
+python scripts/brief.py 54 --lang en --topic "The journey of a seed"
+python assets/fantasy/render.py output 40 45 54 --draft
+python assets/fantasy/render.py output 54 --lang both
+```
+
+The last command renders the built-in Paper Cranes scene into clean, zh and en. For a new subject, use the printed brief to redesign the actual models and motion in a working copy. The [3D guide](skills/pixel-explainer/references/fantasy.md) maps each ID to the scene files. The supplied Three.js modules carry their [MIT license](skills/pixel-explainer/assets/fantasy/three/LICENSE).
 
 <a id="moonbound"></a>
 ## Moonbound · Nine ways to reach the Moon
@@ -110,9 +157,39 @@ Voice options include your own WAV files, installed Windows voices and optional 
 
 ZH = """# Pixel Explainer · 动画片场
 
-[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [42 条提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
+[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [魔幻 3D](#fantasy) · [62 条提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
 
-用这套 Codex Skill 和 Python 制作竖屏动画。**40 种画风**涵盖 31 款科普动画和 9 款全新故事短片。每款都有中英文版，连同混剪和番外共 **88 支视频**。
+用这套 Codex Skill、Python 和 Three.js 制作竖屏动画。**60 种画风**涵盖 31 款科普动画、9 款奔月故事和 20 款魔幻 3D 短片。每款都有中英文版，连同混剪和番外共 **128 支视频**。
+
+<a id="fantasy"></a>
+## 幻境列车 · 20 种魔幻 3D 画风
+
+[![四组旅人近景，每组五款](docs/fantasy/preview.webp)](docs/fantasy/styles.jpg)
+
+[打开本地 3D 展厅](docs/fantasy/index.html) · [画风总览](docs/fantasy/styles.jpg) · [场景和声音指南](skills/pixel-explainer/references/fantasy.md) · [改写提示词](docs/prompts/index.html)
+
+列车驶过桥面，旅人放下望远镜，镜头拉远，飞行器和整座世界一起出现。每支 5 秒短片都有独立的三维角色、场景、材质、配乐和合成拟音。展厅可切换列车、人物与远景。中英文版分别绘制片名和末镜短句，中段人物特写无字。两版都保留无对白配乐。
+
+<details>
+<summary>展开 20 款中英文成片与对应提示词</summary>
+
+| 编号 | 画风 | 中文 | English | 提示词 |
+| --- | --- | --- | --- | --- |
+@FANTASY@
+
+</details>
+
+解压 Skill 后，进入 pixel-explainer 目录执行。已有 Microsoft Edge 时可跳过安装 Chromium 的命令，渲染时加 `--browser edge`。
+
+```sh
+python -m pip install -r assets/fantasy/requirements.txt
+python -m playwright install chromium
+python scripts/brief.py 54 --lang zh --topic "种子的旅行"
+python assets/fantasy/render.py output 40 45 54 --draft
+python assets/fantasy/render.py output 54 --lang both
+```
+
+最后一条命令会在 clean、zh、en 目录分别输出内置的「折纸千鹤」无字版和两种题字版。换题时将新提示词交给 Skill，在工作副本中重画模型、动作与镜头。[3D 指南](skills/pixel-explainer/references/fantasy.md)列出编号和场景源码的对应关系。随附的 Three.js 保留其 [MIT 许可](skills/pixel-explainer/assets/fantasy/three/LICENSE)。
 
 <a id="moonbound"></a>
 ## 奔月计划 · 九种奔向月亮的方式
@@ -141,7 +218,7 @@ ZH = """# Pixel Explainer · 动画片场
 
 [逐条看中文提示词](docs/prompts/zh.md) · [English prompts](docs/prompts/en.md) · [打开离线提示词库](docs/prompts/index.html)
 
-青花瓷的釉光怎样沿弧面游走？玉兔坐稳后，耳朵什么时候弹起？灯架滚轮和影尖怎样同步移动？40 款画风与两支番外各有一份中英文提示词，写明节奏、材质、关键动作与验收位置。下载仓库后打开提示词库，可以一边看片一边改写。点 **换主题**，输入新题材，就能在本地生成沿用这款画风的新提示词。复制到已安装 Skill 的会话中即可继续制作。GitHub 上可以直接阅读文字版。
+青花瓷的釉光怎样沿弧面游走？玉兔坐稳后，耳朵什么时候弹起？灯架滚轮和影尖怎样同步移动？60 款画风与两支番外各有一份中英文提示词，写明节奏、材质、关键动作与验收位置。下载仓库后打开提示词库，可以一边看片一边改写。点 **换主题**，输入新题材，就能在本地生成沿用这款画风的新提示词。复制到已安装 Skill 的会话中即可继续制作。GitHub 上可以直接阅读文字版。
 
 在 Skill 目录执行下列命令，分别获取样片提示词和换题提示词。生成视频请使用下方的渲染命令。
 
@@ -189,6 +266,7 @@ python scripts/studio.py assets/moon output/moon --speech none
 """
 
 for lang, content in [("en", EN), ("zh", ZH)]:
+    content = content.replace("@FANTASY@", fantasy_table(lang))
     content = content.replace("@MOONBOUND@", moonbound_table(lang))
     for row in CATALOG:
         i = row["id"]

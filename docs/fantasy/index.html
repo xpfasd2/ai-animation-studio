@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111125">
+<meta name="description" content="Fantasy Express · Twenty original 3D shorts with bilingual prompts, orchestration and sound effects.">
+<title>幻境列车 · Pixel Explainer</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<style>
+:root {
+  color-scheme: dark;
+  --base:#0e0e20;
+  --paper:#fff7e4;
+  --gold:#ffce72;
+  --light:#ffe4a3;
+  --sub:#b6b6ce;
+  --line:#ffffff26;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif;
+  font:16px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--base);
+  color:var(--paper);
+  scroll-behavior:smooth;
+  scroll-padding-top:16px
+}
+* {box-sizing:border-box}
+body,h1,h2,p,dialog {margin:0}
+body:has(dialog[open]) {overflow:hidden}
+button,a,input {font:inherit;color:inherit;touch-action:manipulation}
+button,a {text-decoration:none;background:transparent;border:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #76e8ff;outline-offset:3px}
+button:disabled {opacity:.65;cursor:default}
+svg {width:20px;height:20px;display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.fill {fill:currentColor;stroke:none}
+[hidden] {display:none!important}
+.wrap {width:min(90%,1460px);margin-inline:auto}
+nav,.brand,.link,.locale,.actions,.tag,.ticket,.bar,.volumes,.angles,.label,.foot,.dialog-head,.meta,.sequence,.transport,.strip,.media-links {
+  display:flex;align-items:center
+}
+header {background:#101021;border-bottom:1px solid #ffffff1c}
+nav {gap:clamp(24px,3.1vw,50px);height:72px}
+.brand {gap:10px;font-size:19px;font-weight:750;letter-spacing:-.025em}
+.brand svg {color:var(--gold);width:38px;height:38px;stroke-width:1.8}
+.link {gap:7px;font-size:14px;font-weight:600;margin-left:auto}
+.link svg,.actions a svg {width:16px;height:16px}
+.link:hover,.actions a:hover,.foot a:hover {color:var(--gold)}
+.locale {border:1px solid var(--line);border-radius:30px;padding:3px;background:#ffffff06}
+.locale button {min-height:28px;min-width:45px;padding:2px 10px;border-radius:22px;font-size:13px;font-weight:650;color:var(--sub)}
+.locale [aria-pressed=true] {color:var(--paper);background:#424157}
+.sky {
+  position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse 47% 89% at 71% 58%, #5f377477,transparent),linear-gradient(120deg,#17182f,#202042 53%,#141429 90%)
+}
+.sky::after {content:"";position:absolute;z-index:-1;inset:auto 0 0;height:21%;background:linear-gradient(0deg,var(--base),transparent)}
+.stars {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2;stroke:none}
+.hero {display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(42px,4.1vw,74px) 0 clamp(44px,4vw,72px)}
+.headline {z-index:1;justify-self:start;pointer-events:none}
+.tag {gap:12px;font:600 13px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tag svg {width:18px;height:18px}
+h1 {margin:20px 0 14px;font:700 clamp(68px,7.2vw,116px)/1.12 var(--serif);letter-spacing:.02em;white-space:nowrap}
+h1 em {color:var(--light);font-style:normal}
+:lang(en) h1 {font-size:clamp(70px,7.35vw,120px);letter-spacing:-.05em;line-height:.88;margin:16px 0 17px}
+:lang(en) h1 em {display:block;font-style:italic;font-weight:500;margin-left:.4em;letter-spacing:-.04em}
+.hero p {font-size:clamp(15px,1.15vw,19px);line-height:1.8;color:#dedbea;letter-spacing:.015em;max-width:92%;text-wrap:pretty}
+.hero p span {display:block}
+.actions {gap:clamp(20px,2.2vw,39px);margin-top:31px;pointer-events:auto}
+.ticket {
+  background:linear-gradient(92deg,#ffdd95,#ffca67);color:#261740;position:relative;border-radius:9px;
+  gap:13px;font-size:16px;font-weight:750;min-height:54px;padding:0 21px 0 23px;
+  -webkit-mask:radial-gradient(circle 5px at calc(100% - 72px) 0,#0000 93%,#000) top / 100% 56% no-repeat,
+          radial-gradient(circle 5px at calc(100% - 72px) 100%,#0000 93%,#000) bottom / 100% 56% no-repeat;
+  mask:radial-gradient(circle 5px at calc(100% - 72px) 0,#0000 93%,#000) top / 100% 56% no-repeat,
+          radial-gradient(circle 5px at calc(100% - 72px) 100%,#0000 93%,#000) bottom / 100% 56% no-repeat;
+  transition:filter .2s,transform .2s
+}
+.ticket svg {width:17px}
+.ticket b {width:51px;font:600 14px/1 var(--mono);text-align:right;letter-spacing:-.02em}
+.ticket::after {content:"";position:absolute;top:6px;bottom:6px;right:71px;border-right:1px dashed #7f5818b0}
+.ticket:hover {transform:translateY(-2px);filter:brightness(1.08)}
+.ticket:focus-visible {box-shadow:inset 0 0 0 3px #6486ff}
+.actions a {display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px}
+.fan {position:relative;width:100%;aspect-ratio:1.805;display:grid;place-items:center;isolation:isolate}
+.route {position:absolute;inset:-25% -19%;width:138%;height:150%;z-index:-1;color:#f3d69c;stroke-width:1;pointer-events:none}
+.souvenir {
+  grid-area:1/1;display:flex;flex-direction:column;width:32%;aspect-ratio:.628;
+  align-self:center;position:relative;padding:6px;border-radius:15px;
+  background:linear-gradient(146deg,#fff0b2,#ad6e38 36%,#ffe3a0 63%,#bd8244 99%);
+  transform:rotate(var(--turn)) translateY(var(--v));
+  box-shadow:0 10px 26px #05052899,4px 4px 0 #49234145;
+  transition:transform .35s cubic-bezier(.15,.8,.24,1)
+}
+.souvenir:first-of-type {--turn:-13deg;--v:2%;margin-right:49%}
+.souvenir:nth-of-type(2) {--turn:11deg;--v:2%;margin-left:49%}
+.souvenir:nth-of-type(3) {--turn:-1.75deg;--v:-3%;width:34.5%}
+.souvenir:focus-visible {z-index:2}
+.souvenir .photo {width:100%;flex:1;position:relative;overflow:hidden;border-radius:10px;background:var(--base);border:1px solid #45243f}
+.souvenir img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.souvenir .photo::after {content:"";position:absolute;inset:6px;border-radius:6px;border:1px solid #fff4c08a}
+.souvenir .code {position:absolute;bottom:9%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffe5adbd;border-radius:20px;color:var(--light);background:#141029ea;padding:4px 12px;font:600 13px/1 var(--mono)}
+.souvenir:first-of-type .code {left:34%}
+.souvenir:nth-of-type(2) .code {left:65%}
+.souvenir .code svg {width:10px;height:10px}
+.souvenir i {position:absolute;z-index:2;top:50%;left:50%;display:grid;place-items:center;width:50px;height:50px;color:var(--base);background:var(--paper);border-radius:60px;opacity:0;transform:translate(-50%,-37%);transition:.2s}
+.souvenir i svg {width:17px;margin-left:3px}
+@media(hover:hover){
+  .souvenir:hover {transform:rotate(var(--turn)) translateY(calc(var(--v) - 5%))}
+  .souvenir:hover i {opacity:1;transform:translate(-50%,-50%)}
+}
+.bar {justify-content:space-between;gap:15px;padding:16px 0 23px}
+.volumes {gap:clamp(15px,2.5vw,43px)}
+.volumes button {display:flex;gap:7px;align-items:baseline;position:relative;white-space:nowrap;color:var(--sub);padding:10px 0;font-size:16px;font-weight:600}
+.volumes button::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:transparent}
+.volumes [aria-pressed=true] {color:var(--gold)}
+.volumes [aria-pressed=true]::after {background:currentColor}
+.volumes small {font:13px var(--mono);opacity:.8}
+.angles {border-radius:9px;background:#1b1b32;border:1px solid #f5deff21;padding:3px;gap:4px}
+.angles button {display:flex;align-items:center;gap:6px;border-radius:6px;font-size:14px;white-space:nowrap;color:var(--sub);padding:7px clamp(8px,1.05vw,17px)}
+.angles svg {width:17px;height:17px}
+.angles [aria-pressed=true] {background:#403e5a;color:#fff8e2}
+.angles button:hover,.volumes button:hover {color:var(--paper)}
+.grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(23px,2.5vw,40px) clamp(12px,1.5vw,24px)}
+.card {min-width:0}
+.open,.still,.still img {display:block;width:100%}
+.open {text-align:left;border-radius:12px}
+.still {position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:12px;background:#24253b;border:1px solid #ffffff25}
+.still img {height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.6,.35,1)}
+.still::after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0606206e,transparent 16%);pointer-events:none}
+.still i,.still em {z-index:1;position:absolute;background:#0e0e21bf;color:white;backdrop-filter:blur(10px)}
+.still i {display:grid;place-items:center;right:11px;bottom:11px;border:1px solid #ffffff4a;border-radius:20px;width:34px;height:34px}
+.still i svg {width:14px;height:14px;margin-left:2px}
+.still em {left:11px;top:11px;border-radius:5px;font:600 13px/1 var(--mono);letter-spacing:.04em;padding:6px 8px}
+.label {gap:8px;align-items:baseline;justify-content:space-between;margin-top:11px}
+.label b {cursor:pointer;font-size:clamp(16px,1.22vw,20px);font-weight:620;line-height:1.2;overflow-wrap:anywhere}
+.label a {color:var(--sub);display:flex;align-items:center;font-size:13px;flex-shrink:0;gap:3px}
+.label a svg {width:14px;height:14px}
+.label a:hover,.card:has(.open:hover) b {color:var(--gold)}
+@media(hover:hover) {
+  .open:hover img {transform:scale(1.07)}
+  .open:hover i {background:var(--gold);color:var(--base)}
+  .open:hover .still {border-color:var(--gold)}
+}
+.foot {gap:25px;justify-content:space-between;flex-wrap:wrap;padding:27px 0 36px;border-top:1px solid var(--line);margin-top:4vw;color:var(--sub);font-size:14px}
+.foot a {color:var(--paper);display:flex;align-items:center;gap:8px}
+.foot svg {width:15px;height:15px;transform:rotate(180deg)}
+dialog {position:fixed;inset:0;margin:auto;padding:0;max-width:96vw;max-height:96dvh;border-radius:18px;background:#17172c;color:var(--paper);border:1px solid #ffffff31;overscroll-behavior:contain}
+dialog::backdrop {background:#070616dc;backdrop-filter:blur(8px)}
+.viewer {display:grid;grid-template-columns:min(48vh,48dvh,455px,44vw) clamp(330px,29vw,455px);align-items:stretch}
+.screen {isolation:isolate;display:grid;place-items:center;min-width:0;position:relative;aspect-ratio:9/16;background:#040412}
+video {display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;cursor:pointer}
+.overlay {display:none;position:absolute;inset:0;pointer-events:none;background:#0b0b1e3b;place-items:center}
+.overlay i {display:grid;place-items:center;color:#181528;background:var(--paper);width:62px;height:62px;border-radius:50%}
+.overlay svg {margin-left:4px}
+.screen.idle .overlay {display:grid}
+aside {display:flex;flex-direction:column;padding:clamp(16px,2vw,32px);min-width:0}
+.dialog-head {justify-content:space-between;gap:12px}
+.dialog-head span {color:var(--gold);font:600 15px var(--mono)}
+.circle {border-radius:50%;color:var(--paper);width:38px;height:38px;border:1px solid #fff3;display:grid;place-items:center;flex-shrink:0}
+.circle:hover {background:#383855}
+.title {margin:auto 0;padding:15px 0 12px}
+h2 {font:700 clamp(28px,2.7vw,46px)/1.15 var(--serif);text-wrap:balance}
+.meta {gap:12px;font-size:14px;color:var(--sub);margin-top:11px}
+.meta span+span {padding-left:12px;border-left:1px solid #fff3}
+.sequence {justify-content:space-between;gap:14px}
+.sequence button {width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--sub);font-size:13px}
+.sequence img {display:block;aspect-ratio:1/1;width:100%;object-fit:cover;border-radius:9px;opacity:.65}
+.sequence button[aria-current=true] {color:var(--gold)}
+.sequence button[aria-current=true] img,.sequence button:hover img {opacity:1;outline:2px solid currentColor;outline-offset:2px}
+.strip {gap:10px;margin-top:26px;font:13px var(--mono);color:var(--sub)}
+input {min-width:44px;width:100%;margin:0;height:5px;cursor:pointer;accent-color:var(--gold)}
+.transport {gap:9px;justify-content:space-between;margin-top:18px}
+#play {color:var(--base);background:var(--gold);width:45px;height:45px}
+#play svg {width:17px;height:17px}
+#mode {display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-size:14px;white-space:nowrap}
+#mode[aria-pressed=true] {color:var(--gold)}
+#mode svg {width:18px}
+#sound {margin-left:auto}
+#status {margin-top:12px;font-size:14px;color:var(--gold)}
+.media-links {border-top:1px solid var(--line);padding-top:20px;margin-top:auto;justify-content:space-between;gap:16px}
+.media-links a {display:inline-flex;align-items:center;gap:5px;font-size:14px}
+.media-links svg {width:17px;height:17px}
+#prompt {background:var(--gold);color:var(--base);padding:10px 16px;border-radius:7px;font-weight:650}
+#prompt:hover {background:var(--paper)}
+#download:hover {color:var(--gold)}
+.bottom {padding-top:26px;margin-top:auto}
+@media(max-width:1180px){
+  .wrap {width:92%}
+  .hero {grid-template-columns:45% 55%}
+  .ticket {font-size:15px;min-height:49px}
+  .angles button {font-size:13px;padding:6px 10px}
+  .volumes button {font-size:15px}
+  .volumes {gap:20px}
+  .label a span {display:none}
+  .label a svg {width:18px;height:18px}
+}
+@media(max-width:960px){
+  .hero {padding:40px 0 30px}
+  .hero p {font-size:14px}
+  .tag {font-size:12px;gap:9px}
+  h1,:lang(en) h1 {font-size:7.7vw;margin:14px 0}
+  .actions {gap:15px;margin-top:22px}
+  .actions a {font-size:14px;gap:5px}
+  .ticket {padding-left:15px;gap:8px}
+  .souvenir {padding:4px;border-radius:11px}
+  .souvenir .photo {border-radius:8px}
+  .souvenir .code {font-size:11px;gap:5px}
+  .grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .volumes {gap:15px}
+  .volumes button {font-size:14px;gap:5px}
+  .volumes small {font-size:11px}
+  .angles {gap:1px}
+  .angles button {padding:6px 9px}
+  .angles svg {display:none}
+  .media-links a {font-size:13px}
+}
+@media(max-width:770px){
+  nav {height:61px;gap:21px}
+  .brand {font-size:17px;gap:7px}
+  .brand svg {width:30px;height:30px}
+  .wrap {width:92%}
+  .actions {gap:14px}
+  .actions a {font-size:13px}
+  .ticket {font-size:14px;gap:5px}
+  .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bar {flex-wrap:wrap;gap:12px;padding-bottom:17px}
+  .volumes,.angles {width:100%;justify-content:space-evenly}
+  .angles button {justify-content:center;flex:1}
+  .angles svg {display:block}
+  .volumes {gap:8px;justify-content:space-between}
+  .volumes button {padding:9px 1px}
+  .viewer {grid-template-columns:42vw minmax(302px,1fr)}
+}
+@media(max-height:660px) and (min-width:681px) {
+  .viewer {grid-template-columns:min(51vh,42vw) min(410px,46vw)}
+  aside {padding:12px 18px}
+  .sequence,.meta {display:none}
+  .title {padding:6px 0}
+  .transport,.bottom,.strip {margin-top:12px}
+  .media-links,.bottom {padding-top:9px}
+}
+@media(max-width:680px){
+  nav {height:56px;gap:15px}
+  .brand {font-size:15px}
+  .brand svg {width:29px;height:29px}
+  .link {font-size:13px;gap:4px}
+  .locale button {font-size:12px;padding:1px 8px;min-width:32px;min-height:25px}
+  .hero {display:flex;flex-direction:column;align-items:center;gap:15px;padding:27px 0 23px}
+  .headline {display:contents}
+  .tag {font-size:11px}
+  .tag svg {width:14px;height:14px}
+  h1,:lang(en) h1 {margin:0;font-size:clamp(50px,14vw,70px);line-height:1}
+  :lang(en) h1 {font-size:clamp(39px,11.5vw,65px)}
+  :lang(en) h1 em {display:inline;margin-left:.12em}
+  .hero p {text-align:center;line-height:1.55;font-size:14px;max-width:96%}
+  .hero p span {display:inline}
+  .fan {max-width:445px}
+  .actions {order:3;gap:22px;margin-top:3px}
+  .ticket {min-height:46px;padding-left:19px;gap:10px}
+  .actions a {font-size:14px}
+  .souvenir .code {font-size:10px;padding:3px 7px;gap:3px}
+  .souvenir .code svg {width:8px;height:8px}
+  .souvenir:first-of-type .code {left:35%}
+  .viewer {display:flex;flex-direction:column;align-items:center;width:min(94vw,430px)}
+  aside {width:100%;padding:10px 16px 14px}
+  .screen {width:auto;height:clamp(250px,calc(96dvh - 213px),580px);max-width:100%}
+  .dialog-head {position:absolute;left:10px;top:10px;right:10px;z-index:4}
+  .dialog-head span {background:#090822b5;border-radius:6px;padding:6px 9px;font-size:13px}
+  #close {background:#090822c9}
+  .title {display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0;padding:0 0 10px}
+  h2 {font-size:22px}
+  .meta {margin:0;font-size:12px;white-space:nowrap;gap:4px}
+  .meta span+span {display:none}
+  .sequence {display:none}
+  .strip {margin-top:6px}
+  .transport {margin-top:13px}
+  .bottom {padding-top:12px}
+  .media-links {padding-top:13px}
+}
+@media(max-width:510px){
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 11px}
+  .label {margin-top:8px}
+  .label b {font-size:15px}
+  .label a {min-height:22px}
+  .still {border-radius:9px}
+  .still em {left:7px;top:7px;font-size:11px}
+  .still i {right:7px;bottom:7px;width:28px;height:28px}
+  .volumes button {font-size:13px;gap:4px}
+  .volumes small {font-size:10px}
+  .foot {gap:12px;padding:20px 0;font-size:12px}
+}
+@media(max-width:415px){
+  nav {gap:10px}
+  .link {font-size:12px}
+  .link svg,.volumes small {display:none}
+  .volumes button {font-size:13px}
+  .angles button {font-size:12px}
+  .hero {gap:13px}
+  .hero p span {display:block}
+}
+@media(max-width:365px){
+  .brand {font-size:13px;gap:5px}
+  .brand svg {width:22px;height:22px}
+  .link {font-size:11px}
+  .volumes button {font-size:12px}
+  .actions {gap:16px}
+  .angles button {padding:6px 3px}
+  .transport {gap:5px}
+  .transport .circle {width:32px;height:32px}
+  #mode {font-size:12px}
+  #mode svg {display:none}
+  .media-links {gap:8px}
+  #prompt {padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  :root {scroll-behavior:auto}
+  * {transition:none!important}
+}
+</style>
+</head>
+
+<body id="top">
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C13.8 9 14.8 10.5 24 12 15 13.6 13.6 15 12 24 10.4 15 9 13.6 0 12 9 10.4 10.6 9 12 0"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 12 7 7 7-7M12 4v15"/></symbol>
+  <symbol id="train-icon" viewBox="0 0 24 24"><path d="M5 17h14M7 17l-3 4m13-4 3 4M5 10h14M12 5v5M8 13.5h1m6 0h1"/><rect x="5" y="3" width="14" height="14" rx="3"/></symbol>
+  <symbol id="traveler" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0Z"/></symbol>
+  <symbol id="wide" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 17 5-6 4 4 4-3 6 5"/><circle cx="15" cy="8" r="1.3"/></symbol>
+  <symbol id="play-icon" viewBox="0 0 24 24"><path d="M4 3q0-2 2-1l16 9q1.5 1 0 2L6 22q-2 1-2-1Z"/></symbol>
+  <symbol id="pause-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="5.5" height="18" rx="1"/><rect x="14.5" y="3" width="5.5" height="18" rx="1"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="mute-icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h17M3 11h10M3 17h7M16 13l5 3.5-5 3.5Z"/></symbol>
+  <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 11V9Q4 6 7 6h13l-3-3m3 3-3 3m3 4v2q0 3-3 3H4l3 3m-3-3 3-3"/></symbol>
+</svg>
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M11 23V11q0-5 9-5t9 5v12q0 5-5 5h-8q-5 0-5-5ZM11 18h18M20 10v8M13 27l-6 8m20-8 6 8M11 32h18M16 22h1m6 0h1"/>
+        <path d="M6 13v7M3 16.5h6M33 2v7m-3.5-3.5h7M34 20h3m-1.5-1.5v3"/>
+      </svg>
+      Pixel Explainer
+    </a>
+    <a class="link" id="studio" href="../prompts/index.html"><span data-i="studio"></span><svg><use href="#arrow"/></svg></a>
+    <div class="locale"><button data-lang="zh" lang="zh-CN">中文</button><button data-lang="en" lang="en">EN</button></div>
+  </nav>
+</header>
+<main>
+  <div class="sky">
+    <svg class="stars" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 600"></svg>
+    <section class="wrap hero">
+      <div class="headline">
+        <div class="tag"><svg class="fill"><use href="#spark"/></svg><span data-i="tag"></span></div>
+        <h1><span data-i="first"></span><em data-i="last"></em></h1>
+        <p><span data-i="one"></span> <span data-i="two"></span></p>
+        <div class="actions">
+          <button id="all" class="ticket"><svg class="fill"><use href="#play-icon"/></svg><span data-i="all"></span><b>1:40</b></button>
+          <a href="#gallery"><span data-i="browse"></span><svg><use href="#down"/></svg></a>
+        </div>
+      </div>
+      <div class="fan">
+        <svg viewBox="0 0 900 540" class="route" aria-hidden="true">
+          <g transform="rotate(-19 450 270)">
+            <ellipse cx="445" cy="265" rx="447" ry="146" stroke-opacity=".36"/>
+            <ellipse cx="445" cy="265" rx="413" ry="122" stroke-opacity=".6" stroke-dasharray="3 9"/>
+            <circle fill="#ffe099" cx="787" cy="169" r="4"/>
+            <circle cx="75" cy="347" r="10"/><circle fill="#ffe099" cx="75" cy="347" r="5"/>
+          </g>
+          <g class="fill"><use href="#spark" x="129" y="101" width="36" height="36"/><use href="#spark" x="765" y="390" width="28" height="28"/><use href="#spark" x="780" y="381" width="12" height="12"/><use href="#spark" x="256" y="463" width="14" height="14"/></g>
+        </svg>
+      </div>
+    </section>
+  </div>
+  <section id="gallery" class="wrap">
+    <div class="bar">
+      <div class="volumes" role="group">
+        <button data-series="0"><span data-i="every"></span><small>20</small></button>
+        <button data-series="1"><span data-i="firstVolume"></span><small>05</small></button>
+        <button data-series="2"><span data-i="secondVolume"></span><small>05</small></button>
+        <button data-series="3"><span data-i="thirdVolume"></span><small>10</small></button>
+      </div>
+      <div class="angles" role="group">
+        <button data-view="0"><svg><use href="#train-icon"/></svg><span data-i="train"></span></button>
+        <button data-view="1"><svg><use href="#traveler"/></svg><span data-i="character"></span></button>
+        <button data-view="2"><svg><use href="#wide"/></svg><span data-i="wide"></span></button>
+      </div>
+    </div>
+    <div class="grid"></div>
+  </section>
+</main>
+<footer class="wrap foot"><span data-i="foot"></span><a href="#top"><span data-i="top"></span><svg><use href="#down"/></svg></a></footer>
+<dialog id="player" aria-labelledby="title">
+  <div class="viewer">
+    <div class="screen">
+      <video playsinline preload="metadata"></video>
+      <div class="overlay" aria-hidden="true"><i><svg class="fill"><use href="#play-icon"/></svg></i></div>
+    </div>
+    <aside>
+      <div class="dialog-head">
+        <span id="number"></span>
+        <button id="close" class="circle" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
+      <div class="title">
+        <h2 id="title" aria-live="polite"></h2>
+        <div class="meta"><span id="volume"></span><span>5 s</span><span>30 fps</span></div>
+      </div>
+      <div class="sequence">
+        <button data-time="0"><img alt=""><span data-i="train"></span></button>
+        <button data-time="1.72"><img alt=""><span data-i="character"></span></button>
+        <button data-time="3.3"><img alt=""><span data-i="wide"></span></button>
+      </div>
+      <div class="strip">
+        <output id="time">0.0</output><input id="seek" type="range" min="0" max="5" value="0" step=".01"><span>5.0</span>
+      </div>
+      <div class="transport">
+        <button id="prev" class="circle"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button id="play" class="circle"><svg class="fill"><use href="#play-icon"/></svg></button>
+        <button id="next" class="circle"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button id="sound" class="circle"><svg><use href="#speaker"/></svg></button>
+        <button id="mode"><svg><use href="#repeat"/></svg><span></span></button>
+      </div>
+      <p id="status" role="alert" hidden></p>
+      <div class="bottom">
+        <div class="media-links">
+          <a id="download" download><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>MP4</a>
+          <a id="prompt"><span data-i="topic"></span><svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</dialog>
+<script src="../prompts/prompts.js"></script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const params = new URLSearchParams(location.search);
+const collection = PROMPTS.filter(item=>Number(item.id)>=40 && Number(item.id)<60);
+const byId = new Map(collection.map(item=>[item.id,item]));
+const range = item => +item.id<45 ? 1 : +item.id<50 ? 2 : 3;
+const start = byId.get(params.get('id'));
+const player = $('#player'), video = $('video'), seek = $('#seek');
+let lang = ['zh','en'].includes(params.get('lang')) ? params.get('lang') : /^zh/i.test(navigator.language) ? 'zh':'en';
+let series = 0, view = 1, current, queue = [], autoplay = false;
+let muted = !!start, revision = 0, animation;
+const text = {
+  studio:['提示词工坊','Prompt Studio'], tag:['环球冒险　/　魔幻 3D','World Tour　/　Fantasy 3D'],
+  first:['幻境','Fantasy '], last:['列车','Express'],
+  one:['从星环驶入竹海，遇见二十位奇妙旅人。','From ringed planets to bamboo groves.'],
+  two:['20 部 3D 短片，每站停留 5 秒。','Twenty 3D shorts. Five seconds per stop.'],
+  all:['全部连播','Play all'], browse:['逐站选片','Explore'], every:['全部','All'],
+  firstVolume:['第一辑','Vol. 1'], secondVolume:['第二辑','Vol. 2'], thirdVolume:['幻境十景','Ten Realms'],
+  train:['列车','Train'], character:['旅人','Traveler'], wide:['远景','Scenery'],
+  foot:['Three.js 三维动画 · 原创配乐与音效','Three.js animation · Original music and sound effects'],
+  top:['回到顶部','Back to top'], prompt:['提示词','Prompt'], topic:['换主题创作','New topic'],
+  close:['关闭','Close'], player:['播放','Play'], pause:['暂停','Pause'], seek:['播放进度','Seek'],
+  next:['下一部','Next film'], prev:['上一部','Previous film'], volume:['选择辑别','Select volume'],
+  angles:['切换封面镜头','Choose cover shot'], mute:['静音','Mute'], unmute:['开启声音','Unmute'],
+  repeat:['单片循环','Loop one'], sequence:['依次连播','Play in order'],
+  failed:['无法播放，请检查同目录下的 MP4。','Video unavailable. Check the local MP4 files.']
+};
+const t = key => text[key][lang==='zh'?0:1];
+const shots = ['-train','','-wide'];
+const cover = (item,angle) => lang+'/'+item.id+shots[angle]+'.jpg';
+const studio = item => '../prompts/index.html?lang='+lang+'&series=fantasy'+(item?'&id='+item.id:'');
+function label(el,value) {
+  el.setAttribute('aria-label',value);
+  el.title=value;
+}
+function active(group,field,value) {
+  for(const el of all(group)) el.setAttribute('aria-pressed',String(+el.dataset[field]===value));
+}
+function updateUrl() {
+  const url = new URL(location.href);
+  url.searchParams.set('lang',lang);
+  if(player.open) url.searchParams.set('id',current.id);
+  else url.searchParams.delete('id');
+  try {history.replaceState(null,'',url)} catch {}
+}
+function feature() {
+  all('.souvenir').forEach(el=>el.remove());
+  for(const [id,angle] of [['40',0],['43',2],['41',1]]) {
+    const item = byId.get(id);
+    if(!item) continue;
+    const button = document.createElement('button');
+    button.className='souvenir';
+    label(button,t('player')+' · '+item[lang]);
+    button.innerHTML='<span class="photo"><img alt=""><i><svg class="fill"><use href="#play-icon"/></svg></i></span>'+
+      '<span class="code"><svg class="fill"><use href="#spark"/></svg>'+id+'<svg class="fill"><use href="#spark"/></svg></span>';
+    button.querySelector('img').src=cover(item,angle);
+    button.onclick=()=>openFilm(item,collection);
+    $('.fan').append(button);
+  }
+}
+function renderGrid() {
+  active('[data-series]','series',series);
+  active('[data-view]','view',view);
+  const items = collection.filter(item=>!series||range(item)===series);
+  $('.grid').replaceChildren(...items.map(item=>{
+    const el = document.createElement('article');
+    el.className='card';
+    el.innerHTML='<button class="open"><span class="still"><img alt="" loading="lazy">'+
+      '<em></em><i><svg class="fill"><use href="#play-icon"/></svg></i></span></button>'+
+      '<div class="label"><b></b><a><span></span><svg><use href="#arrow"/></svg></a></div>';
+    const btn = el.querySelector('.open'), link = el.querySelector('a');
+    btn.dataset.id=item.id;
+    btn.onclick=()=>openFilm(item,items);
+    label(btn,t('player')+' · '+item[lang]);
+    el.querySelector('img').src=cover(item,view);
+    el.querySelector('em').textContent=item.id;
+    el.querySelector('b').textContent=item[lang];
+    el.querySelector('b').onclick=btn.onclick;
+    link.href=studio(item);
+    link.querySelector('span').textContent=t('prompt');
+    label(link,item[lang]+' · '+t('prompt'));
+    return el;
+  }));
+}
+function page() {
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.title=t('first')+t('last')+' · Pixel Explainer';
+  $('#studio').href=studio();
+  for(const el of all('[data-i]')) el.textContent=t(el.dataset.i);
+  for(const el of all('[data-lang]')) el.setAttribute('aria-pressed',el.dataset.lang===lang);
+  for(const id of ['close','prev','next','seek']) label($('#'+id),t(id));
+  label($('.volumes'),t('volume'));
+  label($('.angles'),t('angles'));
+  feature();
+  renderGrid();
+}
+function updateMode() {
+  video.loop=!autoplay;
+  $('#mode').setAttribute('aria-pressed',autoplay);
+  $('#mode span').textContent=t(autoplay?'sequence':'repeat');
+  $('#mode use').setAttribute('href',autoplay?'#list':'#repeat');
+  label($('#mode'),t(autoplay?'repeat':'sequence'));
+}
+function updateSound() {
+  video.muted=muted;
+  $('#sound use').setAttribute('href',muted?'#mute-icon':'#speaker');
+  label($('#sound'),t(muted?'unmute':'mute'));
+}
+function tick() {
+  const time=video.currentTime;
+  seek.value=time;
+  $('#time').textContent=time.toFixed(1);
+  all('[data-time]').forEach((el,i)=>el.setAttribute('aria-current',i===(time<1.634?0:time<3.201?1:2)));
+}
+function progress() {
+  tick();
+  if(!video.paused && player.open) animation=requestAnimationFrame(progress);
+}
+function state() {
+  cancelAnimationFrame(animation);
+  $('.screen').classList.toggle('idle',video.paused);
+  $('#play use').setAttribute('href',video.paused?'#play-icon':'#pause-icon');
+  label($('#play'),t(video.paused?'player':'pause'));
+  progress();
+}
+function play() {
+  const started=revision;
+  video.play().catch(e=>{
+    if(revision!==started || !player.open || e.name==='AbortError') return;
+    if(e.name!=='NotAllowedError') $('#status').hidden=false;
+    state();
+  });
+}
+function load(item) {
+  revision++;
+  current=item;
+  $('#number').textContent='№ '+item.id;
+  $('#title').textContent=item[lang];
+  $('#volume').textContent=t(['','firstVolume','secondVolume','thirdVolume'][range(item)]);
+  $('#prompt').href=studio(item)+'&topic=1';
+  $('#status').hidden=true;
+  $('#status').textContent=t('failed');
+  all('.sequence img').forEach((img,i)=>img.src=cover(item,i));
+  video.poster=cover(item,0);
+  video.setAttribute('aria-label',item[lang]);
+  video.src=lang+'/'+item.id+'.mp4';
+  $('#download').href=video.src;
+  $('#download').download='Pixel-Explainer-'+item.id+'-'+lang+'.mp4';
+  updateUrl();updateMode();updateSound();state();play();
+}
+function openFilm(item,items,sequence=false) {
+  queue=items;
+  autoplay=sequence;
+  if(!player.open) player.showModal();
+  load(item);
+}
+function step(delta) {
+  const n=(queue.indexOf(current)+delta+queue.length)%queue.length;
+  load(queue[n]);
+}
+function toggle() {if(video.paused) play(); else video.pause()}
+function seekTo(time) {
+  if(video.readyState>=1) video.currentTime=Math.min(4.999,Math.max(0,time));
+  tick();
+}
+video.onplay=video.onpause=state;
+video.onended=()=>{if(player.open&&autoplay) step(1)};
+video.onseeked=tick;
+video.onerror=()=>{if(player.open) $('#status').hidden=false};
+video.onclick=$('#play').onclick=toggle;
+seek.oninput=()=>seekTo(+seek.value);
+$('#close').onclick=()=>player.close();
+player.onclose=()=>{
+  revision++;
+  video.pause();
+  video.removeAttribute('src');video.load();
+  cancelAnimationFrame(animation);
+  updateUrl();
+};
+player.onclick=e=>{
+  if(e.target!==player) return;
+  const r=player.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) player.close();
+};
+$('#prev').onclick=()=>step(-1);
+$('#next').onclick=()=>step(1);
+$('#mode').onclick=()=>{autoplay=!autoplay;updateMode()};
+$('#sound').onclick=()=>{muted=!muted;updateSound()};
+$('#all').onclick=()=>openFilm(collection[0],collection,true);
+for(const el of all('[data-time]')) el.onclick=()=>seekTo(+el.dataset.time);
+for(const el of all('[data-lang]')) el.onclick=()=>{
+  lang=el.dataset.lang;
+  page();updateUrl();
+};
+for(const el of all('[data-series]')) el.onclick=()=>{series=+el.dataset.series;renderGrid()};
+for(const el of all('[data-view]')) el.onclick=()=>{view=+el.dataset.view;renderGrid()};
+document.addEventListener('keydown',e=>{
+  if(!player.open || e.altKey || e.ctrlKey || e.metaKey || e.target===seek) return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.key==='ArrowRight') {e.preventDefault();step(1)}
+  if(e.key==='ArrowLeft') {e.preventDefault();step(-1)}
+});
+function stars() {
+  let seed=40, shapes='';
+  const random=()=>((seed=seed*16807%2147483647)-1)/2147483646;
+  for(let n=0;n<290;n++){
+    shapes+='<circle cx="'+Math.floor(random()*1600)+'" cy="'+Math.floor(random()*600)+
+      '" fill="#fff3d0" opacity="'+(.13+random()*.61).toFixed(2)+'" r="'+(.35+random()**4*1.55).toFixed(1)+'"/>';
+  }
+  $('.stars').innerHTML=shapes;
+}
+stars();page();
+if(start) openFilm(start,collection);
+</script>
+</body>
+</html>

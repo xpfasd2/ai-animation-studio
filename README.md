@@ -1,8 +1,57 @@
 # Pixel Explainer
 
-**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [42 prompts](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Fantasy 3D](#fantasy) · [62 prompts](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
 
-Make vertical animations in Python with this Codex skill. Explore **40 styles** across 31 science explainers and 9 new story shorts. The English and Chinese editions include **88 videos** with reels and bonus films.
+Make vertical animations with Python and Three.js. Explore **60 styles** across 31 science explainers, 9 Moonbound shorts and 20 fantasy worlds. The English and Chinese editions include **128 videos** with reels and bonus films.
+
+<a id="fantasy"></a>
+## Fantasy Express · 20 Three.js worlds
+
+[![Twenty travelers in four groups of five](docs/fantasy/preview.webp)](docs/fantasy/styles.jpg)
+
+[Open the 3D gallery locally](docs/fantasy/index.html) · [All 20 styles](docs/fantasy/styles.jpg) · [Scene and sound guide](skills/pixel-explainer/references/fantasy.md) · [Edit a prompt](docs/prompts/index.html)
+
+A train crosses the frame. A traveler lowers a telescope. The camera pulls back to reveal a flying machine and its world. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
+
+<details>
+<summary>Watch the 20 films in either language and copy a brief</summary>
+
+| ID | Style | English | 中文 | Prompt |
+| --- | --- | --- | --- | --- |
+| 40 | Orbit at Night | [EN](docs/fantasy/en/40.mp4) | [中文](docs/fantasy/zh/40.mp4) | [Brief](docs/prompts/en.md#p-40) |
+| 41 | Vermilion Peaks | [EN](docs/fantasy/en/41.mp4) | [中文](docs/fantasy/zh/41.mp4) | [Brief](docs/prompts/en.md#p-41) |
+| 42 | Aurora Crystals | [EN](docs/fantasy/en/42.mp4) | [中文](docs/fantasy/zh/42.mp4) | [Brief](docs/prompts/en.md#p-42) |
+| 43 | Dreaming Deep | [EN](docs/fantasy/en/43.mp4) | [中文](docs/fantasy/zh/43.mp4) | [Brief](docs/prompts/en.md#p-43) |
+| 44 | Geometric Worlds | [EN](docs/fantasy/en/44.mp4) | [中文](docs/fantasy/zh/44.mp4) | [Brief](docs/prompts/en.md#p-44) |
+| 45 | Gilded Hours | [EN](docs/fantasy/en/45.mp4) | [中文](docs/fantasy/zh/45.mp4) | [Brief](docs/prompts/en.md#p-45) |
+| 46 | Firefly Grove | [EN](docs/fantasy/en/46.mp4) | [中文](docs/fantasy/zh/46.mp4) | [Brief](docs/prompts/en.md#p-46) |
+| 47 | Cloudwhale Candy | [EN](docs/fantasy/en/47.mp4) | [中文](docs/fantasy/zh/47.mp4) | [Brief](docs/prompts/en.md#p-47) |
+| 48 | Phoenix Rising | [EN](docs/fantasy/en/48.mp4) | [中文](docs/fantasy/zh/48.mp4) | [Brief](docs/prompts/en.md#p-48) |
+| 49 | Stained Glass Sky | [EN](docs/fantasy/en/49.mp4) | [中文](docs/fantasy/zh/49.mp4) | [Brief](docs/prompts/en.md#p-49) |
+| 50 | Cloud Library | [EN](docs/fantasy/en/50.mp4) | [中文](docs/fantasy/zh/50.mp4) | [Brief](docs/prompts/en.md#p-50) |
+| 51 | Porcelain Palace | [EN](docs/fantasy/en/51.mp4) | [中文](docs/fantasy/zh/51.mp4) | [Brief](docs/prompts/en.md#p-51) |
+| 52 | Neon Circuits | [EN](docs/fantasy/en/52.mp4) | [中文](docs/fantasy/zh/52.mp4) | [Brief](docs/prompts/en.md#p-52) |
+| 53 | Temple of Sands | [EN](docs/fantasy/en/53.mp4) | [中文](docs/fantasy/zh/53.mp4) | [Brief](docs/prompts/en.md#p-53) |
+| 54 | Paper Cranes | [EN](docs/fantasy/en/54.mp4) | [中文](docs/fantasy/zh/54.mp4) | [Brief](docs/prompts/en.md#p-54) |
+| 55 | Ghost Theatre | [EN](docs/fantasy/en/55.mp4) | [中文](docs/fantasy/zh/55.mp4) | [Brief](docs/prompts/en.md#p-55) |
+| 56 | Amber Hive | [EN](docs/fantasy/en/56.mp4) | [中文](docs/fantasy/zh/56.mp4) | [Brief](docs/prompts/en.md#p-56) |
+| 57 | Moonlit Bamboo | [EN](docs/fantasy/en/57.mp4) | [中文](docs/fantasy/zh/57.mp4) | [Brief](docs/prompts/en.md#p-57) |
+| 58 | Thunder Peak | [EN](docs/fantasy/en/58.mp4) | [中文](docs/fantasy/zh/58.mp4) | [Brief](docs/prompts/en.md#p-58) |
+| 59 | Peacock Garden | [EN](docs/fantasy/en/59.mp4) | [中文](docs/fantasy/zh/59.mp4) | [Brief](docs/prompts/en.md#p-59) |
+
+</details>
+
+After unpacking the skill, run these commands from the pixel-explainer folder. If you have Microsoft Edge, you can skip the Chromium installation and pass `--browser edge` when rendering.
+
+```sh
+python -m pip install -r assets/fantasy/requirements.txt
+python -m playwright install chromium
+python scripts/brief.py 54 --lang en --topic "The journey of a seed"
+python assets/fantasy/render.py output 40 45 54 --draft
+python assets/fantasy/render.py output 54 --lang both
+```
+
+The last command renders the built-in Paper Cranes scene into clean, zh and en. For a new subject, use the printed brief to redesign the actual models and motion in a working copy. The [3D guide](skills/pixel-explainer/references/fantasy.md) maps each ID to the scene files. The supplied Three.js modules carry their [MIT license](skills/pixel-explainer/assets/fantasy/three/LICENSE).
 
 <a id="moonbound"></a>
 ## Moonbound · Nine ways to reach the Moon

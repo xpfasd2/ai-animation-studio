@@ -1,4 +1,4 @@
 interface:
   display_name: "Pixel Explainer"
-  short_description: "Create and refine animations and bilingual prompts"
-  default_prompt: "Use $pixel-explainer to animate my idea, refine the key motion and material details, and deliver the bilingual films with an editable prompt."
+  short_description: "Animate explainers and 3D fantasy shorts in two languages"
+  default_prompt: "Use $pixel-explainer to choose a 2D or 3D style for my idea, preview the key shots and render both languages with an editable prompt."

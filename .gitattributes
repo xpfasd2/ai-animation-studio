@@ -6,3 +6,4 @@
 *.webp binary
 *.zip binary
 *.srt text eol=lf whitespace=-blank-at-eof
+skills/pixel-explainer/assets/fantasy/three/** linguist-vendored=true -whitespace

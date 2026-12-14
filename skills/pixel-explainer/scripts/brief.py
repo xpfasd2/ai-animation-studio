@@ -10,13 +10,61 @@ DIRECTIONS = json.loads(SOURCE.read_text(encoding="utf8"))
 INDEX = {item["id"]: item for item in DIRECTIONS}
 
 
+def fantasy_prompt(item, lang, topic):
+    """Separate reproducing a three-shot preset from creating a new 3D scene."""
+    zh = lang == "zh"
+    key, name = item["id"], item[lang]
+    if topic:
+        opening = (
+            f"用 $pixel-explainer 的 {key}「{name}」为《{topic}》制作原创 5 秒无对白 3D 竖片。"
+            "在项目副本中用 Three.js 重建主角、道具和空间。围绕新主题设计三个相连的动作，"
+            "前 1.63 秒跟拍引出线索，接着推近看关键反应，3.20 秒开始拉远揭示结果。"
+            if zh
+            else f"Use $pixel-explainer style {key} {name} to make an original, dialogue-free five-second 3D portrait film "
+            f"about “{topic}”. Build new characters, props and scenery in a working copy with Three.js. "
+            "Follow a clue for 1.63 seconds, move in on a reaction, then pull back at 3.20 seconds to reveal the outcome."
+        )
+        finish = (
+            "围绕新主题重写片名、末镜短句和配乐。先检查三张分镜，核对近景穿模、遮挡与远近视差。"
+            if zh
+            else "Compose a fresh score and rewrite the title and closing line. Inspect three storyboard frames "
+            "for clipping, occlusion and depth parallax. "
+        )
+    else:
+        opening = (
+            f"用 $pixel-explainer 复现 {key}「{name}」的 5 秒魔幻 3D 竖片。使用内置 Three.js 工程，"
+            "让相机先跟拍列车，约 1.63 秒切到旅人放下望远镜，约 3.20 秒拉远，让飞行器与列车同框。"
+            if zh
+            else f"Use $pixel-explainer to render {key} {name}, a five-second fantasy short in the bundled Three.js scene. "
+            "Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds "
+            "to frame the train and the flying craft together."
+        )
+        tail = item["closing_" + lang]
+        finish = (
+            f"近景留给角色表情。末镜短句用「{tail}」。检查剪辑点的光线、视差与音效同步，保持无对白。"
+            if zh
+            else f"Leave the close-up clear. End on “{tail}” Check light, parallax and sound across both cuts. "
+            "Keep the film dialogue-free. "
+        )
+    delivery = (
+        "用程序合成音乐和拟音，交付 1080×1920、每秒 30 帧的无字版、中英文题字版 MP4 及源码。"
+        if zh
+        else "Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and "
+        "English title editions and editable source."
+    )
+    look = item[("transfer_" if topic else "art_") + lang]
+    return "\n\n".join((opening, look, finish + delivery))
+
+
 def prompt(key, lang, topic=None):
     """Language selects the briefing text. Both deliverables stay in the brief."""
     item = INDEX[key]
     zh = lang == "zh"
     title = item[lang]
     look = item["art_" + lang]
-    night = key.isdigit() and int(key) >= 31
+    if key.isdigit() and 40 <= int(key) <= 59:
+        return fantasy_prompt(item, lang, topic)
+    night = key.isdigit() and 31 <= int(key) <= 39
     if topic:
         look = item["transfer_" + lang]
         if night:
@@ -131,7 +179,7 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("id", nargs="?", help="00–39, moon (A) or shadow (B). Omit for the catalog.")
+    p.add_argument("id", nargs="?", help="00–59, moon (A) or shadow (B). Omit for the catalog.")
     p.add_argument("--lang", choices=("zh", "en", "both"), default="both")
     p.add_argument("--topic", help="Transfer the visual direction to a new subject")
     args = p.parse_args()
@@ -150,7 +198,7 @@ def main():
         if not args.topic:
             p.error("supply a topic")
     if key not in INDEX:
-        p.error("use 00–39, moon or shadow")
+        p.error("use 00–59, moon or shadow")
     for lang in ("zh", "en") if args.lang == "both" else (args.lang,):
         print(prompt(key, lang, args.topic))
 

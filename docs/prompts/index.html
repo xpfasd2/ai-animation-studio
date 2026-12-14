@@ -321,6 +321,27 @@ dialog::backdrop {background:#07191bcc;backdrop-filter:blur(6px)}
 @media (max-width:345px) {
   :lang(en) .tabs button {font-size:11px;padding:6px 6px}
 }
+@media (max-width:1200px) {
+  .links {gap:16px}
+  .tabs button {padding-inline:9px}
+}
+@media (max-width:720px) {
+  nav {height:auto;flex-wrap:wrap;gap:8px;padding:11px 0}
+  .links {order:3;width:100%;flex-wrap:wrap;gap:8px 18px}
+  .languages {margin-left:auto}
+}
+@media (min-width:821px) and (max-width:1130px), (max-width:595px) {
+  .tabs:has([data-tab=fantasy]:not([hidden])):has([data-tab=soda]:not([hidden])) {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px
+  }
+  .tabs button {justify-content:center}
+  .tabs button[data-tab=saved] span {position:static;clip-path:none;width:auto;height:auto;overflow:visible}
+}
+@media (max-width:410px) {
+  .links {gap:6px 13px}
+  .links a {font-size:12px;gap:3px}
+  .links svg {display:none}
+}
 @media (prefers-reduced-motion:reduce) {
   * {transition:none!important;scroll-behavior:auto!important}
 }
@@ -350,6 +371,7 @@ dialog::backdrop {background:#07191bcc;backdrop-filter:blur(6px)}
     <a class="brand soda" href="../index.html"><img alt="" src="../mark.svg">Pixel Explainer</a>
     <div class="links">
       <a class="soda" href="../index.html"><span data-i="scienceLink"></span><svg><use href="#arrow"/></svg></a>
+      <a id="fantasy" href="../index.html"><span data-i="fantasyLink"></span><svg><use href="#arrow"/></svg></a>
       <a id="moonbound" href="../index.html"><span data-i="nightLink"></span><svg><use href="#arrow"/></svg></a>
     </div>
     <div class="languages">
@@ -377,6 +399,7 @@ dialog::backdrop {background:#07191bcc;backdrop-filter:blur(6px)}
       <button data-tab="all"><span data-i="all"></span><small></small></button>
       <button data-tab="soda"><span data-i="science"></span><small></small></button>
       <button data-tab="night"><span data-i="night"></span><small></small></button>
+      <button data-tab="fantasy"><span data-i="fantasy"></span><small></small></button>
       <button data-tab="bonus"><span data-i="bonus"></span><small></small></button>
       <button data-tab="saved"><svg><use href="#mark"/></svg><span data-i="saved"></span><small></small></button>
     </div>
@@ -477,6 +500,7 @@ let lang = ['zh', 'en'].includes(params.get('lang')) ? params.get('lang') : /^zh
 const text = {
   scienceLink: ['科普放映室', 'Science gallery'],
   nightLink: ['奔月计划', 'Moonbound'],
+  fantasyLink: ['魔幻 3D', 'Fantasy 3D'], fantasy: ['魔幻 3D','Fantasy 3D'],
   title: ['提示词工坊', 'Prompt Studio'],
   intro: ['挑一部短片，改写提示词，再复制到 Codex。', 'Choose a short, edit its prompt and paste it into Codex.'],
   all: ['全部','All'], science: ['科普','Science'], night: ['奔月','Moonbound'],
@@ -512,22 +536,24 @@ function label(el,value) {
   el.setAttribute('aria-label',value);
   el.title = value;
 }
-const savedKey = 'pixel-explainer:bookmarks:' + PROMPTS.length;
+const savedPrefix = 'pixel-explainer:bookmarks:';
+const savedKey = savedPrefix + PROMPTS.length;
 const saved = new Set(), edits = new Map();
 const topics = new Map(), revisions = new Map();
 const byId = new Map(PROMPTS.map(item => [item.id,item]));
 try {
-  for(const id of JSON.parse(localStorage.getItem(savedKey) || '[]')) {
+  const remembered = localStorage.getItem(savedKey) ?? (PROMPTS.length===62 ? localStorage.getItem(savedPrefix+'42') : null);
+  for(const id of JSON.parse(remembered || '[]')) {
     if(byId.has(id)) saved.add(id);
   }
 } catch { /* Some file viewers disable local storage. */ }
 
-const group = id => ['moon','shadow'].includes(id) ? 'bonus' : Number(id)>=31 ? 'night' : 'soda';
+const group = id => ['moon','shadow'].includes(id) ? 'bonus' : Number(id)>=40 ? 'fantasy' : Number(id)>=31 ? 'night' : 'soda';
 const number = id => id==='moon' ? 'A' : id==='shadow' ? 'B' : id;
 const collections = new Set(PROMPTS.map(item=>group(item.id)));
-// Both HD archives store their language folders alongside the main player.
-const nightRoot = collections.has('soda') && collections.has('night') ? '../night/' : '../';
-const asset = (id,ext) => (group(id)==='night' ? nightRoot : '../') + lang + '/' + id + '.' + ext;
+// Each single-collection download keeps the films alongside its own player.
+const root = name => collections.has('soda') && ['night','fantasy'].includes(name) ? '../'+name+'/' : '../';
+const asset = (id,ext) => root(group(id)) + lang + '/' + id + '.' + ext;
 const draftKey = id => lang + '-' + id;
 const requested = byId.get(params.get('id'));
 const series = params.get('series');
@@ -539,6 +565,7 @@ const original = () => current['prompt_'+lang];
 
 function updateUrl() {
   const url = new URL(location.href);
+  url.searchParams.delete('topic');
   url.searchParams.set('lang',lang);
   url.searchParams.set('id',current.id);
   if(collections.has(tab)) url.searchParams.set('series',tab);
@@ -637,8 +664,10 @@ function showEditor() {
   const id = current.id;
   $('.number').textContent = '#'+number(id);
   $('#film-name').textContent = current[lang];
-  $('#film-sub').textContent = t(group(id)==='night' ? 'nightLink' : group(id)==='soda' ? 'soda' : id);
-  $('#duration').textContent = '0:'+(id==='moon'?'09':id==='shadow'?'10':group(id)==='night'?'36':'30');
+  const section = group(id);
+  $('#film-sub').textContent = t(({night:'nightLink',fantasy:'fantasyLink',soda:'soda'})[section] || id);
+  $('#duration').textContent = '0:'+(({moon:'09',shadow:'10'})[id] || ({night:'36',fantasy:'05',soda:'30'})[section]);
+  $('#fantasy').href=root('fantasy')+'index.html?lang='+lang+(section==='fantasy'?'&id='+id:'');
   for(const img of all('#poster, #backdrop')) img.src = asset(id,'jpg');
   for(const btn of all('.choose')) btn.setAttribute('aria-current',String(btn.dataset.id===id));
   $('#save').setAttribute('aria-pressed',saved.has(id));
@@ -725,7 +754,8 @@ function page() {
   all('.soda').forEach(el=>el.href='../index.html?lang='+lang);
   $('.links .soda').hidden = !collections.has('soda');
   $('#moonbound').hidden = !collections.has('night');
-  $('#moonbound').href=nightRoot+'index.html?lang='+lang;
+  $('#moonbound').href=root('night')+'index.html?lang='+lang;
+  $('#fantasy').hidden = !collections.has('fantasy');
   input.placeholder = t('hint');
   input.setAttribute('aria-label',t('hint'));
   for(const id of ['clear','close','download','prev','next','share']) label($('#'+id),t(id));
@@ -760,6 +790,7 @@ function toggleSaved() {
 function preview() {
   const id = current.id;
   $('#movie-name').textContent = current[lang];
+  movie.loop = group(id)==='fantasy';
   movie.poster = asset(id,'jpg');
   movie.src = asset(id,'mp4');
   $('#download').href = movie.src;
@@ -860,6 +891,10 @@ page();
 if(params.has('id') && byId.has(params.get('id'))) {
   if(small.matches) choose(current,true);
   else $('#grid [aria-current="true"]')?.scrollIntoView({block:'nearest'});
+  if(params.get('topic')==='1' && !$('#new-topic').hidden) {
+    updateUrl();
+    $('#new-topic').click();
+  }
 }
 </script>
 </body>

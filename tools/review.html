@@ -642,6 +642,9 @@ function cues() {
     [3, '挡光', 'Light path'],
     [6, '反向移动', 'Reverse']
   ];
+  if (+film.id >= 40) return [
+    [0, '列车', 'Train'], [1.634, '旅人', 'Traveler'], [3.201, '远景', 'Vista']
+  ];
   if (+film.id >= 31) return [
     [0, '起点', 'Start'],
     [1.65, '首飞', 'First flight'],
@@ -794,7 +797,7 @@ async function load(position = 0) {
   $('#seek').max = ({
     moon: 9,
     shadow: 10
-  })[film.id] || (fps === 30 ? 36 : 30);
+  })[film.id] || (+film.id >= 40 ? 5 : fps === 30 ? 36 : 30);
   refresh();
   const chosen = $('#list [aria-current=true]');
   if (chosen) {

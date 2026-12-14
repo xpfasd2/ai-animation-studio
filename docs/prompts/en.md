@@ -1,4 +1,4 @@
-# 42 animation briefs
+# 62 animation briefs
 
 [English](en.md) · [简体中文](zh.md) · [Pixel Explainer](../../README.md)
 
@@ -7,6 +7,8 @@ Jump to an ID. Copy its brief into a session with the skill installed, or open t
 **Cold cans**　[00 Pixel Beach](#p-00) · [01 Pop Art](#p-01) · [02 Ink Wash](#p-02) · [03 Chalkboard](#p-03) · [04 Blueprint](#p-04) · [05 Neon City](#p-05) · [06 Swiss Grid](#p-06) · [07 Cut Paper](#p-07) · [08 Cel Animation](#p-08) · [09 Liquid Metal](#p-09) · [10 Field Guide](#p-10) · [11 Film Noir](#p-11) · [12 Deep Dive](#p-12) · [13 Western Sunset](#p-13) · [14 Stained Glass](#p-14) · [15 Indigo Stitch](#p-15) · [16 Woodblock Waves](#p-16) · [17 Rubber Hose](#p-17) · [18 Clockwork Stage](#p-18) · [19 Clay Cat](#p-19) · [20 Surreal Dream](#p-20) · [21 Shadow Play](#p-21) · [22 Blue Porcelain](#p-22) · [23 Dunhuang](#p-23) · [24 Pocket Arcade](#p-24) · [25 Analog TV](#p-25) · [26 Isometric Factory](#p-26) · [27 Polar Origami](#p-27) · [28 Monster Graffiti](#p-28) · [29 Sand Art](#p-29) · [30 Luminous Forest](#p-30)
 
 **Moonbound**　[31 Moonlit Sticks](#p-31) · [32 Phosphor Radar](#p-32) · [33 Gilded Koi](#p-33) · [34 Pastel Ascent](#p-34) · [35 Etched Airship](#p-35) · [36 Air Rally](#p-36) · [37 X-Ray Manta](#p-37) · [38 Art Nouveau](#p-38) · [39 Astral Express](#p-39)
+
+**Fantasy 3D**　[40 Orbit at Night](#p-40) · [41 Vermilion Peaks](#p-41) · [42 Aurora Crystals](#p-42) · [43 Dreaming Deep](#p-43) · [44 Geometric Worlds](#p-44) · [45 Gilded Hours](#p-45) · [46 Firefly Grove](#p-46) · [47 Cloudwhale Candy](#p-47) · [48 Phoenix Rising](#p-48) · [49 Stained Glass Sky](#p-49) · [50 Cloud Library](#p-50) · [51 Porcelain Palace](#p-51) · [52 Neon Circuits](#p-52) · [53 Temple of Sands](#p-53) · [54 Paper Cranes](#p-54) · [55 Ghost Theatre](#p-55) · [56 Amber Hive](#p-56) · [57 Moonlit Bamboo](#p-57) · [58 Thunder Peak](#p-58) · [59 Peacock Garden](#p-59)
 
 **More subjects**　[moon Moon Phases](#p-moon) · [shadow Light and Shadow](#p-shadow)
 
@@ -449,6 +451,226 @@ Jump to an ID. Copy its brief into a session with the skill installed, or open t
 > Anchor the astrolabe hub and turn the dial and planets in separate layers. Lay each rail ahead of the engine and keep the wheels on the bend. Delay the conductor’s hat detail through the turn. Ease the glow at the station and inspect the rail joints.
 >
 > Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and English labels and endings, plus boards and source.
+
+<a id="p-40"></a>
+## 40 · Orbit at Night
+
+[中文 MP4](../fantasy/zh/40.mp4) · [English MP4](../fantasy/en/40.mp4)
+
+> Use $pixel-explainer to render 40 Orbit at Night, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Run the indigo engine along a golden musical staff, trailing violet steam across a ringed planet. As the traveler lowers the telescope, two stars gleam in a glossy dark face while brass rings turn on different axes. Pull back to the balloon with a crescent motif above the train. Pan a rising electric piano phrase right and end on a sparkling arpeggio.
+>
+> Leave the close-up clear. End on “Follow the rings into night.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-41"></a>
+## 41 · Vermilion Peaks
+
+[中文 MP4](../fantasy/zh/41.mp4) · [English MP4](../fantasy/en/41.mp4)
+
+> Use $pixel-explainer to render 41 Vermilion Peaks, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Trail a plume of black ink from the engine across a red bridge. Hang lanterns against pale mountain ridges. As the traveler lowers the telescope to reveal a fox mask, sweep a red scarf through the white space and swing the tassels at the cheeks. Echo the vermilion sun on the painted balloon. Let a bamboo flute pick up a sliding plucked note.
+>
+> Leave the close-up clear. End on “One brushstroke, a thousand peaks.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-42"></a>
+## 42 · Aurora Crystals
+
+[中文 MP4](../fantasy/zh/42.mp4) · [English MP4](../fantasy/en/42.mp4)
+
+> Use $pixel-explainer to render 42 Aurora Crystals, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Send a cyan engine past inverted crystal points and match the gleam of the bridge to the traveler’s crown. Rotate its facets as the telescope drops and a turquoise scarf brushes the violet collar. Pull back to a faceted crystal balloon under the aurora. Reverse a glass scale across each cut and let the high harmonics fade first.
+>
+> Leave the close-up clear. End on “The crystals catch the sky.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-43"></a>
+## 43 · Dreaming Deep
+
+[中文 MP4](../fantasy/zh/43.mp4) · [English MP4](../fantasy/en/43.mp4)
+
+> Use $pixel-explainer to render 43 Dreaming Deep, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Carry the headlamp through shafts of underwater light as coral slips below the wheels. Pulse the traveler’s pink jellyfish bell as the telescope lowers and let the tentacles follow a beat later. Pull back as a luminous shoal banks beneath the giant jellyfish. Roll off the treble in the rail sounds and sweep whale calls across the stereo field.
+>
+> Leave the close-up clear. End on “Lanterns of the deep.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-44"></a>
+## 44 · Geometric Worlds
+
+[中文 MP4](../fantasy/zh/44.mp4) · [English MP4](../fantasy/en/44.mp4)
+
+> Use $pixel-explainer to render 44 Geometric Worlds, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Race a red and yellow engine under an arch on a checkerboard bridge. Match the wheel to the traveler’s single rainbow iris. Slide the pupil toward the center as the telescope lowers. Pull back to a cube balloon, floating stairs and spinning blocks. Trade hollow wooden knocks with a bouncing bass line.
+>
+> Leave the close-up clear. End on “Through the next loop.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-45"></a>
+## 45 · Gilded Hours
+
+[中文 MP4](../fantasy/zh/45.mp4) · [English MP4](../fantasy/en/45.mp4)
+
+> Use $pixel-explainer to render 45 Gilded Hours, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Send a dark green engine between towering clocks, with brass gears counterrotating in front. As the windup owl lowers the telescope, turn its eye gears in opposite directions and spin the key on its head. Pull back as the hands of a pocket watch balloon sweep the dial. Reverse a glockenspiel phrase before the hour chimes.
+>
+> Leave the close-up clear. End on “Turn back one tick.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-46"></a>
+## 46 · Firefly Grove
+
+[中文 MP4](../fantasy/zh/46.mp4) · [English MP4](../fantasy/en/46.mp4)
+
+> Use $pixel-explainer to render 46 Firefly Grove, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Thread a green engine between towering red mushrooms. Braid vines beneath the bridge and line its edge with tiny caps. As the sprite lowers the telescope, sway the sprout on its mushroom hat and orbit a firefly near its cheek. Pull back to a mushroom canopy carrying the basket through the grove. Leave birds and wind audible between harp notes.
+>
+> Leave the close-up clear. End on “Follow the fireflies.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-47"></a>
+## 47 · Cloudwhale Candy
+
+[中文 MP4](../fantasy/zh/47.mp4) · [English MP4](../fantasy/en/47.mp4)
+
+> Use $pixel-explainer to render 47 Cloudwhale Candy, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Glide a pink train along a marshmallow bridge through candy rings. Stagger the bunny’s long ears as it lowers the telescope, keeping the sprinkles on its forehead visible. Pull back as a blue sky whale flaps its fins between lollipops and doughnuts. Float two pitch slides over a lilting three-beat rhythm.
+>
+> Leave the close-up clear. End on “Catch a ride on a cloud whale.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-48"></a>
+## 48 · Phoenix Rising
+
+[中文 MP4](../fantasy/zh/48.mp4) · [English MP4](../fantasy/en/48.mp4)
+
+> Use $pixel-explainer to render 48 Phoenix Rising, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Drive a black and red engine over lava, with sparks below and floating rocks above. As the traveler lowers the telescope, ripple the sharp crest feathers and hold a glint of gold in each eye. Pull back to the phoenix beating its wings below an eclipsed sun. Lift brass over low drums and carry a long call through the choir.
+>
+> Leave the close-up clear. End on “From embers, wings.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-49"></a>
+## 49 · Stained Glass Sky
+
+[中文 MP4](../fantasy/zh/49.mp4) · [English MP4](../fantasy/en/49.mp4)
+
+> Use $pixel-explainer to render 49 Stained Glass Sky, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Track a sapphire engine past a rose window, with jeweled petals set in gold along the bridge. Hinge the traveler’s mosaic wings at their roots as the telescope lowers. Pull back to reveal a flying rose window beneath vaulted arches. Let the organ and a wordless choir answer each other in the echo.
+>
+> Leave the close-up clear. End on “Through a window of stars.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-50"></a>
+## 50 · Cloud Library
+
+[中文 MP4](../fantasy/zh/50.mp4) · [English MP4](../fantasy/en/50.mp4)
+
+> Use $pixel-explainer to render 50 Cloud Library, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Race the engine along a wall of books as open volumes slip past the camera. When the bookworm lowers the telescope, reveal its eyes behind round glasses. Swing the mortarboard tassel and flutter its paper shoulders independently. Pull back as the wings on either side of a giant book flap gently. Weave page turns between harp and celesta.
+>
+> Leave the close-up clear. End on “Turn the page. Take flight.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-51"></a>
+## 51 · Porcelain Palace
+
+[中文 MP4](../fantasy/zh/51.mp4) · [English MP4](../fantasy/en/51.mp4)
+
+> Use $pixel-explainer to render 51 Porcelain Palace, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Carry a porcelain engine across a lotus pool. Echo the cobalt scrolls on the bridge along the pagoda eaves. As the little dragon lowers the telescope, sway its whiskers beside a narrow glaze highlight. Pull back to a slowly rotating blue and white gourd. Let a drop of water ring into a ceramic chime before the flute enters.
+>
+> Leave the close-up clear. End on “A sweep of blue over the pond.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-52"></a>
+## 52 · Neon Circuits
+
+[中文 MP4](../fantasy/zh/52.mp4) · [English MP4](../fantasy/en/52.mp4)
+
+> Use $pixel-explainer to render 52 Neon Circuits, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Send a cyan-trimmed black engine along glowing rails past staggered magenta towers. When the screen-faced cat lowers the telescope, animate the light bars in its eyes in sequence. Pull back as the cat-shaped craft crosses a striped sunset. Place short electronic sweeps over a pulsing bass.
+>
+> Leave the close-up clear. End on “Chase the neon sunset.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-53"></a>
+## 53 · Temple of Sands
+
+[中文 MP4](../fantasy/zh/53.mp4) · [English MP4](../fantasy/en/53.mp4)
+
+> Use $pixel-explainer to render 53 Temple of Sands, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Run a black and gold engine between obelisks, flashing turquoise bridge ornaments through dusty air. As the jackal lowers the telescope, rotate the sun disk between its ears. Pull back to a scarab spreading its wings before a pyramid. Follow a plucked oud phrase in the wind with low drums and a horn call.
+>
+> Leave the close-up clear. End on “Golden wings above the dunes.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-54"></a>
+## 54 · Paper Cranes
+
+[中文 MP4](../fantasy/zh/54.mp4) · [English MP4](../fantasy/en/54.mp4)
+
+> Use $pixel-explainer to render 54 Paper Cranes, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Send a red and white engine through a folded valley above a row of paper points. As the crane lowers the telescope, hinge its wings along the creases, trading light and shadow across each plane. Pull back to a giant crane carrying the basket through a flock. Lift soft paper rustles through a rising zheng, harp and flute phrase.
+>
+> Leave the close-up clear. End on “One sheet, a thousand cranes.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-55"></a>
+## 55 · Ghost Theatre
+
+[中文 MP4](../fantasy/zh/55.mp4) · [English MP4](../fantasy/en/55.mp4)
+
+> Use $pixel-explainer to render 55 Ghost Theatre, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Run a purple engine under strings of warm stage lights, with pumpkins glowing beneath the bridge. Tip the pumpkin traveler’s top hat as the telescope lowers and let a little ghost peek around the brim. Pull back to a pumpkin airship before violet curtains. Set a creaking floorboard and a wordless operatic trill against an organ waltz.
+>
+> Leave the close-up clear. End on “Curtain up at midnight.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-56"></a>
+## 56 · Amber Hive
+
+[中文 MP4](../fantasy/zh/56.mp4) · [English MP4](../fantasy/en/56.mp4)
+
+> Use $pixel-explainer to render 56 Amber Hive, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Run a golden engine past daisies and hexagonal cells. Flash petals beneath the wheels. When the bee lowers the telescope, offset the two antennae and flutter the thin wings rapidly. Pull back to a bee-shaped craft rising through an amber swarm. Pan the wing buzz across a nimble xylophone figure.
+>
+> Leave the close-up clear. End on “Follow the flowers home.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-57"></a>
+## 57 · Moonlit Bamboo
+
+[中文 MP4](../fantasy/zh/57.mp4) · [English MP4](../fantasy/en/57.mp4)
+
+> Use $pixel-explainer to render 57 Moonlit Bamboo, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Thread a dark green engine between layers of bamboo above a line of red lanterns. As the panda lowers the telescope, sway a leaf at the brim of its straw hat and float fireflies out of the shadows. Pull back as two lamps swing out of step beside the panda craft. Place wooden taps and bird calls between long flute tones.
+>
+> Leave the close-up clear. End on “Lanterns lead. Moonlight follows.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-58"></a>
+## 58 · Thunder Peak
+
+[中文 MP4](../fantasy/zh/58.mp4) · [English MP4](../fantasy/en/58.mp4)
+
+> Use $pixel-explainer to render 58 Thunder Peak, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Drive an ice-blue engine between floating rune stones over a zigzag bridge. When the stag lowers the telescope, catch its branching antlers and silver cheek in a flash. Pull back to a winged metal mask with a glowing bolt on its brow. Follow each of three flashes with a delayed roll of thunder.
+>
+> Leave the close-up clear. End on “Into the lightning.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
+
+<a id="p-59"></a>
+## 59 · Peacock Garden
+
+[中文 MP4](../fantasy/zh/59.mp4) · [English MP4](../fantasy/en/59.mp4)
+
+> Use $pixel-explainer to render 59 Peacock Garden, a five-second fantasy short in the bundled Three.js scene. Track the train, cut to the traveler lowering the telescope at 1.63 seconds, then pull back at 3.20 seconds to frame the train and the flying craft together.
+>
+> Follow a dark blue engine along a floral bridge among rose-colored domes. Spread the peacock’s fan as the telescope lowers, opening gaps between the gold-rimmed eyespots. Retreat above the gardens as the giant peacock craft turns its fan. Drift petals past the lens and answer syncopated tabla strokes with sitar slides.
+>
+> Leave the close-up clear. End on “A thousand eyes in bloom.” Check light, parallax and sound across both cuts. Keep the film dialogue-free. Synthesize the music and Foley. Deliver 1080×1920 MP4s at 30 fps with a text-free cut, Chinese and English title editions and editable source.
 
 <a id="p-moon"></a>
 ## moon · Moon Phases

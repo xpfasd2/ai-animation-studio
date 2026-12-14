@@ -4,6 +4,28 @@ Use Python 3.12 from the repository root. The scripts assume the Python files an
 
 在仓库根目录运行命令，建议使用 Python 3.12 虚拟环境。请仅运行可信项目。先检查一支预览，再批量渲染。科普母版保存在 masters 目录，奔月母版另存到 OUT，展示页使用 docs 下的压缩副本。
 
+## Fantasy 3D · 魔幻 3D 40–59
+
+Use a separate directory for these 5 s, 30 fps masters. The first run can use `--browser edge` with a local Edge installation. See the [3D guide](skills/pixel-explainer/references/fantasy.md) for the scene mapping.
+
+```sh
+python -m pip install -r skills/pixel-explainer/assets/fantasy/requirements.txt
+python -m playwright install chromium
+python skills/pixel-explainer/assets/fantasy/render.py build/worlds 40 45 59 --draft
+python skills/pixel-explainer/assets/fantasy/render.py build/worlds
+python tools/fantasy.py build/worlds --jobs 2
+python tools/fantasy_art.py
+python tools/prompts.py
+python tools/readmes.py
+python tools/package.py
+python tools/audit.py
+python tools/pack_fantasy.py build/worlds build/Fantasy-3D-HD.zip
+```
+
+The renderer writes the twenty text-free masters with fresh programmatic soundtracks. The gallery build adds the two HD title editions and 40 compact web videos. Check all 100 files without encoding with `python tools/fantasy.py build/worlds --verify`. The released edition keeps the original three volumes’ rendered picture streams and pairs them with rebuilt WAVs. To use your own existing 40.mp4 through 59.mp4, add `--original VIDEO_DIR --scores WAV_DIR` to the gallery build. It discards the original audio. You can regenerate the WAVs with the renderer's `--scores-only` option.
+
+第一步先试渲三辑各一款，再渲染全部无字版。fantasy.py 生成中英文高清题字版和展示视频，分别检查五秒时长、150 帧、运动、字幕差异及三版音轨一致性。发布版保留三辑已渲染的画面流，重新合成全部音乐与拟音。自备视频时可在构建命令后添加 `--original 视频目录 --scores 音轨目录`，按编号配对 MP4 与 WAV。所有高清母版和独立压缩包请放在 docs 外。
+
 ## Moonbound · 奔月计划 31–39
 
 Use a separate output directory for Moonbound. Omit film IDs to render all nine shorts. Once `OUT/en/31.mp4` through `39.mp4` and their Chinese counterparts in `OUT/zh` are ready, build the two reels and the [gallery](docs/night/index.html). See the [animation guide](skills/pixel-explainer/references/moonbound.md).
@@ -62,6 +84,8 @@ With both versions on disk, generate a local review page. Each of the four folde
 ```sh
 python tools/review.py old/science new/science old/moonbound new/moonbound review.html
 ```
+
+可选参数 `--fantasy 旧版目录 新版目录` 用于加入 40–59 号的魔幻 3D 双语对照。
 
 准备两组科普和奔月母版，按上面命令生成本地对照页。空格键播放或暂停，左右方向键逐帧看动作，按住 Shift 加方向键前后跳一秒。点击放大按钮后可拖动查看同一处细节。生成的文件引用本地母版，请留在仓库之外。
 

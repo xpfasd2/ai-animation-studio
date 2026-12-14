@@ -1,8 +1,57 @@
 # Pixel Explainer · 动画片场
 
-[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [42 条提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
+[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [魔幻 3D](#fantasy) · [62 条提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
 
-用这套 Codex Skill 和 Python 制作竖屏动画。**40 种画风**涵盖 31 款科普动画和 9 款全新故事短片。每款都有中英文版，连同混剪和番外共 **88 支视频**。
+用这套 Codex Skill、Python 和 Three.js 制作竖屏动画。**60 种画风**涵盖 31 款科普动画、9 款奔月故事和 20 款魔幻 3D 短片。每款都有中英文版，连同混剪和番外共 **128 支视频**。
+
+<a id="fantasy"></a>
+## 幻境列车 · 20 种魔幻 3D 画风
+
+[![四组旅人近景，每组五款](docs/fantasy/preview.webp)](docs/fantasy/styles.jpg)
+
+[打开本地 3D 展厅](docs/fantasy/index.html) · [画风总览](docs/fantasy/styles.jpg) · [场景和声音指南](skills/pixel-explainer/references/fantasy.md) · [改写提示词](docs/prompts/index.html)
+
+列车驶过桥面，旅人放下望远镜，镜头拉远，飞行器和整座世界一起出现。每支 5 秒短片都有独立的三维角色、场景、材质、配乐和合成拟音。展厅可切换列车、人物与远景。中英文版分别绘制片名和末镜短句，中段人物特写无字。两版都保留无对白配乐。
+
+<details>
+<summary>展开 20 款中英文成片与对应提示词</summary>
+
+| 编号 | 画风 | 中文 | English | 提示词 |
+| --- | --- | --- | --- | --- |
+| 40 | 星环夜航 | [中文](docs/fantasy/zh/40.mp4) | [EN](docs/fantasy/en/40.mp4) | [提示词](docs/prompts/zh.md#p-40) |
+| 41 | 朱墨山水 | [中文](docs/fantasy/zh/41.mp4) | [EN](docs/fantasy/en/41.mp4) | [提示词](docs/prompts/zh.md#p-41) |
+| 42 | 极光水晶 | [中文](docs/fantasy/zh/42.mp4) | [EN](docs/fantasy/en/42.mp4) | [提示词](docs/prompts/zh.md#p-42) |
+| 43 | 浮梦深海 | [中文](docs/fantasy/zh/43.mp4) | [EN](docs/fantasy/en/43.mp4) | [提示词](docs/prompts/zh.md#p-43) |
+| 44 | 几何奇境 | [中文](docs/fantasy/zh/44.mp4) | [EN](docs/fantasy/en/44.mp4) | [提示词](docs/prompts/zh.md#p-44) |
+| 45 | 鎏金时隙 | [中文](docs/fantasy/zh/45.mp4) | [EN](docs/fantasy/en/45.mp4) | [提示词](docs/prompts/zh.md#p-45) |
+| 46 | 萤火菌森 | [中文](docs/fantasy/zh/46.mp4) | [EN](docs/fantasy/en/46.mp4) | [提示词](docs/prompts/zh.md#p-46) |
+| 47 | 云鲸糖境 | [中文](docs/fantasy/zh/47.mp4) | [EN](docs/fantasy/en/47.mp4) | [提示词](docs/prompts/zh.md#p-47) |
+| 48 | 灰烬凤歌 | [中文](docs/fantasy/zh/48.mp4) | [EN](docs/fantasy/en/48.mp4) | [提示词](docs/prompts/zh.md#p-48) |
+| 49 | 彩窗圣域 | [中文](docs/fantasy/zh/49.mp4) | [EN](docs/fantasy/en/49.mp4) | [提示词](docs/prompts/zh.md#p-49) |
+| 50 | 云端藏书阁 | [中文](docs/fantasy/zh/50.mp4) | [EN](docs/fantasy/en/50.mp4) | [提示词](docs/prompts/zh.md#p-50) |
+| 51 | 青花龙宫 | [中文](docs/fantasy/zh/51.mp4) | [EN](docs/fantasy/en/51.mp4) | [提示词](docs/prompts/zh.md#p-51) |
+| 52 | 霓虹电路 | [中文](docs/fantasy/zh/52.mp4) | [EN](docs/fantasy/en/52.mp4) | [提示词](docs/prompts/zh.md#p-52) |
+| 53 | 沙海神殿 | [中文](docs/fantasy/zh/53.mp4) | [EN](docs/fantasy/en/53.mp4) | [提示词](docs/prompts/zh.md#p-53) |
+| 54 | 折纸千鹤 | [中文](docs/fantasy/zh/54.mp4) | [EN](docs/fantasy/en/54.mp4) | [提示词](docs/prompts/zh.md#p-54) |
+| 55 | 幽灵剧院 | [中文](docs/fantasy/zh/55.mp4) | [EN](docs/fantasy/en/55.mp4) | [提示词](docs/prompts/zh.md#p-55) |
+| 56 | 琥珀蜂巢 | [中文](docs/fantasy/zh/56.mp4) | [EN](docs/fantasy/en/56.mp4) | [提示词](docs/prompts/zh.md#p-56) |
+| 57 | 月下竹林 | [中文](docs/fantasy/zh/57.mp4) | [EN](docs/fantasy/en/57.mp4) | [提示词](docs/prompts/zh.md#p-57) |
+| 58 | 雷霆之巅 | [中文](docs/fantasy/zh/58.mp4) | [EN](docs/fantasy/en/58.mp4) | [提示词](docs/prompts/zh.md#p-58) |
+| 59 | 孔雀花国 | [中文](docs/fantasy/zh/59.mp4) | [EN](docs/fantasy/en/59.mp4) | [提示词](docs/prompts/zh.md#p-59) |
+
+</details>
+
+解压 Skill 后，进入 pixel-explainer 目录执行。已有 Microsoft Edge 时可跳过安装 Chromium 的命令，渲染时加 `--browser edge`。
+
+```sh
+python -m pip install -r assets/fantasy/requirements.txt
+python -m playwright install chromium
+python scripts/brief.py 54 --lang zh --topic "种子的旅行"
+python assets/fantasy/render.py output 40 45 54 --draft
+python assets/fantasy/render.py output 54 --lang both
+```
+
+最后一条命令会在 clean、zh、en 目录分别输出内置的「折纸千鹤」无字版和两种题字版。换题时将新提示词交给 Skill，在工作副本中重画模型、动作与镜头。[3D 指南](skills/pixel-explainer/references/fantasy.md)列出编号和场景源码的对应关系。随附的 Three.js 保留其 [MIT 许可](skills/pixel-explainer/assets/fantasy/three/LICENSE)。
 
 <a id="moonbound"></a>
 ## 奔月计划 · 九种奔向月亮的方式
@@ -39,7 +88,7 @@
 
 [逐条看中文提示词](docs/prompts/zh.md) · [English prompts](docs/prompts/en.md) · [打开离线提示词库](docs/prompts/index.html)
 
-青花瓷的釉光怎样沿弧面游走？玉兔坐稳后，耳朵什么时候弹起？灯架滚轮和影尖怎样同步移动？40 款画风与两支番外各有一份中英文提示词，写明节奏、材质、关键动作与验收位置。下载仓库后打开提示词库，可以一边看片一边改写。点 **换主题**，输入新题材，就能在本地生成沿用这款画风的新提示词。复制到已安装 Skill 的会话中即可继续制作。GitHub 上可以直接阅读文字版。
+青花瓷的釉光怎样沿弧面游走？玉兔坐稳后，耳朵什么时候弹起？灯架滚轮和影尖怎样同步移动？60 款画风与两支番外各有一份中英文提示词，写明节奏、材质、关键动作与验收位置。下载仓库后打开提示词库，可以一边看片一边改写。点 **换主题**，输入新题材，就能在本地生成沿用这款画风的新提示词。复制到已安装 Skill 的会话中即可继续制作。GitHub 上可以直接阅读文字版。
 
 在 Skill 目录执行下列命令，分别获取样片提示词和换题提示词。生成视频请使用下方的渲染命令。
 
