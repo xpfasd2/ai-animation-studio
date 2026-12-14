@@ -1,0 +1,144 @@
+"""Generate the bilingual indexes so the 62 per-film links stay in sync."""
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = json.loads((ROOT / "skills/pixel-explainer/assets/styles.json").read_text("utf8"))
+
+EN = """# Pixel Explainer
+
+**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Browse all 62 films](#gallery) · [MIT](LICENSE)
+
+**One can. 31 worlds.** A Codex skill for making short science animations with Python. Start with a question, draw a mechanism, add a voice and export a vertical film. The same cold can appears here in 31 visual styles, each with its own score, in English and Mandarin.
+
+[![Five short excerpts from Shadow Play, Clay Cat, Pixel Beach, Monster Graffiti and Luminous Forest](docs/en.webp)](docs/en/reel.mp4)
+
+**[Play the English reel](docs/en/reel.mp4)** · [中文混剪](docs/zh/reel.mp4) · [Style sheet](skills/pixel-explainer/references/styles.jpg) · [English subtitles](docs/en/captions.srt)
+
+**Interactive gallery.** Open [docs/index.html](docs/index.html) in a local browser after downloading the repository. You can switch languages mid-shot, compare two styles at the same time and download any film. The table below links directly to the MP4 files. If GitHub displays a file preview, use its download button.
+
+## Try it
+
+1. Download [pixel-explainer.zip](docs/pixel-explainer.zip). Unzip the enclosed pixel-explainer folder into `~/.agents/skills/` or the [skill location for your Codex client](https://developers.openai.com/codex/skills/). Check for `pixel-explainer/SKILL.md`. If the folder already exists, back it up first.
+2. In the installed folder, use Python 3.12 and the same environment for dependency installation and rendering. A virtual environment is recommended. Install a local CJK font such as Noto Sans CJK SC for Chinese.
+3. Open a fresh Codex session. Try a prompt below, or run the commands yourself.
+
+```sh
+python -m pip install -r scripts/requirements.txt
+python scripts/demo.py output 21 30 --lang both --draft
+python scripts/demo.py output 21 30 --lang both --jobs 2
+```
+
+The demo recreates Shadow Play and Luminous Forest in output/en and output/zh. Each file is 30 seconds at 1080 × 1920 and 24 fps. Use one worker if memory is limited. Local rendering requires no API key. The 720p gallery and the full-resolution render use the same animation code.
+
+> $pixel-explainer Compare styles 21 and 30 at the instant the glasses fog up. Render both films with the bundled English voice.
+
+> $pixel-explainer Make a 20-second explainer about why a pencil looks bent in water. Draw the rays crossing the waterline in blueprint style 04. Render English and Mandarin versions with captions and music.
+
+### Make a new subject
+
+The numbered presets reproduce one complete science story. For another subject, the skill writes a fresh plan.json and scene.py. Reuse the drawing primitives, then illustrate the mechanism specific to the new question. See the [project interface](skills/pixel-explainer/references/project.md), [field guide](skills/pixel-explainer/references/field-guide.md), [moon phases example](skills/pixel-explainer/assets/moon) and [31 style sources](skills/pixel-explainer/references/styles.md).
+
+```sh
+python scripts/studio.py assets/moon output/moon --speech none
+```
+
+Voice options include your own WAV files, installed Windows voices and optional local Kokoro. The online speech backend requires explicit selection. The built-in soda voice tracks work offline once dependencies are installed. For other topics, the studio starts with music, effects and captions unless you choose narration. Run only trusted Python scene files.
+
+## Gallery
+
+31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Jump to 14 seconds to compare the dew point diagrams or 23 seconds to see how the characters react to foggy glasses.
+
+| ID | Style | English | 中文 |
+| --- | --- | --- | --- |
+"""
+
+ZH = """# Pixel Explainer · 科普动画片场
+
+[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [62 支完整视频](#gallery) · [MIT](LICENSE)
+
+**一罐汽水，31 个世界。** 用 Python 把一个科学问题做成竖屏动画。这个 Codex Skill 从脚本、分镜和程序绘图，一直做到旁白、音乐、字幕和 MP4。这里用 31 种画风讲同一个故事，每种都有中文版和英文版。
+
+[![灯影奇谈、黏土猫屋、海滩像素、怪兽涂鸦与夜光菌林的动画片段](docs/zh.webp)](docs/zh/reel.mp4)
+
+**[播放中文混剪](docs/zh/reel.mp4)** · [English reel](docs/en/reel.mp4) · [31 款画风总览](skills/pixel-explainer/references/styles.jpg) · [中文字幕](docs/zh/captions.srt)
+
+**互动放映室**　下载仓库后，双击 [docs/index.html](docs/index.html)。播放中可以切换语言，还能在同一秒比较两种画风、切换两侧声音和保存单片。下表也可以直接打开 MP4。若 GitHub 只显示文件信息，可点下载按钮观看。
+
+## 快速上手
+
+1. 下载 [pixel-explainer.zip](docs/pixel-explainer.zip)，将里面的 pixel-explainer 目录解压到 `~/.agents/skills/` 或[当前 Codex 客户端的技能目录](https://developers.openai.com/codex/skills/)。检查下一级文件是否为 `pixel-explainer/SKILL.md`。已有同名目录时先备份。
+2. 进入安装后的技能文件夹，建议使用 Python 3.12 虚拟环境。安装依赖和渲染时使用同一个解释器。中文需要可用的本地中文字库，例如思源黑体或 Noto Sans CJK SC。
+3. 开一个新的 Codex 会话，试试下方提示词。也可直接运行命令。
+
+```sh
+python -m pip install -r scripts/requirements.txt
+python scripts/demo.py output 21 30 --lang both --draft
+python scripts/demo.py output 21 30 --lang both --jobs 2
+```
+
+两条命令依次生成分镜和成片，在 output/zh 和 output/en 中各得到一版灯影奇谈、一版夜光菌林。每支 30 秒，1080 × 1920，24 帧。内存有限时把 --jobs 改为 1。渲染内置示例无需 API 密钥。展示页视频为 720p，源程序可以重做 1080p 母版。
+
+> $pixel-explainer 用 21 号灯影奇谈和 30 号夜光菌林各做一版冰汽水动画，使用内置中文配音，比较眼镜起雾的镜头。
+
+> $pixel-explainer 为什么铅笔插进水里看起来会弯？请沿用 04 号工程蓝图的画法，画出光线经过水面时的路径，做成 20 秒中英文双语短片，配字幕和音乐。
+
+### 换一个选题
+
+编号命令用于复现冰汽水样片。新主题由 Skill 编写对应的 plan.json 与 scene.py，复用笔触、角色或镜头动作，重新绘制科学机制。可参考[项目接口](skills/pixel-explainer/references/project.md)、[创作指南](skills/pixel-explainer/references/field-guide.md)、[月相示例](skills/pixel-explainer/assets/moon)和[全部画风源码](skills/pixel-explainer/references/styles.md)。
+
+```sh
+python scripts/studio.py assets/moon output/moon --speech none
+```
+
+可导入逐句 WAV，使用 Windows 本机语音或另装 Kokoro 离线模型。在线配音需显式选择。安装完依赖，内置汽水示例可离线播放和渲染。新题引擎默认提供音乐、音效和字幕，另选语音模式即可加入解说。请仅运行可信的场景代码。
+
+<a id="gallery"></a>
+## 双语作品库
+
+31 种画风各有两套完整的画面标注、旁白和字幕。第 14 秒适合比较露点图解，第 23 秒可以看不同角色戴上起雾的眼镜。
+
+| 编号 | 画风 | 中文 | English |
+| --- | --- | --- | --- |
+"""
+
+for lang, content in [("en", EN), ("zh", ZH)]:
+    for row in CATALOG:
+        i = row["id"]
+        zh = f"[中文](docs/zh/{i}.mp4)"
+        en = f"[EN](docs/en/{i}.mp4)"
+        links = (en + " | " + zh) if lang == "en" else (zh + " | " + en)
+        content += f"| {i} | {row[lang]} | {links} |\n"
+    content += (
+        """
+## Two more subjects
+
+| Study | English | 中文 | Project |
+| --- | --- | --- | --- |
+| Lunar phases · 9 s | [Watch](docs/en/moon.mp4) | [观看](docs/zh/moon.mp4) | [Pixel sky](skills/pixel-explainer/assets/moon) |
+| Moving shadows · 10 s | [Watch](docs/en/shadow.mp4) | [观看](docs/zh/shadow.mp4) | [Reuse style 26](skills/pixel-explainer/assets/shadow) |
+
+## Build and contribute
+
+[Rebuild the gallery and run checks](CONTRIBUTING.md) · [Prepare a GitHub release](PUBLISH.md) · [Credits and usage notes](skills/pixel-explainer/NOTICES.md)
+
+Tested on Windows with Python 3.12. The portable font resolver also looks for Linux and macOS fonts. Different fonts may change text spacing. The artwork simulates materials such as clay, sand and cut paper in 2D. Narration uses offline Kokoro inference. Models, third-party binaries and fonts are separate from this repository. See the [MIT license](LICENSE) and the usage notes before distributing your own versions.
+"""
+        if lang == "en"
+        else """
+## 两个新选题
+
+| 主题 | 中文 | English | 源程序 |
+| --- | --- | --- | --- |
+| 月相变化 · 9 秒 | [观看](docs/zh/moon.mp4) | [Watch](docs/en/moon.mp4) | [像素天文台](skills/pixel-explainer/assets/moon) |
+| 移动的影子 · 10 秒 | [观看](docs/zh/shadow.mp4) | [Watch](docs/en/shadow.mp4) | [复用第 26 款画法](skills/pixel-explainer/assets/shadow) |
+
+## 构建与贡献
+
+[重建展厅与检查](CONTRIBUTING.md) · [准备 GitHub 发布](PUBLISH.md) · [来源和使用说明](skills/pixel-explainer/NOTICES.md)
+
+在 Windows 与 Python 3.12 下测试。程序也会查找 Linux 和 macOS 上的字体，替换字体后请检查排版。黏土、沙画、剪纸等材质均为二维程序模拟。旁白由本地 Kokoro 合成。仓库不含模型、第三方可执行文件和字体。发行自己的版本前请阅读 [MIT 许可](LICENSE) 与使用说明。
+"""
+    )
+    (ROOT / ("README.md" if lang == "en" else "README.zh-CN.md")).write_text(content, encoding="utf8")

@@ -1,0 +1,68 @@
+{
+  "title": "影子会往哪边走？",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "music_gain": 0.24,
+  "sources": [
+    "图中灯的高度恰好是立柱高度的两倍。连接点光源与柱顶的直线与地面相交，交点偏向与灯相反的一侧。",
+    "https://www.sciencebuddies.org/stem-activities/change-the-size-of-a-shadow"
+  ],
+  "shots": [
+    {
+      "id": "lamp",
+      "seconds": 3,
+      "poster": 0.86,
+      "title": "影子往哪儿走？",
+      "action": "灯沿轨道向左移，橙色立柱不动，影子向右伸长。",
+      "lines": [
+        "把灯往左移。",
+        "看，影子往右走！"
+      ],
+      "sfx": [
+        [
+          0.25,
+          "pop"
+        ]
+      ]
+    },
+    {
+      "id": "block",
+      "seconds": 3,
+      "poster": 0.7,
+      "title": "光沿直线传播",
+      "action": "沿光线找到柱顶。把这条线用虚线延伸到地面上的影子。",
+      "lines": [
+        "立柱挡住了光。",
+        "这就是它的影子。"
+      ],
+      "sfx": [
+        [
+          0.08,
+          "sparkle"
+        ]
+      ]
+    },
+    {
+      "id": "reverse",
+      "seconds": 4,
+      "poster": 0.86,
+      "title": "换个方向试试",
+      "action": "灯从左向右滑移，影子尖端穿过立柱底部，从左侧伸出。",
+      "lines": [
+        "现在把灯往右移。",
+        "影子就往左走。"
+      ],
+      "sfx": [
+        [
+          0.32,
+          "zoom"
+        ],
+        [
+          2.9,
+          "pop"
+        ]
+      ]
+    }
+  ],
+  "example": "shadow",
+  "speed": 1.1
+}

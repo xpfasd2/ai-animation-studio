@@ -1,0 +1,24 @@
+﻿1
+00:00:00,265 --> 00:00:01,626
+Lamp to the left.
+
+2
+00:00:01,646 --> 00:00:02,970
+Shadow to the right.
+
+3
+00:00:03,247 --> 00:00:04,769
+The post blocks light.
+
+4
+00:00:04,789 --> 00:00:05,970
+See that shadow?
+
+5
+00:00:06,320 --> 00:00:07,948
+Now move the lamp right.
+
+6
+00:00:08,192 --> 00:00:09,894
+The shadow moves left.
+

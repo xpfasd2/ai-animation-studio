@@ -1,0 +1,195 @@
+{
+  "title": "Why Do Cold Cans Sweat?",
+  "series": "PIXEL LAB    /    01",
+  "voice": "en-US-JennyNeural",
+  "rate": "+3%",
+  "sources": [
+    "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle",
+    "https://www.weather.gov/source/zhu/ZHU_Training_Page/definitions/dry_wet_bulb_definition/dry_wet_bulb.html"
+  ],
+  "shots": [
+    {
+      "id": "hero",
+      "poster": 0.02,
+      "seconds": 3.5,
+      "heading": "Why do cans *sweat?",
+      "action": "A cold, sealed soda can glistens in the sun.",
+      "lines": [
+        "It's sealed.",
+        "So where did the water come from?"
+      ],
+      "sfx": [
+        [
+          0.24,
+          "sparkle"
+        ],
+        [
+          1.92,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "id": "compare",
+      "poster": 0.83,
+      "seconds": 4,
+      "heading": "Which gets *wet?",
+      "action": "Show the same soda at two temperatures.",
+      "lines": [
+        "Two cans, side by side.",
+        "Only the cold one gets wet."
+      ],
+      "sfx": [
+        [
+          0.08,
+          "pop"
+        ],
+        [
+          0.39,
+          "pop"
+        ],
+        [
+          2.5,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "id": "push",
+      "seconds": 2.5,
+      "heading": "Take a *closer look",
+      "action": "Follow the outer edge into a cross section.",
+      "lines": [
+        "Let's zoom in."
+      ],
+      "sfx": [
+        [
+          1.4,
+          "zoom"
+        ]
+      ]
+    },
+    {
+      "id": "vapor",
+      "seconds": 4,
+      "heading": "Water in the *air",
+      "action": "A model of a water molecule floats beside the solid can wall.",
+      "lines": [
+        "There's water vapor in the air.",
+        "You just can't see it."
+      ],
+      "sfx": [
+        [
+          0.5,
+          "pop"
+        ]
+      ]
+    },
+    {
+      "id": "cool",
+      "poster": 0.82,
+      "seconds": 5,
+      "heading": "The *dew point",
+      "action": "An example wall temperature falls from 26°C to 6°C, crossing a dew point of 18°C.",
+      "lines": [
+        "The can cools the air around it.",
+        "When the surface drops below the dew point,"
+      ],
+      "sfx": [
+        [
+          1.45,
+          "chill"
+        ]
+      ]
+    },
+    {
+      "id": "beads",
+      "seconds": 4,
+      "heading": "Vapor to *liquid",
+      "action": "Drops form on the outside, join together and slide down.",
+      "lines": [
+        "vapor condenses on the can.",
+        "Tiny drops merge and grow."
+      ],
+      "sfx": [
+        [
+          0.7,
+          "drop"
+        ],
+        [
+          2.7,
+          "drop"
+        ],
+        [
+          3.4,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "id": "glasses",
+      "seconds": 4,
+      "heading": "Foggy *glasses?",
+      "action": "Fine droplets collect on cold lenses.",
+      "lines": [
+        "Step outside into humid air.",
+        "Cold glasses fog up, too."
+      ],
+      "sfx": [
+        [
+          0.12,
+          "pop"
+        ],
+        [
+          1.8,
+          "chill"
+        ]
+      ]
+    },
+    {
+      "id": "return",
+      "seconds": 3,
+      "heading": "It came from *air!",
+      "action": "Return to the original can on the beach.",
+      "lines": [
+        "That water came from the air!"
+      ],
+      "sfx": [
+        [
+          1.4,
+          "sparkle"
+        ],
+        [
+          1.8,
+          "drop"
+        ]
+      ]
+    }
+  ],
+  "labels": {
+    "常温": "Room temp.",
+    "冰镇": "Chilled",
+    "罐壁": "Wall",
+    "汽水": "Soda",
+    "罐外空气": "Air outside",
+    "水分子": "Water molecule",
+    "示例": "Example",
+    "露点": "Dew point",
+    "水蒸气": "Vapor",
+    "小水滴": "Droplets",
+    "合成大水滴": "Larger drop",
+    "冷镜片  +  暖湿空气": "Cold lenses + humid air"
+  },
+  "label_widths": {
+    "常温": 87,
+    "冰镇": 80,
+    "汽水": 39,
+    "露点": 53,
+    "示例": 52,
+    "水分子": 106,
+    "小水滴": 47,
+    "合成大水滴": 58,
+    "冷镜片  +  暖湿空气": 178
+  },
+  "soda": true
+}

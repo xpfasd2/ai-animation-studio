@@ -1,0 +1,62 @@
+{
+  "title": "月亮为什么有时像弯弯的香蕉？",
+  "series": "像 素 天 文 台    /    01",
+  "music_gain": 0.2,
+  "sources": [
+    "NASA Science · Moon Phases（Crescent、Earthshine） https://science.nasa.gov/moon/moon-phases/",
+    "月球、地球与太阳的大小和距离为示意，轨道运动经加速。"
+  ],
+  "shots": [
+    {
+      "id": "fruit",
+      "seconds": 2.25,
+      "heading": "月亮像*香蕉*？",
+      "poster": 0.58,
+      "action": "星光下的山谷里，一根香蕉飞到弯月旁，两条弧线遥相呼应。",
+      "lines": [
+        "月亮怎么像香蕉？"
+      ],
+      "sfx": [
+        [
+          0.38,
+          "pop"
+        ]
+      ]
+    },
+    {
+      "id": "light",
+      "seconds": 2.25,
+      "heading": "阳光照亮*一半",
+      "poster": 0.55,
+      "action": "从月球上方俯视。阳光自左向右射来，朝向太阳的半个月球明亮，背光的一半暗淡。",
+      "lines": [
+        "阳光照亮半个月球。"
+      ],
+      "sfx": [
+        [
+          0.06,
+          "zoom"
+        ]
+      ]
+    },
+    {
+      "id": "orbit",
+      "seconds": 4.5,
+      "heading": "从*地球*看月亮",
+      "poster": 0.85,
+      "action": "上方俯视图中，月球绕地球转动，向阳的一半始终朝左。下方同步模拟从地球看到的亮面，从凸月缩成弯月。",
+      "lines": [
+        "月球绕着地球转，",
+        "有时，亮面只露出一小弯。"
+      ],
+      "sfx": [
+        [
+          3.42,
+          "sparkle"
+        ]
+      ]
+    }
+  ],
+  "example": "moon",
+  "voice": "zh-CN-XiaoxiaoNeural"
+}

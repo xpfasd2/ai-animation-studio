@@ -1,0 +1,170 @@
+{
+  "title": "冰汽水也会冒汗？",
+  "series": "PIXEL LAB    /    01",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+5%",
+  "sources": [
+    "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle",
+    "https://www.weather.gov/source/zhu/ZHU_Training_Page/definitions/dry_wet_bulb_definition/dry_wet_bulb.html"
+  ],
+  "shots": [
+    {
+      "id": "hero",
+      "poster": 0.02,
+      "seconds": 3.5,
+      "heading": "冰汽水也会*冒汗？",
+      "action": "海边木桌上一罐密封的橘子汽水，几颗水珠闪光、滑落。",
+      "lines": [
+        "明明没开罐，",
+        "外面的水是哪儿来的？"
+      ],
+      "sfx": [
+        [
+          0.24,
+          "sparkle"
+        ],
+        [
+          1.92,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "id": "compare",
+      "poster": 0.83,
+      "seconds": 4,
+      "heading": "哪一罐会*湿？",
+      "action": "同样的两罐汽水，同一片空气，右边的冰罐渐渐凝出水珠。",
+      "lines": [
+        "把两罐汽水放在一起，",
+        "只有冰的那罐挂满了水珠。"
+      ],
+      "sfx": [
+        [
+          0.08,
+          "pop"
+        ],
+        [
+          0.39,
+          "pop"
+        ],
+        [
+          2.5,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "id": "push",
+      "seconds": 2.5,
+      "heading": "放大看*罐壁",
+      "action": "镜头推近右罐，十字准星锁定外壁，切入剖面。",
+      "lines": [
+        "咱们放大看看。"
+      ],
+      "sfx": [
+        [
+          1.4,
+          "zoom"
+        ]
+      ]
+    },
+    {
+      "id": "vapor",
+      "seconds": 4,
+      "heading": "空气里藏着*水",
+      "action": "左侧汽水气泡升起，右侧用三球模型标出看不见的水分子。",
+      "lines": [
+        "空气里一直都有水蒸气，",
+        "只是肉眼看不见。"
+      ],
+      "sfx": [
+        [
+          0.5,
+          "pop"
+        ]
+      ]
+    },
+    {
+      "id": "cool",
+      "poster": 0.82,
+      "seconds": 5,
+      "heading": "关键是*露点",
+      "action": "示意罐壁温度从26°C降到6°C，穿过示例露点18°C。靠近外壁的空气降温，水开始凝结。",
+      "lines": [
+        "冰罐让附近的空气降温。",
+        "当罐壁温度低于空气的露点，"
+      ],
+      "sfx": [
+        [
+          1.45,
+          "chill"
+        ]
+      ]
+    },
+    {
+      "id": "beads",
+      "seconds": 4,
+      "heading": "水蒸气*凝结了",
+      "action": "外壁上的微滴不断长大，两滴合并后顺着罐壁滑下。",
+      "lines": [
+        "水蒸气就在罐外凝结，",
+        "小水滴越聚越大。"
+      ],
+      "sfx": [
+        [
+          0.7,
+          "drop"
+        ],
+        [
+          2.7,
+          "drop"
+        ],
+        [
+          3.4,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "id": "glasses",
+      "seconds": 4,
+      "heading": "眼镜*起雾*也一样",
+      "action": "海滩前浮起一副冷眼镜，镜片上布满细小水滴。",
+      "lines": [
+        "走出冷气房，眼镜起雾，",
+        "也是这个道理。"
+      ],
+      "sfx": [
+        [
+          0.12,
+          "pop"
+        ],
+        [
+          1.8,
+          "chill"
+        ]
+      ]
+    },
+    {
+      "id": "return",
+      "seconds": 3,
+      "heading": "水珠来自*空气",
+      "action": "回到开场的海边汽水罐，水珠反射日光，接回首帧。",
+      "lines": [
+        "原来，罐子上的水来自空气。"
+      ],
+      "sfx": [
+        [
+          1.4,
+          "sparkle"
+        ],
+        [
+          1.8,
+          "drop"
+        ]
+      ]
+    }
+  ],
+  "soda": true
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Open-source science animation with Pixel Explainer. Play 31 complete bilingual animated explanations and compare each shot.">
+<title>Pixel Explainer · The Soda Collection</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script><script defer src="show.js"></script>
+</head>
+<body>
+<header><div class="frame bar">
+<a href="#top" class="brand"><img alt="" src="mark.svg">Pixel Explainer</a>
+<a href="#library" data-t="gallery" class="nav"></a><button data-t="how" class="nav" id="help"></button>
+<div class="locale"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button></div>
+<a id="get" class="get btn" href="pixel-explainer.zip" download><span data-t="get"></span><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
+</div></header>
+<main id="top" class="frame">
+<section class="hero">
+<div class="pitch"><div class="stamp"><i></i><span data-t="series"></span></div>
+<h1><span data-t="can"></span><br><strong data-t="worlds"></strong></h1>
+<p data-t="desc"></p>
+<div class="actions"><button class="btn primary" id="reel"><i class="play"></i><span data-t="reel"></span><b>0:30</b></button><button class="btn ghost" id="compare"><svg viewBox="0 0 24 24"><path d="M2 4h8v16H2zM14 4h8v16h-8z"/></svg><span data-t="pair"></span></button></div>
+</div>
+<div class="feature">
+<svg class="burst" viewBox="0 0 100 100"><path d="m50 0 5 35 21-26-11 29 35-9-30 20 29 8-32 4 18 30-29-23-7 32-5-30-29 22 20-32-35-3 30-9-26-18 32 7-12-28 20 25Z"/></svg>
+<div id="stack"></div>
+<svg class="spark" viewBox="0 0 60 60"><path d="M30 0Q31 29 60 30 31 31 30 60 29 31 0 30 29 29 30 0Z"/></svg>
+</div>
+</section>
+<section id="library">
+<div class="subhead"><h2 data-t="heading"></h2><span id="count"></span><div class="tabs" id="tabs"></div></div>
+<div class="grid" id="list"></div>
+</section>
+<section id="shorts"><h2 data-t="more"></h2><div id="mini"></div></section>
+</main>
+<footer class="frame"><a href="#top" class="brand"><img alt="" src="mark.svg">Pixel Explainer</a>
+<small data-t="credit"></small><a href="#top" data-t="up"></a></footer>
+<dialog id="example"><div class="moviehead"><b id="subject"></b><div class="spacer"></div><div class="locale"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button></div><button class="close" id="closeStory">×</button></div><video controls playsinline preload="none"></video><div id="save"><a download>↓ MP4</a><a download>↓ SRT</a></div></dialog>
+<dialog id="player"><div class="viewer">
+<div class="moviehead"><span class="badge" id="badge"></span><div class="spacer"></div><div class="locale"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button></div><button class="close" id="exit">×</button></div>
+<div id="slots">
+<div class="slot"><div class="picker"><select id="a"></select><a download>↓ MP4</a></div><video preload="none" playsinline></video></div>
+<div class="slot" hidden><div class="picker"><select id="b"></select><a download>↓ MP4</a></div><video muted preload="none" playsinline></video></div>
+</div>
+<div class="ctrl"><button id="pause">▶</button><input type="range" id="seek" step=".04" min="0" max="30" value="0"><output id="time">0:00</output><button id="mute"></button></div>
+<div class="tools"><button id="prev">←</button><button id="toggle"></button><a id="srt" download>↓ SRT</a><button id="next">→</button></div>
+<p id="status" role="status" hidden></p>
+</div></dialog>
+<dialog id="instructions">
+<div class="moviehead"><b data-t="how"></b><div class="spacer"></div><button id="closeHelp" class="close">×</button></div>
+<h2 data-t="make"></h2><p data-t="one"></p><code>~/.agents/skills/pixel-explainer/SKILL.md</code>
+<p data-t="two"></p><code>python -m pip install -r scripts/requirements.txt</code>
+<p data-t="three"></p><blockquote data-t="prompt"></blockquote>
+<a href="pixel-explainer.zip" class="btn primary" download data-t="get"></a>
+</dialog>
+</body></html>

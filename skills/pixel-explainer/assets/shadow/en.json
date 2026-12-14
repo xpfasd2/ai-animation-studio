@@ -1,0 +1,68 @@
+{
+  "title": "Which way will the shadow go?",
+  "voice": "en-US-JennyNeural",
+  "music_gain": 0.24,
+  "sources": [
+    "Geometry of the scene: the point lamp is twice as high as the post. The line through the lamp and post tip crosses the floor at the opposite horizontal offset.",
+    "https://www.sciencebuddies.org/stem-activities/change-the-size-of-a-shadow"
+  ],
+  "shots": [
+    {
+      "id": "lamp",
+      "seconds": 3,
+      "poster": 0.86,
+      "title": "Which way?",
+      "action": "A small factory lamp slides left over a fixed orange post. The shadow stretches to the right.",
+      "lines": [
+        "Lamp to the left.",
+        "Shadow to the right."
+      ],
+      "sfx": [
+        [
+          0.25,
+          "pop"
+        ]
+      ]
+    },
+    {
+      "id": "block",
+      "seconds": 3,
+      "poster": 0.7,
+      "title": "Light travels straight",
+      "action": "Trace a ray to the top of the post. A dashed guide extends to the shadow on the floor.",
+      "lines": [
+        "The post blocks light.",
+        "See that shadow?"
+      ],
+      "sfx": [
+        [
+          0.08,
+          "sparkle"
+        ]
+      ]
+    },
+    {
+      "id": "reverse",
+      "seconds": 4,
+      "poster": 0.86,
+      "title": "Try it in reverse",
+      "action": "Move the lamp from left to right. The tip of the shadow crosses the base of the post and emerges on the left.",
+      "lines": [
+        "Now move the lamp right.",
+        "The shadow moves left."
+      ],
+      "sfx": [
+        [
+          0.32,
+          "zoom"
+        ],
+        [
+          2.9,
+          "pop"
+        ]
+      ]
+    }
+  ],
+  "example": "shadow",
+  "speed": 1.1
+}

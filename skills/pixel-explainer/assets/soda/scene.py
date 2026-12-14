@@ -1,0 +1,569 @@
+"""Orange pop. All sprites are original pixel geometry, in canvas pixels."""
+
+from PIL import Image, ImageDraw, ImageFont
+from functools import lru_cache
+from math import pi, tau, sin, cos
+from random import Random
+from coast import draw_coast
+
+ink = "#25203c"
+milk = "#fff9d6"
+white = "#ffffff"
+yellow = "#ffec64"
+sea = "#0be8ec"
+NN = Image.Resampling.NEAREST
+
+
+def sat(x):
+    return min(1, max(0, x))
+
+
+def ease(x):
+    x = sat(x)
+    return x * x * (3 - 2 * x)
+
+
+def oval(d, x, y, w, h, c, edge=None, b=1):
+    d.ellipse((round(x - w), round(y - h), round(x + w), round(y + h)), c, edge, b)
+
+
+def star(d, x, y, r, c=milk):
+    r = round(r)
+    if r <= 0:
+        return
+    for i in range(r):
+        a = int((r - i) ** 2 / r * 0.38) if i else r
+        d.line((x - a, y + i, x + a, y + i), c)
+        d.line((x - a, y - i, x + a, y - i), c)
+    d.point((x, y), white)
+
+
+def leaf(d, x, y, s):
+    def poly(coords, c):
+        d.polygon([(x + round(a * s), y + round(b * abs(s))) for a, b in coords], c)
+
+    poly([(0, 0), (1, -8), (9, -15), (18, -16), (25, -17), (22, -8), (15, -1), (4, 1)], "#123b43")
+    poly([(2, -2), (4, -9), (11, -14), (22, -15), (13, -7)], "#80d032")
+    poly([(2, -1), (20, -12), (16, -5), (11, -1)], "#14975a")
+    poly([(4, -9), (10, -14), (19, -14), (11, -12)], "#deee51")
+
+
+def citrus(d, x, y, r):
+    oval(d, x, y, r + 1, r + 1, "#af3221")
+    oval(d, x, y, r, r, "#ff9e1f")
+    oval(d, x, y - 1, r - 1, r - 1, "#ffdc56")
+    oval(d, x, y - 1, r - 3, r - 3, "#fffacb")
+    rng = Random(12)
+    for j in range(8):
+        a = tau * j / 8 + 0.16
+
+        def pt(t, dist):
+            return x + round(cos(a + t) * dist), y - 1 + round(sin(a + t) * dist)
+
+        d.polygon(
+            [pt(0.39, 2)] + [pt(i * 0.11 + 0.06, r - 5) for i in range(7)],
+            ["#ff8f11", "#ffb30b", "#ff7814"][j % 3],
+        )
+        d.polygon([pt(0.29, 4), pt(0.11, r - 6), pt(0.41, r - 5)], "#ffcc28")
+        for k in range(r // 4):
+            d.point(
+                pt(rng.uniform(0.1, 0.66), rng.uniform(4, r - 6)),
+                rng.choice(["#ffdd49", "#fff990", "#ff730e"]),
+            )
+    oval(d, x, y - 1, 2, 2, "#fffdce")
+    d.arc((x - r + 2, y - r + 1, x + r - 2, y + r - 3), 193, 265, white, 1)
+
+
+def bead(d, x, y, r):
+    # transparent core, caustic at base, double glint
+    if r <= 0:
+        return
+    if r == 1:
+        d.line((x, y, x, y + 1), "#90314b")
+        d.point((x, y), white)
+        return
+    oval(d, x, y + 1, r, r, None, "#8e3546")
+    oval(d, x, y, r, r, None, "#73283c")
+    d.arc((x - r + 1, y - r + 1, x + r - 1, y + r - 1), -20, 162, "#93edfb", max(1, round(r * 0.43)))
+    oval(d, x - r * 0.34, y - r * 0.39, r // 4, r // 4, white)
+    d.point((x + 1, y + r - 1), white)
+    if r >= 4:
+        d.arc((x - r + 1, y - r + 1, x + r - 1, y + r - 1), 196, 248, "#ffd6bd")
+        d.point((x + 2, y - 2), milk)
+
+
+def lettering(d):
+    parts = [
+        ["0111110", "1100011", "1100000", "0111100", "0000111", "0000011", "1100011", "0111110"],
+        ["0111110", "1100011", "1100011", "1100011", "1100011", "1100011", "1100011", "0111110"],
+        ["1111100", "1100110", "1100011", "1100011", "1100011", "1100011", "1100110", "1111100"],
+        ["0011100", "0111110", "1100011", "1100011", "1111111", "1111111", "1100011", "1100011"],
+    ]
+    for oy, pad, c in [(3, 2, "#922139"), (0, 1, "#b41b2d"), (0, 0, "#fffada")]:
+        for k, letter in enumerate(parts):
+            for j, row in enumerate(letter):
+                for i, b in enumerate(row):
+                    if b == "1":
+                        x = 16 + 16 * k + 2 * i + (8 - j) // 2
+                        y = 59 + 3 * j - (k * 8 + i) // 3 + oy
+                        d.rectangle((x - pad, y - pad, x + 1 + pad, y + 2 + pad), c)
+
+
+@lru_cache(1)
+def body():
+    a = Image.new("RGBA", (101, 197))
+    d = ImageDraw.Draw(a)
+    # Rolled base and shoulder
+    oval(d, 50, 183, 43, 12, "#6b6a80", ink, 2)
+    oval(d, 50, 181, 42, 12, "#dedbcf")
+    oval(d, 50, 179, 41, 12, "#89899a")
+    d.arc((12, 167, 88, 193), 68, 135, white, 2)
+    d.rounded_rectangle((1, 12, 99, 189), radius=17, fill=ink)
+    d.rectangle((1, 28, 99, 173), ink)
+    oval(d, 50, 174, 49, 16, ink)
+    cols = [
+        (3, "#a82933"),
+        (5, "#d93326"),
+        (9, "#ff5d27"),
+        (13, "#ff8032"),
+        (19, "#ff9852"),
+        (22, "#ff7830"),
+        (28, "#ff6122"),
+        (36, "#ff5021"),
+        (59, "#f63b1c"),
+        (70, "#ec3020"),
+        (77, "#d72726"),
+        (83, "#bd202b"),
+        (89, "#941f34"),
+        (94, "#c53536"),
+        (96, "#ff8459"),
+    ]
+    for i, (x, c) in enumerate(cols):
+        for j in range(x, cols[i + 1][0] if i + 1 < len(cols) else 98):
+            f = abs(j - 50) / 47
+            h = round(9 * (1 - f**2))
+            d.line((j, 20 + round(12 * f**12), j, 178 + h - round(8 * f**13)), c)
+            d.line((j, 31 + h, j, 33 + h), "#ffb252" if j < 72 else "#e85427")
+            d.line((j, 169 + h, j, 173 + h), "#ffae2c" if j < 72 else "#f36023")
+            d.line((j, 174 + h, j, 175 + h), milk if j < 72 else "#ed9e51")
+            if j < 32 or j > 65:
+                k = round(120 - 0.68 * (j - 50) + 4 * cos(j / 9))
+                d.line((j, k - 10, j, k + 10), milk if j < 80 else "#f9c985")
+                d.line((j, k + 13, j, k + 16), "#ffc12d")
+    d.polygon([(3, 31), (10, 14), (89, 14), (97, 31), (81, 25), (45, 28), (13, 24)], "#be3024")
+    d.polygon([(5, 31), (11, 14), (54, 19), (37, 27), (22, 27), (12, 25)], "#ff8a3a")
+    d.polygon([(9, 28), (15, 15), (29, 19), (16, 30)], "#ffcf6c")
+    d.line((6, 30, 10, 17), ink, 2)
+    d.line((95, 28, 90, 15), ink, 2)
+    d.line((13, 40, 13, 84), "#ffbd76", 2)
+    d.line((8, 45, 8, 54), "#ffc466", 1)
+    d.line((6, 147, 6, 165), "#ff9953")
+    # metal lid, scored opening, rivet, pull tab
+    oval(d, 50, 14, 43, 12, "#4c475f", ink, 2)
+    oval(d, 50, 12, 43, 11, "#e1eff5", ink, 2)
+    oval(d, 50, 12, 39, 8, "#95a3b8", "#424761")
+    oval(d, 50, 13, 36, 6, "#dae5ed", "#728aa2")
+    oval(d, 45, 15, 13, 4, "#91a7b7", "#535a78")
+    oval(d, 44, 15, 11, 3, "#c5dce4")
+    d.polygon([(41, 11), (51, 6), (65, 5), (68, 8), (59, 13), (45, 14)], "#54506a")
+    d.polygon([(41, 10), (51, 5), (65, 4), (67, 7), (58, 11), (45, 12)], "#f8fffb")
+    oval(d, 59, 7, 5, 2, "#535973")
+    oval(d, 48, 10, 2, 1, "#68617c")
+    d.arc((8, 2, 92, 22), 78, 160, white, 2)
+    d.line((14, 21, 21, 23), "#96abb8")
+    d.line((26, 24, 33, 24), white)
+    rng = Random(820)
+    for _ in range(50):
+        x, y = rng.randint(8, 90), rng.randint(42, 168)
+        r = rng.choice([0, 0, 1, 2, 3])
+        oval(d, x, y, r, r, None, "#ffc054" if x < 73 else "#e67447")
+    leaf(d, 51, 96, 1.17)
+    leaf(d, 52, 98, -0.84)
+    citrus(d, 49, 118, 25)
+    lettering(d)
+    for x, y, r in [(23, 97, 5), (77, 130, 4), (67, 145, 2), (27, 44, 3), (82, 46, 2), (28, 147, 3)]:
+        star(d, x, y, r)
+    f = ImageFont.truetype("arialbd.ttf", 8)
+    d.text((50, 158), "O R A N G E", font=f, anchor="mm", fill="#ac2632")
+    d.text((50, 157), "O R A N G E", font=f, anchor="mm", fill="#fff7c6")
+    d.line((37, 165, 63, 165), "#ffb442")
+    return a
+
+
+@lru_cache(1)
+def dots():
+    rng = Random(4)
+    return [
+        (
+            rng.randint(6, 94),
+            rng.randint(27, 176),
+            rng.choices([1, 2, 3, 4], [12, 6, 3, 1])[0],
+            rng.random(),
+        )
+        for _ in range(88)
+    ]
+
+
+def can(im, x, bottom, z, t, wet):
+    a = body().copy()
+    d = ImageDraw.Draw(a)
+    for bx, by, r, f in dots():
+        if (
+            (14 < bx < 81 and 48 < by < 79)
+            or (23 < bx < 78 and 151 < by < 162)
+            or (72 < bx < 90 and 65 < by < 172)
+        ):
+            continue
+        bead(d, bx, by, round(r * ease((wet - f * 0.65) * 3)))
+    if wet > 0:
+        for bx, by, r in [
+            (17, 99, 5),
+            (29, 127, 3),
+            (34, 41, 4),
+            (85, 56, 4),
+            (66, 84, 4),
+            (12, 70, 3),
+            (68, 138, 5),
+        ]:
+            bead(d, bx, by, round(wet * r))
+        p = ((t + 0.24) % 3) / 3
+        y = 83 + round(88 * ease((p - 0.37) * 1.7))
+        if y > 89:
+            d.line((81, max(85, y - 29), 81, y - 1), "#ee5c43", 2)
+        for j in [107, 130, 147]:
+            if y < j - 3:
+                bead(d, 81, j, round(wet * 3))
+        bead(d, 81, y, round(wet * (4 + 3 * p) * min(1, (1 - p) * 13)))
+        for j, (bx, by) in enumerate([(17, 97), (82, 55), (34, 40), (68, 138)]):
+            star(d, bx - 1, by - 1, max(0, sin(t * 5.1 - j * 1.6)) ** 8 * 7 * wet, white)
+    w, h = round(101 * z), round(197 * z)
+    ox, oy = round(x - w / 2), round(bottom - h)
+    sh = ImageDraw.Draw(im, "RGBA")
+    oval(sh, x + w * 0.35, bottom - h * 0.025, w * 0.8, h * 0.07, (99, 39, 74, 75))
+    oval(sh, x, bottom - h * 0.026, w * 0.52, h * 0.05, (66, 29, 60, 112))
+    if wet > 0.45:
+        for j in range(6):
+            k = sin(j * 18) * 0.6
+            px = round(x + w * k)
+            py = round(bottom + cos(j * 14) * h * 0.024)
+            oval(sh, px, py, z * 6 * wet, z * 2 * wet, "#bf7658")
+            oval(sh, px, py - 1, z * 5 * wet, z * 1.5 * wet, "#ffcb86", "#fffdd9")
+    a = a.resize((w, h), NN)
+    im.paste(a, (ox, oy), a)
+
+
+def hero(t, z=1):
+    im = draw_coast(t)
+    d = ImageDraw.Draw(im, "RGBA")
+    oval(d, 35, 287, 34, 6, (94, 35, 55, 90))
+    leaf(d, 34, 265, -1.5)
+    leaf(d, 35, 272, 0.87)
+    citrus(d, 34, 267, 22)
+    can(im, 108, 292, z, t, 1)
+    for x, y, i in [(45, 130, 0), (169, 177, 1), (51, 195, 2), (160, 114, 3), (176, 246, 4)]:
+        star(d, x, y, 1 + 6 * max(0, cos(t * 3 - i * 2.3)) ** 4)
+    return im
+
+
+def pair(t, u):
+    im = draw_coast(t)
+    tags = []
+    for i, x in enumerate((58, 158)):
+        a = sat((u - i * 0.058) * 9)
+        z = 0.79 * (0.7 + 0.30 * ease(a) + 0.11 * sin(pi * a))
+        can(im, x, 286, z, t, (ease((u - 0.25) * 1.45) if i else 0))
+        tags.append((x, 107, ["常温", "冰镇"][i], 13, ["#ffe578", "#a0fffe"][i]))
+    return im, tags
+
+
+def zoom(t, u):
+    im = draw_coast(t)
+    z = 0.79 + 1.04 * ease(u * 2) + 3 * ease((u - 0.69) / 0.31)
+    cx = 158 - 50 * ease(u * 2) - 46 * z * ease(u * 1.75)
+    can(im, cx - 100 * z / 0.79, 200 + 108 * z, z, t, 0)
+    can(im, cx, 200 + 108 * z, z, t, 1)
+    d = ImageDraw.Draw(im)
+    if u > 0.26:
+        for col, r in [(ink, 2), (milk, 1)]:
+            k = round(48 - 18 * ease((u - 0.27) * 3) + 140 * ease((u - 0.71) * 3.45))
+            for i in [-1, 1]:
+                for j in [-1, 1]:
+                    x = 108 + i * k
+                    y = 192 + j * k
+                    d.line([x, y - j * 13, x, y, x - i * 13, y], col, width=r * 2)
+        if 0.49 < u < 0.79:
+            d.line((103, 192, 113, 192), yellow)
+            d.line((108, 187, 108, 197), yellow)
+    return im, []
+
+
+def molecule(d, x, y, ang, z):
+    # Stylized H2O, two satellites at 104.5 degrees
+    p = [(x + z * 6 * cos(ang + a), y + z * 6 * sin(ang + a)) for a in (0.912, -0.912)]
+    for a, b in p:
+        d.line((x, y, a, b), "#60bce4", max(1, round(3 * z)))
+    oval(d, x, y, 4.4 * z, 4.4 * z, "#006aaf", "#072455")
+    oval(d, x - 0.6 * z, y - 0.6 * z, 3.3 * z, 3.3 * z, "#03d5ed")
+    oval(d, x - 1.5 * z, y - 1.6 * z, 1.45 * z, 1.25 * z, "#adfffc")
+    for a, b in p:
+        oval(d, a, b, 2.7 * z, 2.7 * z, "#95c8ff", "#103462")
+        oval(d, a - 0.5 * z, b - 0.6 * z, 1.7 * z, 1.7 * z, "#f4ffff")
+
+
+@lru_cache(1)
+def macro_bg():
+    im = Image.new("RGB", (216, 384), "#0c2144")
+    d = ImageDraw.Draw(im)
+    for r, col in [
+        (187, "#11264c"),
+        (152, "#0f3156"),
+        (134, "#113961"),
+        (102, "#0b4767"),
+        (78, "#0e5875"),
+    ]:
+        oval(d, 100, 197, r, r + 24, col)
+    # blue backlight
+    for i in range(12):
+        d.line((71 + i * 3, 0, 71 + i * 3, 383), ("#137294" if i < 5 else "#0c6082"), 2)
+    for i in range(82, 216, 15):
+        for j in range(12, 384, 15):
+            d.point((i, j), "#4384a2")
+    for x, c in [
+        (0, "#de3c21"),
+        (9, "#ef561e"),
+        (20, "#ff7c1b"),
+        (33, "#ffa018"),
+        (43, "#ffe160"),
+        (46, "#863043"),
+        (49, "#232d43"),
+        (51, "#74819a"),
+        (54, "#c2d5df"),
+        (57, "#f3ffff"),
+        (59, "#a2bcca"),
+        (62, "#5f7393"),
+        (64, "#1e2d50"),
+        (66, "#bc1d3b"),
+        (68, "#ff5529"),
+        (71, "#ff9165"),
+        (72, "#181d3e"),
+    ]:
+        d.rectangle((x, 0, 73, 383), c)
+    for j in range(-25, 415, 42):
+        for i in (0, 4, 8):
+            d.line((52, j + i, 61, j + i - 11), "#8dabbf")
+        d.line((68, j, 68, j + 16), "#ff9e4a")
+    return im
+
+
+def puddle(d, y, r, t):
+    # Spherical cap on the *air side* of x=74
+    r = round(r)
+    y = round(y)
+    if r < 1:
+        return
+
+    def cap(rad, col, squash=1):
+        if rad < 1:
+            return
+        d.pieslice(
+            (74 - round(rad * 0.84 * squash), y - rad, 74 + round(rad * 0.84 * squash), y + rad),
+            -90,
+            90,
+            col,
+        )
+
+    cap(r + 1, "#073e73")
+    cap(r, "#a2ffff")
+    cap(r - 2, "#0693dd")
+    cap(r - 4, "#0460bc", 0.95)
+    if r <= 6:
+        return
+    cap(r - 6, "#0787df", 0.83)
+    d.arc((74 - int(r * 0.7), y - r + 3, 74 + int(r * 0.7), y + r - 3), -85, -22, white, max(1, r // 6))
+    d.arc(
+        (74 - int(r * 0.65), y - r + 3, 74 + int(r * 0.65), y + r - 3), 24, 83, "#38fffa", max(1, r // 7)
+    )
+    oval(d, 74 + r * 0.46, y - r * 0.26, max(1, r // 12), max(1, r // 10), white)
+    for j in range(r // 3):
+        yy = round(y + sin(3 * t + j * 4) * r * 0.59)
+        xx = round(76 + (r - 7) * (0.23 + 0.16 * cos(t * 3 + j * 5)))
+        d.point((xx, yy), "#6ddfff")
+    star(d, round(74 + r * 0.63), round(y - r * 0.55), max(0, sin(t * 6)) ** 6 * r * 0.28, white)
+
+
+def macro(kind, u, t):
+    im = macro_bg().copy()
+    d = ImageDraw.Draw(im)
+    rng = Random(571)
+    b = kind == "beads"
+    c = kind == "cool"
+    chill = 1 if b else ease((u - 0.24) / 0.65) if c else 0
+    for j in range(45):
+        x = round(rng.uniform(0, 43) + sin(t * 3 + j) * 1.6)
+        y = round((rng.uniform(0, 384) - rng.uniform(12, 48) * t) % 384)
+        r = rng.choice([1, 1, 2, 3, 4, 5])
+        oval(d, x, y, r, r, None, "#ffd161")
+        d.arc((x - r, y - r, x + r, y + r), 190, 272, milk)
+        if r > 2:
+            d.point((x + 1, y + 1), "#ffda51")
+    if chill:
+        im.paste((61, 208, 255), (52, 0, 72, 384), Image.new("L", (20, 384), round(chill * 116)))
+        for j in range(10):
+            y = round(89 + j * 23 + 6 * sin(t * 4 + j))
+            d.line((74, y, 74, y + 11), "#93f7ff", 1)
+    for j in range(60):
+        x = 76 + (rng.random() * 143 - t * rng.uniform(4, 14)) % 143
+        y = rng.uniform(-5, 389) + sin(t + j) * 7
+        d.point((round(x), round(y)), "#5694b0")
+    for j in range(18):
+        z = rng.choice([0.54, 0.78, 0.95, 1.15])
+        v = rng.uniform(9, 24)
+        k = (rng.random() * 255 - t * v) % 254
+        x = 84 + abs(127 - k)
+        y = 28 + j * 19 + 13 * sin(j * 13.6 + t * 1.35)
+        if (c and 90 < y < 294 and x > 115) or (not b and not c and 133 < y < 238 and 98 < x < 191):
+            continue
+        molecule(d, x, y, j + t, z)
+    labels = [(24, 92, "汽水", 10, "#ffe069"), (143, 92, "罐外空气", 10, "#c9ffff")]
+    if not b and not c:
+        a = 1 + 0.07 * sin(t * 4)
+        molecule(d, 146, 171, 1.3 + sin(t * 1.8) * 0.57, 3.45 * a)
+        for i in range(4):
+            start = round(i * 90 + t * 23)
+            d.arc((106, 131, 186, 211), start, start + 50, "#87faff")
+        labels.extend([(145, 229, "水分子", 12, "#8dfffa"), (145, 246, "H2O", 9, "#fffdda")])
+        d.line((61, 239, 62, 265, 87, 276), ink, 3)
+        d.line((61, 239, 62, 265, 87, 276), milk, 1)
+        oval(d, 61, 239, 3, 3, milk, ink)
+        labels.append((111, 276, "罐壁", 11))
+    if c:
+        # Illustrative measured wall temperature; no universal threshold.
+        temp = round(26 - 20 * chill)
+        ty = round(264 - 4.7 * temp)
+        dy = round(264 - 4.7 * 18)
+        col = "#54faff" if temp < 18 else "#ffa345"
+        d.rounded_rectangle((119, 110, 207, 294), 7, fill="#092045", outline="#497399", width=1)
+        d.rounded_rectangle((132, 127, 146, 268), 7, "#122c52", "#bcecff", 2)
+        d.rectangle((136, ty, 142, 265), col)
+        oval(d, 139, 263, 10, 10, "#092045", "#acdffa", 2)
+        oval(d, 139, 263, 6, 6, col)
+        for j in range(131, 254, 10):
+            d.line((133, j, 135, j), "#afcee0")
+        for j in range(126, 204, 6):
+            d.line((j, dy, j + 3, dy), yellow)
+        labels.extend(
+            [
+                (175, 131, "罐壁", 9),
+                (175, 150, f"{temp}°C", 13, col),
+                (176, 194, "露点", 9, yellow),
+                (176, 210, "18°C", 11, yellow),
+                (174, 277, "示例", 8, "#bdd6ef"),
+            ]
+        )
+    if b or (c and temp < 18):
+        p = 1 if b else ease((chill - 0.43) * 1.77)
+        g = u if b else 0
+        for yy, rad in [(16, 12), (61, 5), (111, 10), (135, 6), (269, 7), (304, 11), (345, 6), (373, 12)]:
+            puddle(d, yy, rad * p * (1 + 0.38 * g), t)
+        for i, yy in enumerate((172, 222, 112, 300, 60)):
+            f = (t * 1.12 + i * 0.29) % 1
+            if i == 1 and g > 0.64:
+                continue
+            if c and i > 1:
+                continue
+            molecule(
+                d,
+                (110 - 26 * f) if c else (147 - 64 * f),
+                yy - 9 * sin(f * pi),
+                t * 5 + i,
+                1.13 - f * 0.54,
+            )
+        if g < 0.645:
+            puddle(d, 170 + 23 * ease((g - 0.25) * 2.4), p * (8 + 12 * ease(g * 1.94)), t)
+            puddle(d, 224, p * (9 + 9 * ease(g * 2)), t)
+        else:
+            yy = 207 + 152 * ease((g - 0.69) * 3.12)
+            d.rectangle((74, 192, 77, round(yy)), "#18c2e3")
+            puddle(d, yy, 27 + 2 * sin(38 * g), t)
+        if b:
+            labels.extend(
+                [
+                    (161, 145, "水蒸气", 10, "#c2fcff"),
+                    (156, 237 if g < 0.645 else 260, "小水滴" if g < 0.645 else "合成大水滴", 10, yellow),
+                ]
+            )
+            x0 = round(115 + 7 * cos(t * 5))
+            for offset in (0, 10):
+                d.line((x0 + offset + 6, 184, x0 + offset, 190, x0 + offset + 6, 196), "#97ebff", 2)
+            if g < 0.645:
+                tip = round(81 + 8 * ease(g * 2))
+                d.line((tip, 223, 115, 236, 132, 236), yellow, 1)
+                oval(d, tip, 223, 1, 1, yellow)
+            elif yy <= 286:
+                d.line((97, round(yy), 117, 258, 126, 258), yellow, 1)
+                oval(d, 97, yy, 1, 1, yellow)
+    # Keep the text areas quiet at the top and bottom.
+    for j in range(8):
+        alpha = round(221 - 21 * j)
+        for y0, y1 in [
+            (0 if j == 0 else 55 + 4 * j, 59 + 4 * j),
+            (306 - 4 * j, 384 if j == 0 else 310 - 4 * j),
+        ]:
+            im.paste((9, 22, 51), (0, y0, 216, y1), Image.new("L", (216, y1 - y0), alpha))
+    return im, labels
+
+
+def glasses(t, u):
+    im = draw_coast(t)
+    d = ImageDraw.Draw(im, "RGBA")
+    y = 184 + round(4 * sin(t * 3) + 55 * (1 - ease(u * 5)))
+    oval(d, 108, 281, 81, 6, (113, 61, 70, 59))
+    for x, k in [(61, -1), (155, 1)]:
+        d.line((x + k * 45, y - 17, x + k * 14, y - 50, x - k * 6, y - 51, x - k * 13, y - 40), ink, 7)
+        d.line((x + k * 44, y - 19, x + k * 14, y - 52, x - k * 6, y - 53), "#6b557b", 2)
+    d.arc((91, y - 11, 125, y + 14), 185, 355, ink, 9)
+    d.rectangle((11, y - 24, 22, y - 12), ink)
+    d.rectangle((195, y - 24, 205, y - 12), ink)
+    for x, k in [(61, -1), (155, 1)]:
+        oval(d, x, y, 44, 39, (18, 101, 156, 78), ink, 6)
+        oval(d, x, y, 37, 32, None, "#fffdf1", 1)
+        d.arc((x - 42, y - 37, x + 42, y + 37), 208, 300, "#5d5980", 2)
+        fog = ease((u - 0.16) * 1.85)
+        for r in [35, 31, 25, 18]:
+            oval(d, x, y, r, r * 0.86, (211, 250, 255, round((180 if r == 35 else 64) * fog)))
+        rng = Random(x)
+        for j in range(188):
+            ang = rng.random() * tau
+            rr = 32 * rng.random() ** 0.5
+            a = round(x + rr * cos(ang))
+            b = round(y + rr * 0.86 * sin(ang))
+            if fog < rng.random():
+                continue
+            if j % 12 == 0:
+                oval(d, a, b, 2, 2, "#98d6ea", "#78bcd3")
+                d.point((a - 1, b - 1), white)
+                d.point((a, b + 1), white)
+            else:
+                d.point((a, b), white)
+        d.line((x - 21, y + 8, x + 1, y - 22), (255, 255, 255, 153), 6)
+        d.line((x - 11, y + 8, x + 8, y - 18), (255, 255, 255, 159), 2)
+        d.rectangle((x + k * 44 - 2, y - 20, x + k * 44 + 2, y - 18), "#ffd76f")
+        star(d, x + 20, y - 32, 6 * max(0, sin(t * 5 + k)), white)
+    return im, [(108, 248, "冷镜片  +  暖湿空气", 11, "#fffedd")]
+
+
+def draw(shot, u, t):
+    key = shot["id"]
+    if key == "hero":
+        return hero(t, 1 + 0.058 * ease(u)), []
+    if key == "return":
+        return hero(t, 1 + 0.058 * (1 - ease(u))), []
+    if key == "compare":
+        return pair(t, u)
+    if key == "push":
+        return zoom(t, u)
+    if key in ("vapor", "cool", "beads"):
+        return macro(key, u, t)
+    if key == "glasses":
+        return glasses(t, u)
+    raise KeyError(key)

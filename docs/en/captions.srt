@@ -1,0 +1,56 @@
+﻿1
+00:00:00,320 --> 00:00:01,401
+It's sealed.
+
+2
+00:00:01,515 --> 00:00:03,470
+So where did the water come from?
+
+3
+00:00:03,629 --> 00:00:05,596
+Two cans, side by side.
+
+4
+00:00:05,616 --> 00:00:07,470
+Only the cold one gets wet.
+
+5
+00:00:07,820 --> 00:00:09,186
+Let's zoom in.
+
+6
+00:00:10,320 --> 00:00:12,168
+There's water vapor in the air.
+
+7
+00:00:12,314 --> 00:00:13,970
+You just can't see it.
+
+8
+00:00:14,320 --> 00:00:16,268
+The can cools the air around it.
+
+9
+00:00:16,403 --> 00:00:18,970
+When the surface drops below the dew point,
+
+10
+00:00:19,237 --> 00:00:21,188
+vapor condenses on the can.
+
+11
+00:00:21,208 --> 00:00:22,970
+Tiny drops merge and grow.
+
+12
+00:00:23,128 --> 00:00:24,902
+Step outside into humid air.
+
+13
+00:00:24,922 --> 00:00:26,970
+Cold glasses fog up, too.
+
+14
+00:00:27,320 --> 00:00:29,230
+That water came from the air!
+

@@ -1,0 +1,16 @@
+﻿1
+00:00:00,320 --> 00:00:01,936
+A banana in the sky?
+
+2
+00:00:02,535 --> 00:00:04,402
+The Sun lights half the Moon.
+
+3
+00:00:04,820 --> 00:00:06,628
+As the Moon orbits Earth,
+
+4
+00:00:06,920 --> 00:00:08,843
+we may see just a sliver.
+

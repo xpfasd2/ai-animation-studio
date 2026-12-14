@@ -1,0 +1,416 @@
+"""A pixel planetarium. Lengths are diagrammatic. Illumination is orthographic."""
+
+import math
+import random
+from functools import lru_cache
+import numpy as np
+from PIL import Image, ImageDraw
+
+W, H = 216, 384
+GOLD = "#fff179"
+ICE = "#87ecff"
+INK = "#100e37"
+
+
+def ease(x):
+    q = min(1, max(0, x))
+    return q * q * (3 - 2 * q)
+
+
+def rim(d, x, y, r, c, outline=False):
+    box = (x - r, y - r, x + r, y + r)
+    if outline:
+        d.ellipse(box, outline=c)
+    else:
+        d.ellipse(box, fill=c)
+
+
+def spark(d, x, y, r, c):
+    d.line((x - r, y, x + r, y), fill=c)
+    d.line((x, y - r, x, y + r), fill=c)
+    if r > 2:
+        d.rectangle((x - 1, y - 1, x + 1, y + 1), fill=c)
+    if r >= 4:
+        d.point((x, y), fill="#ffffff")
+
+
+def triplet(s):
+    return tuple(bytes.fromhex(s))
+
+
+@lru_cache(None)
+def backdrop(valley):
+    stops = (
+        [
+            (0, "0a0e2d"),
+            (88, "181749"),
+            (162, "29307a"),
+            (218, "60459a"),
+            (245, "d76996"),
+            (269, "feb78a"),
+            (287, "313d74"),
+            (384, "110f33"),
+        ]
+        if valley
+        else [
+            (0, "090b29"),
+            (80, "121646"),
+            (176, "212765"),
+            (248, "263175"),
+            (310, "201e54"),
+            (384, "0a0d2d"),
+        ]
+    )
+    im = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(im)
+    for (ya, a), (yb, b) in zip(stops, stops[1:]):
+        a, b = map(triplet, (a, b))
+        for y in range(ya, yb):
+            blend = (y - ya) // 4 * 4 / (yb - ya)
+            rgb = tuple(round(i * (1 - blend) + j * blend) for i, j in zip(a, b))
+            d.line((0, y, W - 1, y), fill=rgb)
+    rng = random.Random(733)
+    for j in range(540):
+        x = rng.randrange(W)
+        y = rng.randrange(252 if valley else H)
+        color = rng.choice(["#909ad7", "#a68ace", "#515593", "#5958a4", "#494985", "#c7f3fc"])
+        d.point((x, y), color)
+    return im
+
+
+def sky(valley, t):
+    im = backdrop(valley).copy()
+    d = ImageDraw.Draw(im)
+    for n, (x, y) in enumerate(
+        [
+            (22, 87),
+            (154, 95),
+            (186, 134),
+            (17, 205),
+            (193, 222),
+            (86, 73),
+            (41, 201),
+            (182, 18),
+            (21, 44),
+            (48, 14),
+            (12, 152),
+            (193, 266),
+            (23, 272),
+            (162, 343),
+            (47, 359),
+            (203, 372),
+        ]
+    ):
+        r = round(1.6 + 1.5 * math.sin(n * 16 + t * 3.9))
+        spark(d, x, y, r, [ICE, "#fff7a4", "#ff9fc2", "#f4f7ff"][n % 4])
+    return im, d
+
+
+@lru_cache(None)
+def lunar_surface(r):
+    # In the disk, z is depth toward the observer. The near-side texture
+    # stays locked to Earth as the Sun direction turns.
+    y, x = np.mgrid[-r : r + 1, -r : r + 1] / r
+    z = np.sqrt(np.maximum(0.0, 1 - x * x - y * y))
+    tex = np.zeros_like(x, dtype=np.int8)
+    for cx, cy, a in [
+        (-0.64, -0.34, 0.168),
+        (-0.56, 0.34, 0.21),
+        (-0.28, 0.6, 0.09),
+        (0.1, 0.55, 0.18),
+        (0.53, -0.4, 0.19),
+        (0.32, -0.61, 0.085),
+        (-0.1, -0.19, 0.15),
+        (0.61, 0.12, 0.09),
+        (0.60, 0.52, 0.12),
+        (-0.17, -0.74, 0.086),
+        (-0.74, 0.08, 0.05),
+        (0.24, 0.23, 0.06),
+    ]:
+        k = ((x - cx) ** 2 + (y - cy) ** 2) / a**2
+        tex[k < 1.11] = 1
+        tex[k < 0.8] = -1
+        tex[(k < 0.52) & (y < cy)] = -2
+    rng = np.random.default_rng(318)
+    tex[rng.random(x.shape) < 0.023] = -1
+    return x, y, z, tex
+
+
+MOON_COLORS = np.array(
+    [
+        triplet(s)
+        for s in (
+            "262455",
+            "302f66",
+            "39387a",
+            "444382",
+            "575392",
+            "68639d",
+            "dea051",
+            "eeac56",
+            "ffc75d",
+            "ffe680",
+            "fff49c",
+            "fffcd2",
+        )
+    ],
+    dtype="uint8",
+)
+
+
+def moon(im, cx, cy, r, angle, tilt=0):
+    x, y, z, tex = lunar_surface(r)
+    # The sun vector is (-sin(angle),0,cos(angle)). Positive dot products
+    # are sunlit, so the projected fraction equals (1+cos(angle))/2.
+    light = (-x * math.cos(tilt) + y * math.sin(tilt)) * math.sin(angle) + z * math.cos(angle)
+    shade = np.where(z < 0.32, 1, np.where(z < 0.71, 2, 3))
+    bright = np.where(light < 0.1, 1, np.where(light < 0.29, 2, np.where(light < 0.55, 3, 4)))
+    indices = np.where(light > 1e-6, 6 + np.clip(bright + tex, 0, 5), np.clip(shade + tex, 0, 5))
+    indices = np.where(z < 0.22, np.where(light > 1e-6, 11, 4), indices)
+    layer = Image.fromarray(MOON_COLORS[indices])
+    mask = Image.fromarray(((x * x + y * y) <= 1).astype("uint8") * 255)
+    d = ImageDraw.Draw(im)
+    rim(d, cx, cy, r + 1, "#14143e")
+    im.paste(layer, (cx - r, cy - r), mask)
+
+
+def valley(d):
+    rng = random.Random(7)
+    for y0, amp, c in [(252, 18, "#87539a"), (259, 14, "#543f89"), (265, 10, "#423577")]:
+        for x in range(W):
+            y = round(
+                y0
+                + amp * (0.45 * math.sin(x * 0.079 + y0) + 0.55 * math.sin(x * 0.122))
+                + rng.random() * 2
+            )
+            d.line((x, y, x, 280), fill=c)
+    d.rectangle((0, 270, 215, 383), fill="#373f82")
+    for i in range(80):
+        x = rng.randrange(W)
+        y = rng.randrange(271, 319)
+        d.line((x, y, x + rng.randrange(4, 28), y), fill=rng.choice(["#605fac", "#414f98", "#5c599e"]))
+    for i in range(37):
+        y = rng.randrange(270, 313)
+        x = 65 + rng.randrange(-14, 15)
+        d.line((x, y, x + rng.randrange(1, 16), y), fill=rng.choice(["#d881b4", "#ffc39a", "#9f69ab"]))
+    d.polygon(
+        [
+            (0, 260),
+            (33, 280),
+            (90, 300),
+            (113, 302),
+            (155, 265),
+            (184, 263),
+            (215, 254),
+            (215, 383),
+            (0, 383),
+        ],
+        fill="#13163b",
+    )
+    for x in [0, 7, 12, 19, 23, 34, 43, 48, 57, 67, 78, 124, 134, 143, 192, 198, 207, 215]:
+        y = round(301 - 0.53 * abs(x - 92))
+        h = rng.randrange(12, 34)
+        for i in range(3):
+            w = (i + 2) * 2
+            yy = y - h + i * h // 5
+            d.polygon([(x, yy), (x - w, yy + h // 2), (x + w, yy + h // 2)], fill="#14163d")
+        d.line((x, y - h, x, y + 6), fill="#14163d", width=2)
+    # A tiny hillside observatory.
+    d.rectangle((152, 246, 183, 267), fill="#14143b")
+    d.rectangle((155, 247, 181, 262), fill="#655796")
+    d.rectangle((155, 247, 165, 262), fill="#bb77a4")
+    for i in (158, 167, 176):
+        d.rectangle((i, 251, i + 3, 256), fill="#151b48")
+        d.rectangle((i, 252, i + 2, 255), fill="#ffd77c")
+    d.pieslice((152, 229, 182, 257), 180, 360, fill="#191b49")
+    d.pieslice((154, 231, 180, 255), 180, 360, fill="#8374ba")
+    d.pieslice((154, 231, 171, 255), 180, 360, fill="#eca1b9")
+    d.rectangle((150, 243, 184, 246), fill=INK)
+    d.line((162, 240, 145, 226), fill=INK, width=8)
+    d.line((162, 238, 145, 224), fill="#7c83c8", width=4)
+    d.line((145, 229, 150, 222), fill=INK, width=4)
+    d.line((143, 227, 148, 220), fill=ICE, width=2)
+
+
+def banana(d, cx, cy, q):
+    def poly(points, c):
+        d.polygon([(round(cx + a * q), round(cy + b * q)) for a, b in points], fill=c)
+
+    poly(
+        [
+            (-13, -31),
+            (-6, -32),
+            (-4, -25),
+            (-7, -21),
+            (-6, -10),
+            (-1, -3),
+            (9, 3),
+            (22, 5),
+            (28, 3),
+            (32, 7),
+            (26, 14),
+            (16, 19),
+            (4, 20),
+            (-7, 18),
+            (-17, 11),
+            (-23, 0),
+            (-23, -11),
+            (-19, -19),
+            (-13, -24),
+        ],
+        INK,
+    )
+    poly(
+        [
+            (-12, -29),
+            (-7, -30),
+            (-7, -26),
+            (-10, -22),
+            (-9, -10),
+            (-3, 0),
+            (8, 5),
+            (23, 7),
+            (29, 6),
+            (25, 12),
+            (15, 17),
+            (4, 18),
+            (-6, 15),
+            (-15, 9),
+            (-20, -1),
+            (-20, -10),
+            (-17, -17),
+            (-11, -23),
+        ],
+        "#f59133",
+    )
+    poly(
+        [
+            (-12, -25),
+            (-9, -24),
+            (-9, -10),
+            (-3, 0),
+            (8, 5),
+            (25, 7),
+            (18, 11),
+            (9, 13),
+            (-5, 10),
+            (-14, 3),
+            (-17, -6),
+            (-15, -16),
+        ],
+        "#ffdf4e",
+    )
+    poly(
+        [(-10, -18), (-10, -11), (-5, -1), (3, 4), (14, 6), (7, 7), (-1, 4), (-8, -2), (-13, -12)],
+        "#fff9b0",
+    )
+    poly([(-13, -29), (-8, -31), (-7, -26), (-11, -25)], "#994343")
+    poly([(24, 6), (28, 5), (30, 7), (27, 10), (24, 9)], "#8c453b")
+
+
+def sunlight(d, start, end, y, t, small=False):
+    base = "#ed984f" if not small else "#c07854"
+    d.line((start, y, end - 2, y), fill=base, width=2 if not small else 1)
+    r = 4 if not small else 3
+    d.polygon([(end - r - 1, y - r), (end, y), (end - r - 1, y + r)], fill=GOLD)
+    for x in range(start + int(t * 40) % 24, end - r - 1, 24):
+        d.line((x, y, min(x + 6, end - r - 1), y), fill="#fff8c3", width=2 if not small else 1)
+
+
+def earth(im, x, y, r):
+    d = ImageDraw.Draw(im)
+    rim(d, x, y, r + 2, "#111845")
+    rim(d, x, y, r + 1, "#8bfaff")
+    rim(d, x, y, r, "#3473e5")
+    rim(d, x - 3, y - 2, r - 4, "#43c6fb")
+    for i in range(-r + 2, r - 1):
+        for j in range(-r + 2, r - 1):
+            dx, dy = i / r, j / r
+            if dx * dx + dy * dy > 0.88:
+                continue
+            q = (
+                math.sin(dx * 8 + dy * 3)
+                + math.cos(dy * 9)
+                + math.sin(dy * 5 - dx * 7)
+                + 0.35 * math.sin(dy * 21 - dx * 11)
+            )
+            if q > 0.38:
+                d.point((x + i, y + j), "#99ef8d" if dx < 0 else "#42c292")
+            elif dx > 0.3:
+                d.point((x + i, y + j), "#2852a5")
+    for a, b, l in [(-10, -7, 12), (-13, -5, 8), (2, 3, 11), (0, 4, 8), (-8, 11, 6)]:
+        d.line((x + a, y + b, x + a + l, y + b), "#d9fdff", width=2)
+
+
+def draw(shot, u, t):
+    scene = shot["id"]
+    labels = []
+    im, d = sky(scene == "fruit", t)
+    if scene == "fruit":
+        valley(d)
+        x, y = 82, 150 - round(2 * math.sin(3 * u))
+        moon(im, x, y, 54, math.radians(129), 0.31)
+        if u > 0.12:
+            v = ease((u - 0.12) / 0.35)
+            q = 0.9 * v + 0.12 * math.sin(math.pi * v)
+            if q > 0.1:
+                banana(
+                    d,
+                    round(222 - 72 * v),
+                    round(178 - 19 * math.sin(v * math.pi) + 2 * math.sin(t * 3)),
+                    q,
+                )
+        if u > 0.44:
+            spark(d, 177, 170, round(2 + math.sin(8 * t)), GOLD)
+            spark(d, 146, 132, round(2 + math.cos(9 * t)), "#ffffff")
+    elif scene == "light":
+        x, y = 128, 181
+        r = round(53 + 8 * ease(u / 0.36))
+        for k, c in [
+            (66, "#78416a"),
+            (60, "#bd565a"),
+            (56, "#eb703f"),
+            (52, "#fc943f"),
+            (47, "#ffcd53"),
+            (43, "#fff281"),
+        ]:
+            rim(d, -24, y, k + round(math.sin(6 * t)), c)
+        for dy in [-49, -25, 0, 25, 49]:
+            start = round(-24 + math.sqrt(66**2 - dy**2)) + 2
+            end = round(x - math.sqrt(r * r - dy**2)) - 4
+            sunlight(d, start, end, y + dy, t)
+        moon(im, x, y, r, math.pi / 2)
+        for xx, txt, c in [(95, "向阳面", GOLD), (161, "背光面", ICE)]:
+            d.line((xx, 226, xx, 257), fill=c, width=1)
+            rim(d, xx, 226, 2, INK)
+            rim(d, xx, 226, 1, c)
+            labels.append((xx, 267, txt, 10, c))
+        labels.append((34, 111, "阳光", 10, GOLD))
+    else:
+        q = ease((u + 0.02) / 0.84)
+        theta = math.radians(23 + 106 * q)
+        ex, ey = 111, 164
+        mx, my = round(ex + 67 * math.cos(theta)), round(ey - 67 * math.sin(theta))
+        for k in range(7, 176, 6):
+            d.arc((ex - 67, ey - 67, ex + 67, ey + 67), -k - 3, -k, "#8392d7", 1)
+        for dy in [-10, 0, 10]:
+            sunlight(d, 4, mx - 17, my + dy, t, True)
+        # Line of sight links the planet to the same moon shown below.
+        for k in range(20, 53, 6):
+            rim(d, round(ex + k * math.cos(theta)), round(ey - k * math.sin(theta)), 1, ICE)
+        earth(im, ex, ey, 17)
+        moon(im, mx, my, 13, math.pi / 2)
+        labels.extend([(27, 168, "阳光", 8, GOLD), (ex, 191, "地球", 8, ICE)])
+        d.line((24, 202, 192, 202), fill="#757bc5")
+        for k in [25, 191]:
+            spark(d, k, 202, 2, "#a7c8ff")
+        moon(im, 108, 254, 43, theta)
+        labels.extend(
+            [
+                (34, 254, "地面视角", 8, ICE, "small"),
+                (181, 254, "凸月" if theta < 1.47 else ("弦月" if theta < 1.66 else "弯月"), 9, GOLD),
+            ]
+        )
+        if u > 0.79:
+            spark(d, 72, 220, round(1 + 3 * math.sin(math.pi * (u - 0.79) / 0.21)), GOLD)
+    return im, labels

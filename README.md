@@ -1,0 +1,90 @@
+# Pixel Explainer
+
+**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Browse all 62 films](#gallery) · [MIT](LICENSE)
+
+**One can. 31 worlds.** A Codex skill for making short science animations with Python. Start with a question, draw a mechanism, add a voice and export a vertical film. The same cold can appears here in 31 visual styles, each with its own score, in English and Mandarin.
+
+[![Five short excerpts from Shadow Play, Clay Cat, Pixel Beach, Monster Graffiti and Luminous Forest](docs/en.webp)](docs/en/reel.mp4)
+
+**[Play the English reel](docs/en/reel.mp4)** · [中文混剪](docs/zh/reel.mp4) · [Style sheet](skills/pixel-explainer/references/styles.jpg) · [English subtitles](docs/en/captions.srt)
+
+**Interactive gallery.** Open [docs/index.html](docs/index.html) in a local browser after downloading the repository. You can switch languages mid-shot, compare two styles at the same time and download any film. The table below links directly to the MP4 files. If GitHub displays a file preview, use its download button.
+
+## Try it
+
+1. Download [pixel-explainer.zip](docs/pixel-explainer.zip). Unzip the enclosed pixel-explainer folder into `~/.agents/skills/` or the [skill location for your Codex client](https://developers.openai.com/codex/skills/). Check for `pixel-explainer/SKILL.md`. If the folder already exists, back it up first.
+2. In the installed folder, use Python 3.12 and the same environment for dependency installation and rendering. A virtual environment is recommended. Install a local CJK font such as Noto Sans CJK SC for Chinese.
+3. Open a fresh Codex session. Try a prompt below, or run the commands yourself.
+
+```sh
+python -m pip install -r scripts/requirements.txt
+python scripts/demo.py output 21 30 --lang both --draft
+python scripts/demo.py output 21 30 --lang both --jobs 2
+```
+
+The demo recreates Shadow Play and Luminous Forest in output/en and output/zh. Each file is 30 seconds at 1080 × 1920 and 24 fps. Use one worker if memory is limited. Local rendering requires no API key. The 720p gallery and the full-resolution render use the same animation code.
+
+> $pixel-explainer Compare styles 21 and 30 at the instant the glasses fog up. Render both films with the bundled English voice.
+
+> $pixel-explainer Make a 20-second explainer about why a pencil looks bent in water. Draw the rays crossing the waterline in blueprint style 04. Render English and Mandarin versions with captions and music.
+
+### Make a new subject
+
+The numbered presets reproduce one complete science story. For another subject, the skill writes a fresh plan.json and scene.py. Reuse the drawing primitives, then illustrate the mechanism specific to the new question. See the [project interface](skills/pixel-explainer/references/project.md), [field guide](skills/pixel-explainer/references/field-guide.md), [moon phases example](skills/pixel-explainer/assets/moon) and [31 style sources](skills/pixel-explainer/references/styles.md).
+
+```sh
+python scripts/studio.py assets/moon output/moon --speech none
+```
+
+Voice options include your own WAV files, installed Windows voices and optional local Kokoro. The online speech backend requires explicit selection. The built-in soda voice tracks work offline once dependencies are installed. For other topics, the studio starts with music, effects and captions unless you choose narration. Run only trusted Python scene files.
+
+## Gallery
+
+31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Jump to 14 seconds to compare the dew point diagrams or 23 seconds to see how the characters react to foggy glasses.
+
+| ID | Style | English | 中文 |
+| --- | --- | --- | --- |
+| 00 | Pixel Beach | [EN](docs/en/00.mp4) | [中文](docs/zh/00.mp4) |
+| 01 | Pop Art | [EN](docs/en/01.mp4) | [中文](docs/zh/01.mp4) |
+| 02 | Ink Wash | [EN](docs/en/02.mp4) | [中文](docs/zh/02.mp4) |
+| 03 | Chalkboard | [EN](docs/en/03.mp4) | [中文](docs/zh/03.mp4) |
+| 04 | Blueprint | [EN](docs/en/04.mp4) | [中文](docs/zh/04.mp4) |
+| 05 | Neon City | [EN](docs/en/05.mp4) | [中文](docs/zh/05.mp4) |
+| 06 | Swiss Grid | [EN](docs/en/06.mp4) | [中文](docs/zh/06.mp4) |
+| 07 | Cut Paper | [EN](docs/en/07.mp4) | [中文](docs/zh/07.mp4) |
+| 08 | Cel Animation | [EN](docs/en/08.mp4) | [中文](docs/zh/08.mp4) |
+| 09 | Liquid Metal | [EN](docs/en/09.mp4) | [中文](docs/zh/09.mp4) |
+| 10 | Field Guide | [EN](docs/en/10.mp4) | [中文](docs/zh/10.mp4) |
+| 11 | Film Noir | [EN](docs/en/11.mp4) | [中文](docs/zh/11.mp4) |
+| 12 | Deep Dive | [EN](docs/en/12.mp4) | [中文](docs/zh/12.mp4) |
+| 13 | Western Sunset | [EN](docs/en/13.mp4) | [中文](docs/zh/13.mp4) |
+| 14 | Stained Glass | [EN](docs/en/14.mp4) | [中文](docs/zh/14.mp4) |
+| 15 | Indigo Stitch | [EN](docs/en/15.mp4) | [中文](docs/zh/15.mp4) |
+| 16 | Woodblock Waves | [EN](docs/en/16.mp4) | [中文](docs/zh/16.mp4) |
+| 17 | Rubber Hose | [EN](docs/en/17.mp4) | [中文](docs/zh/17.mp4) |
+| 18 | Clockwork Stage | [EN](docs/en/18.mp4) | [中文](docs/zh/18.mp4) |
+| 19 | Clay Cat | [EN](docs/en/19.mp4) | [中文](docs/zh/19.mp4) |
+| 20 | Surreal Dream | [EN](docs/en/20.mp4) | [中文](docs/zh/20.mp4) |
+| 21 | Shadow Play | [EN](docs/en/21.mp4) | [中文](docs/zh/21.mp4) |
+| 22 | Blue Porcelain | [EN](docs/en/22.mp4) | [中文](docs/zh/22.mp4) |
+| 23 | Dunhuang | [EN](docs/en/23.mp4) | [中文](docs/zh/23.mp4) |
+| 24 | Pocket Arcade | [EN](docs/en/24.mp4) | [中文](docs/zh/24.mp4) |
+| 25 | Analog TV | [EN](docs/en/25.mp4) | [中文](docs/zh/25.mp4) |
+| 26 | Isometric Factory | [EN](docs/en/26.mp4) | [中文](docs/zh/26.mp4) |
+| 27 | Polar Origami | [EN](docs/en/27.mp4) | [中文](docs/zh/27.mp4) |
+| 28 | Monster Graffiti | [EN](docs/en/28.mp4) | [中文](docs/zh/28.mp4) |
+| 29 | Sand Art | [EN](docs/en/29.mp4) | [中文](docs/zh/29.mp4) |
+| 30 | Luminous Forest | [EN](docs/en/30.mp4) | [中文](docs/zh/30.mp4) |
+
+## Two more subjects
+
+| Study | English | 中文 | Project |
+| --- | --- | --- | --- |
+| Lunar phases · 9 s | [Watch](docs/en/moon.mp4) | [观看](docs/zh/moon.mp4) | [Pixel sky](skills/pixel-explainer/assets/moon) |
+| Moving shadows · 10 s | [Watch](docs/en/shadow.mp4) | [观看](docs/zh/shadow.mp4) | [Reuse style 26](skills/pixel-explainer/assets/shadow) |
+
+## Build and contribute
+
+[Rebuild the gallery and run checks](CONTRIBUTING.md) · [Prepare a GitHub release](PUBLISH.md) · [Credits and usage notes](skills/pixel-explainer/NOTICES.md)
+
+Tested on Windows with Python 3.12. The portable font resolver also looks for Linux and macOS fonts. Different fonts may change text spacing. The artwork simulates materials such as clay, sand and cut paper in 2D. Narration uses offline Kokoro inference. Models, third-party binaries and fonts are separate from this repository. See the [MIT license](LICENSE) and the usage notes before distributing your own versions.

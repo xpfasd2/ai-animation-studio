@@ -1,0 +1,82 @@
+{
+  "title": "Why a crescent moon?",
+  "series": "PIXEL SKY    /    01",
+  "music_gain": 0.2,
+  "sources": [
+    "https://science.nasa.gov/moon/moon-phases/",
+    "Sizes and distances are illustrative. The orbit is sped up."
+  ],
+  "shots": [
+    {
+      "id": "fruit",
+      "seconds": 2.25,
+      "heading": "A *banana* moon?",
+      "poster": 0.58,
+      "action": "A banana rises into a mountain sky beside a lunar crescent.",
+      "lines": [
+        "A banana in the sky?"
+      ],
+      "sfx": [
+        [
+          0.38,
+          "pop"
+        ]
+      ]
+    },
+    {
+      "id": "light",
+      "seconds": 2.25,
+      "heading": "Half in *sunlight",
+      "poster": 0.55,
+      "action": "Sunlight from the left illuminates the near half of the sphere.",
+      "lines": [
+        "The Sun lights half the Moon."
+      ],
+      "sfx": [
+        [
+          0.06,
+          "zoom"
+        ]
+      ]
+    },
+    {
+      "id": "orbit",
+      "seconds": 4.5,
+      "heading": "The *view* from Earth",
+      "poster": 0.85,
+      "action": "Compare the accelerated orbit with the changing fraction of the visible disk in sunlight.",
+      "lines": [
+        "As the Moon orbits Earth,",
+        "we may see just a sliver."
+      ],
+      "sfx": [
+        [
+          3.42,
+          "sparkle"
+        ]
+      ]
+    }
+  ],
+  "example": "moon",
+  "voice": "en-US-JennyNeural",
+  "labels": {
+    "向阳面": "Lit",
+    "背光面": "Dark",
+    "阳光": "Sunlight",
+    "地球": "Earth",
+    "地面视角": "Our view",
+    "凸月": "Gibbous",
+    "弦月": "Quarter",
+    "弯月": "Crescent"
+  },
+  "label_widths": {
+    "向阳面": 54,
+    "背光面": 54,
+    "阳光": 48,
+    "地球": 46,
+    "地面视角": 52,
+    "凸月": 60,
+    "弦月": 60,
+    "弯月": 60
+  }
+}

@@ -1,0 +1,58 @@
+# 31 styles · 31 种画风
+
+The storyboard and narration are shared. The art, camera motion, labels and music vary. Numbers are stable across languages. To compare two styles render both IDs with the same language and seek to the same time.
+
+同一套解说与分镜，不同的画面、运镜、标注和配乐。中英文共用编号。修改仓库里的对应绘图函数可改变动作，换题时请重画与主题有关的部分。
+
+![Style contact sheet · 画风总览](styles.jpg)
+
+| ID | English | 中文 | Art source · 绘图源码 |
+| --- | --- | --- | --- |
+| 00 | Pixel Beach | 海滩像素 | [soda/scene.py](../assets/soda/scene.py) |
+| 01 | Pop Art | 波普漫画 | [stylebook/art_a.py](../assets/stylebook/art_a.py) |
+| 02 | Ink Wash | 水墨山水 | [stylebook/art_a.py](../assets/stylebook/art_a.py) |
+| 03 | Chalkboard | 粉笔黑板 | [stylebook/art_a.py](../assets/stylebook/art_a.py) |
+| 04 | Blueprint | 工程蓝图 | [stylebook/art_b.py](../assets/stylebook/art_b.py) |
+| 05 | Neon City | 赛博霓虹 | [stylebook/art_b.py](../assets/stylebook/art_b.py) |
+| 06 | Swiss Grid | 瑞士平面 | [stylebook/art_b.py](../assets/stylebook/art_b.py) |
+| 07 | Cut Paper | 立体剪纸 | [stylebook/art_c.py](../assets/stylebook/art_c.py) |
+| 08 | Cel Animation | 日系赛璐璐 | [stylebook/art_c.py](../assets/stylebook/art_c.py) |
+| 09 | Liquid Metal | 金属光影 | [stylebook/art_d.py](../assets/stylebook/art_d.py) |
+| 10 | Field Guide | 博物图鉴 | [stylebook/art_d.py](../assets/stylebook/art_d.py) |
+| 11 | Film Noir | 雨巷侦探 | [stylebook/art_e.py](../assets/stylebook/art_e.py) |
+| 12 | Deep Dive | 深海夜潜 | [stylebook/art_e.py](../assets/stylebook/art_e.py) |
+| 13 | Western Sunset | 西部日落 | [stylebook/art_e.py](../assets/stylebook/art_e.py) |
+| 14 | Stained Glass | 彩绘玻璃 | [stylebook/art_f.py](../assets/stylebook/art_f.py) |
+| 15 | Indigo Stitch | 蓝染刺绣 | [stylebook/art_f.py](../assets/stylebook/art_f.py) |
+| 16 | Woodblock Waves | 浮世绘浪 | [stylebook/art_f.py](../assets/stylebook/art_f.py) |
+| 17 | Rubber Hose | 橡皮管乐队 | [stylebook/art_g.py](../assets/stylebook/art_g.py) |
+| 18 | Clockwork Stage | 齿轮剧院 | [stylebook/art_g.py](../assets/stylebook/art_g.py) |
+| 19 | Clay Cat | 黏土猫屋 | [stylebook/art_h.py](../assets/stylebook/art_h.py) |
+| 20 | Surreal Dream | 超现实梦游 | [stylebook/art_h.py](../assets/stylebook/art_h.py) |
+| 21 | Shadow Play | 灯影奇谈 | [stylebook/art_i.py](../assets/stylebook/art_i.py) |
+| 22 | Blue Porcelain | 青花瓷境 | [stylebook/art_i.py](../assets/stylebook/art_i.py) |
+| 23 | Dunhuang | 敦煌飞天 | [stylebook/art_i.py](../assets/stylebook/art_i.py) |
+| 24 | Pocket Arcade | 掌机对战 | [stylebook/art_j.py](../assets/stylebook/art_j.py) |
+| 25 | Analog TV | 故障电视 | [stylebook/art_j.py](../assets/stylebook/art_j.py) |
+| 26 | Isometric Factory | 等距工厂 | [stylebook/art_j.py](../assets/stylebook/art_j.py) |
+| 27 | Polar Origami | 折纸极地 | [stylebook/art_k.py](../assets/stylebook/art_k.py) |
+| 28 | Monster Graffiti | 怪兽涂鸦 | [stylebook/art_k.py](../assets/stylebook/art_k.py) |
+| 29 | Sand Art | 流沙幻境 | [stylebook/art_l.py](../assets/stylebook/art_l.py) |
+| 30 | Luminous Forest | 夜光菌林 | [stylebook/art_l.py](../assets/stylebook/art_l.py) |
+
+## Timing · 时间轴
+
+| Time | Shot | 动作 |
+| --- | --- | --- |
+| 0 | Cold can | 未开封的冰罐 |
+| 3.5 | Two temperatures | 常温与冰镇对照 |
+| 7.5 | Zoom in | 放大一滴水 |
+| 10 | Vapor molecules | 空气中的水分子 |
+| 14 | Dew point | 罐壁降温穿过示例露点 |
+| 19 | Condensation | 水珠在外壁长大 |
+| 23 | Fogged glasses | 眼镜起雾 |
+| 27–30 | Return | 水来自空气 |
+
+Styles 01–30 expose draw(n, idx, u, t). n is the numeric style, idx is the zero-based shot, u is the fraction through the shot and t is global seconds. Return a 1080 × 1920 PIL image. Set PIXEL_LANG to en or zh before importing the module. These scenes cache glyphs and textures. Use a new process for a different language.
+
+00 的项目直接使用 scene.py。01–30 每个模块的 draw(n, idx, u, t) 依次接收画风编号、从零开始的镜头序号、镜头内进度和全片秒数。导入模块之前设置 PIXEL_LANG，每种语言使用独立进程。
