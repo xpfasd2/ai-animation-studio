@@ -2,6 +2,7 @@
 
 from math import cos, pi, sin
 
+import sendoff
 from ink import (
     DARK,
     RED,
@@ -208,12 +209,9 @@ def site(c, n, t):
     rect(c, xx - 10, Y - 39, 20, 6, RED, 3)
     led(c, xx, Y - 16, 3, v)
     curve(c, xx, Y - 6, 173, 679, 146, 655, DARK, 2)
-    for j in range(4):
-        cyl = 280 + j * 5
-        at(c, cyl, 665, 1, 8 * sin(j + t))
-        rect(c, -10, -6, 20, 11, 0xFFE8DCB8, 1)
-        line(c, -6, -3, 7, -3, 0xFF8C7967, 0.7)
-        c.restore()
+    sendoff.gantry(c, n, X, t)
+    sendoff.wake(c, n, X, t)
+    sendoff.papers(c, n, t)
 
 
 def randomish(x):

@@ -91,7 +91,7 @@ python scripts/demo.py output 21 30 --lang both --jobs 2
 
 The first render creates Moonlit Sticks and Phosphor Radar (36 s, 30 fps). The two demo commands preview and render Shadow Play and Luminous Forest (30 s, 24 fps). Both collections export 1080 × 1920 masters to output/en and output/zh. Use one worker if memory is limited. Local rendering requires no API key.
 
-> $pixel-explainer Compare frames at 23 and 25 seconds in Shadow Play and Luminous Forest. Refine the fog on both lenses. Keep a clear rim and let fine beads form before they join. Render both films with the bundled English narration.
+> $pixel-explainer Compare the left side of the cans in Shadow Play and Luminous Forest at 1.4 and 2.9 seconds. Follow the largest droplet. Keep its shadow attached as it gathers two smaller drops. Render both films with the bundled English narration.
 
 > $pixel-explainer Make a 20-second explainer about why a pencil looks bent in water. Draw the rays crossing the waterline in blueprint style 04. Render English and Mandarin versions with captions and music.
 
@@ -101,7 +101,7 @@ The first render creates Moonlit Sticks and Phosphor Radar (36 s, 30 fps). The t
 
 The 60 style samples and two bonus films each have two prompts in each language. The reels link to their collections. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
 
-[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 2.5 seconds the traveler follows a porcelain flower. Check that the blue inlay stays inside the petals and the flower clears the eyes. Compare matching frames before and after the adjustment.
+[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 1.43 seconds, check the ceramic flower inside the train’s mechanical iris. At 2.5 seconds, follow the traveler’s gaze to the matching flower. Compare matching frames before and after the adjustment.
 
 From the skill directory, print a brief with the following commands. The rendering commands below produce videos.
 
@@ -126,7 +126,7 @@ Voice options include your own WAV files, installed Windows voices and optional 
 
 ### Fantasy Express · 20 Three.js worlds
 
-Follow the mechanical bird from the train to the traveler’s glove. At 2.6 seconds, look inside the telescope for a tiny reflection. The bird banks past the gondola at 4.2 seconds. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
+Watch the enamel iris open on the boiler to reveal a different miniature in each world. Follow the mechanical bird from the train to the traveler’s glove. At 2.6 seconds, look inside the telescope for a tiny reflection. The bird banks past the gondola at 4.2 seconds. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
 
 [Style chart](docs/fantasy/styles.jpg) · [Fantasy gallery](https://xpfasd2.github.io/ai-animation-studio/fantasy/?lang=en)
 
@@ -144,13 +144,13 @@ The last command renders the built-in Paper Cranes scene into clean, zh and en. 
 
 ### Moonbound · Nine ways to reach the Moon
 
-The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. Watch the fourth flight at 14.8 seconds. A different canopy catches the rider in each world. Compare the landing with the leap to the Moon at 33.9 seconds. The characters never speak. Their moving name tags and the closing message change with the language.
+The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. Watch the fourth flight at 14.8 seconds. A different canopy catches the rider in each world. At 30 seconds the launch supports fold away and loose sheets take flight. Follow the leap to the Moon at 33.9 seconds. The characters never speak. Their moving name tags and the closing message change with the language.
 
 [Moonbound gallery](https://xpfasd2.github.io/ai-animation-studio/night/?lang=en) · [Style chart](docs/night/styles.jpg) · [Animation guide](skills/pixel-explainer/references/moonbound.md)
 
 ### The soda collection · Science in motion
 
-31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Watch a burst, porcelain petals and pixel steps frame a single molecule at 10 seconds. Compare the dew point diagrams at 14 seconds. At 26 seconds, watch what the sliding drop uncovers in each pair of glasses.
+31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Follow a droplet down the painted can. Watch a burst, porcelain petals and pixel steps frame a single molecule at 10 seconds. Compare the dew point diagrams at 14 seconds. At 26 seconds, watch what the sliding drop uncovers in each pair of glasses.
 
 [Compare the films](https://xpfasd2.github.io/ai-animation-studio/?lang=en) · [Style sheet](skills/pixel-explainer/references/styles.jpg) · [English subtitles](docs/en/captions.srt) · [Shadow project](skills/pixel-explainer/assets/shadow)
 
@@ -196,7 +196,7 @@ python scripts/demo.py output 21 30 --lang both --jobs 2
 
 第一条渲染命令生成月夜火柴人和磷光雷达，每支 36 秒、每秒 30 帧。后两条命令预览并渲染灯影奇谈和夜光菌林，每支 30 秒、每秒 24 帧。两个系列的 1080 × 1920 母版都写入 output/zh 和 output/en。内存有限时把 --jobs 改为 1。渲染内置示例无需 API 密钥。
 
-> $pixel-explainer 对比 21 号灯影奇谈和 30 号夜光菌林第 23 秒与第 25 秒的画面。精修镜片起雾的过程，保留清晰的镜框，先出现细雾珠，再逐渐连成一片。用内置中文配音输出两版成片。
+> $pixel-explainer 对比 21 号灯影奇谈和 30 号夜光菌林第 1.4 秒与第 2.9 秒的画面。跟住罐壁左侧的大水珠，让它接连吸收两颗小水珠，水珠变形时投影也贴着罐壁移动。用内置中文配音输出两版成片。
 
 > $pixel-explainer 为什么铅笔插进水里看起来会弯？请沿用 04 号工程蓝图的画法，画出光线经过水面时的路径，做成 20 秒中英文双语短片，配字幕和音乐。
 
@@ -206,7 +206,7 @@ python scripts/demo.py output 21 30 --lang both --jobs 2
 
 60 部画风样片和两部番外均提供中英文提示词，两支混剪可查看对应系列的提示词。做新片选 **生成**，修改现有镜头选 **精修**。想沿用画风另讲一个故事，点 **换主题**。复制改好的提示词到装有 Skill 的 Codex 会话，精修时一并提供原片或工程。
 
-[试改第 51 款「青花龙宫」](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&mode=polish&id=51)。在约 2.5 秒处，旅人的目光跟着一朵瓷花。让花瓣倾斜时，检查钴蓝内瓣是否越出瓷边、花朵是否挡住眼睛，再把修前修后的同一帧并排对照。
+[试改第 51 款「青花龙宫」](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&mode=polish&id=51)。先在 1.43 秒看锅炉侧窗里的青花浮雕，再到 2.5 秒跟着旅人的目光看瓷花。检查两处花纹是否呼应，把修前修后的同一帧并排对照。
 
 在 Skill 目录运行下列命令即可获取提示词。生成视频请使用下方的渲染命令。
 
@@ -231,7 +231,7 @@ python scripts/studio.py assets/moon output/moon --speech none
 
 ### 幻境列车 · 20 种魔幻 3D 画风
 
-机械鸟掠过车头，收翼落在旅人的手套上。第 2.6 秒，看看望远镜里映出的是星环、朱梅还是另一件小物。第 4.2 秒，飞鸟从吊篮旁转弯爬升。每支 5 秒短片都有独立的三维角色、场景、材质、配乐和合成拟音。展厅可切换列车、人物与远景。中英文版分别绘制片名和末镜短句，中段人物特写无字。两版都保留无对白配乐。
+锅炉上的珐琅叶片旋开，星环、朱梅和青花等二十款浮雕依次登场。机械鸟掠过车头，收翼落在旅人的手套上。第 2.6 秒，看看望远镜里映出的是星环、朱梅还是另一件小物。第 4.2 秒，飞鸟从吊篮旁转弯爬升。每支 5 秒短片都有独立的三维角色、场景、材质、配乐和合成拟音。展厅可切换列车、人物与远景。中英文版分别绘制片名和末镜短句，中段人物特写无字。两版都保留无对白配乐。
 
 [对照 20 种画风](docs/fantasy/styles.jpg) · [魔幻 3D 展厅](https://xpfasd2.github.io/ai-animation-studio/fantasy/?lang=zh)
 
@@ -249,13 +249,13 @@ python assets/fantasy/render.py output 54 --lang both
 
 ### 奔月计划 · 九种奔向月亮的方式
 
-实践派先动手，完美派反复改图纸。谁先到达月亮？每支短片用 36 秒讲完六次试飞。第 14.8 秒，九种救生翼各自撑开。先看旅人怎样屈膝落地，再对比第 33.9 秒跳向月亮的动作。角色全程无对白，动作、原创配乐和拟音带着故事往前走。跟随角色移动的名牌和片尾文字都有中英文版。
+实践派先动手，完美派反复改图纸。谁先到达月亮？每支短片用 36 秒讲完六次试飞。第 14.8 秒，九种救生翼各自撑开。第 30 秒，支臂外翻，气流掀起图纸。再看旅人怎样在第 33.9 秒跳向月亮。角色全程无对白，动作、原创配乐和拟音带着故事往前走。跟随角色移动的名牌和片尾文字都有中英文版。
 
 [奔月展厅](https://xpfasd2.github.io/ai-animation-studio/night/?lang=zh) · [画风对照图](docs/night/styles.jpg) · [制作指南](skills/pixel-explainer/references/moonbound.md)
 
 ### 冰汽水系列 · 科普动画
 
-31 种画风各有两套完整的画面标注、旁白和字幕。从第 10 秒看漫画爆框、青花花瓣和掌机方格怎样引出一颗水分子。第 14 秒对比露点图解。第 26 秒，留意大水滴在雾面上划过时，镜片后面露出的细节。
+31 种画风各有两套完整的画面标注、旁白和字幕。开场先看水珠滑过罐标，再从第 10 秒看漫画爆框、青花花瓣和掌机方格怎样引出一颗水分子。第 14 秒对比露点图解。第 26 秒，留意大水滴在雾面上划过时，镜片后面露出的细节。
 
 [同屏对比科普画风](https://xpfasd2.github.io/ai-animation-studio/?lang=zh) · [31 款画风总览](skills/pixel-explainer/references/styles.jpg) · [中文字幕](docs/zh/captions.srt) · [光影番外源码](skills/pixel-explainer/assets/shadow)
 

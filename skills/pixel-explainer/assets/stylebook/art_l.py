@@ -9,10 +9,12 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .can_optics import prop_water
     from .condensate import fog_layer
     from .vapor import pickup
 else:
     from font_paths import font_path
+    from can_optics import prop_water
     from condensate import fog_layer
     from vapor import pickup
 
@@ -311,6 +313,7 @@ def sc(im, x, y, z, wet, t, rot):
     if wet > 0.56:
         ln(d, [(212, max(149, yy - 47)), (212, yy)], 187, 4)
     jewel(d, 212, yy, wet * (11 + p * 6) * sin(p * pi) ** 0.35)
+    prop_water(a, 29, t)
     a.putalpha(a.getchannel(0).point(lambda x: 255 if x else 0))
     place(im, a, x, y, z, rot)
 
@@ -943,6 +946,7 @@ def luma(im, x, y, z, t, wet, rot=0):
         bead(d, xx, yy, 11 * wet)
         star(d, xx - 3, yy - 4, wet * max(0, cos(t * 5 + j * 1.23)) ** 9 * 15, "#ffffff")
     el(D.Draw(im), x, y + z * 183, z * 120, ink, z * 17)
+    prop_water(a, 30, t)
     place(im, a, x, y, z, rot)
 
 

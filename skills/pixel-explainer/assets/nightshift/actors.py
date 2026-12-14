@@ -682,6 +682,12 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
         arms = (_mix((8, 38), (13, -23), q), _mix((-2, 38), (4, -14), q))
         bend1 = 1.0
         wind = 0.88
+        if who and 30 < t < 30.75:
+            # A gust reaches the watcher after the launch lights fire.
+            brace = sin(pi * _ease((t - 30.02) / .64))
+            lower = _plus(lower, (-8 * brace, 3 * brace))
+            arms = (_mix(arms[0], (31, -18), brace), _mix(arms[1], (24, -23), brace))
+            nod += 13 * brace
         if who == 0 and 15.18 <= t < 15.4:
             # The rider pivots toward the falling craft, keeping the planted
             # boots in the same world positions while the arms fold inward.
@@ -789,6 +795,14 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
             arms = (_mix(arms[0], (27 + 4 * breath, -29), point), arms[1])
             lean -= 8 * point
             nod -= 6 * point
+            if 29.62 < t < 30.89:
+                # Brace on the seat, then straighten against acceleration.
+                load = _ease((t - 29.62) / .34) - _ease((t - 30.15) / .74)
+                kick = sin(pi * _ease((t - 30) / .46))
+                lean += 19 * load - 27 * kick
+                nod -= 11 * kick
+                foot1 = _mix(foot1, (9, 19), load)
+                arms = (_mix(arms[0], (21, 31), load), _mix(arms[1], (-24, 27), load))
             if 13.7 < t < 14.24:
                 # Look down, pull in the free leg, then spring clear of the seat.
                 check = sin(pi * _clamp((t - 13.7) / 0.54)) ** 2
@@ -851,6 +865,10 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
         foot0 = (-17, -4)
         foot1 = (17, -4)
         arms = (_mix((8, 38), (30, -17), shock), _mix((-2, 37), (13, -10), shock))
+        if who and 30.75 < t < 32.57:
+            reach = sin(pi * _ease((t - 30.81) / 1.54))
+            arms = (arms[0], _mix(arms[1], (23, -32), reach))
+            nod -= 20 * reach
         bend1 = 1.0
     # Apply the body rotation last. Forearms remain free to brace or grab.
     shoulder = _plus(lower, _polar(lean, 34.5))

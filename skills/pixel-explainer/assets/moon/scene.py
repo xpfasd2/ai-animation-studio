@@ -448,6 +448,40 @@ def viewfinder(im, ex, ey, mx, my, theta):
         layer.line([origin, end], fill=(165, 232, 255, 136))
 
 
+def phase_dial(d, ex, ey, theta, mx, my):
+    """Trace the Sun–Earth–Moon angle and the terminator's equator crossing."""
+    # The two arms share Earth's centre. Only the Moon arm moves.
+    def at(a, r):
+        return round(ex + r * math.cos(a)), round(ey - r * math.sin(a))
+
+    d.line((ex - 43, ey, ex - 20, ey), "#f9b960")
+    d.line([at(theta, 21), at(theta, 36)], "#b1f6ff")
+    d.arc((ex-30, ey-30, ex+30, ey+30), 180, 360 - math.degrees(theta), "#9369af", 3)
+    d.arc((ex-30, ey-30, ex+30, ey+30), 180, 360 - math.degrees(theta), GOLD)
+    for j in range(13):
+        a = j * math.pi / 12
+        if a >= theta:
+            d.line([at(a, 27), at(a, 33 if j % 3 == 0 else 30)], "#fff0a3")
+    rim(d, *at(theta, 30), 3, INK)
+    rim(d, *at(theta, 30), 2, ICE)
+    rim(d, *at(theta, 30), 1, "#ffffff")
+    # Brackets move with the orbit, clear of the horizontal sunlight arrows.
+    for angle in (-74, 58):
+        d.arc((mx-16, my-16, mx+16, my+16), angle, angle+24, ICE, 2)
+    # Track the lit width along the equator of the larger Earth-view disk.
+    # At quadrature both sliders align with its vertical centreline.
+    edge = 108 + round(43 * math.cos(theta))
+    for side in (-1, 1):
+        y = 254 + side * 48
+        d.line((65, y, 151, y), "#676093", 2)
+        if edge > 65:
+            d.line((65, y, edge, y), "#ffbe62", 2)
+        for j in range(9):
+            x = round(65 + 86 * j / 8)
+            d.line((x, y, x, y + side * (3 if j % 4 == 0 else 1)), "#e0defa")
+        d.polygon([(edge-3, y+side), (edge+3, y+side), (edge, y-side*4)], GOLD)
+
+
 def draw(shot, u, t):
     scene = shot["id"]
     labels = []
@@ -585,18 +619,7 @@ def draw(shot, u, t):
         for k in [25, 191]:
             spark(d, k, 202, 2, "#a7c8ff")
         moon(im, 108, 254, 43, theta)
-        # Fine engraved sights surround the magnified disk. Mark the two
-        # ends of the curved terminator without painting over the lunar face.
-        for sign in (-1, 1):
-            for j in range(-3, 4):
-                a = sign * math.pi / 2 + j * 0.155
-                x1 = 108 + round(46 * math.cos(a))
-                y1 = 254 + round(46 * math.sin(a))
-                r = 49 if j == 0 else 47
-                d.line(
-                    (x1, y1, 108 + round(r * math.cos(a)), 254 + round(r * math.sin(a))),
-                    GOLD if j == 0 else "#968bca",
-                )
+        phase_dial(d, ex, ey, theta, mx, my)
         labels.extend(
             [
                 (34, 254, "地面视角", 8, ICE, "small"),

@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { crosswind, messenger } from './crosswind.js'
+import { escapement } from './escapement.js'
 import {
   group,
   ball,
@@ -311,8 +312,10 @@ export function dispatch(id, scene, train, air, rim, fill, soft) {
   // The return of the motif in the wide shot is deliberately off axis.
   // One near pass and two farther companions give the pullback parallax.
   const flight = [miniature(air, id), miniature(air, id), miniature(air, id)]
+  const iris = escapement(train, id, miniature, edge)
 
   function light(t, shot, u) {
+    iris(t, shot)
     wind(t, shot)
     const flare = s((t - .71) / .58)
     const reply = s((t - 2.1) / .57) - s((t - 2.96) / .35)

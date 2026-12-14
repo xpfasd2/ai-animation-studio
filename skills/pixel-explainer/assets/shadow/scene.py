@@ -90,6 +90,29 @@ def arrow(x, y, angle, col):
     art.end()
 
 
+def reader(offset):
+    """A belt-driven cursor runs on the bench rail, aligned with the shadow tip."""
+    # Both pulleys see exactly the same belt displacement.
+    for y in (66, 81):
+        wire((-130, y, 1), (130, y, 1), D, 3.6)
+        wire((-130, y, 1.4), (130, y, 1.4), "6695a6", 1.1)
+    for sign in (-1, 1):
+        for i in range(-10, 10):
+            xx = (i * 13 + sign * offset + 130) % 260 - 130
+            y = 73.5 + sign * 7.5
+            wire((xx, y-1.1, 1), (xx, y+1.1, 1), "ffd561", 1.6)
+        x = sign * 130
+        pipe(x, 73.5, 0, 8.2, 4, Y, O, D)
+        for i in range(3):
+            a = 2 * pi * i / 3 - offset / 7.5
+            wire((x, 73.5, 4.1), (x+7*cos(a), 73.5+7*sin(a), 4.1), D, 2)
+        disc(*iso(x, 73.5, 4), 2, P)
+    block(offset - 10, 67, 2, 20, 14, 7, ICE, B, D)
+    pg([iso(offset+dx, y, 10) for dx, y in [(-9, 73), (9, 73), (0, 53)]], D)
+    pg([iso(offset+dx, y, 10) for dx, y in [(-5, 71), (5, 71), (0, 58)]], "60ffdf")
+    disc(*iso(offset, 75, 11), 2.4, "fffce0")
+
+
 def paired_scales(x):
     # Identical scales on the overhead rail and the workbench. Each carriage
     # has its own colour. The pointers meet at zero when the lamp is overhead.
@@ -193,6 +216,7 @@ def draw(shot, u, t):
             wire((-x, y, 0), (-x, y + 2, 0), "488a88", 1)
         oval(*iso(-x, 52, 1), 6, 3, "0e7e89")
         oval(*iso(-x, 52, 1), 3, 1.5, "93fff6")
+    reader(-x)
     paired_scales(x)
     for j in range(3, 0, -1):
         oval(*shadow, 16 + j * 1.4, 8.3 + j * 0.8, "16142a3a")
@@ -226,7 +250,7 @@ def draw(shot, u, t):
     if i != 1:
         d = -1 if i == 0 else 1
         arrow(lamp[0] + 56 * d, lamp[1] + 29 * d, 30 + (180 if d < 0 else 0), Y)
-        arrow(*iso(-x, 76, 0), 30 + (180 if d > 0 else 0), "73f2e5")
+        arrow(*iso(-x, 101, 0), 30 + (180 if d > 0 else 0), "73f2e5")
     # Motor, reflector and emitter.
     # Flexible supply cable hangs from the left stop and follows the trolley.
     ax, ay = iso(-148, 0, 333)
@@ -262,6 +286,18 @@ def draw(shot, u, t):
     disc(xx, yy, 12, "ffffbc")
     disc(xx, yy, 7, "ffffff")
     pg([(xx - 14, yy - 26), (xx + 14, yy - 26), (xx + 28, yy - 6), (xx - 28, yy - 6)], O)
+    for j in range(-3, 4):
+        ln(xx + 4*j, yy-24, xx + 7.7*j, yy-9, "c74b25" if j > 0 else "ffcb58", 2)
+    # The articulated sensor follows the fixed top of the post.
+    art.tr(xx, yy, 1, -180 / pi * np.arctan2(tip[0] - xx, tip[1] - yy))
+    for side in (-1, 1):
+        box(17*side-2, -5, 4, 16, D, 2)
+        disc(17*side, 8, 3.4, B)
+        disc(17*side, 8, 1.6, P)
+    box(-17, 8, 34, 4, D, 2)
+    box(-12, 9, 24, 2, "ffe88c", 1)
+    oval(0, 13, 7, 2.2, "ffffed")
+    art.end()
     oval(xx, yy - 26, 14, 6, "ffbd46")
     box(xx - 29, yy - 9, 58, 7, D, 3)
     ln(xx - 18, yy - 12, xx - 9, yy - 24, "fff0a8", 2)

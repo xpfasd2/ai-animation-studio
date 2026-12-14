@@ -1,5 +1,9 @@
 # Moonbound · 奔月计划
 
+Follow the final departure in [sendoff.py](../assets/nightshift/sendoff.py). Step through 29.9, 30.45 and 31.2 s. Check the hinge on each support before the sheets lift. Keep the rider balanced as the person on the right shields their face and reaches for the drawings.
+
+在 [sendoff.py](../assets/nightshift/sendoff.py) 检查第六次起飞。对照 29.9、30.45 和 31.2 秒，先看支臂是否绕固定铰点打开，再看图纸是否随气流逐张飞起。旅人要稳住身体，右侧角色先护脸再伸手追纸。
+
 In [courier.py](../assets/nightshift/courier.py), the companion speeds up with each launch. Check the far pass against the lunar mask at full resolution. It clears the scene by 33.56 s. Step through 33.9–34.5 s to check seat release, foot contact and the final balance before the wave.
 
 [courier.py](../assets/nightshift/courier.py) 让绕月的小物随起飞加速。按原尺寸检查月缘对远侧轮廓的遮挡。小物在 33.56 秒前退出。逐帧回看 33.9–34.5 秒的离座和落脚，确认站稳再举手。

@@ -10,10 +10,12 @@ from functools import lru_cache as cache
 
 if __package__:
     from .font_paths import font_path
+    from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     from font_paths import font_path
+    from can_optics import opening
     from condensate import condensate
     from vapor import closeup
 
@@ -446,6 +448,7 @@ def can27(x, y, z, t, wet, rot=0):
         gem(xx, yy, r * smooth((wet - rng.random() * 0.56) * 2.5), t)
     k = (t * 0.34) % 1
     gem(69, -64 + 184 * smooth(k), wet * (10 + 5 * k) * smooth(k * 13) * smooth((1 - k) * 21), t)
+    opening(g, 27, t)
     g.restore()
 
 
@@ -1042,6 +1045,7 @@ def can28(x, y, z, a, t, wet):
         wetink(xx, yy, rng.uniform(3, 12) * smooth((wet - rng.random() * 0.58) * 2.5), t)
     phase = (t / 3) % 1
     wetink(84, -73 + 199 * smooth(phase), 15 * wet * smooth(phase * 8) * smooth((1 - phase) * 11), t)
+    opening(g, 28, t)
     g.restore()
 
 

@@ -10,10 +10,12 @@ from PIL import Image
 
 if __package__:
     from .font_paths import font_path
+    from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     from font_paths import font_path
+    from can_optics import opening
     from condensate import condensate
     from vapor import closeup
 
@@ -568,6 +570,7 @@ def tin21(x, y, z, t, wet=1):
     for j in range(1,7):
         bead21(74+sin(j*2),-19+146*ease(phase-j*.021),wet*(4-.55*j)*min(1,phase*7))
     bead21(74, -19 + 146 * ease(((t + 0.67) % 2.7) / 2.7), wet * 14)
+    opening(C, 21, t)
     end()
 
 
@@ -954,6 +957,7 @@ def vase(x, y, z, a, wet, t):
         for j in range(1,5):
             bluebead(82+2*sin(j),y0-5*j,r*(.36-.06*j))
         bluebead(82,y0,r)
+    opening(C, 22, t)
     end()
 
 
@@ -1429,6 +1433,7 @@ def urn(x, y, z, a, t, wet=1):
     for j in range(2):
         p = (t * 0.36 + j * 0.5) % 1
         gem(62, -103 + 218 * ease(p), 13 * wet * sin(p * pi) ** 0.34)
+    opening(C, 23, t)
     end()
 
 

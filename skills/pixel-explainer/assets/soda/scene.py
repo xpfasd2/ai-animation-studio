@@ -205,6 +205,70 @@ def dots():
     ]
 
 
+def rolling_lens(a, d, y, size, fall):
+    """Magnify a moving patch of the actual painted label beneath a bead."""
+    x = 81
+    if size < 3:
+        bead(d, x, y, size)
+        return
+    r = size + 1
+    h = r + round(3 * sin(pi * fall))
+    ink = a.load()
+    scan = []
+    for dy in range(-h, h + 1):
+        for dx in range(-r, r + 1):
+            rr = (dx / r) ** 2 + (dy / h) ** 2
+            if rr >= 0.92 or y + dy >= a.height:
+                continue
+            # A convex front bends the edge rays more than the centre.
+            k = 0.51 + rr * 0.25
+            color = ink[round(x + dx * k), round(y + dy * k)]
+            if color[3]:
+                caustic = max(0, (dy / h - 0.17)) * 150
+                color = tuple(min(255, round(v * 0.66 + bump + caustic)) for v, bump in zip(color, (16, 38, 56)))
+            else:
+                color = "#70dbf3"
+            scan.append((x + dx, y + dy, color))
+    oval(d, x + 1, y + 2, r, h, "#903747")
+    oval(d, x, y, r, h, "#472850")
+    for xx, yy, color in scan:
+        d.point((xx, yy), color)
+    d.arc((x-r+1, y-h+1, x+r-1, y+h-1), 25, 113, "#95faff", 2)
+    d.arc((x-r+1, y-h+1, x+r-1, y+h-1), 193, 279, "#fffeea")
+    oval(d, x - 2, y - h + 3, 1, 1, white)
+    d.point((x + r - 2, y - 1), white)
+
+
+def splash(d, x, y, z, q):
+    """Two curling sheets recoil into a central jet before the ripples spread."""
+    if q >= 0.185:
+        return
+    def pos(dx, dy):
+        return round(x + dx * z), round(y - dy * z)
+    u = q / 0.185
+    for side in (-1, 1):
+        p = sat(u * 1.7)
+        h = (12 if side == -1 else 9) * sin(pi * p) ** 1.2
+        if h > 0.7:
+            w = (6 + 16 * p) * side
+            pts = [pos(0, 0), pos(w * .5, h * .33), pos(w, h),
+                   pos(w * .82, h * .25), pos(w * 1.18, 0)]
+            d.polygon(pts, "#43b5e4", "#364777")
+            d.line(pts[:3], "#f9ffff", 2)
+    v = sat((u - .18) / .82)
+    lift = 16 * sin(pi * v) ** 1.5
+    if lift > 1:
+        d.polygon([pos(-7, 0), pos(-2, lift * .38), pos(0, lift),
+                   pos(2, lift * .36), pos(7, 0)], "#86ecff", "#365786")
+        d.line([pos(-4, 1), pos(0, lift)], white)
+        bead(d, *pos(0, lift + sin(pi * v) * 4), round(3 * (1 - v)) + 1)
+    for i in (0, 1):
+        v = sat((u - i * .21) * 1.34)
+        r = 3 + 25 * v
+        if 0 < v < 1:
+            d.arc((*pos(-r, 4 * v), *pos(r, -5 * v)), 6, 166, (242, 255, 252, round(255 * (1 - v))))
+
+
 def can(im, x, bottom, z, t, wet):
     a = body().copy()
     d = ImageDraw.Draw(a)
@@ -269,7 +333,7 @@ def can(im, x, bottom, z, t, wet):
         size = round(wet * (3 + 3 * p) * min(1, p * 14))
         if size > 2 and fall > 0:
             oval(d, 81, y - 3, size - 2, size + 1, "#82edff", "#274c80")
-        bead(d, 81, y, size)
+        rolling_lens(a, d, y, size, fall)
         for j, (bx, by) in enumerate([(17, 97), (82, 55), (34, 40), (68, 138)]):
             star(d, bx - 1, by - 1, max(0, sin(t * 5.1 - j * 1.6)) ** 8 * 7 * wet, white)
     w, h = round(101 * z), round(197 * z)
@@ -301,6 +365,7 @@ def can(im, x, bottom, z, t, wet):
     if wet > 0.45 and z < 1.22:
         # Splash is in front of the rolled rim. Shorter arcs follow the first one.
         q = (t / 3 + 0.16) % 1
+        splash(sh, x + 31 * z, bottom + 2, z, q)
         if q < 0.15:
             for j in range(5):
                 k = sat((q - j * 0.009) / 0.112)

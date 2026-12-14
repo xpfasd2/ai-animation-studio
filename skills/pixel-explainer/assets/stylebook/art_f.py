@@ -10,11 +10,13 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from can_optics import opening
     from condensate import condensate
     from vapor import closeup
 
@@ -612,6 +614,7 @@ def tin(n, x, y, z, a, wet, t):
         drop(88, yy, (9 + 11 * a) * wet * ease(a * 15) * ease((1 - a) * 13))
         if n == 14:
             light(88, yy, 21 * wet, t * 1.4)
+    opening(C, n, t)
     end()
 
 

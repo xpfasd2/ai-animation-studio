@@ -1,5 +1,9 @@
 # Soda 00–30 · 汽水系列 31 种画风
 
+For 01–30, inspect the left side of the can at 1.4 s and 2.9 s. [can_optics.py](../assets/stylebook/can_optics.py) works in local can coordinates. Match the highlight and contact shadow to the curved wall, checking the water against the paint while the can moves. In 00 follow the right bead to the tabletop at 2.52 s.
+
+01–30 号先看 1.4 秒和 2.9 秒罐身左侧的水珠。[can_optics.py](../assets/stylebook/can_optics.py) 使用罐身局部坐标。罐子移动时，水珠的亮边和投影要紧贴弧面，检查珠内图案与罐标能否对应。00 号改看右侧水珠，在 2.52 秒跟到桌面。
+
 Use `python scripts/brief.py 00 --lang en` from the skill root for a shot brief. [finishing.py](../scripts/finishing.py) controls the camera, optical transitions and caption accents in the stylebook. [refine_first.py](../assets/stylebook/refine_first.py) adds surfaces and local action to the early styles.
 
 运行 `python scripts/brief.py 00 --lang zh` 获取分镜提示词。改编号查看其他画风。00 号的水珠、反光、波纹在 [scene.py](../assets/soda/scene.py) 内绘制。

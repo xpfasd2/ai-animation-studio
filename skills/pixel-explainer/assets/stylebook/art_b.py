@@ -10,11 +10,13 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from can_optics import opening
     from condensate import condensate
     from vapor import closeup
 
@@ -244,6 +246,7 @@ def wet(c, kind, t, amount):
             k = max(0, sin(t * 5 + i * 2.54)) ** 14
             if k > 0.05:
                 star(c, x - r * 0.35, y - r * 0.4, 9 * k, 0xFDFAFF, 1.8)
+    opening(c, kind, t)
 
 
 def mol(c, x, y, R, t, k):

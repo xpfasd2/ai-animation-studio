@@ -11,11 +11,13 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from can_optics import opening
     from condensate import condensate
     from vapor import closeup
 
@@ -459,6 +461,7 @@ def can(t, x, y, z, a, wet, p):
         for i, (dx, dy) in enumerate([(-89, 74), (-71, -121), (23, 109), (70, -142)]):
             bead(dx, dy, (0.74 + 0.12 * sin(t * 3 + i)) * wet, p)
             gleam(dx - 3, dy - 5, 13 * max(0, sin(t * 4 + i)) ** 5 * wet, white, 14)
+    opening(C, 7 if p else 8, t)
     C.restore()
 
 

@@ -12,19 +12,19 @@ from showcase import WATCH, films
 # Start in seconds, crop width, vertical offset from centre. Keep the action
 # inside a 4:5 window, above the captions and below the shot headings.
 SHOTS = {
-    "00": (1.25, 608, 0),
+    "00": (1.64, 616, 20),
     "01": (1.1, 560, 20),
     "02": (1.6, 560, 0),
     "03": (7.7, 576, -12),
     "04": (8.1, 656, 0),
     "05": (1.05, 640, 0),
-    "06": (10.9, 456, -66),
+    "06": (1.23, 520, 24),
     "07": (1.45, 648, 0),
-    "08": (24.75, 576, 0),
+    "08": (1.34, 600, 32),
     "09": (1.15, 656, 0),
     "10": (7.58, 600, 0),
     "11": (1.35, 568, 44),
-    "12": (23.58, 568, -40),
+    "12": (1.29, 560, -10),
     "13": (1.2, 576, 2),
     "14": (1.3, 632, 0),
     "15": (1.55, 648, 0),
@@ -43,29 +43,28 @@ SHOTS = {
     "28": (0.9, 656, 0),
     "29": (24.1, 472, -112),
     "30": (1.55, 632, 0),
-    "31": (30.05, 720, -60),
+    "31": (29.57, 720, 100),
     "32": (14.0, 704, -142),
-    "33": (30.55, 720, -16),
+    "33": (29.60, 720, 112),
     "34": (14.0, 720, -145),
-    "35": (30.1, 720, 20),
+    "35": (29.64, 720, 106),
     "36": (14.0, 720, -146),
-    "37": (14.0, 720, -112),
-    "38": (30.0, 720, -48),
-    "39": (31.12, 720, -40),
-    "R2": (13.95, 720, -70),
-    "R1": (10.65, 608, 0),
-    "moon": (0.46, 720, -5),
+    "37": (29.63, 720, 108),
+    "38": (29.46, 720, 98),
+    "39": (29.58, 720, 100),
+    "R2": (29.54, 720, 86),
+    "R1": (1.16, 608, 0),
+    "moon": (5.88, 664, -14),
     "shadow": (6.8, 720, 0),
 }
-SHOTS.update({str(n): (1.68, 720, 77) for n in range(40, 60)})
+SHOTS.update({str(n): (1.74, 720, 36) for n in range(40, 60)})
 
 SIZE = (200, 250)
 FRAMES = 12
 
 
-def render(item):
-    key = item["id"]
-    start, width, offset = SHOTS[key]
+def extract(item, shot, count):
+    start, width, offset = shot
     height = width * 5 // 4
     left = (720 - width) // 2
     top = (1280 - height) // 2 + offset
@@ -75,17 +74,28 @@ def render(item):
         imageio_ffmpeg.get_ffmpeg_exe(), "-nostdin", "-v", "error",
         "-ss", str(start), "-threads", "1", "-filter_threads", "1", "-i", str(clip),
         "-an", "-vf", f"fps=8,crop={width}:{height}:{left}:{top},scale={w}:{h}:flags=lanczos",
-        "-frames:v", str(FRAMES), "-pix_fmt", "rgb24", "-f", "rawvideo", "-",
+        "-frames:v", str(count), "-pix_fmt", "rgb24", "-f", "rawvideo", "-",
     ])
     step = w * h * 3
-    if len(buf) != step * FRAMES:
-        raise ValueError(f"Missing preview frames for {key}")
-    frames = [Image.frombytes("RGB", SIZE, buf[i:i + step]) for i in range(0, len(buf), step)]
+    if len(buf) != step * count:
+        raise ValueError(f"Missing preview frames for {item['id']}")
+    return [Image.frombytes("RGB", SIZE, buf[i:i + step]) for i in range(0, len(buf), step)]
+
+
+def render(item):
+    key = item["id"]
+    if item["seconds"] == 5:
+        # Cut from the traveler to the matching relief. Leave title text outside the crop.
+        frames = extract(item, SHOTS[key], 8) + extract(item, (0.63, 584, -42), 7)
+        durations = [310] + [125] * 6 + [210] + [125] * 6 + [390]
+    else:
+        frames = extract(item, SHOTS[key], FRAMES)
+        durations = [245] + [125] * (FRAMES - 2) + [260]
     # Hold the key poses briefly so moving artwork is legible at thumbnail size.
     path = WATCH / "previews" / (key + ".webp")
     frames[0].save(
         path, save_all=True, append_images=frames[1:], loop=0, quality=72,
-        duration=[245] + [125] * (FRAMES - 2) + [260], method=4,
+        duration=durations, method=4,
     )
     return path.stat().st_size
 

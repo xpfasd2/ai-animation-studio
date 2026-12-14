@@ -664,11 +664,12 @@ function jump(n) {
 // Keep each pair on the same source clock, including the two montage cuts.
 let focusLoop = !query.has('t') && query.get('focus') !== '0';
 function focusRange() {
-  if (film.id === 'moon') return [0, 2.23];
-  if (film.id === 'shadow') return [3, 6];
-  if (+film.id >= 40) return [1.68, 3.19];
-  if (+film.id >= 31 || film.id === 'R2') return [13.55, 15.88];
-  return [24.67, 26.97];
+  if (film.id === 'moon') return [4.52, 8.42];
+  if (film.id === 'shadow') return [6.2, 9.45];
+  if (film.id === '00') return [1.22, 3.41];
+  if (+film.id >= 40) return [0, 1.59];
+  if (+film.id >= 31 || film.id === 'R2') return [28.94, 31.91];
+  return [0.41, 3.36];
 }
 function setFocus(enabled) {
   focusLoop = enabled;
@@ -684,7 +685,7 @@ function setFocus(enabled) {
 function cues() {
   if (film.id === 'R2') return [
     [0, '起点', 'Start'], [8, '漆鲤', 'Koi'], [13.9, '开伞', 'Canopy'], [16, '飞艇', 'Airship'],
-    [24, '飞鲼', 'Manta'], [32, '列车', 'Train'], [34.5, '抵达', 'Landing']
+    [24, '飞鲼', 'Manta'], [29.6, '放倒支臂', 'Release'], [32, '列车', 'Train'], [34.5, '抵达', 'Landing']
   ];
   if (film.id === 'moon') return [
     [0, '星谷', 'Valley'],
@@ -698,10 +699,11 @@ function cues() {
     [3, '挡光', 'Light path'],
     [4.3, '侧视图', 'Side view'],
     [6, '反向移动', 'Reverse'],
-    [7.3, '刻度过零', 'Zero crossing']
+    [7.3, '刻度过零', 'Zero crossing'],
+    [8.25, '传动带', 'Belt']
   ];
   if (+film.id >= 40) return [
-    [0, '列车', 'Train'], [0.4, '飞鸟', 'Flyby'], [1.634, '旅人', 'Traveler'],
+    [0, '列车', 'Train'], [0.4, '飞鸟', 'Flyby'], [1.24, '珐琅窗', 'Relief'], [1.634, '旅人', 'Traveler'],
     [1.98, '落到手套', 'Perch'], [2.45, '镜面倒影', 'Reflection'],
     [3.201, '远景', 'Vista'], [3.95, '压翼转向', 'Bank']
   ];
@@ -713,11 +715,13 @@ function cues() {
     [13.9, '抓绳开伞', 'Canopy'],
     [15.05, '屈膝着地', 'Touchdown'],
     [19.2, '第五次', 'Fifth try'],
-    [29.6, '冲刺', 'Ascent'],
+    [29.6, '放倒支臂', 'Release'],
+    [30.24, '图纸飞起', 'Drafts lift'],
     [33.7, '离座落地', 'Landing']
   ];
   return [
     [0, '罐身', 'Surface'],
+    film.id === '00' ? [2.42, '落水', 'Splash'] : [1.28, '罐壁水珠', 'Droplet'],
     [7.5, '放大', 'Close-up'],
     [9.84, '微观转场', 'Reveal'],
     [10.38, '分子特写', 'Molecule'],

@@ -74,7 +74,7 @@ def make(base, report, out):
                 )
                 z.writestr(root + name, page, compress_type=ZIP_DEFLATED)
                 continue
-            if name.startswith(("night/", "prompts/", "fantasy/")):
+            if name.startswith(("night/", "prompts/", "fantasy/", "watch/")):
                 continue
             if p.suffix == ".mp4":
                 p = base / name

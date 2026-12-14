@@ -1,5 +1,9 @@
 # Fantasy Express · 幻境列车
 
+Watch the side of the boiler at 0.3, 0.85 and 1.43 s. In [escapement.js](../assets/fantasy/vol1/escapement.js), the gears open an enamel iris to reveal one miniature per world. Check that the teeth turn in opposite directions, that the relief clears the rim and that the valve below follows the wheel crank.
+
+在 0.3、0.85 和 1.43 秒观察锅炉侧面的机械窗。[escapement.js](../assets/fantasy/vol1/escapement.js) 控制齿轮、珐琅叶片与二十款微缩浮雕。检查齿轮反向转动、浮雕升起时避开窗沿，下方的滑阀跟着车轮曲柄往复运动。
+
 **20 worlds · 5 seconds · 1080 × 1920 · 30 fps**
 
 **20 种画风 · 3 个镜头 · 每片 150 帧**

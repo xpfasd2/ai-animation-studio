@@ -11,11 +11,13 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from can_optics import opening
     from condensate import condensate
     from vapor import closeup
 
@@ -637,6 +639,7 @@ def can(n, x, y, z, t, wet=1, a=0):
         if yy < y0 - 7:
             droplet(n, 75, y0, 6 * wet)
     droplet(n, 75, yy, (8 + f * 6) * wet * ease(f * 11) * ease((1 - f) * 19))
+    opening(g, n, t)
     pop()
 
 

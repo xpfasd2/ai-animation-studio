@@ -8,10 +8,12 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     from font_paths import font_path
+    from can_optics import opening
     from condensate import condensate
     from vapor import closeup
 
@@ -448,6 +450,7 @@ def fizz(c, x, y, z, t, wet, dance=1, rev=1, glasses=False):
         water(c, xx, yy + 18 * f, r * ease(1.6 * wet - i / 12))
     p = (t * 0.5) % 1
     water(c, 74, -29 + 122 * ease(p), 12 * wet * sin(pi * p) ** 0.3)
+    opening(c, 17, t)
     c.restore()
 
 
@@ -1133,6 +1136,7 @@ def canister(c, x, y, z, t, wet, tilt=0, gears=True):
         q = (t * 0.47 + i * 0.18) % 1
         water(c, i * 77, -113 + 237 * ease(q), 12 * wet * sin(q * pi) ** 0.3, True)
     star(c, -68, -152, 4 + 7 * (0.5 + 0.5 * sin(4 * t)) ** 6, H)
+    opening(c, 18, t)
     c.restore()
 
 

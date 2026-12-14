@@ -10,10 +10,12 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .can_optics import opening, _travel
     from .condensate import condensate
     from .vapor import closeup, pickup
 else:
     from font_paths import font_path
+    from can_optics import opening, _travel
     from condensate import condensate
     from vapor import closeup, pickup
 
@@ -224,6 +226,15 @@ def pc(x, y, s, t, wet=0):
         plop(x + 32 * s, y + (-25 + 70 * ease(f)) * s, 6 * s * wet)
         plop(x - 18 * s, y - 32 * s, 5 * s * wet)
         plop(x - 24 * s, y + 32 * s, 4 * s * wet)
+    if 0 <= t < 3.5:
+        # Keep the highlight, wake and pool strictly on the four-color LCD.
+        slide, _ = _travel(t, 24)
+        for j in range(7):
+            if slide > 0.12 * j + 0.09:
+                b(-31 + 2 * (j % 2), -44 + 10 * j, 2, 2, 0)
+        for h in (0.46, 0.835):
+            plop(x - 30 * s, y + (-44 + 86 * h) * s, 4.5 * s * ease((h - slide) * 14))
+        plop(x - 30 * s, y + (-44 + 86 * slide) * s, (6 + 2 * slide) * s)
 
 
 def bot(x, y, z, t, fog=None):
@@ -833,6 +844,7 @@ def tellycan(x, y, z, t, wet=1, ang=0):
     for j in range(1,5):
         dot(55,y0-6*j,wet*(4-.7*j)*ease(f*4))
     dot(55,y0,wet*10*ease(12*f)*ease(12*(1-f)))
+    opening(G, 25, t)
     end()
 
 
@@ -1283,6 +1295,7 @@ def tank(x, y, z, t, wet=1):
             continue
         dot(xx, yy, wet * (2 + i % 5))
     dot(52, -132 + 104 * ease((t * 0.36) % 1), 9 * wet)
+    opening(G, 26, t)
     end()
 
 

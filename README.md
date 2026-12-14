@@ -165,7 +165,7 @@ python scripts/demo.py output 21 30 --lang both --jobs 2
 
 The first render creates Moonlit Sticks and Phosphor Radar (36 s, 30 fps). The two demo commands preview and render Shadow Play and Luminous Forest (30 s, 24 fps). Both collections export 1080 × 1920 masters to output/en and output/zh. Use one worker if memory is limited. Local rendering requires no API key.
 
-> $pixel-explainer Compare frames at 23 and 25 seconds in Shadow Play and Luminous Forest. Refine the fog on both lenses. Keep a clear rim and let fine beads form before they join. Render both films with the bundled English narration.
+> $pixel-explainer Compare the left side of the cans in Shadow Play and Luminous Forest at 1.4 and 2.9 seconds. Follow the largest droplet. Keep its shadow attached as it gathers two smaller drops. Render both films with the bundled English narration.
 
 > $pixel-explainer Make a 20-second explainer about why a pencil looks bent in water. Draw the rays crossing the waterline in blueprint style 04. Render English and Mandarin versions with captions and music.
 
@@ -175,7 +175,7 @@ The first render creates Moonlit Sticks and Phosphor Radar (36 s, 30 fps). The t
 
 The 60 style samples and two bonus films each have two prompts in each language. The reels link to their collections. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
 
-[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 2.5 seconds the traveler follows a porcelain flower. Check that the blue inlay stays inside the petals and the flower clears the eyes. Compare matching frames before and after the adjustment.
+[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 1.43 seconds, check the ceramic flower inside the train’s mechanical iris. At 2.5 seconds, follow the traveler’s gaze to the matching flower. Compare matching frames before and after the adjustment.
 
 From the skill directory, print a brief with the following commands. The rendering commands below produce videos.
 
@@ -200,7 +200,7 @@ Voice options include your own WAV files, installed Windows voices and optional 
 
 ### Fantasy Express · 20 Three.js worlds
 
-Follow the mechanical bird from the train to the traveler’s glove. At 2.6 seconds, look inside the telescope for a tiny reflection. The bird banks past the gondola at 4.2 seconds. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
+Watch the enamel iris open on the boiler to reveal a different miniature in each world. Follow the mechanical bird from the train to the traveler’s glove. At 2.6 seconds, look inside the telescope for a tiny reflection. The bird banks past the gondola at 4.2 seconds. Each five-second film has its own 3D characters, architecture, materials, score and synthesized effects. Switch between the train, portrait and wide shots in the gallery. The English and Chinese editions localize the opening title and closing line. The close-up stays clear and the score has no dialogue.
 
 [Style chart](docs/fantasy/styles.jpg) · [Fantasy gallery](https://xpfasd2.github.io/ai-animation-studio/fantasy/?lang=en)
 
@@ -218,13 +218,13 @@ The last command renders the built-in Paper Cranes scene into clean, zh and en. 
 
 ### Moonbound · Nine ways to reach the Moon
 
-The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. Watch the fourth flight at 14.8 seconds. A different canopy catches the rider in each world. Compare the landing with the leap to the Moon at 33.9 seconds. The characters never speak. Their moving name tags and the closing message change with the language.
+The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. Watch the fourth flight at 14.8 seconds. A different canopy catches the rider in each world. At 30 seconds the launch supports fold away and loose sheets take flight. Follow the leap to the Moon at 33.9 seconds. The characters never speak. Their moving name tags and the closing message change with the language.
 
 [Moonbound gallery](https://xpfasd2.github.io/ai-animation-studio/night/?lang=en) · [Style chart](docs/night/styles.jpg) · [Animation guide](skills/pixel-explainer/references/moonbound.md)
 
 ### The soda collection · Science in motion
 
-31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Watch a burst, porcelain petals and pixel steps frame a single molecule at 10 seconds. Compare the dew point diagrams at 14 seconds. At 26 seconds, watch what the sliding drop uncovers in each pair of glasses.
+31 styles × 2 languages. Every linked film has on-screen labels, a matching voice-over and subtitles. Follow a droplet down the painted can. Watch a burst, porcelain petals and pixel steps frame a single molecule at 10 seconds. Compare the dew point diagrams at 14 seconds. At 26 seconds, watch what the sliding drop uncovers in each pair of glasses.
 
 [Compare the films](https://xpfasd2.github.io/ai-animation-studio/?lang=en) · [Style sheet](skills/pixel-explainer/references/styles.jpg) · [English subtitles](docs/en/captions.srt) · [Shadow project](skills/pixel-explainer/assets/shadow)
 

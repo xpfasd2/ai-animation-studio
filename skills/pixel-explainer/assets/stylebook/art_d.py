@@ -9,11 +9,13 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from can_optics import opening
     from condensate import condensate
     from vapor import closeup
 
@@ -357,6 +359,7 @@ def tin(c, x, y, z, t, wet=1, angle=0):
     for xx, yy, j in [(-75, -109, 0), (-85, 97, 1), (54, -123, 2)]:
         drop(c, xx, yy, 9 * wet)
         star(c, xx - 3, yy - 4, wet * 12 * (0.55 + 0.45 * cos(t * 4.8 + j * 2.11)) ** 6)
+    opening(c, 9, t)
     c.restore()
 
 
@@ -731,6 +734,7 @@ def green_can(c, x, y, z, wet, t, angle=0):
     dewprint(c, 86, y, (9 + f * 5) * wet * ease(f * 14) * ease((1 - f) * 15))
     for a, b, r in [(-72, -101, 7), (-92, -35, 10), (-80, 84, 9), (41, -119, 6), (101, 95, 5)]:
         dewprint(c, a, b, r * wet)
+    opening(c, 10, t)
     c.restore()
 
 

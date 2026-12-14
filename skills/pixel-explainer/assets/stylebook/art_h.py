@@ -6,10 +6,12 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .can_optics import prop_water
     from .condensate import fog_layer
     from .vapor import pickup
 else:
     from font_paths import font_path
+    from can_optics import prop_water
     from condensate import fog_layer
     from vapor import pickup
 
@@ -404,6 +406,7 @@ def popcan(im, x, y, z, t, wet, rot=0):
             162 + 141 * smooth((k - 0.24) / 0.61),
             round(wet * (17 + 8 * k) * smooth((1 - k) * 16)),
         )
+    prop_water(a, 19, t)
     sh(im, x, y + z * 161, 222 * z, 56 * z, 105)
     move(im, x, y, a, z, rot)
 
@@ -852,6 +855,7 @@ def tin2(im, x, y, z, rot, wet, t):
     for i in [0, 1]:
         p = (t * 0.33 + 0.31 * i) % 1
         water(a, 31 + 177 * i, 111 + 190 * smooth(p), 26 * wet * sin(p * pi) ** 0.48)
+    prop_water(a, 20, t)
     move(im, x, y, a, z, rot)
 
 

@@ -11,11 +11,13 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from can_optics import opening
     from condensate import condensate
     from vapor import closeup
 
@@ -573,6 +575,7 @@ def can(n, x, y, z, a, t, wet):
         for j, (xx, yy) in enumerate([(-82, -84), (83, -109), (-67, 90), (45, 134)]):
             bead(n, xx, yy, (9 + j % 2 * 4) * wet)
             star(xx - 6, yy - 6, (0.5 + sin(t * 4 + j * 12) * 0.47) ** 6 * 22 * wet, W)
+    opening(A, n, t)
     pop()
 
 
