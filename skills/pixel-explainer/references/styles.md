@@ -1,5 +1,9 @@
 # Soda 00–30 · 汽水系列 31 种画风
 
+At 20.9, 21.3 and 21.65 s, follow the neck that forms between two drops. In 01–30, [meniscus.py](../assets/stylebook/meniscus.py) joins the contours, preserves the projected area during recoil and uses the palette of the shot. Keep the diagram leader on the merged drop. In 00, check the two reflected horizons as the bead slides.
+
+对照 20.9、21.3 和 21.65 秒。01–30 号检查两颗小水珠怎样接触、连成一体再回弹。看水珠轮廓有没有跳变，标签引线有没有指偏。00 号另看两道海面倒影如何汇到一起。
+
 For 01–30, inspect the left side of the can at 1.4 s and 2.9 s. [can_optics.py](../assets/stylebook/can_optics.py) works in local can coordinates. Match the highlight and contact shadow to the curved wall, checking the water against the paint while the can moves. In 00 follow the right bead to the tabletop at 2.52 s.
 
 01–30 号先看 1.4 秒和 2.9 秒罐身左侧的水珠。[can_optics.py](../assets/stylebook/can_optics.py) 使用罐身局部坐标。罐子移动时，水珠的亮边和投影要紧贴弧面，检查珠内图案与罐标能否对应。00 号改看右侧水珠，在 2.52 秒跟到桌面。

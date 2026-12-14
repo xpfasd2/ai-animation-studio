@@ -158,12 +158,12 @@
 
 ```sh
 python -m pip install -r scripts/requirements.txt
-python assets/nightshift/render.py output 31 32 --lang both --jobs 2
-python scripts/demo.py output 21 30 --lang both --draft
-python scripts/demo.py output 21 30 --lang both --jobs 2
+python scripts/films.py list
+python scripts/films.py draft 21 30-32 --out boards
+python scripts/films.py render 21 30-32 --out output --lang both --jobs 2 --resume
 ```
 
-第一条渲染命令生成月夜火柴人和磷光雷达，每支 36 秒、每秒 30 帧。后两条命令预览并渲染灯影奇谈和夜光菌林，每支 30 秒、每秒 24 帧。两个系列的 1080 × 1920 母版都写入 output/zh 和 output/en。内存有限时把 --jobs 改为 1。渲染内置示例无需 API 密钥。
+先看四款分镜，再出中英文 1080 × 1920 母版。成片在 `output/zh` 和 `output/en`，配套提示词在 `output/briefs`。中断后用同一条命令续做，`--resume` 会跳过校验通过的作品。运行 `python scripts/brief.py 22 --mode shot --lang zh` 查看动作和秒点。用 `python scripts/films.py compare before.mp4 after.mp4 --out review` 对比两版成片，打开 `review/compare.html` 同步播放。更多用法见[批量生成与逐帧对照](skills/pixel-explainer/references/batch.md)。渲染内置示例无需 API 密钥。
 
 > $pixel-explainer 对比 21 号灯影奇谈和 30 号夜光菌林第 1.4 秒与第 2.9 秒的画面。跟住罐壁左侧的大水珠，让它接连吸收两颗小水珠，水珠变形时投影也贴着罐壁移动。用内置中文配音输出两版成片。
 
@@ -175,7 +175,7 @@ python scripts/demo.py output 21 30 --lang both --jobs 2
 
 60 部画风样片和两部番外均提供中英文提示词，两支混剪可查看对应系列的提示词。做新片选 **生成**，修改现有镜头选 **精修**。想沿用画风另讲一个故事，点 **换主题**。复制改好的提示词到装有 Skill 的 Codex 会话，精修时一并提供原片或工程。
 
-[试改第 51 款「青花龙宫」](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&mode=polish&id=51)。先在 1.43 秒看锅炉侧窗里的青花浮雕，再到 2.5 秒跟着旅人的目光看瓷花。检查两处花纹是否呼应，把修前修后的同一帧并排对照。
+[试改第 51 款「青花龙宫」](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh&mode=polish&id=51)。在 4.13 秒看吊篮两侧的铰链。让青花翼片在飞鸟转向时避开吊索，再把两版的同一帧并排对照。
 
 在 Skill 目录运行下列命令即可获取提示词。生成视频请使用下方的渲染命令。
 

@@ -14,7 +14,9 @@
     "detail_zh": "26.2 秒对照左右镜片。左边的大滴先滑下，水痕里能看到海平线。右边稍晚，检查镜片起伏时清晰区域不越过镜框。",
     "detail_en": "At 26.2 s, the left drop has slid farther, uncovering a sliver of sea. Delay the right drop. Keep both clear trails inside the moving frames.",
     "action_zh": "1.4 秒核对右侧水珠里的橙色罐标。2.52 秒水珠落桌，两侧水花先卷起，中央细柱随后弹起、落回水面。",
-    "action_en": "At 1.4 s check the orange label through the bead on the right. At 2.52 s let the splash curl outward on impact before a narrow central jet rises and falls back."
+    "action_en": "At 1.4 s check the orange label through the bead on the right. At 2.52 s let the splash curl outward on impact before a narrow central jet rises and falls back.",
+    "shot_zh": "21.4 秒让上下两条海面倒影靠拢，液桥变宽、轮廓回弹时保持水珠投影面积稳定。下滑后让罐壁留下断续细珠。",
+    "shot_en": "At 21.4 s, bring the two reflected horizons together. Hold projected area steady through the recoil, then leave a broken trail of beads as the drop descends."
   },
   {
     "id": "01",
@@ -31,7 +33,9 @@
     "detail_zh": "25.25 秒在右镜片把两颗天蓝水珠合成一颗，停帧检查漫画粗线只剩一圈，亮黄反光仍在珠底。",
     "detail_en": "At 25.25 s, merge two sky-blue beads on the right lens and check that a single bold outline encloses the yellow crescent at the bottom.",
     "action_zh": "1.35 秒让左侧水珠沾住漫画罐边的小滴，核对黑色描线随珠身压扁回弹，黄色爆框仍能看清。",
-    "action_en": "At 1.35 s, let the left bead pick up a smaller drop and check that its black outline compresses and rebounds without hiding the yellow burst."
+    "action_en": "At 1.35 s, let the left bead pick up a smaller drop and check that its black outline compresses and rebounds without hiding the yellow burst.",
+    "shot_zh": "21.12 秒让罐外两颗蓝水滴连上，核对粗黑漫画线从两圈变成一个轮廓，中间别留下黑横线。",
+    "shot_en": "At 21.12 s, join the two blue beads outside the can and check that the bold comic outlines become one contour without a black crossbar."
   },
   {
     "id": "02",
@@ -48,7 +52,9 @@
     "detail_zh": "26.3 秒让右镜片的青绿色水滴滑到下缘，透过弯曲的水痕检查远山墨色与周围留白能否分开。",
     "detail_en": "At 26.3 s, let the jade bead reach the lower right rim and check that the curved clearing reveals the ink wash against the unpainted paper.",
     "action_zh": "2.9 秒让青绿水珠沿墨色山脚收住，检查珠内的纸纹随折光放大，珠外的小船仍在原来的水线上。",
-    "action_en": "At 2.9 s, stop the jade bead below the ink hills and check that the grain enlarges inside the drop while the boat stays on its waterline."
+    "action_en": "At 2.9 s, stop the jade bead below the ink hills and check that the grain enlarges inside the drop while the boat stays on its waterline.",
+    "shot_zh": "21.25 秒让浅青液桥在山水画的水平罐壁上展宽，检查墨色排线收进同一滴水里，罐壁仍是一条直线。",
+    "shot_en": "At 21.25 s, widen the jade bridge on the horizontal wall and check that the ink hatching gathers inside one drop while the wall stays straight."
   },
   {
     "id": "03",
@@ -65,7 +71,9 @@
     "detail_zh": "24.7 秒让斜粉笔短线从镜片下缘向上积成雾，核对每一小笔是否跟着镜框轻摆。",
     "detail_en": "At 24.7 s, build mist from the lower rim in short diagonal chalk marks and check that each stroke follows the rocking frame.",
     "action_zh": "1.5 秒看罐左侧的粉笔线在水珠下放大，检查斜排短线留在珠内，右侧闪电边缘完整。",
-    "action_en": "At 1.5 s, magnify the chalkwork beneath the left bead and check that its hatching stays inside the drop and the lightning bolt remains readable."
+    "action_en": "At 1.5 s, magnify the chalkwork beneath the left bead and check that its hatching stays inside the drop and the lightning bolt remains readable.",
+    "shot_zh": "21.18 秒让两段青白粉笔线在接触点接成一圈，放大查看暗绿水滴内部的短斜线，别把它们画到黑板外侧。",
+    "shot_en": "At 21.18 s, join the pale chalk rims into a single contour and zoom in to keep the short diagonal strokes inside the dark green bead."
   },
   {
     "id": "04",
@@ -82,7 +90,9 @@
     "detail_zh": "25.9 秒让蓝色大滴沿右片下移，检查工程图的细引线仍指向雾珠群，避开正在滑动的亮边。",
     "detail_en": "At 25.9 s, slide the blue drop down the right lens and check that the drafting leader still points to the fine mist clear of the moving highlight.",
     "action_zh": "1.55 秒让四段黄色刻线随左侧水珠转动，逐帧检查弧心是否跟紧珠心，尺寸线继续固定在蓝图上。",
-    "action_en": "At 1.55 s, rotate four yellow arcs around the left drop and verify that their center tracks the bead while the dimension lines stay fixed on the blueprint."
+    "action_en": "At 1.55 s, rotate four yellow arcs around the left drop and verify that their center tracks the bead while the dimension lines stay fixed on the blueprint.",
+    "shot_zh": "21.22 秒沿蓝图竖直罐壁合并两个半圆，检查黄色细弧随液桥向外展开，青色外边线没有越过剖面。",
+    "shot_en": "At 21.22 s, join the two semicircles against the upright blueprint wall and check that the fine yellow arcs open outward without crossing the section line."
   },
   {
     "id": "05",
@@ -99,7 +109,9 @@
     "detail_zh": "26.3 秒让紫色水珠拖出一道透亮水痕，沿霓虹镜框内缘核对青色反光是否始终收在玻璃里。",
     "detail_en": "At 26.3 s, draw a clear track behind the violet drop and check along the neon rim that the cyan reflection stays inside the lens.",
     "action_zh": "2.8 秒让紫色大滴停在霓虹罐底，检查青色弧光随水珠回弹，斜向灯带只在珠内折弯。",
-    "action_en": "At 2.8 s, settle the violet drop low on the neon can and check that its cyan crescent rebounds with it and the light band bends only inside the bead."
+    "action_en": "At 2.8 s, settle the violet drop low on the neon can and check that its cyan crescent rebounds with it and the light band bends only inside the bead.",
+    "shot_zh": "21.28 秒让紫蓝水滴中间的霓虹细颈变宽，检查两道粉色弧光留在罐外，别在红色壁面拖出亮尾。",
+    "shot_en": "At 21.28 s, widen the neck between the violet beads and check that both pink arcs stay outside the can without trailing onto its red wall."
   },
   {
     "id": "06",
@@ -116,7 +128,9 @@
     "detail_zh": "25.2 秒让右镜片两枚钴蓝圆点收为一枚，检查白色负形高光在平面色块中仍然清楚。",
     "detail_en": "At 25.2 s, bring two cobalt circles together on the right lens and check that the white highlight remains a crisp cutout in the solid blue.",
     "action_zh": "1.35 秒让钴蓝圆点越过罐身斜条，核对两点收成单一轮廓，白色高光和黑白分界都干净。",
-    "action_en": "At 1.35 s, roll a cobalt bead across the diagonal bands and check that the two dots resolve into a clean silhouette with a white highlight."
+    "action_en": "At 1.35 s, roll a cobalt bead across the diagonal bands and check that the two dots resolve into a clean silhouette with a white highlight.",
+    "shot_zh": "21.4 秒把两枚钴蓝半圆收成单一色块，确认接缝已经消失，白色反光点与大片米色留白仍然分明。",
+    "shot_en": "At 21.4 s, resolve the cobalt semicircles into one flat shape and inspect the join for a seam while keeping the white highlight distinct from the cream field."
   },
   {
     "id": "07",
@@ -133,7 +147,9 @@
     "detail_zh": "26.4 秒让右镜片的青绿水珠停在橙色纸圈上方，核对深红切边没有压住珠底的暖色月牙。",
     "detail_en": "At 26.4 s, settle the green bead just above the orange paper rim and check that the dark red cut edge leaves its warm crescent visible.",
     "action_zh": "1.42 秒在红色纸圆牌左缘并合两滴水，核对六边形切面随挤压回弹，深色纸边没有跳出轮廓。",
-    "action_en": "At 1.42 s, join the beads at the red paper disk and check that the six-sided facets rebound without separating from the cut edge."
+    "action_en": "At 1.42 s, join the beads at the red paper disk and check that the six-sided facets rebound without separating from the cut edge.",
+    "shot_zh": "21.25 秒让两颗剪纸水滴从尖端连起，检查青色与奶白三角切面随液桥转折，别在窄处露出底纸。",
+    "shot_en": "At 21.25 s, join the paper beads at their tips and check that the teal and ivory facets follow the bend without exposing paper through the neck."
   },
   {
     "id": "08",
@@ -150,7 +166,9 @@
     "detail_zh": "26.2 秒沿右镜片水痕露出眨动的蓝眼睛，逐帧核对睫毛和瞳孔与起雾前的眼位一致。",
     "detail_en": "At 26.2 s, reveal the blue eye through the right lens as the bead drains and check the lash line and pupil against their positions before fogging.",
     "action_zh": "2.96 秒让淡蓝水珠停在罐底斜纹附近，检查光带在珠内放大时，海平线与玻璃外的橙片都不随之移动。",
-    "action_en": "At 2.96 s, settle the blue bead near the base stripes and check that only the print beneath it enlarges while the horizon and orange slice stay put."
+    "action_en": "At 2.96 s, settle the blue bead near the base stripes and check that only the print beneath it enlarges while the horizon and orange slice stay put.",
+    "shot_zh": "21.33 秒沿倾斜罐壁收拢两颗水珠，检查赛璐璐白色高光顺着蓝色外弧移动，亮边始终贴住斜面。",
+    "shot_en": "At 21.33 s, join the beads along the tilted wall and check that the white cel highlight follows the blue curve while the wet edge stays attached."
   },
   {
     "id": "09",
@@ -167,7 +185,9 @@
     "detail_zh": "26.35 秒让银蓝水滴到达右镜片底部，检查白星只在珠肩闪亮，金色镜框仍有连续的高光。",
     "detail_en": "At 26.35 s, settle the steel-blue drop near the bottom of the right lens and check that its white glint leaves the gold rim reflection intact.",
     "action_zh": "1.55 秒让银蓝水滴沿樱桃红罐壁稍停，观察金色轮廓是否跟随珠身变形，罐身高光仍保持连贯。",
-    "action_en": "At 1.55 s, pause the steel-blue drop on the cherry-red can and check that the gold contour flexes with it while the metal highlight stays continuous."
+    "action_en": "At 1.55 s, pause the steel-blue drop on the cherry-red can and check that the gold contour flexes with it while the metal highlight stays continuous.",
+    "shot_zh": "21.24 秒让两颗金属光水珠汇成一颗，逐帧检查暗紫腰线退去后，暖金反光在青蓝弧面上仍然连续。",
+    "shot_en": "At 21.24 s, merge the metallic beads and check frame by frame that the purple seam recedes while the gold reflection continues across the turquoise surface."
   },
   {
     "id": "10",
@@ -184,7 +204,9 @@
     "detail_zh": "25.9 秒让浅绿水滴在右镜片上拉长，检查珠底弧形排线仍贴着轮廓，细度与叶脉相称。",
     "detail_en": "At 25.9 s, stretch the pale green drop on the right lens and check that its curved hatching follows the lower contour at the scale of the leaf veins.",
     "action_zh": "2.8 秒把浅绿色水珠收在植物图鉴罐的下缘，放大核对珠内排线和珠外细叶脉的粗细层次。",
-    "action_en": "At 2.8 s, settle the pale green bead by the botanical label’s lower edge and inspect the contrast between its interior hatching and the leaf veins."
+    "action_en": "At 2.8 s, settle the pale green bead by the botanical label’s lower edge and inspect the contrast between its interior hatching and the leaf veins.",
+    "shot_zh": "21.36 秒让图鉴上两滴水的底部暗影靠拢，检查珠内墨绿排线止于弧边，图注引线仍指向水滴。",
+    "shot_en": "At 21.36 s, bring the botanical drops’ shadows together and check that the green hatching ends at the contour and the leader still points to the bead."
   },
   {
     "id": "11",
@@ -201,7 +223,9 @@
     "detail_zh": "26.3 秒让侦探右镜片的灰色水滴滑开，借黑白水痕露出眼神，检查帽檐下的瞳孔与暗部仍能分辨。",
     "detail_en": "At 26.3 s, uncover the detective’s gaze behind the sliding gray drop and check that the pupil remains distinct from the shadow under the hat.",
     "action_zh": "1.35 秒让灰色水珠掠过暗罐左侧的亮线，核对珠身里能看见条纹折光，侦探的剪影仍有清晰边缘。",
-    "action_en": "At 1.35 s, carry the gray bead across the noir can’s silver stripe and check its refracted line against the detective’s crisp silhouette."
+    "action_en": "At 1.35 s, carry the gray bead across the noir can’s silver stripe and check its refracted line against the detective’s crisp silhouette.",
+    "shot_zh": "21.3 秒让黑白水珠合拢，沿百叶窗的两道窄光带检查新轮廓，红色证据箭头不能被水珠完全挡住。",
+    "shot_en": "At 21.3 s, join the monochrome drops and follow the two slats of reflected light around the new contour, keeping the red evidence arrow legible."
   },
   {
     "id": "12",
@@ -218,7 +242,9 @@
     "detail_zh": "26.2 秒让右侧潜水镜里的亮青水珠下沉，检查清晰水痕露出的深蓝面罩和橙色密封圈之间仍有间隔。",
     "detail_en": "At 26.2 s, drain the bright cyan bead down the right diving lens and check for space between the exposed navy mask and the orange seal.",
     "action_zh": "1.4 秒让青色水珠在鲸鱼图案左侧稍停，检查深蓝接触阴影跟着水珠压扁，鲸鱼眼睛仍能辨认。",
-    "action_en": "At 1.4 s, pause the cyan bead beside the whale and check that the navy contact shadow flattens with it while the whale’s eye remains visible."
+    "action_en": "At 1.4 s, pause the cyan bead beside the whale and check that the navy contact shadow flattens with it while the whale’s eye remains visible.",
+    "shot_zh": "21.32 秒让水珠在潜水舱蓝色网格前接触，检查青色透光弧穿过液桥时没有在罐壁下方出现第二道倒影。",
+    "shot_en": "At 21.32 s, join the drops against the diving grid and check that the cyan arc crosses the bridge without leaving a duplicate below the wall."
   },
   {
     "id": "13",
@@ -235,7 +261,9 @@
     "detail_zh": "26.4 秒让牛仔帽下的右镜片露出狐眼，核对水珠的金色反光与深褐镜框之间还留着细缝。",
     "detail_en": "At 26.4 s, reveal the fox’s eye beneath the cowboy hat and check for a sliver of space between the bead’s gold reflection and the brown rim.",
     "action_zh": "1.5 秒让左侧水珠顺着西部徽章边缘汇合，检查金色珠底反光与绳结纹理没有熔成一条线。",
-    "action_en": "At 1.5 s, merge the beads beside the western badge and check that the golden reflection at the base stays distinct from the rope detail."
+    "action_en": "At 1.5 s, merge the beads beside the western badge and check that the golden reflection at the base stays distinct from the rope detail.",
+    "shot_zh": "21.25 秒让通缉令上的两颗蓝滴相连，检查金色反光点随深褐轮廓收缩，纸上的字和印章保持清楚。",
+    "shot_en": "At 21.25 s, join the two blue drops on the western poster and check that the gold reflections contract with the brown outline without obscuring the print."
   },
   {
     "id": "14",
@@ -252,7 +280,9 @@
     "detail_zh": "25.8 秒把右镜片的八面水珠沿滑动方向拉长，检查琥珀与蓝绿色切面交界处没有露底。",
     "detail_en": "At 25.8 s, elongate the eight-sided bead as it slides down the right lens and inspect the amber and teal facet seams for gaps.",
     "action_zh": "1.55 秒让八边形水滴在花窗左侧回弹，检查青蓝与琥珀切面的接缝随水珠一起移动，铅条保持原位。",
-    "action_en": "At 1.55 s, rebound the octagonal drop on the left of the glasswork and check that the blue and amber facets travel together while the leadwork holds still."
+    "action_en": "At 1.55 s, rebound the octagonal drop on the left of the glasswork and check that the blue and amber facets travel together while the leadwork holds still.",
+    "shot_zh": "21.43 秒让花窗上的蓝色切面穿过两滴之间的细颈，检查琥珀亮面接成一片时没有多出一道深色铅条。",
+    "shot_en": "At 21.43 s, carry the blue facets through the narrowing gap and check that the amber reflections connect without adding a dark strip of leadwork."
   },
   {
     "id": "15",
@@ -269,7 +299,9 @@
     "detail_zh": "26.3 秒让绣着金线的蓝色水滴停到右镜片下沿，检查水滴上的短针脚和镜框走线没有相连。",
     "detail_en": "At 26.3 s, settle the gold-stitched blue bead low on the right lens and check that its short stitches remain separate from the embroidered rim.",
     "action_zh": "2.8 秒让绣线水珠停在青柠下方，核对一圈金色短针脚随珠身收放，绣绷边缘保持圆整。",
-    "action_en": "At 2.8 s, catch the bead below the lime and check that the short gold stitches flex with it while the embroidery hoop keeps its shape."
+    "action_en": "At 2.8 s, catch the bead below the lime and check that the short gold stitches flex with it while the embroidery hoop keeps its shape.",
+    "shot_zh": "21.4 秒让两圈金色短针脚随液桥展宽而收拢，核对中央没有重叠的线圈，绣针引线仍接在原处。",
+    "shot_en": "At 21.4 s, draw the rings of gold stitches together as the bridge widens and check for doubled loops at the center while the needle thread stays anchored."
   },
   {
     "id": "16",
@@ -286,7 +318,9 @@
     "detail_zh": "25.7 秒让右镜片里的灰蓝水滴向下坠，核对木刻弧线仍绕着珠底转折，纸纹不随水珠滑走。",
     "detail_en": "At 25.7 s, pull the slate-blue bead down the right lens and check that the curved woodcut strokes hug its base while the paper grain stays fixed.",
     "action_zh": "1.35 秒让灰蓝水珠沿折鹤图案左边稍停，检查珠内木刻纹线放大，罐后浪尖依旧独立翻动。",
-    "action_en": "At 1.35 s, pause the slate bead beside the folded crane and inspect the enlarged woodcut lines inside it while the wave crests move independently."
+    "action_en": "At 1.35 s, pause the slate bead beside the folded crane and inspect the enlarged woodcut lines inside it while the wave crests move independently.",
+    "shot_zh": "21.55 秒让蓝灰水滴在木刻横纹上并成一颗，检查珠底浅色弧线仍与木纹分开，两边水滴保持原位。",
+    "shot_en": "At 21.55 s, combine the blue-gray drops over the woodcut grain and check that the pale reflection stays separate from the grain and the neighboring beads stay fixed."
   },
   {
     "id": "17",
@@ -303,7 +337,9 @@
     "detail_zh": "26.3 秒让黄边圆镜中的大滴落稳，核对两只白手套始终扣在框外，雾痕没有盖住指缝。",
     "detail_en": "At 26.3 s, settle the large drop inside the yellow frame and check that both white gloves still grip the outer rims with their finger gaps visible.",
     "action_zh": "1.42 秒让罐头舞者脸颊边的水滴吸入小珠，核对接触阴影跟着躯干摆动，避开活动的眼睛。",
-    "action_en": "At 1.42 s, merge the bead beside the dancing can’s cheek and check that its contact shadow rocks with the torso clear of the animated eyes."
+    "action_en": "At 1.42 s, merge the bead beside the dancing can’s cheek and check that its contact shadow rocks with the torso clear of the animated eyes.",
+    "shot_zh": "21.25 秒让薄荷色水滴挤出细腰，核对橡皮管卡通的粗黑边只剩外圈，等腰部收圆再弹出动作线。",
+    "shot_en": "At 21.25 s, pinch the mint beads into a narrow waist and check for one heavy cartoon outline, delaying the action lines until the waist rounds out."
   },
   {
     "id": "18",
@@ -320,7 +356,9 @@
     "detail_zh": "26.2 秒让右镜片的清晰水痕露出转动的齿轮，跟踪一颗齿尖，核对它穿过水痕时转速连续。",
     "detail_en": "At 26.2 s, reveal the moving gear through the right lens and follow a single tooth across the clearing to check for uninterrupted rotation.",
     "action_zh": "1.5 秒让青绿水珠在黄铜钟盘左缘回弹，检查刻度只在水珠里放大，外围齿轮转速保持连贯。",
-    "action_en": "At 1.5 s, rebound the teal drop at the brass dial’s left edge and check that only the ticks beneath it enlarge while the gears turn steadily."
+    "action_en": "At 1.5 s, rebound the teal drop at the brass dial’s left edge and check that only the ticks beneath it enlarge while the gears turn steadily.",
+    "shot_zh": "21.22 秒让黄铜轨道旁的青绿水珠相接，检查金色短弧压进同一滴水，金属铆钉仍沿竖直边框排齐。",
+    "shot_en": "At 21.22 s, join the teal beads beside the brass rail and check that the short gold arcs share one drop while the rivets stay aligned."
   },
   {
     "id": "19",
@@ -337,7 +375,9 @@
     "detail_zh": "26.3 秒让猫咪的右镜片透出瞳孔，观察黏土水珠下半部的柔光，别让它遮住白色眼神光。",
     "detail_en": "At 26.3 s, reveal the cat’s pupil through the right lens and check that the soft lower reflection on the clay bead leaves the eye catchlight visible.",
     "action_zh": "2.9 秒让大水珠从黏土猫爪下方滑出来，沿着杯底检查短水痕留在罐上，前景爪尖不沾亮线。",
-    "action_en": "At 2.9 s, slide the bead out from under the clay cat’s paw and check that its short trail stays on the can behind the toes."
+    "action_en": "At 2.9 s, slide the bead out from under the clay cat’s paw and check that its short trail stays on the can behind the toes.",
+    "shot_zh": "21.16 秒让两颗软陶水珠在浅灰台面上挤合，检查珠底阴影同时缩短，合成的大滴回弹时不离开台面。",
+    "shot_en": "At 21.16 s, press the clay beads together on the gray ledge and check that their shadows shorten together without the rebounding drop leaving the surface."
   },
   {
     "id": "20",
@@ -354,7 +394,9 @@
     "detail_zh": "26.3 秒让洋红大滴穿过薄荷色雾面，沿水痕核对紫色瞳孔只露出一小段，外围波纹继续起伏。",
     "detail_en": "At 26.3 s, slide the magenta bead through mint mist and check that a sliver of violet iris emerges while the outer waves keep moving.",
     "action_zh": "2.8 秒让桃红水珠停在棋盘格下沿，检查珠内方格随折光放大，悬浮的轨道线保持原来的弧度。",
-    "action_en": "At 2.8 s, catch the pink drop at the lower checkerboard and inspect the magnified squares inside it while the floating orbit keeps its curve."
+    "action_en": "At 2.8 s, catch the pink drop at the lower checkerboard and inspect the magnified squares inside it while the floating orbit keeps its curve.",
+    "shot_zh": "21.3 秒让紫色水滴在粉色星球上缘汇合，检查薄荷色光弧穿过窄颈后再张开，棋盘地面保持稳定。",
+    "shot_en": "At 21.3 s, join the violet drops above the pink planet and check that the mint arcs spread beyond the neck while the checkerboard remains steady."
   },
   {
     "id": "21",
@@ -371,7 +413,9 @@
     "detail_zh": "26.2 秒让灯影兔的右镜片浮出一线清晰眼形，核对浅绿水珠与红褐镂空边线仍能分开。",
     "detail_en": "At 26.2 s, reveal a narrow slice of the shadow rabbit’s eye and check that the pale green bead stays distinct from the russet cutwork.",
     "action_zh": "1.35 秒让青玉水珠在皮影花盘左侧停一下，核对珠内透出的镂空纹样仍与盘缘相接，别盖住兔耳。",
-    "action_en": "At 1.35 s, hold the jade drop left of the shadow-puppet rosette and check that the cutwork meets the rim cleanly beneath it, clear of the rabbit ears."
+    "action_en": "At 1.35 s, hold the jade drop left of the shadow-puppet rosette and check that the cutwork meets the rim cleanly beneath it, clear of the rabbit ears.",
+    "shot_zh": "21.15 秒让皮影幕上的玉绿水珠相连，检查红褐剪影边缘收成一圈，金色镂空底边不能被水滴穿过。",
+    "shot_en": "At 21.15 s, join the jade beads on the puppet screen and check that one russet contour forms above the gold cutwork without bleeding across it."
   },
   {
     "id": "22",
@@ -388,7 +432,9 @@
     "detail_zh": "26.3 秒让钴蓝水滴滑到右镜片底部，沿着水痕核对釉下花枝没有错位，蓝色双圈仍然完整。",
     "detail_en": "At 26.3 s, settle the cobalt bead low on the right lens and check that the painted blossom aligns through the clearing and both blue rings remain intact.",
     "action_zh": "1.4 秒让钴蓝水滴沿罐左花枝汇合，检查青花釉线在珠内放大，水珠滑过后花瓣仍然对齐。",
-    "action_en": "At 1.4 s, merge the cobalt bead over the left floral spray and check that the glazed petals align again after the magnifying drop passes."
+    "action_en": "At 1.4 s, merge the cobalt bead over the left floral spray and check that the glazed petals align again after the magnifying drop passes.",
+    "shot_zh": "21.2 秒在瓷盘左侧让上下两滴水收成钴蓝单边，核对釉面白色反光连续，右侧蓝色文字框仍能完整阅读。",
+    "shot_en": "At 21.2 s, bring the upper and lower beads into one cobalt outline and check that the white glaze reflection flows clear of the blue text panel."
   },
   {
     "id": "23",
@@ -405,7 +451,9 @@
     "detail_zh": "26.3 秒让孔雀绿水滴滑过飞天的右镜片，放大核对这枚小圆镜里的眼线仍与面部转角一致。",
     "detail_en": "At 26.3 s, sweep the jade bead down the flying figure’s right lens and zoom in to check that the eyelid follows the tilted face.",
     "action_zh": "1.5 秒让六面水滴在飞天花纹左侧回弹，核对孔雀绿切面不越出罐边，金色菱纹仍有连续的接缝。",
-    "action_en": "At 1.5 s, rebound the six-sided bead beside the flying figure’s patterned can and check that its jade facets stay inside the wall and the gilt diamonds remain aligned."
+    "action_en": "At 1.5 s, rebound the six-sided bead beside the flying figure’s patterned can and check that its jade facets stay inside the wall and the gilt diamonds remain aligned.",
+    "shot_zh": "21.16 秒让壁画中的金色三角亮面穿过玉绿液桥，检查合拢后的珠底仍贴着菱形纹带上缘。",
+    "shot_en": "At 21.16 s, draw the mural’s golden facets through the jade bridge and check that the combined bead still rests against the top of the diamond border."
   },
   {
     "id": "24",
@@ -422,7 +470,9 @@
     "detail_zh": "26.1 秒让发条蛙右镜片上的水滴逐格下滑，检查透出的瞳孔边缘只有原来四阶绿色，没有灰边。",
     "detail_en": "At 26.1 s, step the drop down the windup frog’s right lens and check the exposed pupil for stray shades outside the original four greens.",
     "action_zh": "1.5 秒让罐左侧像素水珠逐格吸入小滴，按原生分辨率检查尾迹只用四阶绿，亮点没有插值灰边。",
-    "action_en": "At 1.5 s, merge the left LCD beads one pixel at a time and check at native resolution that the trail uses four greens with no gray interpolation."
+    "action_en": "At 1.5 s, merge the left LCD beads one pixel at a time and check at native resolution that the trail uses four greens with no gray interpolation.",
+    "shot_zh": "21.1 秒逐格检查掌机画面的两颗水滴，接触处的像素连成一片，整个过渡只用四阶绿色。",
+    "shot_en": "At 21.1 s, inspect the handheld display frame by frame and check that the touching pixels form one connected shape throughout the four-green transition."
   },
   {
     "id": "25",
@@ -439,7 +489,9 @@
     "detail_zh": "26.2 秒让主播右镜片中的电蓝水珠滑开，检查电视扫描线贯穿露出的眼睛，黄色镜圈不被切断。",
     "detail_en": "At 26.2 s, slide the electric-blue drop aside and check that TV scanlines continue across the presenter’s exposed eye without breaking the yellow rim.",
     "action_zh": "2.8 秒让电蓝水滴滑到电视罐的左下角，检查亮青轮廓随珠身回弹，后方扫描线仍然连续。",
-    "action_en": "At 2.8 s, slide the electric-blue drop to the lower left of the broadcast can and check that its cyan edge rebounds without interrupting the scanlines."
+    "action_en": "At 2.8 s, slide the electric-blue drop to the lower left of the broadcast can and check that its cyan edge rebounds without interrupting the scanlines.",
+    "shot_zh": "21.31 秒让电视画面里的蓝色双滴汇合，检查青色弧光穿过细颈时扫描线不断，别在交界处留下重影。",
+    "shot_en": "At 21.31 s, merge the blue drops on the TV and check that the scanlines stay continuous as the cyan arc crosses the neck without ghosting."
   },
   {
     "id": "26",
@@ -456,7 +508,9 @@
     "detail_zh": "25.95 秒让质检员的右护目镜露出眼睛，核对雾面贴合四个圆角，清晰水痕止于下框内侧。",
     "detail_en": "At 25.95 s, reveal the inspector’s eye and check that the mist fits all four rounded corners of the right goggle with the track inside the lower rim.",
     "action_zh": "1.35 秒让左侧水珠碰到工厂罐上的斜纹，跟着吊机移动逐帧核对珠底暗影始终贴在橙色罐壁。",
-    "action_en": "At 1.35 s, bring the left bead onto the factory can’s diagonal band and track its shadow against the orange wall as the crane moves."
+    "action_en": "At 1.35 s, bring the left bead onto the factory can’s diagonal band and track its shadow against the orange wall as the crane moves.",
+    "shot_zh": "21.23 秒把工厂示意图上的两滴水压成宽椭圆，沿斜纹台面核对接触阴影，别让水珠盖住罐壁标签。",
+    "shot_en": "At 21.23 s, compress the factory diagram’s drops into a wide oval and check the contact shadow against the hatched ledge without hiding the wall label."
   },
   {
     "id": "27",
@@ -473,7 +527,9 @@
     "detail_zh": "26.3 秒让折纸企鹅的右镜片露出黑眼睛，核对蓝色折面水珠没有越过十边形镜框下沿。",
     "detail_en": "At 26.3 s, reveal the paper penguin’s dark eye and check that the faceted blue bead stays above the lower edge of the ten-sided frame.",
     "action_zh": "2.9 秒让浅蓝折面水珠停在纸山左侧，检查八边形边线与积雪的白色折痕仍能分开。",
-    "action_en": "At 2.9 s, settle the pale blue faceted bead left of the paper mountains and check that its octagonal edge remains distinct from the white snow folds."
+    "action_en": "At 2.9 s, settle the pale blue faceted bead left of the paper mountains and check that its octagonal edge remains distinct from the white snow folds.",
+    "shot_zh": "21.22 秒让两组冰蓝折面拼成一滴水，检查雪白三角折痕在液桥中连续，边缘没有穿进下方橙色剖面。",
+    "shot_en": "At 21.22 s, join the icy facets into one drop and check that white triangular folds meet inside the bridge without entering the orange cross section below."
   },
   {
     "id": "28",
@@ -490,7 +546,9 @@
     "detail_zh": "26.3 秒让桃红水滴滑过怪兽歪斜的右镜片，检查荧光黄月牙还在珠底，黑色粗边没有碰到尖牙。",
     "detail_en": "At 26.3 s, slide the pink drop down the monster’s tilted right lens and check that the yellow crescent stays low and the black contour clears the fangs.",
     "action_zh": "1.5 秒让玫红水珠在涂鸦罐左边回弹，核对粗黑外轮廓沿倾斜罐壁移动，罐标首字母仍然可读。",
-    "action_en": "At 1.5 s, bounce the pink bead on the graffiti can’s left edge and check that its heavy contour tracks the tilted wall without obscuring the first letter."
+    "action_en": "At 1.5 s, bounce the pink bead on the graffiti can’s left edge and check that its heavy contour tracks the tilted wall without obscuring the first letter.",
+    "shot_zh": "21.06 秒让涂鸦水珠的桃红反光在粗黑边内靠拢，检查荧光绿底色没有从水滴中间漏出来。",
+    "shot_en": "At 21.06 s, bring the pink reflections together inside the graffiti drop’s black rim and inspect the neck for stray flashes of lime background."
   },
   {
     "id": "29",
@@ -507,7 +565,9 @@
     "detail_zh": "26.25 秒让琥珀沙画里的猫头鹰透过右镜片望出来，沿水痕确认沙粒退开后仍看得到深色瞳孔。",
     "detail_en": "At 26.25 s, reveal the owl’s gaze through the right lens and check that the dark pupil reads clearly where the amber grains have parted.",
     "action_zh": "2.94 秒让琥珀水珠顺着沙画罐壁停住，放大查看珠内沙粒和弧形亮边，确认罐外沙丘没有随之拉伸。",
-    "action_en": "At 2.94 s, stop the amber bead low on the sand-art can and inspect the enlarged grains and bright arc inside it while the dunes stay undistorted."
+    "action_en": "At 2.94 s, stop the amber bead low on the sand-art can and inspect the enlarged grains and bright arc inside it while the dunes stay undistorted.",
+    "shot_zh": "21.22 秒让两束金沙汇向同一颗琥珀水滴，检查水珠的亮边收成完整一圈，细沙仍从上方落入。",
+    "shot_en": "At 21.22 s, direct both streams of gold grains into one amber bead and check that its rim closes into a single contour as the sand keeps falling."
   },
   {
     "id": "30",
@@ -524,7 +584,9 @@
     "detail_zh": "26.35 秒让森林精灵的青色水珠在右镜片下缘闪一下，检查萤绿色反光收在金色细圈内。",
     "detail_en": "At 26.35 s, flash the forest sprite’s turquoise bead at the foot of the right lens and check that the luminous green reflection stays within the gold ring.",
     "action_zh": "1.3 秒让青绿水珠在发光叶脉旁收紧，检查荧光弧边随珠体回弹，森林精灵的翅尖没有重影。",
-    "action_en": "At 1.3 s, gather the turquoise drop beside the luminous leaf and check that its glowing edge rebounds with the bead while the sprite’s wingtips stay sharp."
+    "action_en": "At 1.3 s, gather the turquoise drop beside the luminous leaf and check that its glowing edge rebounds with the bead while the sprite’s wingtips stay sharp.",
+    "shot_zh": "21.2 秒顺着发光斜面合并两滴蓝水，检查萤绿色弧光沿珠面汇合，水滴下缘始终落在亮线的空气侧。",
+    "shot_en": "At 21.2 s, join the blue beads on the luminous slope and check that the green arcs meet while the lower contour stays on the air side of the stripe."
   },
   {
     "id": "31",
@@ -541,7 +603,9 @@
     "detail_zh": "14.63 秒让红白条纹伞迎风撑开，检查五星徽章跟随中央红幅倾斜、两只手仍扣住吊环。",
     "detail_en": "At 14.63 s, billow the red and white canopy, keeping the star badge aligned with the center panel and both hands locked onto the rings.",
     "action_zh": "29.9 秒把两侧银色桁架向外放倒，检查顶灯随支臂转动，火箭离台时旅人先俯身再挺直。",
-    "action_en": "At 29.9 seconds, swing the silver trusses outward and check that their tip lights follow the hinges as the rider braces and then straightens at liftoff."
+    "action_en": "At 29.9 seconds, swing the silver trusses outward and check that their tip lights follow the hinges as the rider braces and then straightens at liftoff.",
+    "shot_zh": "6.56 秒让摔倒的实践派托住蓝玻璃舷窗，检查手肘随重量下沉，起身抛回后银色铆钉对准三号舱口。",
+    "shot_en": "At 6.56 seconds, let the fallen Doer catch the blue porthole and check that the elbow yields before the rising throw seats the silver rim on craft three."
   },
   {
     "id": "32",
@@ -558,7 +622,9 @@
     "detail_zh": "14.8 秒让荧绿三角翼横摆，检查雷达指针绕圆心扫动、两侧伞绳仍扣在翼尖。",
     "detail_en": "At 14.8 s, bank the phosphor green delta wing and check that the radar needle pivots about its hub while the outer lines stay pinned to the wingtips.",
     "action_zh": "30.4 秒让六段磷光箭纹随支臂放平，检查绿色虚线从台面向外卷起，图纸依次离地。",
-    "action_en": "At 30.4 seconds, lower the six glowing chevrons on each arm and check that the dashed green wake curls outward as the drawings lift one by one."
+    "action_en": "At 30.4 seconds, lower the six glowing chevrons on each arm and check that the dashed green wake curls outward as the drawings lift one by one.",
+    "shot_zh": "7.60 秒让三叶涡轮扣回三号无人机左轴，检查绿色扇段绕轴展开，叶轮转动时轴心不漂移。",
+    "shot_en": "At 7.60 seconds, seat the three-blade impeller on the drone’s left spindle and check that the green sectors sweep outward while the spinning hub stays centered."
   },
   {
     "id": "33",
@@ -575,7 +641,9 @@
     "detail_zh": "14.7 秒让朱金折扇伞带着玉兔横移，检查翼尖流苏随风回摆、细绳与兔耳之间留有空隙。",
     "detail_en": "At 14.7 s, carry the rabbit sideways under a vermilion fan, letting its golden tassels swing back while the lines stay clear of both ears.",
     "action_zh": "30.45 秒让金边红鳞支架落向两侧，检查小鳞片随涡流向上打旋，避开锦鲤的眼睛。",
-    "action_en": "At 30.45 seconds, lower the gold-edged red supports and check that the smaller scales spiral up in the wake without crossing the koi’s eye."
+    "action_en": "At 30.45 seconds, lower the gold-edged red supports and check that the smaller scales spiral up in the wake without crossing the koi’s eye.",
+    "shot_zh": "5.52 秒让朱红金边鳞片从锦鲤侧身翻出，检查三道鳞纹随弧线翻转，落进兔子掌心时止转。",
+    "shot_en": "At 5.52 seconds, peel the gold-edged scarlet scale off the koi and check that its three curved markings stop turning as it settles in the rabbit’s palm."
   },
   {
     "id": "34",
@@ -592,7 +660,9 @@
     "detail_zh": "15.18 秒让雪地小人双脚着地，彩虹云瓣伞随即卸力左飘，检查屈膝时鞋底贴住甲板。",
     "detail_en": "At 15.18 s, plant both boots as the scalloped rainbow canopy spills left, checking that the soles stay on the deck through the knee bend.",
     "action_zh": "30.3 秒让雪团支架带着六枝雪花向外伏下，检查卷起的雪粉先掠过吊篮下方，再吹向图纸。",
-    "action_en": "At 30.3 seconds, fold the snowball struts outward with their six-pointed tips and check that loose powder sweeps beneath the basket before reaching the drawings."
+    "action_en": "At 30.3 seconds, fold the snowball struts outward with their six-pointed tips and check that loose powder sweeps beneath the basket before reaching the drawings.",
+    "shot_zh": "7.60 秒让六角雪花扣回气球下缘，检查橙色花心落在笑脸下方，雪光散开时双眼仍清晰可见。",
+    "shot_en": "At 7.60 seconds, pin the six-point snowflake to the balloon’s skirt and check that its orange center sits below the smile and the glints leave both eyes visible."
   },
   {
     "id": "35",
@@ -609,7 +679,9 @@
     "detail_zh": "14.77 秒让礼帽飞行员收膝减速，检查铜翼两枚齿轮随翼面倾斜、排线止于伞骨。",
     "detail_en": "At 14.77 s, tuck the top-hatted pilot’s knees to brake, checking that both brass gears tilt with the wing and the hatching ends at each rib.",
     "action_zh": "29.9 秒让飞艇下方的齿轮支架转开，检查每侧四枚齿轮相邻反转，轴心沿支架排齐。",
-    "action_en": "At 29.9 seconds, open the supports beneath the airship and check that each row of four gears stays aligned while neighboring wheels turn in opposite directions."
+    "action_en": "At 29.9 seconds, open the supports beneath the airship and check that each row of four gears stays aligned while neighboring wheels turn in opposite directions.",
+    "shot_zh": "7.18 秒从掌心抛出铜版齿轮，检查齿尖在排线背景上仍可辨，入轴后短刻线成对向外弹开。",
+    "shot_en": "At 7.18 seconds, toss the engraved gear from the palm and check that its teeth read against the hatching before paired ink strokes spring from the seated axle."
   },
   {
     "id": "36",
@@ -626,7 +698,9 @@
     "detail_zh": "14.57 秒让飞行员侧跃避开双翼机，检查双箭头夹住圆形机徽、左侧吊绳与机翼分离。",
     "detail_en": "At 14.57 s, swing the pilot clear of the biplane, checking that twin chevrons frame the roundel and the left suspension lines clear the wing.",
     "action_zh": "30.5 秒让棋盘格支架伏低，检查双翼机前轮升过红色端帽时，方格仍贴合倾斜的臂面。",
-    "action_en": "At 30.5 seconds, lower the checkered supports and check that the squares stay aligned with the sloping arms as the biplane’s front wheel rises past the red tips."
+    "action_en": "At 30.5 seconds, lower the checkered supports and check that the squares stay aligned with the sloping arms as the biplane’s front wheel rises past the red tips.",
+    "shot_zh": "7.60 秒让红白双叶桨咬合机鼻，检查红色轮毂贴住桨轴，方格散开后两片桨叶继续绕同一点旋转。",
+    "shot_en": "At 7.60 seconds, fit the red-striped propeller to the nose and check that the hub stays on its shaft as the checks scatter and both blades turn."
   },
   {
     "id": "37",
@@ -643,7 +717,9 @@
     "detail_zh": "14.83 秒让潜水员拉紧水母伞，检查两侧发光触须弯曲摆动，主吊绳从掌心到伞沿保持绷直。",
     "detail_en": "At 14.83 s, load the jellyfish canopy and check that luminous tendrils ripple on both sides while suspension lines run taut from the diver’s hands to the rim.",
     "action_zh": "30.6 秒让青紫双股支架跟着飞鲼的升势弯下，核对气泡沿涡流上浮，双股交点没有散开。",
-    "action_en": "At 30.6 seconds, bend the cyan and violet supports beneath the rising manta and check that bubbles follow the curl while each pair of strands stays joined."
+    "action_en": "At 30.6 seconds, bend the cyan and violet supports beneath the rising manta and check that bubbles follow the curl while each pair of strands stays joined.",
+    "shot_zh": "6.56 秒让带光环的蓝紫珍珠落入掌心，检查托珠手腕先沉再抬，珍珠归位后气泡沿飞鳐肋骨散开。",
+    "shot_en": "At 6.56 seconds, catch the ringed violet pearl and check for a dip and lift of the wrist before bubbles spread across the manta’s ribs on contact."
   },
   {
     "id": "38",
@@ -660,7 +736,9 @@
     "detail_zh": "15.13 秒让翠绿蝶翼伞倾斜，检查橙色眼斑贴着两翼转动，花精灵伸脚准备触地。",
     "detail_en": "At 15.13 s, tilt the emerald butterfly canopy as the sprite extends both legs, checking that the orange eyespots rotate with the wing panels.",
     "action_zh": "30.45 秒让花枝支架垂向两侧，检查六瓣粉花仍扣在枝梢，脱离台面的花瓣和图纸分层上扬。",
-    "action_en": "At 30.45 seconds, bend the stems outward and check that the six-petal pink flowers stay attached as loose petals and drawings rise at different depths."
+    "action_en": "At 30.45 seconds, bend the stems outward and check that the six-petal pink flowers stay attached as loose petals and drawings rise at different depths.",
+    "shot_zh": "7.18 秒让实践派起身甩出五瓣粉花，检查花心先离掌再落上树冠，粉绿叶片从接点旋开。",
+    "shot_en": "At 7.18 seconds, flick the five-petaled pink flower upward and check that its center clears the palm and meets the crown before pink and green leaves unfurl."
   },
   {
     "id": "39",
@@ -677,7 +755,9 @@
     "detail_zh": "14.77 秒让列车长离开轨道侧滑，检查金色星环绕弯月伞的中央徽章转动，绳端贴住手套。",
     "detail_en": "At 14.77 s, glide the conductor away from the track, checking that the golden orbit turns around the crescent canopy’s central badge and the lines meet the gloves.",
     "action_zh": "29.9 秒看星纹信号臂由橙转绿，检查灯头绕台边铰点向外放低，列车随后沿双轨升空。",
-    "action_en": "At 29.9 seconds, watch the starry semaphore turn from amber to green and check that its lamp swings down about the platform hinge before the train climbs the twin rails."
+    "action_en": "At 29.9 seconds, watch the starry semaphore turn from amber to green and check that its lamp swings down about the platform hinge before the train climbs the twin rails.",
+    "shot_zh": "7.60 秒将金边星轮扣回车厢左下方，检查紫色偏心销绕白星转动，车轮升空时仍贴住车轴。",
+    "shot_en": "At 7.60 seconds, seat the gold-rimmed wheel below the left cab and check that the violet crank pin circles the white star without the hub slipping during liftoff."
   },
   {
     "id": "40",
@@ -697,7 +777,9 @@
     "detail_zh": "机械鸟收翼后，在 2.6 秒展开九片镜罩，让镜中紫星斜转，检查两道金环都扣在星体上。",
     "detail_en": "Once the bird folds its wings, fan out nine shades at 2.6 seconds and check that both gold rings follow the tilting violet planet inside the lens.",
     "action_zh": "1.23 秒让锅炉侧窗托起紫色行星，检查两道金环斜绕星体时不穿过八片珐琅叶。",
-    "action_en": "At 1.23 s, lift the violet planet from the boiler iris and check that its tilted rings clear all eight enamel blades."
+    "action_en": "At 1.23 s, lift the violet planet from the boiler iris and check that its tilted rings clear all eight enamel blades.",
+    "shot_zh": "4.13 秒让吊篮的紫金双翼抬起，检查每侧七颗行星的亮环都随翼片转动、翼根仍扣在吊篮上。",
+    "shot_en": "At 4.13 s, raise the violet and gold wings, checking that the seven orbital rings on each side tilt with their vanes and both hinges stay seated."
   },
   {
     "id": "41",
@@ -717,7 +799,9 @@
     "detail_zh": "2.18 秒让墨羽鸟落上狐面旅人的手套，腕部略沉再回弹，检查朱梅映入镜面时白蕊不被吞没。",
     "detail_en": "At 2.18 seconds, let the ink bird land on the fox traveler’s glove, dip the wrist under its weight and check the white stamens in the reflected red plum blossom.",
     "action_zh": "1.43 秒让墨白叶片围住朱红梅花，检查白色花蕊随花冠摆动、左侧红齿轮逆着大轮转。",
-    "action_en": "At 1.43 s, frame the vermilion blossom with ink and ivory shutters, keeping the stamens attached and the small red gear counter-rotating."
+    "action_en": "At 1.43 s, frame the vermilion blossom with ink and ivory shutters, keeping the stamens attached and the small red gear counter-rotating.",
+    "shot_zh": "4.13 秒让吊篮两侧的墨白飞羽上扬，检查九片羽尖依次跟进，朱红轴灯与远处灯笼分得开。",
+    "shot_en": "At 4.13 s, sweep up the ink and ivory wings, checking that nine feathers follow in sequence and vermilion pivot lights remain distinct from the lanterns."
   },
   {
     "id": "42",
@@ -737,7 +821,9 @@
     "detail_zh": "2.6 秒让九片晶色镜罩围住旋转的雪晶，沿紫色晶心逐枝检查，六枝末端别碰镜圈。",
     "detail_en": "At 2.6 seconds, frame the spinning snow crystal with nine faceted shades and check the clearance between all six branch tips and the rim.",
     "action_zh": "1.33 秒让六叶冰蓝侧窗展开，检查紫晶芯与雪花六根分枝同轴旋转，枝尖避开铰链。",
-    "action_en": "At 1.33 s, open six ice-blue leaves and check that the violet crystal and snowflake rotate around one axis without grazing the hinges."
+    "action_en": "At 1.33 s, open six ice-blue leaves and check that the violet crystal and snowflake rotate around one axis without grazing the hinges.",
+    "shot_zh": "4.17 秒让蓝紫晶翼托起吊篮，检查八片晶刃从根部依次翻开，翼尖与身后的冰塔轮廓分离。",
+    "shot_en": "At 4.17 s, lift the basket on violet and cyan wings, checking that eight crystal blades open from the root and stay distinct from the ice towers."
   },
   {
     "id": "43",
@@ -757,7 +843,9 @@
     "detail_zh": "等长尾鸟在手套上收稳双鳍，2.63 秒让气泡浮现在镜片里，检查白色弧光与下缘粉光之间留有透明处。",
     "detail_en": "Once the long-tailed bird folds its fins, reveal a bubble in the lens at 2.63 seconds and preserve the clear gap between its white arc and pink lower reflection.",
     "action_zh": "1.43 秒让蓝绿色齿圈托出半透明泡泡，检查弧形高光贴住球面，窗沿没有透进泡心。",
-    "action_en": "At 1.43 s, raise a translucent bubble inside the turquoise gear ring, checking that curved glints follow the sphere and the rim clears its center."
+    "action_en": "At 1.43 s, raise a translucent bubble inside the turquoise gear ring, checking that curved glints follow the sphere and the rim clears its center.",
+    "shot_zh": "4.13 秒让水母伞下的六片鳍翼抬起，检查发光细须滞后摆动，末端小珠始终连着细须。",
+    "shot_en": "At 4.13 s, raise six fins beneath the jellyfish, checking that the luminous tendrils lag behind and each bead stays attached to its tip."
   },
   {
     "id": "44",
@@ -777,7 +865,9 @@
     "detail_zh": "2.6 秒让八片彩色镜罩随镜筒转开，检查镜中红方块的白点随所在侧面转走，别滑过棱线。",
     "detail_en": "At 2.6 seconds, rotate eight colored shades outward and check that each white pip on the red cube in the lens turns behind its own edge.",
     "action_zh": "1.33 秒让红骰子随四片折角叶展开而翻转，检查白点钉在骰面、下方黄滑阀与轮轴同步。",
-    "action_en": "At 1.33 s, turn the red die inside four angular blades, keeping each pip on its face and the yellow slider in phase with the crank."
+    "action_en": "At 1.33 s, turn the red die inside four angular blades, keeping each pip on its face and the yellow slider in phase with the crank.",
+    "shot_zh": "4.1 秒让红黄积木翼抬升，检查每侧五片硬板绕铰链翻转，横带与圆钉不在板面滑动。",
+    "shot_en": "At 4.1 s, lift the red and yellow block wings and check that each of five rigid panels pivots without the stripes or studs sliding."
   },
   {
     "id": "45",
@@ -797,7 +887,9 @@
     "detail_zh": "2.6 秒让猫头鹰转低镜筒，十一片镜罩托出十二齿小轮，检查轮毂居中，轮齿与罩片各自转动。",
     "detail_en": "At 2.6 seconds, lower the owl’s telescope to reveal a twelve-tooth gear inside eleven shades and check that the hub stays centered as the two assemblies turn independently.",
     "action_zh": "1.27 秒让黄铜小齿轮反拨大齿圈，检查中央齿轮穿过十二片阶梯叶时齿尖保持清楚。",
-    "action_en": "At 1.27 s, counter-rotate the brass pinion and outer ring, checking that the central cog’s teeth remain distinct inside twelve stepped leaves."
+    "action_en": "At 1.27 s, counter-rotate the brass pinion and outer ring, checking that the central cog’s teeth remain distinct inside twelve stepped leaves.",
+    "shot_zh": "4.17 秒让怀表下方的墨绿翼梁抬升，检查七枚黄铜轮纹贴着翼片，斜拉索两端始终扣紧。",
+    "shot_en": "At 4.17 s, lift the dark green spars below the watch and check that seven brass wheels stay on their panels and both ends of each stay remain pinned."
   },
   {
     "id": "46",
@@ -817,7 +909,9 @@
     "detail_zh": "2.14 秒让绿翼鸟轻落在手套上，压腕后再展开镜罩，检查镜内萤虫的亮腹与两片白翅仍可分辨。",
     "detail_en": "At 2.14 seconds, settle the green bird on the glove, dip the wrist before opening the shades and check that the firefly’s glowing belly stays distinct from its white wings.",
     "action_zh": "1.43 秒让萤火虫在七片绿叶间振翅，检查亮腹与头部相连、翅根固定在胸侧。",
-    "action_en": "At 1.43 s, flutter the firefly between seven green leaves, keeping the glowing abdomen attached and each wing rooted beside the thorax."
+    "action_en": "At 1.43 s, flutter the firefly between seven green leaves, keeping the glowing abdomen attached and each wing rooted beside the thorax.",
+    "shot_zh": "4.13 秒让菌盖下的蕨叶翼上扬，检查两侧各七片叶尖依次转向，荧光脉冲沿翼梁传到最外端。",
+    "shot_en": "At 4.13 s, lift the fern wings below the mushroom and check that seven leaf tips turn in sequence as the light pulse reaches each outer hinge."
   },
   {
     "id": "47",
@@ -837,7 +931,9 @@
     "detail_zh": "2.63 秒让奶油兔托起粉翼鸟，镜头内显出夹心糖，检查金色糖纸的两端与镜圈之间都有空隙。",
     "detail_en": "At 2.63 seconds, lift the pink-winged bird on the rabbit’s glove and check that both gold ends of the wrapped candy clear the telescope rim.",
     "action_zh": "1.3 秒让粉色糖果从八叶弧形窗升起，检查两端扭结跟着糖纸摆动，白色环纹不滑移。",
-    "action_en": "At 1.3 s, lift the pink sweet through eight curved shutters and check that its wrapper twists move together without the white bands slipping."
+    "action_en": "At 1.3 s, lift the pink sweet through eight curved shutters and check that its wrapper twists move together without the white bands slipping.",
+    "shot_zh": "4.13 秒让云鲸下的粉蓝糖果翼舒展，检查六片圆角翼板交替翻起，糖霜色横带沿板面转动。",
+    "shot_en": "At 4.13 s, spread the pink and blue candy wings below the whale, checking that the icing bands tilt with the six alternating rounded panels."
   },
   {
     "id": "48",
@@ -857,7 +953,9 @@
     "detail_zh": "2.68 秒让红金长尾鸟随手腕抬起，镜面浮出火羽，检查细羽轴和外圈十一片赤色镜罩没有连成一片。",
     "detail_en": "At 2.68 seconds, raise the long-tailed bird with the wrist and check that the fiery feather’s shaft in the glass stays distinct from the eleven red shades.",
     "action_zh": "1.43 秒让赤羽从暗红侧窗斜探出来，检查橙色羽枝连着羽轴，尖端与七片窗叶留出间隙。",
-    "action_en": "At 1.43 s, tilt the ember feather through the crimson iris, keeping orange barbs attached to the shaft and its tip clear of the seven blades."
+    "action_en": "At 1.43 s, tilt the ember feather through the crimson iris, keeping orange barbs attached to the shaft and its tip clear of the seven blades.",
+    "shot_zh": "4.1 秒让余烬之翼上拍，检查长短相间的八片红黑尖羽受力后依次转向，亮边不脱离羽轴。",
+    "shot_en": "At 4.1 s, lift the ember wings, checking that eight long and short red-black feathers turn in sequence and their bright edges follow the shafts."
   },
   {
     "id": "49",
@@ -877,7 +975,9 @@
     "detail_zh": "2.6 秒让镜中八瓣花窗随镜筒轻转，检查十片镜罩向外翻开时，红蓝玻璃始终绕着金心转。",
     "detail_en": "At 2.6 seconds, turn the eight-pane rose window in the glass and check that its red and blue panes orbit the gold center as ten shades unfold.",
     "action_zh": "1.37 秒让红蓝八瓣彩窗绕金芯转动，检查玻璃尖瓣与外层八片金属叶之间留有空隙。",
-    "action_en": "At 1.37 s, turn the eight red and blue glass petals around the gold center and check their tips clear the surrounding metal shutters."
+    "action_en": "At 1.37 s, turn the eight red and blue glass petals around the gold center and check their tips clear the surrounding metal shutters.",
+    "shot_zh": "4.13 秒让彩窗下的红蓝双翼上扬，检查每侧八片玻璃随翼梁转动，金圈中央的亮点不偏移。",
+    "shot_en": "At 4.13 s, lift the red and blue wings beneath the rose window and check that the bright dots remain centered in the gold rings as eight panels turn."
   },
   {
     "id": "50",
@@ -897,7 +997,9 @@
     "detail_zh": "2.6 秒让书虫放低镜筒，露出一册翻动的小书，检查两页在镜中共用一条书脊，金线不滑出纸边。",
     "detail_en": "At 2.6 seconds, lower the bookworm’s telescope to reveal a tiny opening book and check that the pages share one spine and the gold lines stay on the paper.",
     "action_zh": "1.43 秒让微缩书本在栗色侧窗里翻开，检查两页沿同一书脊转动，金色字行贴在纸面。",
-    "action_en": "At 1.43 s, open the miniature book in the chestnut iris, checking that both pages hinge on one spine and the gold lines follow the paper."
+    "action_en": "At 1.43 s, open the miniature book in the chestnut iris, checking that both pages hinge on one spine and the gold lines follow the paper.",
+    "shot_zh": "4.13 秒让书阁吊篮的纸页翼上扬，检查每侧五页依次翻开，栗色字行贴住微弯的页缘。",
+    "shot_en": "At 4.13 s, raise the library basket’s paper wings, checking that five pages fan open on each side and the chestnut lines stay on their curved pages."
   },
   {
     "id": "51",
@@ -917,7 +1019,9 @@
     "detail_zh": "2.6 秒让小瓷龙略收镜筒，十片蓝白镜罩展开，检查镜面六瓣瓷花的钴蓝内纹没有越过白边。",
     "detail_en": "At 2.6 seconds, angle the porcelain dragon’s telescope inward as ten blue-and-white shades open and check that cobalt inlays stay inside all six white petals on the glass.",
     "action_zh": "1.37 秒让六瓣青花从瓷白窗叶中转出，检查钴蓝内瓣始终贴合外瓣、花心不偏轴。",
-    "action_en": "At 1.37 s, rotate the porcelain flower through six ivory shutters, checking that cobalt inlays follow each petal and the center stays on axis."
+    "action_en": "At 1.37 s, rotate the porcelain flower through six ivory shutters, checking that cobalt inlays follow each petal and the center stays on axis.",
+    "shot_zh": "4.13 秒让瓷瓶下的七瓣青花翼扬起，检查钴蓝花芯随白瓷翼片转向，活动支杆不脱离翼根。",
+    "shot_en": "At 4.13 s, raise seven porcelain petals below the vase and check that the cobalt centers turn with the white vanes while each sliding brace stays pinned."
   },
   {
     "id": "52",
@@ -937,7 +1041,9 @@
     "detail_zh": "2.57 秒转开九片霓虹镜罩，检查镜内玫红芯片旋转时，青色方芯不偏轴，边缘引脚不粘连。",
     "detail_en": "At 2.57 seconds, fan open nine neon shades and check that the cyan core stays centered as the magenta chip turns in the lens, with gaps between adjacent pins.",
     "action_zh": "1.43 秒让霓虹芯片转成菱形，检查青色引脚跟随四边旋转、下方滑阀不越出导轨。",
-    "action_en": "At 1.43 s, turn the neon chip into a diamond, checking that cyan pins follow all four edges and the slider stays within its guide."
+    "action_en": "At 1.43 s, turn the neon chip into a diamond, checking that cyan pins follow all four edges and the slider stays within its guide.",
+    "shot_zh": "4.07 秒让霓虹猫下的电路翼拍动，检查六块深紫翼板上的青色短线随板旋转，轴灯由内向外亮起。",
+    "shot_en": "At 4.07 s, beat the circuit wings beneath the neon cat, checking that cyan traces rotate with the six violet panels as the pivots light from root to tip."
   },
   {
     "id": "53",
@@ -957,7 +1063,9 @@
     "detail_zh": "2.6 秒让胡狼微收镜筒，绿松石圣甲虫在镜面振翼，检查两侧金色翼根始终贴住甲壳。",
     "detail_en": "At 2.6 seconds, draw the jackal’s telescope inward and check that both gold wing roots on the turquoise scarab in the lens stay attached to its shell.",
     "action_zh": "1.33 秒让绿金圣甲虫打开双翅，检查翅根绕胸侧转动，金色翅尖不碰十二片阶梯叶。",
-    "action_en": "At 1.33 s, flare the emerald scarab’s wings at the thorax and check that the gold tips clear all twelve stepped shutters."
+    "action_en": "At 1.33 s, flare the emerald scarab’s wings at the thorax and check that the gold tips clear all twelve stepped shutters.",
+    "shot_zh": "4.13 秒让圣甲虫下的金蓝翼梁抬升，检查九片翼甲从根部向外翻开，金色中脊贴住每片翼甲。",
+    "shot_en": "At 4.13 s, lift the blue and gold spars below the scarab, checking that nine plates open outward from the root and each gold ridge stays seated."
   },
   {
     "id": "54",
@@ -977,7 +1085,9 @@
     "detail_zh": "2.62 秒让七片折面镜罩展平，镜中纸鹤振开三角翼，检查红色折角与白翼相接处不露缝。",
     "detail_en": "At 2.62 seconds, spread seven faceted shades around the paper crane in the glass and check the seams where its red folds meet the white triangular wings.",
     "action_zh": "1.27 秒让纸鹤从朱砂色机械窗抬翅，检查两片米白折纸沿折痕转动，红喙没有被叶片挡住。",
-    "action_en": "At 1.27 s, raise the paper crane’s wings in the vermilion iris, checking that ivory panels pivot on their folds and the red beak stays visible."
+    "action_en": "At 1.27 s, raise the paper crane’s wings in the vermilion iris, checking that ivory panels pivot on their folds and the red beak stays visible.",
+    "shot_zh": "4.17 秒让纸鹤下方的朱白折翼扬起，检查两侧各五片折面绕轴翻转，尖角没有被拉长。",
+    "shot_en": "At 4.17 s, raise the vermilion and ivory wings below the crane, checking that five folded panels per side pivot without stretching their pointed corners."
   },
   {
     "id": "55",
@@ -997,7 +1107,9 @@
     "detail_zh": "2.6 秒让南瓜旅人抬腕送鸟时露出镜中小幽灵，检查白色下摆的三个圆弧与暗色镜缘留有间隙。",
     "detail_en": "At 2.6 seconds, reveal the ghost in the glass as the pumpkin traveler lifts the bird and check that all three white scallops clear the dark rim.",
     "action_zh": "1.23 秒让小幽灵从五叶铜窗探出，检查紫色双眼随头轻摆、裙摆与下面的转轴分离。",
-    "action_en": "At 1.23 s, bring the ghost through five copper shutters, checking that violet eyes follow its head and the scalloped hem clears the lower pivots."
+    "action_en": "At 1.23 s, bring the ghost through five copper shutters, checking that violet eyes follow its head and the scalloped hem clears the lower pivots.",
+    "shot_zh": "4.13 秒让南瓜吊篮的紫色蝠翼扬起，检查五段弧形后缘跟随关节转动，橙色翼脉与膜面贴合。",
+    "shot_en": "At 4.13 s, lift the purple bat wings below the pumpkin, checking that five scalloped edges turn with the joints and the orange ribs stay on the membrane."
   },
   {
     "id": "56",
@@ -1017,7 +1129,9 @@
     "detail_zh": "2.13 秒让琥珀翼鸟落稳，再转出七片蜂蜜色镜罩，检查镜内小蜂快振白翅时两道腹纹仍分得开。",
     "detail_en": "At 2.13 seconds, land the amber bird before opening seven honey-colored shades and check that both stripes on the bee in the glass stay separate as its white wings beat.",
     "action_zh": "1.4 秒让蜜蜂在六片蜜金色窗叶间振翅，检查腹部环纹随身体转动，翅根不脱节。",
-    "action_en": "At 1.4 s, beat the bee’s wings inside six honey-gold shutters, checking that the abdominal bands turn with the body and the wing roots stay attached."
+    "action_en": "At 1.4 s, beat the bee’s wings inside six honey-gold shutters, checking that the abdominal bands turn with the body and the wing roots stay attached.",
+    "shot_zh": "4.07 秒让蜂巢下的蜜色短翼上拍，检查每侧六片蜂房形翼板交替转向，褐色横带没有滑出边缘。",
+    "shot_en": "At 4.07 s, beat the honey-colored wings upward, checking that six alternating cell-shaped vanes turn on each side and the brown stripes stay inside their edges."
   },
   {
     "id": "57",
@@ -1037,7 +1151,9 @@
     "detail_zh": "2.63 秒让熊猫托鸟的手腕回升，镜内竹叶轻转，检查浅色叶脉始终贯穿两片深绿叶面。",
     "detail_en": "At 2.63 seconds, raise the panda’s wrist beneath the bird and check that the pale vein continues to join the two dark green surfaces as the bamboo leaf turns in the glass.",
     "action_zh": "1.43 秒让双片竹叶在深绿齿圈内轻摆，检查叶柄共用一根茎、两侧叶尖不碰铰链。",
-    "action_en": "At 1.43 s, sway paired bamboo leaves inside the green gear ring, keeping both blades on one stalk and their tips clear of the hinges."
+    "action_en": "At 1.43 s, sway paired bamboo leaves inside the green gear ring, keeping both blades on one stalk and their tips clear of the hinges.",
+    "shot_zh": "4.13 秒让熊猫吊篮的竹叶翼扬起，检查六片深绿叶尖依次转向，浅绿叶脉始终贴住叶面。",
+    "shot_en": "At 4.13 s, lift the panda basket’s bamboo wings, checking that six dark green tips follow in sequence and the pale veins stay on each blade."
   },
   {
     "id": "58",
@@ -1057,7 +1173,9 @@
     "detail_zh": "2.6 秒让深蓝鸟收翼，八片晶面镜罩托出亮青闪电，检查镜片中折线的两处内角都保留暗部。",
     "detail_en": "At 2.6 seconds, frame the cyan bolt with eight crystalline shades as the blue bird folds its wings and check the dark recesses at both bends in the glass.",
     "action_zh": "1.23 秒让冰蓝闪电从四片阶梯叶间升起，检查折角轮廓清楚，蓝色滑阀随连杆换向。",
-    "action_en": "At 1.23 s, raise the electric-blue bolt between four stepped shutters, checking its sharp bends and the slider’s reversal with the connecting rod."
+    "action_en": "At 1.23 s, raise the electric-blue bolt between four stepped shutters, checking its sharp bends and the slider’s reversal with the connecting rod.",
+    "shot_zh": "4.17 秒让雷霆面具下的闪电翼展开，检查每侧五个折角保持锐利，撑杆随翼梁伸出且不脱轴。",
+    "shot_en": "At 4.17 s, spread the lightning wings beneath the mask and check that five zigzag blades on each side stay sharp as the braces extend without slipping off their pivots."
   },
   {
     "id": "59",
@@ -1077,7 +1195,9 @@
     "detail_zh": "2.68 秒让孔雀托起机械鸟，十一片镜罩围着一根小翎羽展开，检查翠绿、金色、深蓝三层眼斑保持同心。",
     "detail_en": "At 2.68 seconds, lift the mechanical bird as eleven shades spread around the peacock feather and check that the emerald, gold and deep blue rings of its eyespot remain concentric.",
     "action_zh": "1.43 秒让孔雀翎随十叶侧窗轻转，检查蓝绿眼纹与金边同心、羽轴下端不穿过窗沿。",
-    "action_en": "At 1.43 s, turn the peacock feather inside ten shutters, checking that teal and gold rings stay concentric and the quill clears the rim."
+    "action_en": "At 1.43 s, turn the peacock feather inside ten shutters, checking that teal and gold rings stay concentric and the quill clears the rim.",
+    "shot_zh": "4.13 秒让吊篮双翼呼应上方孔雀开屏，检查每侧八枚蓝绿眼纹随翼片倾转，金边保持同心。",
+    "shot_en": "At 4.13 s, fan the basket wings to echo the peacock’s tail, checking that the gold borders stay concentric with all eight eyespots on each side."
   },
   {
     "id": "moon",
@@ -1094,7 +1214,9 @@
     "detail_zh": "开场让山坡上的望远镜绕轴转向弯月，再伸出镜筒，1.4 秒时镜口闪光。确认支点没有跟随镜筒平移。",
     "detail_en": "Pivot the hillside telescope toward the crescent, then extend the drawtube. Flash the lens at 1.4 s. Keep the bearing pinned to the dome.",
     "action_zh": "第 6 秒对照地球旁的弧线和月面上下的两个游标。游标沿同一竖线运动，对准明暗交界线与月面水平中线的交点。",
-    "action_en": "At 6 s compare the arc around Earth with the two pointers framing the Moon. Align both pointers with the point where the light boundary crosses the disk’s horizontal diameter."
+    "action_en": "At 6 s compare the arc around Earth with the two pointers framing the Moon. Align both pointers with the point where the light boundary crosses the disk’s horizontal diameter.",
+    "shot_zh": "对照 3.1 秒与 6.6 秒的月面南侧撞击坑。放大和月相变化时，坑缘辐射纹贴住地形，明暗交界随光照移动。",
+    "shot_en": "Compare the southern impact basin at 3.1 and 6.6 s. Keep its ejecta rays anchored to the terrain through the zoom and move the terminator with the light."
   },
   {
     "id": "shadow",
@@ -1111,6 +1233,8 @@
     "detail_zh": "约 4.8 秒对照右上角侧视图。光源、柱顶与影尖共线。让两幅图共用同一个灯位，反向时同步过零。",
     "detail_en": "At 4.8 s, check the inset side view. The source, post tip and shadow tip must line up. Use the same lamp displacement in both views and cross zero in sync.",
     "action_zh": "8.5 秒对照灯车和工作台的传动带。让导轮带动游标跟随影尖，灯架下的透镜始终朝向柱顶。",
-    "action_en": "At 8.5 s compare the lamp carriage with the belt on the bench. Let its rollers drive the cursor with the shadow tip. Aim the lens under the lamp at the post tip."
+    "action_en": "At 8.5 s compare the lamp carriage with the belt on the bench. Let its rollers drive the cursor with the shadow tip. Aim the lens under the lamp at the post tip.",
+    "shot_zh": "8.1 秒让两名观察员分别指向灯和影尖。灯车换向时，让护目镜里的目光、肘部和手指一起追踪各自目标，双脚留在原地。",
+    "shot_en": "At 8.1 s the spotters point to the lamp and shadow tip respectively. Track each target with the visor, elbow and fingertip as the trolley reverses. Keep the boots planted."
   }
 ]

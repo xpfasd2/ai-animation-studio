@@ -52,10 +52,10 @@ SHOTS = {
     "37": (29.63, 720, 108),
     "38": (29.46, 720, 98),
     "39": (29.58, 720, 100),
-    "R2": (29.54, 720, 86),
-    "R1": (1.16, 608, 0),
-    "moon": (5.88, 664, -14),
-    "shadow": (6.8, 720, 0),
+    "R2": (5.96, 684, 150),
+    "R1": (20.42, 624, 0),
+    "moon": (2.55, 664, -14),
+    "shadow": (7.61, 720, 0),
 }
 SHOTS.update({str(n): (1.74, 720, 36) for n in range(40, 60)})
 
@@ -85,9 +85,14 @@ def extract(item, shot, count):
 def render(item):
     key = item["id"]
     if item["seconds"] == 5:
-        # Cut from the traveler to the matching relief. Leave title text outside the crop.
-        frames = extract(item, SHOTS[key], 8) + extract(item, (0.63, 584, -42), 7)
+        # Cut from the traveler to the gondola as its wings unfold.
+        frames = extract(item, SHOTS[key], 8) + extract(item, (3.61, 662, -24), 7)
         durations = [310] + [125] * 6 + [210] + [125] * 6 + [390]
+    elif key.isdecimal():
+        # Establish the style before cutting in to the catch or coalescing drops.
+        detail = (5.98, 600, 166) if int(key) >= 31 else (20.83, 584, 0)
+        frames = extract(item, SHOTS[key], 7) + extract(item, detail, 8)
+        durations = [290] + [125] * 5 + [210] + [125] * 7 + [340]
     else:
         frames = extract(item, SHOTS[key], FRAMES)
         durations = [245] + [125] * (FRAMES - 2) + [260]

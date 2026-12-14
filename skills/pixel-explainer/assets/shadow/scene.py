@@ -169,6 +169,62 @@ def side_view(x, shot, progress):
         disc(px, top - 4, 1.8, GRAY)
 
 
+def observer(side, x, t, target, lamp_x):
+    """Two spotters track opposite ends of the demonstration with hinged arms."""
+    px, py = (-160, 21) if side == 1 else (122, -78)
+    a, b = iso(px, py, 0)
+    # The lamp is twice the post height. Project the hard-hat silhouette onto
+    # the bench, clipped to its edges, and keep the boot contacts anchored.
+    v = 65 / (296 - 65)
+    sx = min(177, max(-177, px + (px - lamp_x)*v))
+    sy = min(104, max(-104, py*(1+v)))
+    tip = iso(sx, sy, .5)
+    ln(a, b, *tip, "48355367", 14)
+    oval(*tip, 13, 6, "37355367")
+    art.tr(a, b, 1.08 if side == 1 else 1.0)
+    oval(0, 0, 19, 6, "6615304a")
+    for j in (-1, 1):
+        box(7*j-4, -16, 8, 13, D, 3)
+        box(7*j-6+side, -5, 12, 6, N, 2)
+        ln(7*j-4, -2, 7*j+3, -2, B, 1.3)
+    angle = np.arctan2(target[1] - b + 37, abs(target[0] - a))
+    lean = side * (4 + 3 * sin(.017*x))
+    art.tr(0, -11, 1, lean)
+    box(-13, -27, 26, 27, "235688", 7)
+    box(-11, -24, 22, 18, O, 3)
+    box(-11, -12, 22, 3, Y)
+    box(-7, -21, 5, 6, P, 1)
+    for j in (-1, 1):
+        if j == side:
+            pitch = angle + .09*sin(t*4)
+            elbow = (side*(10 + 12*cos(pitch+.37)), -18 + 12*sin(pitch+.37))
+            hand = (elbow[0] + side*13*cos(pitch-.37), elbow[1]+13*sin(pitch-.37))
+        else:
+            elbow, hand = (j*18, -10), (j*11, -5)
+        ln(j*10, -19, *elbow, D, 8)
+        ln(*elbow, *hand, "31578b", 7)
+        disc(*elbow, 3.8, B)
+        disc(*hand, 4.9, D)
+        disc(*hand, 3.9, P)
+        if j == side:
+            ln(*hand, hand[0]+side*7*cos(angle), hand[1]+7*sin(angle), P, 3.5)
+    art.tr(0, -33, 1, side*angle*22 - lean)
+    disc(0, 0, 14, "f2b57b")
+    box(-14, -5, 28, 11, D, 5)
+    for j in (-1, 1):
+        xx = j*6 + side*2
+        disc(xx, 1 + 2*sin(angle), 1.9, "81e9ee")
+    ln(-10, -4, -7, 0, ICE, 1.6)
+    oval(0, -10, 16, 11, Y)
+    oval(side*2, -6, 19, 4, "df7117")
+    oval(side*2, -8, 19, 4, Y)
+    box(-4, -21, 7, 11, "ffb338", 2)
+    box(-2, -19, 4, 6, "fff9d7", 1)
+    art.end()
+    art.end()
+    art.end()
+
+
 def draw(shot, u, t):
     pixels = static().copy()
     _surface = art.setCanvas(pixels)
@@ -310,8 +366,8 @@ def draw(shot, u, t):
     for z0, z1 in ((10, 14), (20, 24), (31, 115), (133, 141)):
         a, b = iso(0, 0, z0)
         ln(a + side, b, a + side, b - (z1 - z0), "fff0b9", 1.6)
-    art.worker(-160, 21, 0, t, 1.03)
-    art.worker(122, -78, 0, t + 0.6, 0.95)
+    observer(1, x, t, lamp, x)
+    observer(-1, -x, t, shadow, x)
     art.end()
     side_view(x, i, u)
     return Image.frombytes("RGB", (1080, 1920), pixels, "raw", "BGRX"), []

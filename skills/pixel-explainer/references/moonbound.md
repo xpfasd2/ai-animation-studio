@@ -1,5 +1,9 @@
 # Moonbound · 奔月计划
 
+In [salvage.py](../assets/nightshift/salvage.py) the loose part breaks free at 5.52 s. Track it through the catch (6.56 s), release (7.18 s) and fit (7.60 s). Verify that the elbow yields under its weight and that the part follows the vehicle once attached.
+
+从 5.52 秒零件脱落开始，跟到 6.56 秒接住、7.18 秒抛回、7.60 秒装好。逐帧看手肘有没有随重量下沉，掌心和零件有没有错位，装好后零件有没有跟着飞行器移动。
+
 Follow the final departure in [sendoff.py](../assets/nightshift/sendoff.py). Step through 29.9, 30.45 and 31.2 s. Check the hinge on each support before the sheets lift. Keep the rider balanced as the person on the right shields their face and reaches for the drawings.
 
 在 [sendoff.py](../assets/nightshift/sendoff.py) 检查第六次起飞。对照 29.9、30.45 和 31.2 秒，先看支臂是否绕固定铰点打开，再看图纸是否随气流逐张飞起。旅人要稳住身体，右侧角色先护脸再伸手追纸。

@@ -16,6 +16,7 @@ import detailing
 import dock
 import flourish
 import flyers
+import salvage
 import world
 import tide
 from dock import X, Y, Z
@@ -408,6 +409,8 @@ def perform(c, n, t, tags):
         if tm <= t < tm + 1.66:
             burst(c, n, *HITS[h], t - tm, h)
 
+    palm = []
+
     def dude(who, action, start, end, xx, yy=Y, face=1, scale=1, tag=True):
         phase = sat((t - start) / (end - start))
         if yy == Y and scale == 1:
@@ -427,7 +430,8 @@ def perform(c, n, t, tags):
                     alpha(w, amp),
                     2.8,
                 )
-        pos = actors.pose(c, n, who, action, t, phase, xx, yy, face, scale)
+        wrist = palm if who == 0 and 6 <= t < 7.44 else None
+        pos = actors.pose(c, n, who, action, t, phase, xx, yy, face, scale, wrist=wrist)
         if tag:
             tags.append((who, pos[0], pos[1] - [35, 40, 54, 42, 51, 44, 44, 46, 43][n - 31] * scale))
 
@@ -572,6 +576,13 @@ def perform(c, n, t, tags):
         dude(0, "build", 24.84, 27.84, 230, face=-1)
     elif t < 28.48:
         dude(0, "point", 27.84, 28.48, 229, face=-1)
+    if 4.4 < t < 8.4:
+        # Sample the same mount at separation even when rendering out of order.
+        if salvage.BREAK < t < salvage.CATCH:
+            u = salvage.BREAK - TAKE[1]
+            x, y, rot = fly(n, 1, u)
+            k = ksize(n, 1, u)
+        salvage.draw(c, n, t, x, y, rot, k, palm)
     # The perfectionist never leaves the drawing board.
     intervals = [
         (0, 2.87, "plan"),

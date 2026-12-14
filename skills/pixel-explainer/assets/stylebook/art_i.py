@@ -10,11 +10,13 @@ from PIL import Image
 
 if __package__:
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening
     from condensate import condensate
     from vapor import closeup
@@ -681,16 +683,17 @@ def puppet(idx, u, t):
             v = u if idx == 5 else 0
             for x, r in [(91, 21), (379, 10), (440, 14)]:
                 bead21(x, 540 - r * p, r * p)
-            if v < 0.61:
-                r = (11 + 23 * ease(v * 2)) * p
-                for k in [-1, 1]:
-                    bead21(245 + k * (54 - 30 * ease(v * 1.75)), 540 - r, r)
-            else:
-                start(245,540)
-                flex=.24*(1-ease((v-.61)*4))*cos(48*(v-.61))
-                C.scale(1+flex,1/(1+flex))
-                bead21(0,-47,47)
-                end()
+            with joining(C, 21, v, 0.61, 245, 540, 34, 54, True):
+                if v < 0.61:
+                    r = (11 + 23 * ease(v * 2)) * p
+                    for k in [-1, 1]:
+                        bead21(245 + k * (54 - 30 * ease(v * 1.75)), 540 - r, r)
+                else:
+                    start(245,540)
+                    flex=.24*(1-ease((v-.61)*4))*cos(48*(v-.61))
+                    C.scale(1+flex,1/(1+flex))
+                    bead21(0,-47,47)
+                    end()
             if idx == 5:
                 kai(270, 342, lang("水汽凝成水珠", "Drops form"), 28, D)
                 for j in range(3):
@@ -1079,18 +1082,19 @@ def ceramic(idx, u, t):
             v = u if idx == 5 else 0
             for y, r in [(361, 11), (416, 7), (551, 13), (598, 19)]:
                 bluebead(199 + r * p, y, r * p)
-            if v < 0.61:
-                r = (9 + 19 * ease(v * 2)) * p
-                for k in [-1, 1]:
-                    bluebead(199 + r, 472 + k * (40 - 18 * ease(v * 2)), r)
-            else:
-                yy=472+86*ease((u-.72)*3.54)
-                start(199,yy)
-                q=.16*(1-ease((u-.61)*4))*cos((u-.61)*42)
-                C.scale(1-q,1+q)
-                bluebead(40,0,40)
-                bluebud(48,7,.59,2*(yy-472))
-                end()
+            with joining(C, 22, v, 0.61, 199, 472, 28, 40):
+                if v < 0.61:
+                    r = (9 + 19 * ease(v * 2)) * p
+                    for k in [-1, 1]:
+                        bluebead(199 + r, 472 + k * (40 - 18 * ease(v * 2)), r)
+                else:
+                    yy=472+86*ease((u-.72)*3.54)
+                    start(199,yy)
+                    q=.16*(1-ease((u-.61)*4))*cos((u-.61)*42)
+                    C.scale(1-q,1+q)
+                    bluebead(40,0,40)
+                    bluebud(48,7,.59,2*(yy-472))
+                    end()
             if idx == 5:
                 rect(282, 428, 129, 58, N, 0, 29)
                 kai(346, 457, lang("汇成水滴", "Drops form"), lang(23, 18), W)
@@ -1540,19 +1544,20 @@ def scroll(idx, u, t):
                     mural_atom(270+(j-1)*(47-30*f),396+(92-26*ease(p*2))*f,.54*(1-ease((f-.8)*5)),t*41+j)
             for x, r in [(135, 19), (176, 9), (351, 15), (393, 6)]:
                 gem(x, 543 - r * q, r * q)
-            if p < 0.605:
-                r = (10 + 18 * ease(p * 1.8)) * q
-                for k in [-1, 1]:
-                    gem(270 + k * (44 - 24 * ease(p * 2)), 544 - r, r)
-            else:
-                start(270,544)
-                wave=.23*cos((p-.605)*50)*(1-ease((p-.605)*3.7))
-                C.scale(1+wave,1/(1+wave))
-                gem(0,-39,39)
-                for j in range(8):
-                    ang=t*.72+j*tau/8
-                    circ(21*cos(ang),-39+21*sin(ang),1.9,GOLD)
-                end()
+            with joining(C, 23, p, 0.605, 270, 544, 28, 44, True):
+                if p < 0.605:
+                    r = (10 + 18 * ease(p * 1.8)) * q
+                    for k in [-1, 1]:
+                        gem(270 + k * (44 - 24 * ease(p * 2)), 544 - r, r)
+                else:
+                    start(270,544)
+                    wave=.23*cos((p-.605)*50)*(1-ease((p-.605)*3.7))
+                    C.scale(1+wave,1/(1+wave))
+                    gem(0,-39,39)
+                    for j in range(8):
+                        ang=t*.72+j*tau/8
+                        circ(21*cos(ang),-39+21*sin(ang),1.9,GOLD)
+                    end()
         end()
         lotus(270, 745, 1.2)
     end()

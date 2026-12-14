@@ -9,11 +9,13 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import prop_water
     from .condensate import fog_layer
     from .vapor import pickup
 else:
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import prop_water
     from condensate import fog_layer
     from vapor import pickup
@@ -546,13 +548,14 @@ def amber(idx, u, t):
             g = u if idx == 5 else 0
             for x, r in [(174, 17), (342, 14), (403, 21), (446, 7)]:
                 jewel(d, x, 550 - f * r, r * f)
-            if g < 0.62:
-                r = f * (10 + 19 * e(g * 1.7))
-                for k in [-1, 1]:
-                    jewel(d, 266 + k * (45 - 22 * e(g * 1.8)), 550 - r, r)
-            else:
-                r=41+4*exp(-11*(g-.62))*sin(42*(g-.62))
-                jewel(d,266,550-r,r)
+            with joining(a, 29, g, 0.62, 266, 550, 29, 45, True):
+                if g < 0.62:
+                    r = f * (10 + 19 * e(g * 1.7))
+                    for k in [-1, 1]:
+                        jewel(d, 266 + k * (45 - 22 * e(g * 1.8)), 550 - r, r)
+                else:
+                    r=41+4*exp(-11*(g-.62))*sin(42*(g-.62))
+                    jewel(d,266,550-r,r)
             if idx == 5:
                 txt(
                     d,
@@ -1168,17 +1171,18 @@ def forest(idx, u, t):
                 if f > 0:
                     wet(x, r * f)
             if f > 0:
-                if g < 0.62:
-                    for k in [-1, 1]:
-                        wet(286 + (48 - 24 * e(g * 1.78)) * k, (10 + 21 * e(g * 2)) * f)
-                else:
-                    center=286-77*e((g-.66)*2.93)
-                    wet(center,45+3*exp(-11*(g-.62))*sin((g-.62)*47))
-                    if g>.7:
-                        for j in range(4):
-                            xx=284-12*j
-                            if xx>center+24:
-                                wet(xx,3+j*.65)
+                with joining(im, 30, g, 0.62, 286, 531, 31, 48, True):
+                    if g < 0.62:
+                        for k in [-1, 1]:
+                            wet(286 + (48 - 24 * e(g * 1.78)) * k, (10 + 21 * e(g * 2)) * f)
+                    else:
+                        center=286-77*e((g-.66)*2.93)
+                        wet(center,45+3*exp(-11*(g-.62))*sin((g-.62)*47))
+                        if g>.7:
+                            for j in range(4):
+                                xx=284-12*j
+                                if xx>center+24:
+                                    wet(xx,3+j*.65)
             if idx == 5:
                 txt(
                     d,

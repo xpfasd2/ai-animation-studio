@@ -169,6 +169,7 @@ def timing(key, lang, topic):
     cue = "" if topic else INDEX[key]["motion_" + lang]
     beat = "" if topic else INDEX[key]["detail_" + lang]
     action = "" if topic else INDEX[key]["action_" + lang]
+    shot = "" if topic else INDEX[key]["shot_" + lang]
     if key.isdigit() and int(key) >= 40:
         if topic:
             return (
@@ -183,14 +184,14 @@ def timing(key, lang, topic):
             + cue
             + "约 2.15 秒飞鸟落到手套上，旅人低头，手腕略沉。"
             + beat
-            + "抬腕送飞，4.2 秒从吊篮旁压翼转弯，片尾抬头爬升。"
+            + "抬腕送飞，4.2 秒从吊篮旁压翼转弯，片尾抬头爬升。" + shot
             if zh
             else "Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train "
             "around 0.6 s and shed sparks where the wheels meet the rails. "
             + action + " " + cue
             + " As the bird lands near 2.15 s, dip the wrist and glance down. "
             + beat
-            + " Lift the wrist for takeoff. Bank beside the gondola at 4.2 s and climb into the final shot."
+            + " Lift the wrist for takeoff. Bank beside the gondola at 4.2 s and climb into the final shot. " + shot
         )
     if key.isdigit() and int(key) >= 31:
         if topic:
@@ -201,13 +202,13 @@ def timing(key, lang, topic):
                 "Complete the decisive move from 23–34.5. Hold the outcome for the last 1.5 seconds."
             )
         return (
-            cue + "每次起飞让绕月的小物加速，经过月背时按月缘遮挡。离地时接触影变宽变淡，水圈随后扩散。"
+            shot + cue + "每次起飞让绕月的小物加速，经过月背时按月缘遮挡。离地时接触影变宽变淡，水圈随后扩散。"
             + beat
             + "15.18 秒屈膝着地，拉绳松弛，伞面卸力飘开。"
             + action
             + "33.9 秒离座，34.5 秒落到月缘，站稳再举手。"
             if zh
-            else cue
+            else shot + " " + cue
             + " Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. "
             "Soften the shadow before spreading the rings. "
             + beat
@@ -229,21 +230,22 @@ def timing(key, lang, topic):
             "把上方的月球位置和下方可见的亮面连到同一个角度变量。" + cue
             if zh
             else "Drive orbital position and the visible lit fraction with the same angle. " + cue
-        ) + gap + beat + gap + action
+        ) + gap + beat + gap + shot + gap + action
     if key == "shadow":
         return (
             cue + "灯经过柱顶正上方时影长最短，随后影子向另一侧伸出。"
             if zh
             else cue
             + " Minimize the shadow length as the lamp passes overhead, then extend the shadow to the opposite side."
-        ) + gap + beat + gap + action
+        ) + gap + beat + gap + action + gap + shot
     if key == "00":
-        return action + gap + cue + gap + beat
+        return action + gap + cue + gap + shot + gap + beat
     return (
         action
         + "10 秒沿画风的轮廓打开特写。跟住右上方的一颗分子，约 11 秒放大回稳，13.4 秒向左下方收回。"
         + cue
-        + "19–23 秒让两滴贴壁相触，合并回弹，再切到起雾的镜片。保留左侧薄雾，右侧小滴并合后再下滑。"
+        + "19–23 秒让两滴贴壁相触，合并回弹。" + shot
+        + "再切到起雾的镜片。保留左侧薄雾，右侧小滴并合后再下滑。"
         + beat
         if zh
         else action
@@ -251,7 +253,8 @@ def timing(key, lang, topic):
         "settle at full scale near 11 s and retreat down and left at 13.4 s. "
         + cue
         + " At 19–23 s let two beads "
-        "meet on the wall, merge and recoil. Keep the left lens misty. Merge two beads on the right before they slide. "
+        "meet on the wall, merge and recoil. " + shot
+        + " Keep the left lens misty. Merge two beads on the right before they slide. "
         + beat
     )
 
@@ -349,14 +352,14 @@ def main():
     p.add_argument("--topic", help="Transfer the visual direction to a new subject")
     p.add_argument(
         "--mode",
-        choices=("create", "polish"),
+        choices=("create", "polish", "shot"),
         default="create",
-        help="Create a film or polish an existing one",
+        help="Create, polish, or print one timecoded check for the preset",
     )
     args = p.parse_args()
     if not args.id:
-        if args.topic is not None or args.mode == "polish":
-            p.error("choose a style ID before using --topic or --mode polish")
+        if args.topic is not None or args.mode != "create":
+            p.error("choose a style ID before using --topic, --mode polish or --mode shot")
         for item in DIRECTIONS:
             print(item["id"], item["zh"], "/", item["en"])
         return
@@ -365,13 +368,18 @@ def main():
         p.error("use a film number, moon or shadow")
     key = {"a": "moon", "b": "shadow"}.get(value, value.zfill(2))
     if args.topic is not None:
+        if args.mode == "shot":
+            p.error("shot uses the preset timeline. Choose create or polish with --topic.")
         args.topic = args.topic.strip()
         if not args.topic:
             p.error("supply a topic")
     if key not in INDEX:
         p.error("use 00–59, moon or shadow")
     for lang in ("zh", "en") if args.lang == "both" else (args.lang,):
-        print(prompt(key, lang, args.topic, args.mode))
+        if args.mode == "shot":
+            print(f"{key} · {INDEX[key][lang]}\n{INDEX[key]['shot_' + lang]}")
+        else:
+            print(prompt(key, lang, args.topic, args.mode))
 
 
 if __name__ == "__main__":

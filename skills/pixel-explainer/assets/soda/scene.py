@@ -581,12 +581,16 @@ def inspection_lens(im, t, u):
     d.arc((x - 32, y - 32, x + 32, y + 32), 211, 257, "#76bdd7", 2)
 
 
-def joined_drop(d, progress):
+def joined_drop(d, progress, t, elapsed=0, descent=0):
     # Interpolate the two tangent caps into one continuous profile. Rescale
     # the rows so the projected area stays steady as the neck fills in.
     q = ease(progress)
     mid = 204
-    half = 38 - 11 * q
+    # Recoil changes the aspect ratio. Normalize width against the *new*
+    # height so the bead doesn't swell each time it rebounds.
+    rebound = 0.16 * sin(17.2 * elapsed) * max(0, 1 - elapsed / 0.98) ** 2
+    half = (38 - 11 * q) * (1 - rebound + 0.16 * sin(pi * descent))
+    mid += 152 * descent
     rows = []
     for j in range(-round(half), round(half) + 1):
         h = j / half
@@ -594,25 +598,34 @@ def joined_drop(d, progress):
         top = max(0, 20**2 - (offset - 20) ** 2)
         low = max(0, 18**2 - (offset - 58) ** 2)
         r = ((1 - q) * max(top, low) + q * 27**2 * max(0, 1 - h * h)) ** 0.5
-        rows.append((round(mid + 3 * q + j), r))
+        rows.append((round(mid + 3 * q + j), r * (1 + h * 0.24 * sin(pi * descent))))
     factor = 0.84 * pi * (20**2 + 18**2) / (2 * sum(r for _, r in rows))
+    cy = round(mid + 3 * q)
     for y, r in rows:
         edge = 74 + max(1, round(r * factor))
-        d.line((74, y, edge, y), "#087ac8")
+        h = (y - cy) / half
+        d.line((74, y, edge, y), "#0667b4" if h < .24 else "#074d9e")
         d.line((74, y, min(edge, 76), y), "#10ade0")
         if edge > 79:
             d.line((edge - 4, y, edge - 2, y), "#0f9be9")
         d.line((edge - 1, y, edge, y), "#a2ffff")
-        if 173 + 11 * q < y < 187 + 10 * q or 207 < y < 212 - 4 * q:
+        if edge > 79 and (-0.81 < h < -0.46 or (0.08 < h < 0.24 - 0.19 * q)):
             d.line((edge - 3, y, edge - 2, y), white)
-        if edge > 84:
-            sy = 188 + 22 * q if y < 205 else 226 - 16 * q
-            if 0 <= y - sy < 3:
-                d.line((77, y, edge - 5, y), "#19bdff")
-            if 0 <= y - sy < 1:
-                d.line((78, y, edge - 7, y), "#a8fcff")
-    oval(d, 83 + 3 * q, 182 + 18 * q, 2, 2, white)
-    star(d, 75 + round(19 * q), 205, 4 * sin(pi * q), white)
+        # Two reflected horizons converge with the liquid neck. Keep
+        # every row inside the silhouette, including the first thin bridge.
+        if edge > 81:
+            offset = round((-16 if h < 0 else 17) * (1 - q))
+            band = ("#16a6de", "#65e8ff", "#fff4ac", "#ffbd54", "#0fcde3")
+            for x in range(77, edge - 3):
+                p = (x-74) / (edge-74)
+                level = y - cy - offset - round(3 + 5*p*p + sin(4*t + x*.34))
+                if -6 <= level <= 4:
+                    index = 0 if level < -2 else 1 if level < 0 else min(level + 2, 4)
+                    d.point((x, y), band[index])
+                elif 0.5 < h < 0.8 and p > 0.72:
+                    d.point((x, y), "#39fdec")
+    oval(d, 83 + 3 * q, cy - round(22 - 15*q), 2, 2, white)
+    star(d, 75 + round(19 * q), cy, 4 * sin(pi * q), white)
 
 
 def macro(kind, u, t):
@@ -724,11 +737,20 @@ def macro(kind, u, t):
             puddle(d, 170 + 17 * approach, p * (8 + 12 * ease(g * 1.94)), t)
             puddle(d, 224, p * (9 + 9 * ease(g * 2)), t)
         elif g < 0.645:
-            joined_drop(d, (g - 0.565) / 0.08)
+            joined_drop(d, (g - 0.565) / 0.08, t)
         else:
-            yy = 207 + 152 * ease((g - 0.69) * 3.12)
-            d.rectangle((74, 192, 77, round(yy)), "#18c2e3")
-            puddle(d, yy, 27 + 4 * sin((g - 0.645) * 65) * max(0, 1 - (g - 0.645) * 6), t)
+            descent = ease((g - 0.69) * 3.12)
+            yy = 207 + 152 * descent
+            for y in range(192, round(yy)):
+                w = max(0, round(4 - (yy - y) / 24 + sin(y * .48)))
+                if w:
+                    d.line((74, y, 74 + w, y), "#18c2e3")
+                    d.point((74+w, y), "#90ffff")
+            for j in range(4):
+                y = 205 + j * 16
+                if y < yy - 25:
+                    puddle(d, y, max(1, 4 - (yy-y) / 37), t)
+            joined_drop(d, 1, t, (g - .645)*4, descent)
             if g < 0.743:
                 kr = round(5 + 29 * ease((g - 0.645) * 10.3))
                 d.arc((74 - kr, 207 - kr, 74 + kr, 207 + kr), -70, 70, "#b9faff", 1)

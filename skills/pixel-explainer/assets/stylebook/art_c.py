@@ -11,12 +11,14 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening
     from condensate import condensate
     from vapor import closeup
@@ -821,7 +823,8 @@ def micro(idx, u, t, p):
         def cap(pos, r):
             bead(0.82 * r, pos, r / (20 if p else 16), p)
 
-        refine_first.fuse(C, cap, cond, g, 0.64, -5, 52, 12, 34, 201)
+        with joining(C, 7 if p else 8, g, 0.64, 0, -5, 34, 52):
+            refine_first.fuse(C, cap, cond, g, 0.64, -5, 52, 12, 34, 201)
     C.restore()
     C.restore()
     if p:

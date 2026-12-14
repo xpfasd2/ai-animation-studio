@@ -8,11 +8,13 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening
     from condensate import condensate
     from vapor import closeup
@@ -680,20 +682,21 @@ def section(c, idx, u, t):
         for yy, r in [(351, 16), (610, 19), (658, 9)]:
             water(c, 168 + r * f, yy, r * f)
         q = u if idx == 5 else 0
-        if q < 0.63:
-            r = (11 + 27 * ease(q * 1.85)) * f
-            for k in [-1, 1]:
-                water(c, 167 + r, 478 + k * (61 - 31 * ease(q * 1.52)), r)
-        else:
-            y = 478 + 155 * ease((q - 0.69) * 3.2)
-            recoil = 0.18 * math.exp(-14 * (q - 0.63)) * cos(46 * (q - 0.63))
-            trans(c, 165, y)
-            c.scale(1 - recoil, 1 + recoil)
-            water(c, 58, 0, 53)
-            c.restore()
-            for k in range(4):
-                a = (k - 1.5) * 0.62
-                line(c, 225 + 58 * cos(a), y + 64 * sin(a), 225 + 78 * cos(a), y + 86 * sin(a), R, 4)
+        with joining(c, 17, q, 0.63, 167, 478, 38, 61):
+            if q < 0.63:
+                r = (11 + 27 * ease(q * 1.85)) * f
+                for k in [-1, 1]:
+                    water(c, 167 + r, 478 + k * (61 - 31 * ease(q * 1.52)), r)
+            else:
+                y = 478 + 155 * ease((q - 0.69) * 3.2)
+                recoil = 0.18 * math.exp(-14 * (q - 0.63)) * cos(46 * (q - 0.63))
+                trans(c, 165, y)
+                c.scale(1 - recoil, 1 + recoil)
+                water(c, 58, 0, 53)
+                c.restore()
+                for k in range(4):
+                    a = (k - 1.5) * 0.62
+                    line(c, 225 + 58 * cos(a), y + 64 * sin(a), 225 + 78 * cos(a), y + 86 * sin(a), R, 4)
         if idx == 5:
             for i in range(3):
                 v = (t * 0.74 + i / 3) % 1
@@ -1262,19 +1265,20 @@ def mech_micro(c, idx, u, t):
         for yy, r in [(306, 11), (368, 20), (583, 16), (622, 10)]:
             water(c, 156 + r * q, yy, r * q, True)
         v = u if idx == 5 else 0
-        if v < 0.63:
-            r = (12 + 26 * ease(v * 1.7)) * q
-            for k in [-1, 1]:
-                water(c, 156 + r, 477 + k * (58 - 32 * ease(v * 1.62)), r, True)
-        else:
-            y = 477 + 116 * ease((v - 0.68) * 3)
-            line(c, 158, 479, 158, y, C, 4)
-            trans(c, 156, y)
-            flex = 0.19 * math.exp(-12 * (v - 0.63)) * cos(52 * (v - 0.63))
-            c.scale(1 - flex, 1 + flex)
-            water(c, 52, 0, 52, True)
-            stroke(c, [(12, -12), (22, -41, 57, -39)], "bdfff5cd", 2.4)
-            c.restore()
+        with joining(c, 18, v, 0.63, 156, 477, 38, 58):
+            if v < 0.63:
+                r = (12 + 26 * ease(v * 1.7)) * q
+                for k in [-1, 1]:
+                    water(c, 156 + r, 477 + k * (58 - 32 * ease(v * 1.62)), r, True)
+            else:
+                y = 477 + 116 * ease((v - 0.68) * 3)
+                line(c, 158, 479, 158, y, C, 4)
+                trans(c, 156, y)
+                flex = 0.19 * math.exp(-12 * (v - 0.63)) * cos(52 * (v - 0.63))
+                c.scale(1 - flex, 1 + flex)
+                water(c, 52, 0, 52, True)
+                stroke(c, [(12, -12), (22, -41, 57, -39)], "bdfff5cd", 2.4)
+                c.restore()
         if idx == 5:
             for j in range(3):
                 p = (t * 0.83 + j * 0.333) % 1

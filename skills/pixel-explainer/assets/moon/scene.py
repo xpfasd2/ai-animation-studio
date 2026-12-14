@@ -160,8 +160,31 @@ def lunar_surface(r):
         limit = ((x - cx) / size) ** 2 + ((y - cy) / size) ** 2
         tex[(limit < 1.37) & (limit > 0.78)] = 1
         tex[limit <= 0.78] = -1
+    # Keep the maria and an impact basin registered to the same face in
+    # every shot, including the zoom from 53 to 61 pixels.
+    if r >= 30:
+        coast = np.sin(18*x + 9*y) + .6*np.cos(25*y - 7*x) + .3*np.sin(41*(x+y))
+        seas = np.minimum.reduce([
+            ((x + .27)/.51)**2 + ((y + .33)/.29)**2,
+            ((x - .31)/.27)**2 + ((y + .13)/.22)**2,
+            ((x + .61)/.17)**2 + ((y - .07)/.41)**2,
+        ]) + .135*coast
+        tex -= (seas < 1.0).astype(np.int8)
+        tex -= (seas < .64).astype(np.int8)
+        # A small central peak and broken ejecta rays surround the southern rim.
+        dx, dy = x + .28, y - .6
+        dist, az = np.hypot(dx, dy), np.arctan2(dy, dx)
+        ray = np.cos(13*az + .9*np.sin(5*az) + 3*dist)
+        tex[(ray > .86) & (dist > .09) & (dist < .34 + .09*coast)] += 1
+        tex[(dist > .079) & (dist < .109)] = 2
+        tex[dist < .065] = -2
+        tex[dist < .027] = 1
     rng = np.random.default_rng(318)
-    tex[rng.random(x.shape) < 0.023] = -1
+    if r < 30:
+        tex[rng.random(x.shape) < 0.023] = -1
+    else:
+        # Sample a fixed terrain field instead of changing noise as the disk grows.
+        tex[(np.cos(119*x) * np.sin(146*y) > .948) & (tex == 0)] = -1
     return x, y, z, tex
 
 
@@ -385,6 +408,29 @@ def banana(d, cx, cy, q):
     poly([(24, 6), (28, 5), (30, 7), (27, 10), (24, 9)], "#8c453b")
 
 
+def sun_detail(d, y, t):
+    # Trace two plasma arches from the visible solar limb. Only the
+    # middle shot has room for this close view, to the left of the rays.
+    for j in range(18):
+        a = -.95 + j * .111
+        end = a + .076
+        r = 40 + 1.7 * math.sin(t*4 + j*1.7)
+        points = [(-24+round(r*math.cos(k)), y+round(r*math.sin(k))) for k in (a, end)]
+        d.line(points, "#ffb638" if j % 3 else "#fffbbb", 2)
+    for k, a in enumerate((-.64, .60)):
+        v = .5 + .5*math.cos(5*t + k*2.7)
+        points = []
+        for i in range(39):
+            u = i/38
+            b = a + .34*(u - .5)
+            r = 56 + (14 + 11*v)*math.sin(math.pi*u)**.72
+            points.append((-24+round(r*math.cos(b)), y+round(r*math.sin(b))))
+        d.line(points, "#e35e4c", 4)
+        d.line(points, "#ffc147", 2)
+        i = int((t*.82 + k*.53) % 1 * 38)
+        d.line(points[i:i+5], "#ffffca", 2)
+
+
 def sunlight(d, start, end, y, t, small=False):
     base = "#ed984f" if not small else "#c07854"
     d.line((start, y, end - 2, y), fill=base, width=2 if not small else 1)
@@ -572,6 +618,7 @@ def draw(shot, u, t):
                 "#ffaf4a",
                 2,
             )
+        sun_detail(d, y, t)
         for dy in [-49, -25, 0, 25, 49]:
             start = round(-24 + math.sqrt(66**2 - dy**2)) + 2
             end = round(x - math.sqrt(r * r - dy**2)) - 4

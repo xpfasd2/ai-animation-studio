@@ -41,6 +41,8 @@ def check_bundle():
         if p.is_file() and "__pycache__" not in p.parts
     }
     with zipfile.ZipFile(SITE / "pixel-explainer.zip") as z:
+        for member in ("scripts/films.py", "scripts/compare_films.py", "references/batch.md"):
+            need("pixel-explainer/" + member in files, f"Missing batch skill file {member}")
         need(z.testzip() is None, "Corrupt ZIP member")
         need(set(z.namelist()) == set(files), "Rebuild docs/pixel-explainer.zip with tools/package.py")
         for name, p in files.items():

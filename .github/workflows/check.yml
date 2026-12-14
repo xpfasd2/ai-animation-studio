@@ -35,5 +35,8 @@ jobs:
           python build/pixel-explainer/scripts/brief.py 51 --lang zh --mode polish
           python build/pixel-explainer/scripts/brief.py shadow --lang en --mode polish --topic "A solar dial"
           python build/pixel-explainer/scripts/brief.py 33 --lang en --topic "A new adventure"
-          python build/pixel-explainer/scripts/demo.py build/output 0 26 --lang both --draft
-          python build/pixel-explainer/assets/nightshift/render.py build/story 31 35 --lang both --draft
+          python build/pixel-explainer/scripts/brief.py 39 --mode shot --lang zh
+          python build/pixel-explainer/scripts/films.py render all --out build/plan --plan
+          python build/pixel-explainer/scripts/films.py draft 00 26 31 35 --out build/output --lang both
+          python build/pixel-explainer/scripts/films.py draft 00 26 31 35 --out build/output --lang both --resume | tee build/resume.log
+          test "$(grep -c 'verified, skipping' build/resume.log)" -eq 4

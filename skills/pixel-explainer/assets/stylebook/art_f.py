@@ -10,12 +10,14 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening
     from condensate import condensate
     from vapor import closeup
@@ -749,7 +751,8 @@ def micro(n, idx, u, t):
                     curve([(-24, y1), (0, y1 + 7, 24, y1 - 4)], Pale, 1.5)
             end()
 
-        refine_first.fuse(C, cap, q, a, 0.68, 270, 63, 10, 34, horizontal=True)
+        with joining(C, n, a, 0.68, 270, 0, 34, 63, True):
+            refine_first.fuse(C, cap, q, a, 0.68, 270, 63, 10, 34, horizontal=True)
         end()
         if idx == 5:
             text(270, base - 213, "水蒸气", 26, p)

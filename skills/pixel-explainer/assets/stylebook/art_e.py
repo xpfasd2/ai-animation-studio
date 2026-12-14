@@ -11,12 +11,14 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening
     from condensate import condensate
     from vapor import closeup
@@ -774,7 +776,8 @@ def film_drops(n, i, u, t, x, y, k=1):
         elif n == 13 and r > 10:
             star(0.71 * r, pos - 0.38 * r, r * (0.22 + 0.18 * cos(t * 6)), W)
 
-    refine_first.fuse(g, cap, q, v, 0.63, 0, 65, 8, 37, 138)
+    with joining(g, n, v, 0.63, 0, 0, 37, 65):
+        refine_first.fuse(g, cap, q, v, 0.63, 0, 65, 8, 37, 138)
     if b:
         for k in range(4):
             f = (t * 0.64 + k * 0.25) % 1
@@ -1184,7 +1187,8 @@ def scan(i, u, t):
                     1.5,
                 )
 
-        refine_first.fuse(g, cap, q, u if i == 5 else 0, 0.66, 270, 56, 11, 36, horizontal=True)
+        with joining(g, 12, u if i == 5 else 0, 0.66, 270, 0, 36, 56, True):
+            refine_first.fuse(g, cap, q, u if i == 5 else 0, 0.66, 270, 56, 11, 36, horizontal=True)
         pop()
         if i == 5:
             for j in range(3):

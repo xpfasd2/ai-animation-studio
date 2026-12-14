@@ -11,12 +11,14 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening
     from condensate import condensate
     from vapor import closeup
@@ -995,7 +997,8 @@ def macro(n, idx, u, t):
             else:
                 bead(n, r * 0.81, pos, r)
 
-        refine_first.fuse(A, cap, cond, f, 0.64, 249, 58, 12, 34, 0 if n == 2 else 163, n == 2)
+        with joining(A, n, f, 0.64, 249 if n == 2 else 0, 0 if n == 2 else 249, 34, 58, n == 2):
+            refine_first.fuse(A, cap, cond, f, 0.64, 249, 58, 12, 34, 0 if n == 2 else 163, n == 2)
         A.restore()
         if idx == 5:
             if n == 2:

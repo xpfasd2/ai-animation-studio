@@ -1,5 +1,9 @@
 # Fantasy Express · 幻境列车
 
+Inspect the wide shot at 3.62, 4.13 and 4.67 s. [airsails.js](../assets/fantasy/vol1/airsails.js) attaches articulated wings to the gondola. Check hinge contact, delayed motion toward the tips, cable clearance and the outline against the scenery as the camera pulls back.
+
+在 3.62、4.13 和 4.67 秒看吊篮展翼。检查翼根铰链是否扣紧，翼尖是否稍后跟上，拉远时翼片是否穿过吊索或被背景吞没。用 `python scripts/brief.py 51 --mode shot --lang zh` 查看青花翼的检查要点。
+
 Watch the side of the boiler at 0.3, 0.85 and 1.43 s. In [escapement.js](../assets/fantasy/vol1/escapement.js), the gears open an enamel iris to reveal one miniature per world. Check that the teeth turn in opposite directions, that the relief clears the rim and that the valve below follows the wheel crank.
 
 在 0.3、0.85 和 1.43 秒观察锅炉侧面的机械窗。[escapement.js](../assets/fantasy/vol1/escapement.js) 控制齿轮、珐琅叶片与二十款微缩浮雕。检查齿轮反向转动、浮雕升起时避开窗沿，下方的滑阀跟着车轮曲柄往复运动。

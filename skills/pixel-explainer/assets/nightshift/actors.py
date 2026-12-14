@@ -586,7 +586,7 @@ def _hammer(c, p, a, col):
     c.restore()
 
 
-def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
+def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0, wrist=None):
     """Render a character and return the head center in caller coordinates.
 
     who=0 takes the first leap. who=1 prefers a plan.
@@ -748,6 +748,23 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
         foot1 = vals[7:9]
         toe1 = vals[9]
         arms = (a[:2], a[2:])
+        if wrist is not None:
+            # Cushion the falling fitting in the palm, scoop, then flick it
+            # toward the new hull. Keep the other hand free to push off.
+            reach = _keys(
+                t,
+                (6.34, (22, -34)),
+                (6.56, (27, -31)),
+                (6.69, (33, -15)),
+                (6.83, (29, -25)),
+                (7.02, (33, 6)),
+                (7.19, (36, -17)),
+                (7.29, (39, -7)),
+            )
+            catch = _ease((t - 6.34) / 0.17) * (1 - _ease((t - 7.28) / 0.16))
+            arms = (arms[0], _mix(arms[1], reach, catch))
+            bend1 = bend1 * (1 - catch) + catch
+            nod += (13 - 30 * _ease((t - 6.98) / 0.18)) * catch
     elif action == "point":
         reach = _ease(u * 5)
         lean = -7 * reach
@@ -876,6 +893,8 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
     if arms is None:
         arms = ((8 + 3 * breath, 39), (-6 - 2 * breath, 38))
     h0, h1 = (_plus(shoulder, a) for a in arms)
+    if wrist is not None:
+        wrist.append((x + face * scale * h1[0], y + scale * h1[1]))
     c.save()
     c.translate(x, y)
     c.scale(scale * face, scale)

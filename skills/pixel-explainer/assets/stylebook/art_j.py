@@ -10,11 +10,13 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening, _travel
     from .condensate import condensate
     from .vapor import closeup, pickup
 else:
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening, _travel
     from condensate import condensate
     from vapor import closeup, pickup
@@ -459,15 +461,16 @@ def lcd(n, i, u, t):
             v = u if i == 5 else 0
             for y, r in [(105, 7), (204, 9)]:
                 plop(45 + j * r, y, j * r)
-            if v < 0.61:
-                r = j * (4 + 12 * ease(v * 1.83))
-                for k in (-1, 1):
-                    plop(46 + r, 150 + k * (27 - 14 * ease(v * 1.65)), r)
-            else:
-                for k in range(6):
-                    phase=k*tau/6+t
-                    tw(72+30*cos(phase),151+39*ease((v-.76)*3.9)+30*sin(phase),1+k%3)
-                plop(68, 151 + 39 * ease((v - 0.76) * 3.9), 22)
+            with joining(a, 24, v, 0.61, 46, 150, 16, 27):
+                if v < 0.61:
+                    r = j * (4 + 12 * ease(v * 1.83))
+                    for k in (-1, 1):
+                        plop(46 + r, 150 + k * (27 - 14 * ease(v * 1.65)), r)
+                else:
+                    for k in range(6):
+                        phase=k*tau/6+t
+                        tw(72+30*cos(phase),151+39*ease((v-.76)*3.9)+30*sin(phase),1+k%3)
+                    plop(68, 151 + 39 * ease((v - 0.76) * 3.9), 22)
             if i == 5:
                 for j in range(3):
                     f=(t+j/3)%1
@@ -951,18 +954,19 @@ def crt(idx, u, t):
             v = u if idx == 5 else 0
             for y, r in [(269, 11), (317, 23), (552, 16), (584, 9)]:
                 dot(153 + r * q, y, r * q)
-            if v < 0.66:
-                r = q * (9 + 24 * ease(v * 1.7))
-                for k in [-1, 1]:
-                    dot(153 + r, 419 + k * (48 - 23 * ease(v * 1.49)), r)
-            else:
-                yy=419+125*ease((v-.7)*3.5)
-                ln(155,418,155,yy,laser,3)
-                tr(153,yy)
-                recoil=.23*cos(49*(v-.66))*(1-ease((v-.66)*4.2))
-                G.scale(1-recoil,1+recoil)
-                dot(45,0,45)
-                end()
+            with joining(G, 25, v, 0.66, 153, 419, 33, 48):
+                if v < 0.66:
+                    r = q * (9 + 24 * ease(v * 1.7))
+                    for k in [-1, 1]:
+                        dot(153 + r, 419 + k * (48 - 23 * ease(v * 1.49)), r)
+                else:
+                    yy=419+125*ease((v-.7)*3.5)
+                    ln(155,418,155,yy,laser,3)
+                    tr(153,yy)
+                    recoil=.23*cos(49*(v-.66))*(1-ease((v-.66)*4.2))
+                    G.scale(1-recoil,1+recoil)
+                    dot(45,0,45)
+                    end()
             if idx == 5:
                 text(
                     lang(340, 375),
@@ -1382,16 +1386,17 @@ def microfactory(i, t, u):
         f = u if i == 5 else 0
         for x, r in [(87, 12), (135, 18), (362, 15), (427, 9)]:
             dot(x, 517 - r * q, r * q)
-        if f < 0.62:
-            r = q * (12 + 21 * ease(f * 1.69))
-            for k in [-1, 1]:
-                dot(249 + k * (58 - 33 * ease(f * 1.67)), 517 - r, r)
-        else:
-            tr(249,517)
-            flex=.19*(1-ease((f-.62)*4))*cos(43*(f-.62))
-            G.scale(1+flex,1/(1+flex))
-            dot(0,-47,47)
-            end()
+        with joining(G, 26, f, 0.62, 249, 517, 33, 58, True):
+            if f < 0.62:
+                r = q * (12 + 21 * ease(f * 1.69))
+                for k in [-1, 1]:
+                    dot(249 + k * (58 - 33 * ease(f * 1.67)), 517 - r, r)
+            else:
+                tr(249,517)
+                flex=.19*(1-ease((f-.62)*4))*cos(43*(f-.62))
+                G.scale(1+flex,1/(1+flex))
+                dot(0,-47,47)
+                end()
         if i == 5:
             text(
                 275,

@@ -10,11 +10,13 @@ from functools import lru_cache as cache
 
 if __package__:
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening
     from condensate import condensate
     from vapor import closeup
@@ -588,16 +590,17 @@ def micro27(idx, u, t):
         q = 0 if idx == 4 else u
         for y, d in [(84, 14), (159, 24), (381, 17), (443, 20)]:
             gem(y, 549 - v * d, d * v, t)
-        if q < 0.64:
-            d = (9 + 21 * smooth(q * 2)) * v
-            for k in [-1, 1]:
-                gem(267 + k * (53 - 30 * smooth(q * 1.6)), 546 - d, d, t)
-        else:
-            fold=(1-smooth((q-.64)*4))*cos((q-.64)*42)
-            tr(267,548)
-            g.scale(1+.21*fold,1/(1+.21*fold))
-            gem(0,-44,43,t)
-            g.restore()
+        with joining(g, 27, q, 0.64, 267, 547, 30, 53, True):
+            if q < 0.64:
+                d = (9 + 21 * smooth(q * 2)) * v
+                for k in [-1, 1]:
+                    gem(267 + k * (53 - 30 * smooth(q * 1.6)), 546 - d, d, t)
+            else:
+                fold=(1-smooth((q-.64)*4))*cos((q-.64)*42)
+                tr(267,548)
+                g.scale(1+.21*fold,1/(1+.21*fold))
+                gem(0,-44,43,t)
+                g.restore()
         if idx == 5:
             card(
                 278,
@@ -1159,26 +1162,27 @@ def spraylab(idx, u, t):
         h = u if idx == 5 else 0
         for y, r in [(-185, 10), (-121, 18), (119, 16), (181, 26)]:
             wetink(-128 + q * r, y, q * r, t)
-        if h < 0.59:
-            d = q * (11 + 24 * smooth(h * 2))
-            gap = 57 - 32 * smooth(h * 1.75)
-            for s in [-1, 1]:
-                wetink(-127 + d, -6 + gap * s, d, t)
-        else:
-            y = -8 + 147 * smooth((h - 0.64) * 2.9)
-            line(-123, -9, -123, y, "2bb2ca", 6)
-            beat=smooth((h-.59)*7)
-            if beat<1:
-                for j in range(-2,3):
-                    a=j*.56
-                    xx=-79+(62+25*beat)*cos(a)
-                    yy=y+(62+25*beat)*sin(a)
-                    line(xx,yy,xx+17*cos(a),yy+17*sin(a),BL,5*(1-beat)+.4)
-            tr(-127,y)
-            q=.22*(1-smooth((h-.59)*4))*cos((h-.59)*48)
-            g.scale(1-q,1+q)
-            wetink(48,0,48,t)
-            g.restore()
+        with joining(g, 28, h, 0.59, -127, -8, 35, 57):
+            if h < 0.59:
+                d = q * (11 + 24 * smooth(h * 2))
+                gap = 57 - 32 * smooth(h * 1.75)
+                for s in [-1, 1]:
+                    wetink(-127 + d, -6 + gap * s, d, t)
+            else:
+                y = -8 + 147 * smooth((h - 0.64) * 2.9)
+                line(-123, -9, -123, y, "2bb2ca", 6)
+                beat=smooth((h-.59)*7)
+                if beat<1:
+                    for j in range(-2,3):
+                        a=j*.56
+                        xx=-79+(62+25*beat)*cos(a)
+                        yy=y+(62+25*beat)*sin(a)
+                        line(xx,yy,xx+17*cos(a),yy+17*sin(a),BL,5*(1-beat)+.4)
+                tr(-127,y)
+                q=.22*(1-smooth((h-.59)*4))*cos((h-.59)*48)
+                g.scale(1-q,1+q)
+                wetink(48,0,48,t)
+                g.restore()
         if idx == 5:
             arrow(32, 1, 173, 0.89 + 0.15 * sin(t * 7), BL)
             tagtxt(

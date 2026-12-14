@@ -10,12 +10,14 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening
     from condensate import condensate
     from vapor import closeup
@@ -365,7 +367,8 @@ def drip(c, wall, top, idx, u, t, k):
     c.save()
     c.translate(wall, top)
     wall = 0
-    refine_first.fuse(c, bead, growth, q, 0.648, 247, 57, 14, 39, 191)
+    with joining(c, k, q, 0.648, 0, 247, 39, 57):
+        refine_first.fuse(c, bead, growth, q, 0.648, 247, 57, 14, 39, 191)
     c.restore()
 
 

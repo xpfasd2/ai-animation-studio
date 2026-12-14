@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Animation Studio"
-  short_description: "Generate and refine bilingual 2D and 3D animations"
-  default_prompt: "Use $pixel-explainer to choose a 2D or 3D style for my idea, preview the key shots and render both languages with an editable prompt."
+  short_description: "Preview, render and compare bilingual 2D and 3D shorts"
+  default_prompt: "Use $pixel-explainer to preview three animation styles for my idea, render the best fit in English and Chinese, and give me an editable brief."

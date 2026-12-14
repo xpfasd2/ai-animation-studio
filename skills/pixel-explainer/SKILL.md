@@ -1,41 +1,38 @@
 ---
 name: pixel-explainer
-description: AI Animation Studio, also known as Pixel Explainer. Create, refine or localize short science and product explainer animations with Python, original procedural art, narration, captions and MP4. Use for visual mechanism demos, bilingual shorts, 8-bit animation, dialogue-free animated stories, stick figures, shot refinement, animation prompts, Three.js fantasy shorts, or the 60 Pixel Explainer styles. 用于科普短片、产品原理动画、像素动画、中英双语视频、火柴人故事、奔月计划、画风对比、动画精修、魔幻 3D、环球冒险和中英文提示词。
+description: AI Animation Studio. Create and refine short 2D and Three.js animations, generate bilingual MP4s and shot briefs, or compare two cuts at matching times. 用于科普、产品原理动画、奔月故事、魔幻 3D、批量生成双语视频、逐镜精修和新旧版对照。
 ---
 
 # AI Animation Studio · AI 动画生成工作室
 
-Reply in the user's language. Resolve all paths in this file relative to the installed skill. Use a separate writable project and output directory for the user's work. Work through to playable films unless the request stops at concepts, a script, storyboards, or code.
+Answer in the user's language. Resolve commands below from this skill directory. Keep new work in a separate writable output folder. When asked for animation, deliver playable media. When asked only for prompts or storyboards, stop at that deliverable.
 
-## Choose the task
+## Choose the workflow
 
-- **Prompts and revision.** Use `python scripts/brief.py` to list 60 styles and two extra subjects. Print an editable brief with `python scripts/brief.py 22 --lang zh` or adapt it with `python scripts/brief.py 04 --lang en --topic "How a bicycle pump works"`. Omit --lang for both languages. For bonus IDs use moon (A) or shadow (B). The flag selects the prompt language. Adapt delivery languages when the user requests just one. These are creative instructions. Use the renderers below for MP4 output. For a prompt-only request, return the requested text. For an animation request, apply it and render. The art directions in [directions.json](assets/directions.json) are creative goals. Inspect the output before reporting any detail as present.
-- **Polish existing animation.** Inspect the supplied scene or film first. Use `python scripts/brief.py 51 --mode polish --lang zh` for the corresponding revision brief. For a different subject keep the topic, e.g. `python scripts/brief.py 04 --mode polish --topic "How a bicycle pump works" --lang en`. Keep the original subject. Work on a copy and keep a baseline. Check contact points before adding light, texture or particles. Inspect the frames just before, during and after the main action. Fix motion in scene coordinates, keep patterns attached and time secondary motion after the force. Use [the field guide](references/field-guide.md) for a comparison checklist. Preserve the original brief, timing, sound and languages unless a change is needed. Compare the same moment across versions, then inspect at playback speed. When revising a collection, re-render each requested language, rebuild reels and posters, and verify the outputs against the inventory.
+- **Select a style or write a prompt.** List all 60 styles and the two extras with `python scripts/films.py list`. Filter by title or series. Print a creation brief with `python scripts/brief.py 51 --lang zh`. Use `--mode polish` for a revision, or `--mode shot` for one short, timecoded check. Only the standard library is needed.
+- **Render a built-in sample or a mixed batch.** Use `scripts/films.py` below. The [batch guide](references/batch.md) covers IDs, language variants, output paths, browser selection, resuming and visual comparisons. Keep the numeric ID when comparing versions.
+- **Animate a different topic.** Start with `python scripts/brief.py 04 --topic "Why a pencil looks bent in water" --lang en`. A topic changes the brief. The bundled renderers still draw the original scenes. Create the new plan and actual geometry, motion and labels in a working copy. Never deliver a retitled sample as a new subject.
+- **Polish an existing animation.** Inspect the original and keep a baseline. Read the [shot checklist](references/field-guide.md). Identify the least legible action, then check the lead-in, contact and recovery. Anchor hands, feet, joints and shadows in scene coordinates. Preserve duration, languages, sound and unrelated shots unless the request changes them. Re-render affected variants and inspect both cuts at normal speed and on matched frames. With only a flattened movie, distinguish edits to the supplied pixels from reconstruction of the source scene.
+- **Localize.** Preserve scene IDs and timing. Translate labels, titles, artwork containing text, dialogue, numbers and captions. See the [English](assets/soda/en.json) and [Chinese](assets/soda/plan.json) plans. Confirm that changing language keeps the same action in view.
 
-- **Fantasy 3D / 魔幻 3D (40–59).** Read [the 3D guide](references/fantasy.md) for the three volumes, gallery and title workflow. These are five-second Three.js animations with an original instrumental score and synthesized effects. Install `python -m pip install -r assets/fantasy/requirements.txt` and use an installed Edge browser or run `python -m playwright install chromium`. Run `python assets/fantasy/render.py output 40 45 59 --draft` to inspect each shot. Render selected IDs using `python assets/fantasy/render.py output 51 --lang both` for clean, Chinese and English MP4s. Choose clean for a text-free request. Preserve the set's dialogue-free audio unless requested otherwise. For a new topic, transfer design and motion from the matching brief into a working copy of the scene. Rebuild geometry and actions and rewrite both title lines. A title edit alone cannot change the story.
+## Preview, render and compare
 
-- **Dialogue-free story or Moonbound (31–39).** Read [Moonbound](references/moonbound.md) for the visual guide, six trials, character motion and nine synthesized scores. After the dependency install below, use `python assets/nightshift/render.py output 31 33 --lang both --draft` to inspect storyboards. Remove `--draft` to render the full 36-second films. Omit the numbers for all nine. Each language has its own tracking labels and ending. Preserve a dialogue-free brief unless asked for voice-over. For a new style, redesign characters, framing, marks, lighting, props and movement in a working copy. Compare against all three catalogs before claiming a new style.
-
-- **Reproduce or compare the existing cold-can films.** Consult [the illustrated catalog](references/styles.md) for style numbers. Run the following from the skill directory. Replace the output path with a new writable location. If a requested size or frame rate differs, adapt a working copy.
-- **New topic or product.** Write an original plan and draw the actual mechanism. Read [the project interface](references/project.md) before writing code. [Field guide and reusable prompts](references/field-guide.md) gives bilingual examples of story structure and evidence checks.
-- **Translate an existing project.** Preserve scene IDs and time boundaries when A/B playback matters. Localize every visible label, props with text, titles, captions, narration and numbers. Use separate outputs. See the [English soda plan](assets/soda/en.json) and [Chinese plan](assets/soda/plan.json).
+Use Python 3.12 in the same environment throughout. Install `scripts/requirements.txt` for the illustrated sets. For fantasy, install `assets/fantasy/requirements.txt` and use Edge or `python -m playwright install chromium`. On Ubuntu the illustrated renderer uses libgl1 and libegl1. Install a local CJK font such as Noto Sans CJK SC for Chinese.
 
 ```sh
-python -m pip install -r scripts/requirements.txt
-python scripts/demo.py output 0 21 30 --lang both --draft
-python scripts/demo.py output 0 21 30 --lang both --jobs 2
+python scripts/films.py draft 22 31-32 moon --out draft
+python scripts/films.py render 22 31-32 moon --out first --lang both --resume
+python scripts/films.py compare first/zh/22.mp4 revised/zh/22.mp4 --out review --at 20.9 21.3 21.65
 ```
 
-On Ubuntu, install fonts-noto-cjk, libgl1 and libegl1 for CJK fonts and Skia.
+The comparison needs two real, matching cuts. Omit `--at` to find the largest visual change automatically. Review the selected times with the audio and captions. A difference score measures change, not improvement. Use fresh output paths when preserving an earlier cut. The selected language controls the film. 3D previews are text-free boards.
 
-The demo command renders fixed 30-second soda scenes in styles 00–30. It reads local bilingual narration, draws the art and synthesizes music. It writes to output/en and output/zh. Use --clean to omit spoken subtitles. Keep headings and diagram labels.
+## Match the source
 
-## Produce a new film
+- [Soda styles 00–30](references/styles.md) share a 30-second, 24 fps timeline and recorded demo narration. The original drawing code is in `assets/soda` and `assets/stylebook`. The two short extras use [Moon phases](assets/moon/scene.py) and [Light and shadow](assets/shadow/scene.py).
+- [Moonbound 31–39](references/moonbound.md) has six flights in 36 seconds at 30 fps. Preserve dialogue-free storytelling, tracked labels and the synthesized score.
+- [Fantasy Express 40–59](references/fantasy.md) uses three Three.js camera shots in five seconds at 30 fps. Match motion across the cuts and check occlusion in depth. Keep a clean master alongside localized titles.
 
-1. Establish one concrete question and the visible answer. Verify unfamiliar claims and any consequential advice using reliable sources. Record direct links in the plan. Mark illustrative thresholds as examples. Use supplied product specifications for performance claims.
-2. Start with [the moon phases scene](assets/moon/scene.py) or [the soda scene](assets/soda/scene.py) as an interface example. Create plan.json and scene.py for the new topic. Reuse rendering techniques and motifs from assets/stylebook. [The optics example](assets/shadow/scene.py) reuses style 26 primitives for a moving lamp. Replace subject-specific geometry, labels, motion and cause-and-effect sequences. A new script alone leaves the old pictures intact.
-3. Select a [voice mode](references/project.md#voice). Prefer the user's recordings, local Kokoro if configured, or installed Windows voices. If no appropriate voice is available, produce a captioned musical preview, explain the remaining narration step and continue any available work. Online synthesis is opt-in. Keep sensitive scripts local.
-4. Run `python scripts/studio.py PROJECT OUT --speech none --draft` with the chosen speech mode in place of none. Inspect preview.jpg, especially the legibility of moving labels, the endpoint of each explanation and the safe area for captions. Shorten or retime overlapping text. Repeat without --draft for film.mp4 and checks.json. Render the other language with --plan en.json in a separate output directory.
-5. Check the full videos, audio, timing, first and last frames and translated labels in context. Deliver clickable film and project paths, state which languages have narration, and report any unresolved limitations. Never publish files or contact clients without permission.
+For new explainers, follow the [project interface](references/project.md). Verify unfamiliar claims, record sources in the plan and mark illustrative numbers. Draw the mechanism itself. From a trusted project, run `python scripts/studio.py PROJECT OUT --speech none --draft`, inspect the generated board, then render without `--draft` using the chosen [voice mode](references/project.md#voice). Use `--plan en.json` and a different output folder for the second language. Online speech is opt-in.
 
-Only execute trusted scene code. Install dependencies with the same interpreter used to run the scripts. Pillow and Skia use local fonts. Set PIXEL_FONT to an installed CJK-capable font file if needed. For licensing and credits see [notices](NOTICES.md).
+Check the actual files, first and last frames, audio, readable captions and output inventory. Rebuild derived reels and gallery assets when revising their sources. Report what was rendered and link to the files. Keep private work local unless authorized to publish. See [credits](NOTICES.md).

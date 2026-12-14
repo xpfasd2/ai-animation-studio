@@ -9,12 +9,14 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import opening
     from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import opening
     from condensate import condensate
     from vapor import closeup
@@ -567,7 +569,8 @@ def studio9(c, idx, u, t):
                             c, r, pos, r * 0.82, r * 0.82, 128 + 38 * sin(3 * t), 44, 0xFFF9E2BC, 1.4
                         )
 
-                refine_first.fuse(c, cap, q, v, 0.62, 504, 62, 16, 44, 168)
+                with joining(c, 9, v, 0.62, 0, 504, 44, 62):
+                    refine_first.fuse(c, cap, q, v, 0.62, 504, 62, 16, 44, 168)
                 c.restore()
                 if idx == 5:
                     for i in range(4):
@@ -998,7 +1001,8 @@ def atlas(c, idx, u, t):
                             c, x, -r, radius, radius, 14 + j * 3, 100 - j * 2, 0xA034654A, 0.76
                         )
 
-            refine_first.fuse(c, cap, q, v, 0.66, 274, 65, 10, 35, horizontal=True)
+            with joining(c, 10, v, 0.66, 274, 0, 35, 65, True):
+                refine_first.fuse(c, cap, q, v, 0.66, 274, 65, 10, 35, horizontal=True)
             c.restore()
             if idx == 5:
                 for j in range(3):

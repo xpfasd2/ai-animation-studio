@@ -6,11 +6,13 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .meniscus import joining
     from .can_optics import prop_water
     from .condensate import fog_layer
     from .vapor import pickup
 else:
     from font_paths import font_path
+    from meniscus import joining
     from can_optics import prop_water
     from condensate import fog_layer
     from vapor import pickup
@@ -507,19 +509,20 @@ def claylab(im, idx, u, t):
             snack(im, x, 549 - p * d * 0.5, d * p)
         if p > 0:
             sh(im,270,547,(147 - 64*smooth((g-.55)*8))*p,10,104)
-        if g < 0.62:
-            z = smooth(g * 1.8)
-            d = (29 + 36 * z) * p
-            for k in [-1, 1]:
-                snack(im, 270 + (59 - 31 * z) * k, 548 - d / 2, d)
-        else:
-            r = 93 + round(7 * sin(32 * g) * exp(-5 * (g - 0.62)))
-            # A few frames of squash and rebound, always planted against the wall.
-            off = round(18 * exp(-10*(g-.62)) * cos(38*(g-.62)))
-            drop=canvas(r+4,r+4)
-            snack(drop,r/2+2,r/2+2,r)
-            drop=drop.resize((2*(r+4+off),2*(r+4-off)),I.Resampling.BICUBIC)
-            paste(im,drop,270,547-(r-off)/2)
+        with joining(im, 19, g, 0.62, 270, 548, 33, 59, True):
+            if g < 0.62:
+                z = smooth(g * 1.8)
+                d = (29 + 36 * z) * p
+                for k in [-1, 1]:
+                    snack(im, 270 + (59 - 31 * z) * k, 548 - d / 2, d)
+            else:
+                r = 93 + round(7 * sin(32 * g) * exp(-5 * (g - 0.62)))
+                # A few frames of squash and rebound, always planted against the wall.
+                off = round(18 * exp(-10*(g-.62)) * cos(38*(g-.62)))
+                drop=canvas(r+4,r+4)
+                snack(drop,r/2+2,r/2+2,r)
+                drop=drop.resize((2*(r+4+off),2*(r+4-off)),I.Resampling.BICUBIC)
+                paste(im,drop,270,547-(r-off)/2)
         if idx == 5:
             write(
                 im,
@@ -1004,21 +1007,22 @@ def dream(idx, u, t):
             f = u if idx == 5 else 0
             for x, r in [(186, 29), (371, 24), (404, 15)]:
                 water(im, x, 549 - q * r / 2, r * q)
-            if f < 0.63:
-                d = (24 + 35 * smooth(f * 1.63)) * q
-                for j in [-1, 1]:
-                    water(im, 270 + (50 - 26 * smooth(f * 1.66)) * j, 551 - d / 2, d)
-            else:
-                # A local portal opens in the merged drop and settles back to the rim.
-                stretch=18*exp(-10*(f-.63))*cos(46*(f-.63))
-                gem=canvas(100,100)
-                water(gem,50,50,83)
-                for j in range(2):
-                    ang=(t*148+j*180)%360
-                    arc(gem,50,45,52,46,ang,ang+107,lemon if j else mag,2.5)
-                twinkle(gem,50,45,11+4*sin(t*8),ivory)
-                gem=gem.resize((round(200+2*stretch),round(200-2*stretch)),I.Resampling.BICUBIC)
-                paste(im,gem,270,550-(100-stretch)*.415)
+            with joining(im, 20, f, 0.63, 270, 550, 29, 50, True):
+                if f < 0.63:
+                    d = (24 + 35 * smooth(f * 1.63)) * q
+                    for j in [-1, 1]:
+                        water(im, 270 + (50 - 26 * smooth(f * 1.66)) * j, 551 - d / 2, d)
+                else:
+                    # A local portal opens in the merged drop and settles back to the rim.
+                    stretch=18*exp(-10*(f-.63))*cos(46*(f-.63))
+                    gem=canvas(100,100)
+                    water(gem,50,50,83)
+                    for j in range(2):
+                        ang=(t*148+j*180)%360
+                        arc(gem,50,45,52,46,ang,ang+107,lemon if j else mag,2.5)
+                    twinkle(gem,50,45,11+4*sin(t*8),ivory)
+                    gem=gem.resize((round(200+2*stretch),round(200-2*stretch)),I.Resampling.BICUBIC)
+                    paste(im,gem,270,550-(100-stretch)*.415)
     for j in range(16):
         x = 270 + (-1) ** j * (157 + 48 * sin(8 * j) + 46 * cos(t * 0.59 + 5 * j))
         sy=226+((88*j-t*51)%485)

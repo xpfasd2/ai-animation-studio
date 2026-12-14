@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { crosswind, messenger } from './crosswind.js'
 import { escapement } from './escapement.js'
+import { airsails } from './airsails.js'
 import {
   group,
   ball,
@@ -313,8 +314,10 @@ export function dispatch(id, scene, train, air, rim, fill, soft) {
   // One near pass and two farther companions give the pullback parallax.
   const flight = [miniature(air, id), miniature(air, id), miniature(air, id)]
   const iris = escapement(train, id, miniature, edge)
+  const sails = airsails(air, id)
 
   function light(t, shot, u) {
+    sails(t, shot)
     iris(t, shot)
     wind(t, shot)
     const flare = s((t - .71) / .58)

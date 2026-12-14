@@ -158,12 +158,12 @@ Generate vertical animations with the **Pixel Explainer** AI skill for Codex, po
 
 ```sh
 python -m pip install -r scripts/requirements.txt
-python assets/nightshift/render.py output 31 32 --lang both --jobs 2
-python scripts/demo.py output 21 30 --lang both --draft
-python scripts/demo.py output 21 30 --lang both --jobs 2
+python scripts/films.py list
+python scripts/films.py draft 21 30-32 --out boards
+python scripts/films.py render 21 30-32 --out output --lang both --jobs 2 --resume
 ```
 
-The first render creates Moonlit Sticks and Phosphor Radar (36 s, 30 fps). The two demo commands preview and render Shadow Play and Luminous Forest (30 s, 24 fps). Both collections export 1080 × 1920 masters to output/en and output/zh. Use one worker if memory is limited. Local rendering requires no API key.
+Preview four styles, then render 1080 × 1920 masters in `output/en` and `output/zh` with matching prompts in `output/briefs`. Repeat with `--resume` to skip verified work. Try `python scripts/brief.py 22 --mode shot --lang en` for a single timing note. Compare two exports with `python scripts/films.py compare before.mp4 after.mp4 --out review`. Open `review/compare.html` to play them in sync. See the [batch guide](skills/pixel-explainer/references/batch.md). Local rendering requires no API key.
 
 > $pixel-explainer Compare the left side of the cans in Shadow Play and Luminous Forest at 1.4 and 2.9 seconds. Follow the largest droplet. Keep its shadow attached as it gathers two smaller drops. Render both films with the bundled English narration.
 
@@ -175,7 +175,7 @@ The first render creates Moonlit Sticks and Phosphor Radar (36 s, 30 fps). The t
 
 The 60 style samples and two bonus films each have two prompts in each language. The reels link to their collections. Choose **Create** for a new animation or **Polish** to revise an existing shot. In **New topic**, enter a different subject to keep the visual treatment while rewriting the action. Copy the result into Codex with the skill installed. For a revision, include your film or editable project.
 
-[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 1.43 seconds, check the ceramic flower inside the train’s mechanical iris. At 2.5 seconds, follow the traveler’s gaze to the matching flower. Compare matching frames before and after the adjustment.
+[Try polishing the porcelain dragon shot](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en&mode=polish&id=51). At 4.13 seconds, follow the wing hinges on the gondola. Keep the ceramic feathers clear of the rigging as the bird banks. Compare the pose in both cuts.
 
 From the skill directory, print a brief with the following commands. The rendering commands below produce videos.
 
