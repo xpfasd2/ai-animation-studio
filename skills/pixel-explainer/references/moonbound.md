@@ -51,3 +51,9 @@ Start with a copy in a project directory. Keep the entry point and its adjacent 
 换题时，先画出人物、道具和核心动作，再检查静帧能否辨认画风。可在工作副本中替换一套编号的绘制逻辑。[world.py](../assets/nightshift/world.py) 绘制场景与目标，[dock.py](../assets/nightshift/dock.py) 绘制平台和天气，[arts.py](../assets/nightshift/arts.py) 处理装饰、纹理与构图，[ink.py](../assets/nightshift/ink.py) 提供画笔与颜色。最后在 [render.py](../assets/nightshift/render.py) 修改两种语言的片名、名牌及片尾，检查缩小后仍然可读。自定义角色若有很高的耳朵或帽子，给名牌预留空间。
 
 [beats.py](../assets/nightshift/beats.py) synthesizes all the music and effects with NumPy. If the timing changes, keep the launch and impact cues in sync with the story. The built-in six launches occur at 2, 5, 8, 12.5, 19.5 and 30 seconds. No external samples or reference movie are needed.
+
+## Fourth flight · 第四次试飞
+
+Inspect [canopy.py](../assets/nightshift/canopy.py) at 14.50, 14.80 and 15.18 seconds. Track both hands to the handles and the canopy seams to the fabric. On touchdown, the knees bend before the lines go slack.
+
+在第 14.50、14.80 和 15.18 秒查看抓绳、张伞和落地。把吊环和手掌放在同一坐标系里，确认徽章随伞面转动，双脚触地后再松绳。

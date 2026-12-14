@@ -133,3 +133,9 @@ Compare the same times and framing at full size and at 360 pixels wide. Check a 
 - 罐身图案贴住金属面，高光可独立移动。罐外水珠先接触，再合并、下滑。温标旁用水滴表达凝结，避免误读为结冰。
 - 比较 9.9 至 10.3 秒的微观切换和 22.9 至 23.3 秒的镜片转场。检查轨迹是否中断、画面是否闪白、字幕是否挡住关键动作，另查英文换行。
 - 奔月短片查看 11.68 秒起跳、19.5 秒第五次试飞和 34.5 秒附近的抵达。核对座位、脚底、帽饰和名牌。番外分别核对月球受光面与影尖落点。
+
+## Condensation on glass · 镜片水痕
+
+For the can examples, compare 24.9, 25.4 and 26.4 seconds. In styles 01–30 the right lens has a clear trail. Sample the actual image below the fog through a lens mask in [condensate.py](../assets/stylebook/condensate.py). The pixel beach version staggers both lenses in [scene.py](../assets/soda/scene.py).
+
+对照第 24.9、25.4 和 26.4 秒。01–30 号右侧水滴划出一条清晰水痕。把镜框、雾珠和露出的底图分层核对，检查镜框边缘是否断裂。00 号先看左侧，再看右侧的海面。换主题时，选取原片中能说明变化的三个时刻。

@@ -10,9 +10,11 @@ from functools import lru_cache as cache
 
 if __package__:
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup
 else:
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -357,13 +359,7 @@ def peng(x, y, s, t, fog=None, side=1):
         pie(reg(xx, 24, 11, 5, 6), ["ff9879", "ff8764"], xx, 24)
         if fog != None:
             pts = reg(xx, 3, 31, 30, 10)
-            trace(pts, f"{round(230 * fog + 19):02x}c3eeff")
-            rng = Random(24 + j)
-            for i in range(69):
-                a = rng.random() * tau
-                r = 26 * sqrt(rng.random())
-                if rng.random() < fog:
-                    gem(xx + cos(a) * r, 3 + sin(a) * r, 1 + (i % 4) * 0.4, t)
+            condensate(g, 27, j, xx, 3, 29, t - 23)
             trace(pts, BG, 4)
             line(xx - 20, -7, xx - 8, -18, SN, 2)
     pie([(1, 15), (17, 9), (31, 16), (14, 30)], ["ef8d29", "ffcc50", "f78e17", "dd5924"], 13, 19)
@@ -921,13 +917,7 @@ def monster(x, y, z, a, t, fog=None):
         for side in (-1, 1):
             x0 = 55 * side
             y0 = -42 + side * 4
-            ellipse(x0, y0, 55, 56, f"{round(fog * 217 + 32):02x}bdfbfa")
-            rng = Random(1 + side)
-            for k in range(130):
-                rad = 43 * sqrt(rng.random())
-                phi = rng.random() * tau
-                if rng.random() < fog:
-                    dot(x0 + cos(phi) * rad, y0 + sin(phi) * rad, rng.uniform(1, 3), WT)
+            condensate(g, 28, side, x0, y0, 50, t - 23)
             ellipse(x0, y0, 55, 56, BL, 10)
             ellipse(x0, y0, 55, 56, PR, 4)
             line(x0 - 37, y0 - 8, x0 - 13, y0 - 36, WT, 4)

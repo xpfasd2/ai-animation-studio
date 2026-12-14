@@ -10,9 +10,11 @@ from PIL import Image
 
 if __package__:
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup
 else:
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -499,13 +501,7 @@ def rabbit(x, y, z, t, fog=None):
             xx = 18 + k * 37
             circ(xx, -4, 34, D, 5)
             circ(xx, -4, 31, "88578365", 1)
-            if fog:
-                circ(xx, -4, 31, f"{int(217 * fog):02x}fff6d7")
-                rng = Random(77 + k)
-                for j in range(52):
-                    pt = xy(xx, -4, rng.random() * tau, 28 * rng.random() ** 0.5)
-                    if j / 52 < fog:
-                        circ(*pt, 1 + j % 3, "91bcb4" if j % 2 else "fffef2")
+            condensate(C, 21, k, xx, -4, 31, t - 23)
     end()
 
 
@@ -1017,14 +1013,8 @@ def ceramic(idx, u, t):
         curve([(-35, 0), (0, -17, 35, 0)], N, 9)
         for k in [-1, 1]:
             x = k * 91
-            f = ease((u - 0.12) * 1.78)
-            circ(x, 0, 81, f"{int(50 + 195 * f):02x}defaff")
-            rng = Random(k + 8)
-            for j in range(115):
-                if j / 115 < f:
-                    bluebead(
-                        *xy(x, 0, rng.random() * tau, 76 * rng.random() ** 0.5), 1.1 + rng.random() * 2.8
-                    )
+            circ(x, 0, 81, "32defaff")
+            condensate(C, 22, k, x, 0, 78, 4 * u)
             circ(x, 0, 82, N, 8)
             circ(x, 0, 85, U, 2)
             bluebud(k * 174, -7, 0.83)
@@ -1359,16 +1349,8 @@ def apsara(x, y, z, a, t, fog=None):
         line(-5, -3, 5, -3, X, 3)
         for k in [-1, 1]:
             xx = k * 20
-            circ(xx, -2, 16, f"{int(243 * fog):02x}ecf8d6")
+            condensate(C, 23, k, xx, -2, 16, t - 23)
             circ(xx, -2, 17, ON, 2.25)
-            rng = Random(k + 3)
-            for j in range(55):
-                if j / 55 < fog:
-                    circ(
-                        *xy(xx, -2, rng.random() * tau, 15 * sqrt01(rng.random())),
-                        0.67 + 0.21 * (j % 3),
-                        TEAL,
-                    )
     end()
     end()
 

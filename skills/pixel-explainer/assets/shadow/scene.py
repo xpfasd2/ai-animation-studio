@@ -108,6 +108,44 @@ def paired_scales(x):
         disc(xx - 2, yy - 3, 1.4, P)
 
 
+def side_view(x, shot, progress):
+    """Keep the pole at half the source height in both projections."""
+    left, right, mid = 352, 510, 431
+    top, base = 183, 267
+    height = (base - top) / 2
+    # This instrument sits above the right end of the physical rail.
+    box(left - 2, top - 10, 161, 111, "3394927a", 9)
+    box(left - 3, top - 13, 162, 111, D, 9)
+    box(left, top - 10, 156, 105, "20415a", 7)
+    for k in range(-3, 4):
+        ln(mid + 20 * k, top + 3, mid + 20 * k, base, "31536a", 1)
+    for j in range(5):
+        h = top + height * j / 2
+        ln(left + 9, h, right - 11, h, "396077", 1)
+    dx = x * 0.303
+    lamp, tip = mid + dx, mid - dx
+    # Front and back ray segments reveal in the same order as the main diagram.
+    q = 0 if shot == 0 else ease(progress / 0.27) if shot == 1 else 1
+    r = 0 if shot == 0 else ease((progress - 0.27) / 0.28) if shot == 1 else 1
+    pg([(lamp, top), (mid - 56, base), (mid + 56, base)], "21fff6b1")
+    if q:
+        ln(lamp, top, lamp - dx * q, top + height * q, "ffea7c", 2.2)
+    for k in range(7):
+        a, b = k / 7, min(r, (k + 0.58) / 7)
+        if b > a:
+            ln(mid - dx * a, top + height * (1 + a), mid - dx * b, top + height * (1 + b), ICE, 1.8)
+    ln(left + 8, base, right - 10, base, "8cb7b8", 2)
+    ln(mid, base, tip, base, "50f5df", 5)
+    disc(tip, base, 4.4, "adfff6")
+    box(mid - 3, base - height, 6, height, O, 1.8)
+    box(mid - 3, base - height, 6, 6, Y, 1.5)
+    disc(lamp, top, 10, "40ffc85f")
+    disc(lamp, top, 6, Y)
+    disc(lamp, top, 3.5, "fffde2")
+    for px in (left + 5, right - 7):
+        disc(px, top - 4, 1.8, GRAY)
+
+
 def draw(shot, u, t):
     pixels = static().copy()
     _surface = art.setCanvas(pixels)
@@ -239,4 +277,5 @@ def draw(shot, u, t):
     art.worker(-160, 21, 0, t, 1.03)
     art.worker(122, -78, 0, t + 0.6, 0.95)
     art.end()
+    side_view(x, i, u)
     return Image.frombytes("RGB", (1080, 1920), pixels, "raw", "BGRX"), []

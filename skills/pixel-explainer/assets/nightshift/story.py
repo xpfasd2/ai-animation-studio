@@ -10,6 +10,7 @@ import skia as s
 
 import actors
 import arts
+import canopy
 import courier
 import detailing
 import dock
@@ -507,19 +508,30 @@ def perform(c, n, t, tags):
                 False,
             )
         elif not final and t >= 14.24:
-            e = smooth(14.24, 15.18, t)
+            u = sat((t - 14.24) / 0.94)
             px, py, ra = fly(n, 3, (14.24 - 12.5) / 3)
             rad = ht * ksize(n, 3, 0.58) * [1, 0.80, 0.72, 0.99, 0.86, 0.75, 0.69, 0.95, 0.83][n - 31]
             rad *= {32: 0.93, 33: 1.16, 35: 1.13, 36: 1.23, 37: 0.95, 38: 0.81}.get(n, 1)
             px += rad * sin(ra * pi / 180)
             py -= rad * cos(ra * pi / 180)
+            # A sideways push clears the failing vehicle. The canopy catches
+            # the fall halfway down and brakes before the feet plant.
+            e = ease(u)
+            swing = (99 - 0.42 * (px - 90)) * sin(pi * u) * (1.5 - u)
+            # The biplane and express roll right before peeling away.
+            if n in (36, 39):
+                swing += 39 * sin(pi * sat(u / 0.8)) ** 2
+            descent = 1.6 * u**2 if u < 0.5 else 0.4 + (u - 0.5) * (2 - 0.8 * u)
+            if u > 0.78:
+                weight = smooth(0.78, 1, u)
+                oval(c, 228, Y - 1, 18 + 14 * weight, 4, alpha(0xFF030716, weight * 0.49))
             dude(
                 0,
-                "bail",
+                "glide",
                 14.24,
                 15.18,
-                mix(px, 229, e),
-                mix(py, 671, e) - 70 * sin(pi * sat((t - 14.24) / 0.94)),
+                mix(px, 228, e) + swing,
+                mix(py, Y, descent),
                 1,
                 mix(max(0.49, ksize(n, 3, 0.58) * 0.72), 1, e),
                 False,
@@ -537,7 +549,8 @@ def perform(c, n, t, tags):
                 tag=(q < 0.20),
             )
     elif t < 16.34:
-        dude(0, "duck", 15.18, 16.34, 228, face=-1)
+        canopy.release(c, n, t, 228, Y)
+        dude(0, "duck", 15.18, 16.34, 228, face=-1, tag=t >= 15.4)
     elif t < 18.93:
         dude(0, "build", 16.34, 18.93, 229, face=-1)
     elif t < 19.8:

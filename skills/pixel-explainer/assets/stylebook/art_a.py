@@ -11,10 +11,12 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -805,27 +807,16 @@ def fog(n, t, u):
             w * 0.8,
         )
     stroke([(-43, -17), (0, -45, 43, -17)], edge, w)
-    for j, side in enumerate([-1, 1]):
+    for side in (-1, 1):
         x = 116 * side
         circle(x, 0, 98, "482ab6aa")
-        circle(x, 0, 95, alpha("dcfefa", f * 0.88))
+        condensate(A, n, side, x, 0, 99 - 0.5 * w, 4 * u)
         circle(x, 0, 99, edge, w)
         if n == 3:
             circle(x - 1, 3, 106, H, 1.4)
         line(x - 61, 10, x - 6, -59, "98ffffff", 8)
         line(x - 42, 18, x + 10, -48, "a6ffffff", 4)
         line(204 * side, -30, 224 * side, -31, edge, w)
-        rng = Random(j)
-        for i in range(247):
-            a = rng.random() * tau
-            r = 86 * sqrt(rng.random())
-            if rng.random() > f:
-                continue
-            px = x + r * cos(a)
-            py = r * sin(a)
-            circle(px, py, rng.uniform(0.5, 3.3), rng.choice([W, "827aabba", "88ffffff"]))
-            if i % 26 == 0:
-                bead(n, px, py, 5.5)
         star(x + 47, -75, (1 - f) * 25, W)
     pop()
     label(n, 270, 673, "冷镜片遇到暖湿空气", 28)

@@ -6,9 +6,11 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .condensate import fog_layer
     from .vapor import pickup
 else:
     from font_paths import font_path
+    from condensate import fog_layer
     from vapor import pickup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -320,13 +322,7 @@ def cat(im, x, y, t, gaze=0, glasses=None):
             ell(im, ex + 9 + gaze, y + 24, 6, 6, "ffeed1")
         if glasses != None:
             a = canvas(160, 160)
-            rng = Random(k + 220)
-            D.Draw(a).ellipse(box(12, 12, 136, 136), (211, 254, 254, round(21 + 212 * glasses)))
-            for i in range(117):
-                phi = rng.random() * tau
-                r = 60 * sqrt01(rng.random())
-                if glasses > rng.random():
-                    snack(a, 80 + cos(phi) * r, 80 + sin(phi) * r, 3 + i % 5)
+            a.alpha_composite(fog_layer(19, k, 62, t - 23), (36, 36))
             for l in range(2):
                 rule(a, [(26 + l * 14, 83), (63 + l * 14, 34)], "ffffff", 5 - l * 3)
             D.Draw(a).ellipse(box(8, 8, 144, 144), outline="#39273c", width=21)
@@ -939,15 +935,7 @@ def dream(idx, u, t):
         rule(im, [(241, 467), (298, 467)], plum, 14)
         for k in [-1, 1]:
             x = 270 + k * 113
-            fog = smooth((u - 0.11) * 1.73)
-            overlay = canvas(215, 215)
-            rng = Random(751 + k)
-            D.Draw(overlay).ellipse(box(8, 8, 198, 198), (172, 244, 222, round(fog * 225)))
-            for j in range(99):
-                a = rng.random() * tau
-                d = rng.random() ** 0.5 * 91
-                if rng.random() < fog:
-                    water(overlay, 108 + cos(a) * d, 108 + sin(a) * d, rng.uniform(4, 11))
+            overlay = fog_layer(20, k, 99, 4 * u)
             paste(im, overlay, x, 478)
             arc(im, x, 478, 209, 209, 0, 360, plum, 10)
             arc(im, x, 478, 219, 219, 0, 360, mag, 4)

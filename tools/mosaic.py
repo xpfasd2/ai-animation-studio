@@ -62,13 +62,17 @@ def mosaic(folder, lang):
     dest = folder / name
     tmp.replace(dest)
     print(check(folder, name, 1080), flush=True)
+    preview(dest, lang)
+
+
+def preview(dest, lang):
     # Keep the loop short enough for repository viewers and phones.
     w, h = 486, 864
     buf = subprocess.check_output(
         [
             *BASE,
             "-ss",
-            "28.7",
+            "12.4",
             "-threads",
             "2",
             "-i",

@@ -64,7 +64,7 @@ function vane(profile, base, band, edge) {
   return surface
 }
 
-function glider(parent, id) {
+function glider(parent, id, landing = false) {
   const [body, accent, gold, profile, count, rake, length, rate] = plumage[id - 40]
   const bird = group(parent)
   const shell = color => new T.MeshStandardMaterial({
@@ -123,6 +123,8 @@ function glider(parent, id) {
     wings.push({wing, elbow, tips, train, streamer, sign})
   }
 
+  if (landing) return alight(bird, wings, metal, lamp, count, rake, rate)
+
   // Absolute-time poses are required by the dual-camera dissolve and seeking.
   return (t, shot) => {
     bird.visible = shot !== 1
@@ -166,6 +168,100 @@ function glider(parent, id) {
       train.rotation.set(0, -pi / 2 + sign * (.176 + .12 * glide), -.09 + .127 * stroke(.94) - .12 * pull, 'ZXY')
       streamer.rotation.set(0, -pi / 2 + sign * (.41 + .17 * glide), .044 + .13 * stroke(1.34), 'ZXY')
     }
+  }
+}
+
+// Dock with the glove in the basket's coordinate system. The toe is the
+// pivot: the breast dips over it without dragging the foot through the hand.
+function alight(bird, wings, metal, lamp, count, rake, rate) {
+  const perch = group(bird.parent)
+  perch.add(bird)
+  const feet = []
+  for (const side of [-1, 1]) {
+    const toe = group(perch, 0, 0, .074 * side)
+    ball(toe, metal, 0, .028, 0, .088, .036, .038)
+    ball(toe, lamp, -.043, .118, 0, .026, .119, .026).rotation.z = .32
+    feet.push(toe)
+  }
+  const span = .141 - .008 * rake
+  perch.scale.set(span, span, .886 * span)
+  // Faster species arrive a beat sooner. Use absolute times so a frame
+  // can be drawn repeatedly or out of sequence at either dissolve.
+  const contact = 2.17 - .044 * (rate - 1.7)
+  const release = 2.67 + .099 * (rake - .55)
+  return (t, grip) => {
+    perch.visible = t > 1.558 && t < 3.277
+    const arrival = 1 - s((t - 1.59) / (contact - 1.59))
+    const rise = s((t - release) / .56)
+    const plant = s((t - contact + .053) / .103) - s((t - release) / .11)
+    const flex = sin(pi * s((t - contact) / .199)) + .69 * sin(pi * s((t - release + .178) / .178))
+    const fold = s((t - contact + .027) / .207) - s((t - release + .127) / .207)
+    const offer = s((t - 1.875) / .286) - s((t - release - .088) / .348)
+    const send = sin(pi * s((t - release + .098) / .36))
+    grip.x += .036 * offer
+    grip.y += .064 * offer - .032 * flex + .079 * send
+    grip.z -= .037 * offer
+    perch.position.copy(grip)
+    perch.position.x -= arrival * .642 + .57 * rise + .025
+    perch.position.y += .071 + (.256 + .123 * rake) * arrival + .551 * rise
+    perch.position.z += .04 + .09 * arrival + .148 * rise
+    const turn = s((t - release + .14) / .358)
+    perch.rotation.y = .138 - 2.96 * turn - .46 * arrival
+    const beat = (t - contact) * (1.2 + rate) * 2 * pi
+    const stroke = phase => (1 - fold) * sin(beat + 1.07 - phase)
+    const bow = sin(pi * s((t - contact - .054) / .268))
+    bird.rotation.z = -.21 * arrival + .183 * plant - .232 * bow + .55 * turn
+    bird.position.y = .306 - .068 * flex - .05 * stroke(.3)
+    for (const foot of feet) foot.position.y = (1 - plant) * .14
+    for (const {wing, elbow, tips, train, streamer, sign} of wings) {
+      wing.rotation.set(sign * (-.31 - .649 * stroke(.081) - .07 * fold),
+        sign * (-.17 - 1.06 * fold), -.067, 'YXZ')
+      elbow.rotation.set(.149 - .38 * stroke(.5), .071 + .212 * fold, 0)
+      tips.forEach(([tip, angle], i) => {
+        const tucked = -.38 - .218 * i / count
+        tip.rotation.y = angle + (tucked - angle) * fold
+        tip.rotation.x = .147 * stroke(1 + i * .14) - .143 * fold
+      })
+      train.rotation.set(0, -pi / 2 + sign * (.133 + .23 * (1 - fold)),
+        -.086 + .173 * stroke(.93) + .069 * bow, 'ZXY')
+      streamer.rotation.set(0, -pi / 2 + sign * (.34 + .238 * (1 - fold)),
+        -.12 + .213 * stroke(1.2), 'ZXY')
+    }
+    return {bow, flex, send, release, contact}
+  }
+}
+
+// A fan of hinged lens shades echoes the messenger's feathers. Retraction
+// folds each vane back along the barrel, leaving the glass unobstructed.
+export function messenger(air, scope, id, gold) {
+  const arrive = glider(air, id, true)
+  const [body, accent, edge, profile, count, rake] = plumage[id - 40]
+  const collar = group(scope, 0, 0, .527)
+  const backing = new T.MeshStandardMaterial({color: '#0d1233', roughness: .15, metalness: .49})
+  ball(collar, backing, 0, 0, .024, .042, .042, .0031, 36)
+  hoop(collar, gold, 0, 0, .023, .041, .0017)
+  const foil = new T.MeshStandardMaterial({vertexColors: true, metalness: .35, roughness: .33})
+  const panel = vane(profile, body, accent, edge)
+  const joints = []
+  for (let i = 0; i < count + 4; i++) {
+    const axis = group(collar)
+    axis.rotation.z = i * pi * 2 / (count + 4)
+    const pivot = group(axis, 0, .054, 0)
+    ball(pivot, gold, 0, 0, 0, .009, .005, .005, 12)
+    const blade = mesh(pivot, panel, foil)
+    blade.scale.set(.017 + .034 / count, .056, .053 + .023 * rake)
+    joints.push(pivot)
+  }
+  hoop(collar, gold, 0, 0, 0, .053, .003)
+  return (t, grip) => {
+    const {bow, flex, send, release, contact} = arrive(t, grip)
+    collar.visible = t > 1.558 && t < 3.277
+    const open = s((t - contact - .117) / .318) - s((t - release + .008) / .442)
+    collar.rotation.z = .56 * open + .23 * send
+    joints.forEach((joint, i) => {
+      joint.rotation.x = -pi + (.05 + 1.53 * open + .088 * send * cos(i * 2.6))
+    })
+    return {bow, flex, send, open}
   }
 }
 

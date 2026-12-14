@@ -8,9 +8,11 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup
 else:
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -750,19 +752,12 @@ def toon(c, idx, u, t):
         c.save()
         c.translate(270, 500 + 111 * (1 - ease(5 * u)))
         line(c, -150, -19, 150, -19, K, 10)
-        f = ease((u - 0.15) * 1.76)
         for k in [-1, 1]:
             x = k * 79
             dot(c, x, 0, 71, "6b9be6d5")
-            dot(c, x, 0, 71, ("%02x" % int(f * 237)) + "cde9d9")
+            condensate(c, 17, k, x, 0, 69, 4 * u)
             dot(c, x, 0, 74, K, 10)
             dot(c, x, 0, 74, Y, 4)
-            rnd = Random(k * 71)
-            for _ in range(105):
-                r = 64 * sqrt(rnd.random())
-                a = tau * rnd.random()
-                if rnd.random() < f:
-                    dot(c, x + r * cos(a), r * sin(a), rnd.random() * 3, H)
             line(c, x - 30, -4, x + 9, -45, H, 6)
             line(c, x - 22, 5, x + 11, -30, H, 2)
             glove(c, k * 169, -9, k * 29, 1.36)
@@ -1350,19 +1345,12 @@ def machine(c, idx, u, t):
             line(c, 270 + k * 195, y - 39, 270 + k * 73, y - 143, G, 20)
             line(c, 270 + k * 195, y - 39, 270 + k * 73, y - 143, A, 13)
         rod(c, 222, y - 28, 318, y - 28, 20)
-        f = ease((u - 0.11) * 1.7)
         for k in [-1, 1]:
             x = 270 + k * 109
             brass(c, x, y, 107)
             gear(c, x, y, 82, 24, t * 23 * k, False)
             dot(c, x, y, 88, "4961e8e6")
-            dot(c, x, y, 87, ("%02x" % int(f * 233)) + "aaddca")
-            rng = Random(17 * k)
-            for j in range(152):
-                a = tau * rng.random()
-                r = 82 * sqrt(rng.random())
-                if rng.random() < f:
-                    water(c, x + r * cos(a), y + r * sin(a), 1 + rng.random() * 2.4, True)
+            condensate(c, 18, k, x, y, 87, 4 * u)
             line(c, x - 50, y + 3, x + 7, y - 57, "bce8ffff", 9)
             line(c, x - 36, y + 7, x + 18, y - 49, "bce8ffff", 3)
             star(c, x + 50, y - 77, 10 + 8 * sin(t * 4 + k), H)

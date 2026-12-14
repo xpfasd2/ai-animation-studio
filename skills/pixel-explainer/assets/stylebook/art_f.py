@@ -10,10 +10,12 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -653,13 +655,7 @@ def glasses(n, x, y, u, t):
         circ(x, 0, 90, col)
         circ(x, 0, 84, edge)
         circ(x, 0, 80, "86a2c5" if n == 14 else "427595" if n == 15 else "ffebbb")
-        f = ease((u - 0.1) * 1.71)
-        circ(x, 0, 80, ("%02x" % round(f * 228)) + "c9e5dd")
-        rng = Random(23 + s)
-        for i in range(157):
-            p, q = xy(x, 0, rng.random() * tau, 76 * math.sqrt(rng.random()))
-            if rng.random() <= f:
-                circ(p, q, 1 + 2 * rng.random(), I if i % 3 else "7ca8af")
+        condensate(C, n, s, x, 0, 80, 4 * u)
         for k in [0, 13]:
             line(x - 50 + k, 11, x - 6 + k, -48, "bdffffe7", 5 if not k else 2)
         if n == 15:

@@ -695,8 +695,56 @@ def macro(kind, u, t):
     return im, labels
 
 
+def clearing(d, coast, x, y, side, u):
+    """Two beads touch. The larger drop drains a narrow window into the mist."""
+    birth = 0.35 if side == -1 else 0.425
+    grow = ease((u - birth) / 0.21)
+    if not grow:
+        return
+    join = ease((u - birth - 0.16) / 0.12)
+    fall = sat((u - birth - 0.27) / 0.29)
+    offset = -12 + round(34 * fall**1.7)
+
+    def track(j):
+        return x + side * round(8 + 3 * sin(j / 8) + 0.17 * j)
+
+    # Sample the actual moving sea through the trace. Keep the specular
+    # edges and the tiny satellite drops fixed to the lens, not the sky.
+    for j in range(-15, offset + 1):
+        half = round(join * min(7, 4 + (j + 15) * 0.7) * (1 - 0.22 * fall))
+        if not half:
+            continue
+        cx = track(j)
+        for dx in range(-half, half + 1):
+            col = coast.getpixel((cx + dx, y + j))
+            if abs(dx) == half:
+                col = "#74c5de" if dx < 0 else "#edffff"
+            d.point((cx + dx, y + j), col)
+        if j in (-7, 8):
+            bead(d, cx - 8, y + j, 1)
+    a, b = track(offset), y + offset
+    if join < 1:
+        bead(d, a + round(11 * side * (1 - join)), b - round(6 * (1 - join)), round(4 * grow))
+    r = round((5 + join) * grow)
+    if not r:
+        return
+    # A convex bead inverts the local blue sky and turquoise water.
+    for row in range(-r, r + 1):
+        w = round((r * r - row * row) ** 0.5)
+        color = coast.getpixel((a, y - 6 * row))
+        d.line((a - w, b + row, a + w, b + row), color)
+    oval(d, a, b, r, r, None, "#15517c")
+    if r >= 3:
+        d.arc((a - r + 1, b - r + 1, a + r - 1, b + r - 1), 10, 145, "#acffff", 2)
+        oval(d, a - 2, b - 2, 1, 1, white)
+        d.point((a + 2, b - 3), white)
+    if 0 < join < 1:
+        star(d, a - 3, b - 4, round(4 * sin(pi * join)), white)
+
+
 def glasses(t, u):
-    im = draw_coast(t)
+    landscape = draw_coast(t)
+    im = landscape.copy()
     d = ImageDraw.Draw(im, "RGBA")
     y = 184 + round(4 * sin(t * 3) + 55 * (1 - ease(u * 5)))
     oval(d, 108, 281, 81, 6, (113, 61, 70, 59))
@@ -746,13 +794,7 @@ def glasses(t, u):
             if r:
                 oval(d, xx, yy, r, r, "#b7effc", "#579ac9")
                 d.point((xx - r + 1, yy - r + 1), white)
-        if fog > 0.56:
-            bead(
-                d,
-                x + 20 * k,
-                y + round(4 + 13 * ease((u - 0.65) / 0.35)),
-                round(3 * ease((fog - 0.56) / 0.44)),
-            )
+        clearing(d, landscape, x, y, k, u)
         d.rectangle((x + k * 44 - 2, y - 20, x + k * 44 + 2, y - 18), "#ffd76f")
         star(d, x + 20, y - 32, 6 * max(0, sin(t * 5 + k)), white)
     return im, [(108, 248, "冷镜片  +  暖湿空气", 11, "#fffedd")]

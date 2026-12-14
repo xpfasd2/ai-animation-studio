@@ -9,9 +9,11 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .condensate import fog_layer
     from .vapor import pickup
 else:
     from font_paths import font_path
+    from condensate import fog_layer
     from vapor import pickup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -398,7 +400,6 @@ def owl(a, t, u):
             yy = y + 56 + i * 21
             if (xx - x) ** 2 + ((yy - y - 68) / 1.4) ** 2 < 106**2:
                 arc(d, xx, yy, 15, 16, 0, 180, 166 - i * 10, 2)
-    f = e((u - 0.12) * 1.74)
     rng = Random(23)
     for k in (-1, 1):
         xx = x + 87 * k
@@ -416,11 +417,7 @@ def owl(a, t, u):
         el(d, xx + 8 * sin(t * 3), y - 13, 39, 17)
         el(d, xx - 9, y - 28, 11, 255)
         el(d, xx, y - 13, 82, 21, s=11)
-        for j in range(900):
-            th = rng.random() * tau
-            r = sqrt(rng.random()) * 72
-            if rng.random() < f:
-                el(d, xx + r * cos(th), y - 13 + r * sin(th), rng.uniform(1, 6), rng.randint(136, 216))
+        place(a, fog_layer(29, k, 76, 4 * u).convert("LA"), xx, y - 13)
         ln(d, [(xx - 44, y + 1), (xx - 15, y - 54)], 244, 6)
     poly(d, [(250, y + 7), (270, y - 6), (290, y + 7), (270, y + 41)], 241)
     ln(d, [(255, y - 15), (285, y - 15)], 16, 7)
@@ -1003,14 +1000,7 @@ def fairy(im, x, y, z, t, glasses=None):
             xx = 175 + 40 * k
             el(d, xx, 113, 39, ink, s=5)
             el(d, xx, 113, 37, gold, s=1.6)
-            layer = art(80, 80)
-            r = Random(5 + k)
-            el(D.Draw(layer), 40, 40, 34, (197, 245, 251, round(212 * glasses)))
-            for j in range(217):
-                b = tau * r.random()
-                r0 = r.random() ** 0.5 * 31
-                if r.random() < glasses:
-                    el(D.Draw(layer), 40 + cos(b) * r0, 40 + sin(b) * r0, r.random() * 1.3, "#ecfff9")
+            layer = fog_layer(30, k, 35, t - 23)
             place(a, layer, xx, 113)
             ln(d, [(xx - 23, 111), (xx - 5, 90)], "#ffffff", 3)
     light(im, x, y, z * 145, "#b1ff8c", 120)

@@ -33,11 +33,12 @@ def library():
                 if value.count("__TOPIC__") != int("topic" in prefix):
                     raise ValueError(f"Invalid topic placeholder for {field} {key}")
         for item in items:
-            motion = INDEX[item["id"]]["motion_" + lang]
-            for prefix in ("prompt_", "polish_", "topic_", "polish_topic_"):
-                carries_cue = motion in item[prefix + lang]
-                if carries_cue != ("topic" not in prefix):
-                    raise ValueError(f"Check preset motion in {item['id']} {prefix}{lang}")
+            for kind in ("motion_", "detail_"):
+                cue = INDEX[item["id"]][kind + lang]
+                for prefix in ("prompt_", "polish_", "topic_", "polish_topic_"):
+                    # Scene-specific beats belong only in the original subject.
+                    if not cue.strip() or item[prefix + lang].count(cue) != int("topic" not in prefix):
+                        raise ValueError(f"Check {kind}{lang} in {item['id']} {prefix}{lang}")
             if item["prompt_" + lang] == item["polish_" + lang]:
                 raise ValueError(f"Missing polish direction for {item['id']} {lang}")
             if item["topic_" + lang] == item["polish_topic_" + lang]:

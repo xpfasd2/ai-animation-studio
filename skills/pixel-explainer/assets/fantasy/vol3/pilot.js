@@ -767,7 +767,7 @@ export function pilot(g, style) {
       nod = sin(lower * pi)
     root.rotation.set(.028 + .046 * sin(t * 3.87), .291, .024 * cos(t * 3.2))
     body.rotation.x = .101 + .046 * nod
-    const {pitch,yaw,tilt,settle,hand} = pose(t)
+    const {pitch,yaw,tilt,settle,hand,sweep} = pose(t)
     neck.rotation.set(.137 - .221 * look + .091 * nod + pitch, .213 - .516 * look + yaw,
       -.026 + .073 * nod + tilt, 'YXZ')
     let eye = V(S === 1 ? .049 : .044, .012, pick(.132, .111, .15, .109, .12, .166, .129, .125, .111, .113))
@@ -776,7 +776,7 @@ export function pilot(g, style) {
     scope.position.z += .076 * nod
     scope.position.y -= settle
     scope.rotation.set(.241 - .101 * lower + .078 * nod + settle*2.67,
-      .348 - .317 * lower - .114 * nod, -.062*nod, 'YXZ')
+      .348 - .317 * lower - .114 * nod - sweep, -.062*nod, 'YXZ')
     limbs[1](V(.034, -.042, .277).applyEuler(scope.rotation).add(scope.position))
     limbs[0](hand())
     let a = scarfGeo.attributes.position

@@ -167,6 +167,7 @@ def timing(key, lang, topic):
     zh = lang == "zh"
     # Only a preset uses the prop names, materials and timecodes in its cue.
     cue = "" if topic else INDEX[key]["motion_" + lang]
+    beat = "" if topic else INDEX[key]["detail_" + lang]
     if key.isdigit() and int(key) >= 40:
         if topic:
             return (
@@ -177,11 +178,17 @@ def timing(key, lang, topic):
             )
         return (
             "车灯旁的小物引导旅人的视线。约 0.6 秒让机械鸟掠过列车，轮轨接触处带出碎光。"
-            "近景让飞鸟离开画面。4.2 秒从吊篮旁压翼转弯，片尾抬头爬升。" + cue
+            + cue
+            + "约 2.15 秒飞鸟落到手套上，旅人低头，手腕略沉。"
+            + beat
+            + "抬腕送飞，4.2 秒从吊篮旁压翼转弯，片尾抬头爬升。"
             if zh
             else "Lead the traveler’s gaze with the small object by the headlamp. Fly the mechanical bird over the train "
-            "around 0.6 s and shed sparks where the wheels meet the rails. Clear the close-up. Bank beside the "
-            "gondola at 4.2 s and climb before the last frame. " + cue
+            "around 0.6 s and shed sparks where the wheels meet the rails. "
+            + cue
+            + " As the bird lands near 2.15 s, dip the wrist and glance down. "
+            + beat
+            + " Lift the wrist for takeoff. Bank beside the gondola at 4.2 s and climb into the final shot."
         )
     if key.isdigit() and int(key) >= 31:
         if topic:
@@ -193,11 +200,15 @@ def timing(key, lang, topic):
             )
         return (
             cue + "每次起飞让绕月的小物加速，经过月背时按月缘遮挡。离地时接触影变宽变淡，水圈随后扩散。"
-            "33.9 秒离座，34.5 秒落到月缘，站稳再举手。"
+            + beat
+            + "15.18 秒屈膝着地，拉绳松弛，伞面卸力飘开。33.9 秒离座，34.5 秒落到月缘，站稳再举手。"
             if zh
             else cue
             + " Speed up the orbiting companion at each launch. Mask its far pass with the lunar disk. "
-            "Soften the shadow before spreading the rings. Leave the seat at 33.9 s, touch down at 34.5 s, "
+            "Soften the shadow before spreading the rings. "
+            + beat
+            + " Flex the knees at 15.18 s. Slack the lines and let the canopy drift. "
+            "Leave the seat at 33.9 s, touch down at 34.5 s, "
             "then raise a hand once balanced."
         )
     if topic:
@@ -212,26 +223,28 @@ def timing(key, lang, topic):
             "把上方的月球位置和下方可见的亮面连到同一个角度变量。" + cue
             if zh
             else "Drive orbital position and the visible lit fraction with the same angle. " + cue
-        )
+        ) + ("" if zh else " ") + beat
     if key == "shadow":
         return (
             cue + "灯经过柱顶正上方时影长最短，随后影子向另一侧伸出。"
             if zh
             else cue
             + " Minimize the shadow length as the lamp passes overhead, then extend the shadow to the opposite side."
-        )
+        ) + ("" if zh else " ") + beat
     if key == "00":
-        return cue
+        return cue + ("" if zh else " ") + beat
     return (
         "10 秒沿画风的轮廓打开特写。跟住右上方的一颗分子，约 11 秒放大回稳，13.4 秒向左下方收回。"
         + cue
-        + "19–23 秒让两滴贴壁相触，合并回弹，再切到起雾的镜片。"
+        + "19–23 秒让两滴贴壁相触，合并回弹，再切到起雾的镜片。保留左侧薄雾，右侧小滴并合后再下滑。"
+        + beat
         if zh
         else "At 10 s open a window shaped by the artwork. Follow a molecule from the upper right, "
         "settle at full scale near 11 s and retreat down and left at 13.4 s. "
         + cue
         + " At 19–23 s let two beads "
-        "meet on the wall, merge and recoil. Match to fogging lenses."
+        "meet on the wall, merge and recoil. Keep the left lens misty. Merge two beads on the right before they slide. "
+        + beat
     )
 
 

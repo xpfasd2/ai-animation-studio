@@ -11,10 +11,12 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -953,20 +955,9 @@ def lenses(t, u, p):
             arc(i * 101, 0, 88, 84, 220, 43, "ffdc99", 2)
             ln(i * 189, -19, i * 217, -27, "793135", 7)
         path("M -16 -16 Q 0 -26 16 -16", "793135", 7)
-    fog = ease((u - 0.13) * 1.55)
     for i in (-1, 1):
         x = i * 101
-        ell(x, 0, 84, 82, f"{round(fog * 228):02x}cef5fc")
-        if fog:
-            rng = Random(45 + i)
-            for k in range(132):
-                a = rng.random() * tau
-                r = 76 * rng.random() ** 0.5
-                rr = rng.uniform(0.7, 4) * fog
-                xx = x + r * cos(a)
-                yy = r * sin(a)
-                ell(xx, yy, rr, rr, "8473cad9")
-                ell(xx - rr * 0.18, yy - rr * 0.27, rr * 0.69, rr * 0.66, white)
+        condensate(C, 7 if p else 8, i, x, 0, 83 if p else 80, 4 * u)
         ln(x - 49, 18, x + 3, -54, "8affffff", 11)
         ln(x - 34, 24, x + 14, -43, "8affffff", 5)
     C.restore()

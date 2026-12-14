@@ -9,10 +9,12 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -504,20 +506,7 @@ def studio9(c, idx, u, t):
                     lin(x - 100, 341, x + 100, 582, "511326 ffd788 fff5af 6e1b35 fffaca b05748"),
                     10,
                 )
-                f = ease((u - 0.13) * 1.84)
-                circ(
-                    c,
-                    x,
-                    469,
-                    104,
-                    rad(x, 464, 112, f"{round(f * 224):02x}d4fcff {round(f * 153):02x}b7ecf3"),
-                )
-                for j in range(430):
-                    a = rng.random() * tau
-                    rr = sqrt(rng.random()) * 99
-                    r = rng.random() ** 3
-                    if r < f:
-                        drop(c, x + cos(a) * rr, 469 + sin(a) * rr, (1 + r * 4) * f, "blue")
+                condensate(c, 9, s, x, 469, 104, 4 * u)
                 star(c, x - 67, 382, 12 + 8 * sin(t * 5 + s))
             text(c, 270, 683, "冷镜片   ×   暖湿空气", 28, Vanilla)
         else:
@@ -1024,14 +1013,7 @@ def atlas(c, idx, u, t):
             circ(c, x, 0, 93, "ccf3e8bb")
             circ(c, x, 0, 93, Ink, 8)
             circ(c, x, 0, 93, brass, 3)
-            f = ease((u - 0.1) * 1.6)
-            circ(c, x, 0, 89, f"{round(238 * f):02x}c3dbcb")
-            rng = random.Random(78 + k)
-            for j in range(198):
-                a = rng.random() * tau
-                r = 85 * sqrt(rng.random())
-                if rng.random() < f:
-                    dewprint(c, x + cos(a) * r, sin(a) * r, (1.5 + 2 * sin(j) ** 4) * f)
+            condensate(c, 10, k, x, 0, 89, 4 * u)
             line(c, x - 53, 8, x + 1, -55, "ddfff6df", 6)
             line(c, x - 48, 23, x + 7, -41, "ddfff6df", 2)
         c.restore()

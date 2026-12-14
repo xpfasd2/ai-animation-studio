@@ -10,10 +10,12 @@ import os
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -286,7 +288,6 @@ def mol(c, x, y, R, t, k):
 
 
 def fogglass(c, k, u, t):
-    fog = ease((u - 0.1) * 1.6)
     x, y = 270, 475 - 41 * ease(u * 2.5) + 8 * sin(t * 2.1)
     transform(
         c,
@@ -318,20 +319,9 @@ def fogglass(c, k, u, t):
             circ(c, xx, 0, 92, cyan, 1.4)
         line(c, xx + side * 100, -32, xx + side * 118, -32, color, 17)
         circ(c, xx + side * 111, -32, 0.3 if k == 6 else 3, 0x181952)
+        condensate(c, k, side, xx, 0, 91, 4 * u)
         if k != 6:
-            circ(c, xx, 0, 91, 0xC3F3FF, 0, 0.73 * fog)
             arc(c, xx, 0, 78, 191, 84, 0xFFFFFF, 4, 0.94)
-        rg = Random(94 + side)
-        for j in range(175):
-            an = rg.random() * tau
-            dist = 87 * sqrt(rg.random())
-            fx = xx + dist * cos(an)
-            fy = dist * sin(an)
-            v = ease(fog * 2 - rg.random())
-            if k == 6:
-                circ(c, fx, fy, rg.uniform(1, 7) * v, 0x244BCC)
-            else:
-                circ(c, fx, fy, rg.uniform(0.6, 3.2) * v, 0xFCFFFF)
     c.restore()
 
 

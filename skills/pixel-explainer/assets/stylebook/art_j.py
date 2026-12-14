@@ -10,9 +10,11 @@ import numpy as np
 
 if __package__:
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup, pickup
 else:
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup, pickup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -256,13 +258,30 @@ def bot(x, y, z, t, fog=None):
         dot(k * 20, a, 3)
         if fog != None:
             dot(k * 10, -12, 10)
-            dot(k * 10, -12, 9, 0 if fog > 0.75 else 1)
-            if fog < 0.7:
-                dot(k * 9, -12, 4, 2)
-            for j in range(int(fog * 41)):
+            dot(k * 10, -12, 9, 1)
+            dot(k * 9, -12, 4, 2)
+            # Keep every cap and its clear track on the native LCD raster.
+            age = t - 23 - (0.31 if k < 0 else 0)
+            join = ease((age - 2.01) / 0.24)
+            fall = ease((age - 2.35) / 0.96) if k > 0 else 0
+            cx = k * 10
+            for j in range(int(fog * 89)):
                 p = j * 2.39996
-                r = 7 * sqrt((j * 1.31) % 1)
-                dot(k * 10 + cos(p) * r, -12 + sin(p) * r, 0.65, 2)
+                r = 7.9 * sqrt((j * 1.31) % 1)
+                sx, sy = cos(p) * r, sin(p) * r
+                if k > 0 and -4 < sy < -3 + 9 * fall and abs(sx) < 2.3:
+                    continue
+                dot(cx + sx, -12 + sy, 0.89, 0)
+            grow = ease((age - 0.85) / 1.18)
+            if grow > 0.18:
+                for i in ((-1, 1) if join < 1 else (1,)):
+                    dx = cx + i * 1.75 * (1 - join)
+                    dy = -15 + 9 * fall + i * 0.45 * (1 - join)
+                    size = (1.69 * grow + 0.91 * join) * (0.74 if k < 0 else 1)
+                    dot(dx, dy, size)
+                    if size > 0.79:
+                        dot(dx, dy, size - 0.44, 2)
+                        dot(dx - 0.3 * size, dy - 0.3 * size, 0.32 * size, 0)
     for side in (-1,1):
         bx(side*10-2,-2,4,2,2)
         bx(side*10-3,13,6,2,1)
@@ -754,12 +773,7 @@ def anchor(x, y, z, t, fog=-1):
             a = 47 * k
             disc(a, -19, 43, navy, 12)
             disc(a, -19, 43, lemon, 7)
-            disc(a, -19, 39, ("%02x" % round(fog * 220)) + "d2fafe")
-            rng = Random(k + 3)
-            for j in range(round(77 * fog)):
-                u = rng.random() * tau
-                d = 34 * rng.random() ** 0.5
-                disc(a + d * cos(u), -19 + d * sin(u), 0.5 + 2 * rng.random(), pearl)
+            condensate(G, 25, k, a, -19, 37, t - 23)
     pg(
         [(-40, 76), (-102, 82), (-146, 111), (-152, 173), (152, 173), (146, 111), (102, 82), (40, 76)],
         navy,
@@ -1463,15 +1477,12 @@ def mill(i, u, t):
         disc(0, -130, 31, P)
         pg([(-5, -152), (-16, -126), (-2, -126), (-10, -109), (15, -136), (0, -136), (8, -152)], O)
         ln(-23, 0, 23, 0, D, 8)
-        q = ease((u - 0.16) * 1.71)
         for k in (-1, 1):
-            box(k * 71 - 64, -45, 128, 110, ("%02x" % round(21 + 220 * q)) + "d7f7f6", 37)
+            tr(k * 71, 10)
+            G.scale(60 / 50, 1)
+            condensate(G, 26, k, 0, 0, 50, 4 * u)
+            end()
             box(k * 71 - 64, -45, 128, 110, D, 37, 10)
-            rng = Random(23 + k)
-            for j in range(round(q * 123)):
-                a0 = rng.random() * tau
-                r = rng.random() ** 0.5
-                disc(k * 71 + 53 * r * cos(a0), 9 + 44 * r * sin(a0), 1 + 2.5 * rng.random(), P)
         end()
     else:
         microfactory(i, t, u)

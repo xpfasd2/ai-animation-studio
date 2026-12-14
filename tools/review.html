@@ -372,6 +372,18 @@ footer {
   align-items: center
 }
 
+#cues #focus {
+  padding: 4px 8px;
+  border: 1px solid #626963;
+  border-radius: 6px;
+  font-weight: 600
+}
+#cues #focus[aria-pressed=true] {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #161a17
+}
+
 #cues small {
   font-size: 11px;
   color: #b5bdbe
@@ -649,13 +661,34 @@ function jump(n) {
   load(0)
 }
 
+// Keep each pair on the same source clock, including the two montage cuts.
+let focusLoop = !query.has('t') && query.get('focus') !== '0';
+function focusRange() {
+  if (film.id === 'moon') return [0, 2.23];
+  if (film.id === 'shadow') return [3, 6];
+  if (+film.id >= 40) return [1.68, 3.19];
+  if (+film.id >= 31 || film.id === 'R2') return [13.55, 15.88];
+  return [24.67, 26.97];
+}
+function setFocus(enabled) {
+  focusLoop = enabled;
+  const btn = $('#focus');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(enabled));
+  btn.textContent = enabled ? t('↻ 正在循环精修段', '↻ Looping edit') : t('↻ 循环精修段', '↻ Loop edit');
+  btn.title = enabled ? t('从头播放全片', 'Play full film') : t('循环查看本次改动', 'Repeat the edited shot');
+  try {
+    history.replaceState({}, '', '?lang=' + lang + '&id=' + film.id + '&focus=' + Number(enabled));
+  } catch {}
+}
 function cues() {
   if (film.id === 'R2') return [
-    [0, '起点', 'Start'], [8, '漆鲤', 'Koi'], [16, '飞艇', 'Airship'],
+    [0, '起点', 'Start'], [8, '漆鲤', 'Koi'], [13.9, '开伞', 'Canopy'], [16, '飞艇', 'Airship'],
     [24, '飞鲼', 'Manta'], [32, '列车', 'Train'], [34.5, '抵达', 'Landing']
   ];
   if (film.id === 'moon') return [
     [0, '星谷', 'Valley'],
+    [0.83, '望远镜调焦', 'Focus'],
     [2.25, '阳光', 'Sunlight'],
     [4.5, '地球视角', 'View from Earth'],
     [6.25, '视线转动', 'Sightline']
@@ -663,11 +696,13 @@ function cues() {
   if (film.id === 'shadow') return [
     [0, '灯架', 'Lamp'],
     [3, '挡光', 'Light path'],
+    [4.3, '侧视图', 'Side view'],
     [6, '反向移动', 'Reverse'],
     [7.3, '刻度过零', 'Zero crossing']
   ];
   if (+film.id >= 40) return [
     [0, '列车', 'Train'], [0.4, '飞鸟', 'Flyby'], [1.634, '旅人', 'Traveler'],
+    [1.98, '落到手套', 'Perch'], [2.45, '镜面倒影', 'Reflection'],
     [3.201, '远景', 'Vista'], [3.95, '压翼转向', 'Bank']
   ];
   if (+film.id >= 31) return [
@@ -675,6 +710,8 @@ function cues() {
     [1.65, '首飞', 'First flight'],
     [8.25, '绕月', 'Orbit'],
     [11.3, '起跳', 'Leap'],
+    [13.9, '抓绳开伞', 'Canopy'],
+    [15.05, '屈膝着地', 'Touchdown'],
     [19.2, '第五次', 'Fifth try'],
     [29.6, '冲刺', 'Ascent'],
     [33.7, '离座落地', 'Landing']
@@ -687,6 +724,7 @@ function cues() {
     [14, '露点', 'Dew point'],
     [19, '合滴', 'Merger'],
     [22.87, '镜片', 'Lenses'],
+    [24.9, '滑落水痕', 'Clear trail'],
     [27, '回看', 'Return']
   ];
 }
@@ -715,11 +753,21 @@ function refresh() {
     stamp.textContent = String(p) + 's';
     btn.append(stamp);
     btn.onclick = () => {
+      setFocus(false);
       seek(p);
       play()
     };
     return btn
   }));
+  const repeat = document.createElement('button');
+  repeat.id = 'focus';
+  repeat.onclick = () => {
+    setFocus(!focusLoop);
+    seek(focusLoop ? focusRange()[0] : 0);
+    play();
+  };
+  $('#cues').prepend(repeat);
+  setFocus(focusLoop);
   search();
   updateSound();
   view();
@@ -748,7 +796,7 @@ function update() {
   const x = Number.isFinite(b.currentTime) ? b.currentTime : 0;
   $('#seek').value = x;
   $('#time').textContent = x.toFixed(2) + ' / ' + $('#seek').max + ' s';
-  const tabs = [...$('#cues').children];
+  const tabs = document.querySelectorAll('#cues [data-time]');
   let picked;
   for (const el of tabs) {
     el.classList.remove('active');
@@ -768,6 +816,7 @@ function seek(x) {
 
 function loop() {
   if (!on) return;
+  if (focusLoop && !b.seeking && b.currentTime >= focusRange()[1]) seek(focusRange()[0]);
   if (!a.seeking && !b.seeking && a.readyState >= 3 && b.readyState >= 3) {
     const drift = b.currentTime - a.currentTime;
     if (Math.abs(drift) > .12) {
@@ -836,9 +885,7 @@ async function load(position = 0) {
     else list.scrollLeft = chosen.offsetLeft - list.offsetLeft - list.clientWidth / 2 + chosen.clientWidth /
     2;
   }
-  try {
-    history.replaceState({}, '', '?lang=' + lang + '&id=' + film.id)
-  } catch (e) {}
+  if (focusLoop && (position < focusRange()[0] || position >= focusRange()[1])) position = focusRange()[0];
   await Promise.all([a, b].map((el, i) => new Promise(resolve => {
     el.onloadedmetadata = resolve;
     el.onerror = () => {
@@ -873,7 +920,10 @@ $('#zoom').onclick = () => {
   px = py = 50;
   view()
 };
-$('#seek').oninput = ev => seek(+ev.target.value);
+$('#seek').oninput = ev => {
+  if (focusLoop) setFocus(false);
+  seek(+ev.target.value)
+};
 $('#toggle').onclick = toggle;
 b.onended = pause;
 for (const el of document.querySelectorAll('.window')) {
@@ -938,6 +988,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     e.preventDefault();
     pause();
+    if (focusLoop) setFocus(false);
     seek(b.currentTime + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 1 : 1 / fps))
   }
 });

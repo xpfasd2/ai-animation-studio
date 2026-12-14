@@ -10,6 +10,8 @@ from math import cos, hypot, pi, radians, sin, sqrt
 
 import skia as sk
 
+import canopy
+
 INK = 0xFF121522
 PAPER = 0xFFFFFEFA
 NEAR = 0xFFF1F7FF
@@ -680,6 +682,12 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
         arms = (_mix((8, 38), (13, -23), q), _mix((-2, 38), (4, -14), q))
         bend1 = 1.0
         wind = 0.88
+        if who == 0 and 15.18 <= t < 15.4:
+            # The rider pivots toward the falling craft, keeping the planted
+            # boots in the same world positions while the arms fold inward.
+            fold = _ease((t - 15.18) / 0.17)
+            bend1 = 2 * fold - 1
+            arms = (_mix((33, -22), arms[0], fold), _mix((-33, -22), arms[1], fold))
     elif action in ("fall", "rise"):
         flat = (-3, -12, -84, -9, 44, -4, 0, 60, -4, 0)
         upright = (0, -65, 3, 0, -10, -4, 0, 12, -4, 0)
@@ -761,7 +769,7 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
             _mix((-10, 36), (-25 + 4 * breath, -33), cheer),
         )
         bend1 = -1.0
-    elif action in ("sit", "board", "bail"):
+    elif action in ("sit", "board", "bail", "glide"):
         # Raising the knees is timed to the jump, independent of the seat pitch.
         lower = (-1.0, -4.8 + 1.1 * breath)
         foot0 = (30 + 6 * breath, 25 - 4 * breath)
@@ -781,6 +789,31 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
             arms = (_mix(arms[0], (27 + 4 * breath, -29), point), arms[1])
             lean -= 8 * point
             nod -= 6 * point
+            if 13.7 < t < 14.24:
+                # Look down, pull in the free leg, then spring clear of the seat.
+                check = sin(pi * _clamp((t - 13.7) / 0.54)) ** 2
+                nod += 49 * check
+                lean += 15 * check
+                foot1 = _mix(foot1, (7, 19), check)
+                arms = (arms[0], _mix(arms[1], (-24, 17), check))
+        elif action == "glide":
+            grab = _ease(u / 0.23)
+            brake = _ease((u - 0.32) / 0.32)
+            plant = _ease((u - 0.72) / 0.28)
+            pull = sin(pi * brake)
+            swing = sin(8 * u - 2) * (1 - plant)
+            lower = _mix(lower, (0, -65 + 8 * pull), _ease(u / 0.82))
+            foot0 = _mix(_mix(foot0, (-24 + 12 * swing, -14 - 17 * pull), grab), (-12, -4), plant)
+            foot1 = _mix(_mix(foot1, (21 + 11 * swing, -21 + 13 * pull), grab), (22, -4), plant)
+            toe0 = (toe0 + 22 * pull) * (1 - plant)
+            toe1 = (toe1 - 43 * brake) * (1 - plant)
+            lean = (lean - 8) * (1 - grab) - 10 * swing * grab - 4 * plant
+            nod = (-27 - 4 * breath + 44 * brake) * (1 - plant)
+            arms = (
+                _mix((27 + 4 * breath, -29), (33, -22 - 6 * pull), grab),
+                _mix((-8, 34), (-33, -22 + 6 * swing), grab),
+            )
+            bend1 = 1 - 2 * grab
         elif action == "board":
             f = _ease((u - 0.10) / 0.9)
             wave = sin(f * pi)
@@ -828,6 +861,8 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
     c.save()
     c.translate(x, y)
     c.scale(scale * face, scale)
+    if action == "glide":
+        canopy.deploy(c, n, u, shoulder, h0, h1)
     glove = col if n != 31 else 0
     _leg(c, _plus(lower, (-2, 0)), foot0, toe0, False, n, col)
     _arm(c, _plus(shoulder, (2, 0)), h0, False, bend0, glove, n)

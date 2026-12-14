@@ -271,10 +271,42 @@ def valley(d):
     d.pieslice((154, 231, 180, 255), 180, 360, fill="#8374ba")
     d.pieslice((154, 231, 171, 255), 180, 360, fill="#eca1b9")
     d.rectangle((150, 243, 184, 246), fill=INK)
-    d.line((162, 240, 145, 226), fill=INK, width=8)
-    d.line((162, 238, 145, 224), fill="#7c83c8", width=4)
-    d.line((145, 229, 150, 222), fill=INK, width=4)
-    d.line((143, 227, 148, 220), fill=ICE, width=2)
+
+
+def telescope(d, u):
+    # Rotate around the bearing, then run the drawtube forward to focus.
+    q = ease((u - 0.04) / 0.44)
+    a = 0.16 + (math.atan2(90, 80) - 0.16) * q + 0.085 * math.sin(math.pi * q)
+    length = 23 + round(11 * ease((u - 0.36) / 0.24))
+
+    def pos(along, across):
+        return (
+            162 + round(-along * math.cos(a) + across * math.sin(a)),
+            240 - round(along * math.sin(a) + across * math.cos(a)),
+        )
+
+    def band(start, end, h, color):
+        d.polygon([pos(start, h), pos(end, h), pos(end, -h), pos(start, -h)], fill=color)
+
+    band(-4, length, 5, INK)
+    band(6, length - 2, 3, "#648bba")
+    band(7, length - 2, 1, "#d4f5ff")
+    band(3, 20, 6, INK)
+    band(4, 19, 4, "#915a95")
+    band(4, 19, 2, "#f6a571")
+    d.line((*pos(6, 3), *pos(17, 3)), "#fff4d3", 2)
+    for start in (5, 16):
+        band(start, start + 2, 5, "#60426f")
+        band(start, start + 1, 4, GOLD)
+    band(length - 3, length + 2, 7, INK)
+    band(length, length + 1, 5, ICE)
+    d.line((*pos(length + 1, 3), *pos(length + 1, 0)), "#ffffff")
+    rim(d, 162, 240, 6, INK)
+    rim(d, 162, 240, 4, "#928bc6")
+    rim(d, 162, 240, 2, GOLD)
+    flare = 1 - abs((u - 0.63) / 0.13)
+    if flare > 0:
+        spark(d, *pos(length + 1, 3), round(6 * flare), "#ffffff")
 
 
 def banana(d, cx, cy, q):
@@ -452,7 +484,13 @@ def draw(shot, u, t):
             y0 = 273 + (i * 37) % 22
             w = round(1 + 3 * (1 + math.sin(t * 5 + 7 * i)))
             d.line((x0 - w, y0, x0 + w, y0), "#ffdf96" if i % 5 == 0 else "#a67ab6")
-        spark(d, 145, 224, round(1 + 2 * math.sin(3 * t) ** 6), ICE)
+        telescope(d, u)
+        # A broken reflection of the lit arc runs across the lake.
+        for j in range(17):
+            y0 = 270 + j
+            width = 10 - j // 2
+            xx = 70 + round(4 * math.sin(t * 3.1 + j * 2.27))
+            d.line((xx - width, y0, xx + width, y0), ("#ffa26c", "#ffe09b", "#b7799e")[j % 3])
         for j in range(5):
             a = round(141 + 3 * math.cos(t + j * 0.54))
             b = round(253 + j * 4)

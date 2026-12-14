@@ -8,9 +8,9 @@
 
 ## Choose a world · 选择画风
 
-At 0.60 s and 4.23 s, follow the same bird from the train into the wide shot. [Crosswind](../assets/fantasy/vol1/crosswind.js) sets wing profile, fan count, sweep and timing per world. At 2.47 s check that only the passenger and the clue draw the eye. When moving the train, move the wheel contact points with it.
+At 0.60 s and 4.23 s, follow the same bird from the train into the wide shot. [Crosswind](../assets/fantasy/vol1/crosswind.js) sets wing profile, fan count, sweep and timing per world. At 2.15 s check the toes against the glove. At 2.6 s keep the image inside the lens as its blades spread. Lift the wrist before the bird takes off. When moving the train, move the wheel contact points with it.
 
-对照 0.60 秒与 4.23 秒，找出列车上空和吊篮旁的同一只鸟。在 [crosswind.js](../assets/fantasy/vol1/crosswind.js) 里逐款调整翼形、羽数、后掠角和振翅节奏。2.47 秒的近景把注意力留给旅人和线索。改动列车位置时，让碎光的起点跟随轮轨接触处。
+对照 0.60 秒与 4.23 秒，找出列车上空和吊篮旁的同一只鸟。在 [crosswind.js](../assets/fantasy/vol1/crosswind.js) 里逐款调整翼形、羽数、后掠角和振翅节奏。2.15 秒检查鸟爪是否贴住手套。2.6 秒镜罩展开时，确认倒影没有越出镜面。手腕先抬起，飞鸟再离手。改动列车位置时，让碎光的起点跟随轮轨接触处。
 
 | ID | 中文 | English | Source · 工程 |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ The command prints a transferable art brief. The renderer still plays the preset
 | Shot · 镜头 | Stage and edit · 修改要点 |
 | --- | --- |
 | 0–1.63 s | The train crosses the bridge. Match wheels to travel, and keep near props moving faster than distant landmarks. 在 loco.js 与 bridge.js 中改列车和桥面，检查轮轨接触。 |
-| 1.63–3.20 s | The traveler lowers the telescope. Check the eyes, grip and accessory lag. 在 pilot.js 中调整角色轮廓、视线和手势。 |
+| 1.63–3.20 s | Check the wrist and the reflection. 逐帧看第 65、74、80 帧，检查手套受力、鸟翼收拢、镜罩开合与眼神。 |
 | 3.20–5 s | Pull back to the craft and surroundings. Place landmarks in depth. 在 balloon.js 与 valley.js 中设计飞行器和环境，前两辑另有 fauna.js，第三辑另有 scenery.js。 |
 
 The selected volume’s look.js owns camera movement, lighting and blending. Keep both transitions centered near frames 49 and 96 unless retiming the score. For a new setting, build the geometry, foreground, background and a clear motion path. Check the silhouette with the sound off. Use [score.py](../assets/fantasy/score.py), the volume’s sound.py and [foley.py](../assets/fantasy/foley.py) for musical phrasing and effects. The [directions](../assets/directions.json) hold localized names, closing lines and accent colors. [fantasy_titles.py](../scripts/fantasy_titles.py) draws them.

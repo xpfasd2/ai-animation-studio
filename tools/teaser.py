@@ -7,7 +7,7 @@ from web import FF, DOCS, LANGS
 
 def shots(lang, n):
     src = DOCS / lang / f"{n:02}.mp4"
-    cuts = [0.35, 9.92, 20.72, 23.0]
+    cuts = [0.35, 9.92, 20.72, 24.98]
     frames = []
     for t in cuts:
         cmd = [

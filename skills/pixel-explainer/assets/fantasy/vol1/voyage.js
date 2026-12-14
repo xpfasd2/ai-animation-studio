@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { crosswind } from './crosswind.js'
+import { crosswind, messenger } from './crosswind.js'
 import {
   group,
   ball,
@@ -395,8 +395,17 @@ export function performance(id, body, g, scope, glass, gold, blink) {
     box(scope, gold, .048 * cos(a), .048 * sin(a), .496, .0033, .0034, .035, .001).rotation.z = a
   }
   const eyes = blink.filter(o => o.isObject3D).map(o => [o, o.position.clone()])
-  const grip = V(-.174, 1.078, .858)
+  const deliver = messenger(g, scope, id, gold)
+  const image = miniature(scope, id)
+  image.root.position.z = .56
   return t => {
+    const grip = V(-.174, 1.078, .858)
+    const {bow, flex, send, open} = deliver(t, grip)
+    image.root.visible = open > .001
+    if (image.root.visible) {
+      image.tick(t)
+      image.root.scale.set(.035 * open, .035 * open, .005 * open)
+    }
     const lead = s((t - 2.145) / .333)
     const follow = s((t - 2.414) / .483)
     const liftHead = s((t - 2.672) / .437)
@@ -406,14 +415,15 @@ export function performance(id, body, g, scope, glass, gold, blink) {
       o.position.x += .0037 * lead
       o.position.y += .0029 * liftHead - .0022 * lean
     }
-    lens.emissiveIntensity = .043 + .304 * Math.exp(-(((t - 2.418) / .196) ** 2))
+    lens.emissiveIntensity = .043 + .304 * Math.exp(-(((t - 2.418) / .196) ** 2)) + .75 * open
     body.rotation.z = bank * .18 * lean - .027 * follow
     body.rotation.y = .063 * follow
     return {
-      pitch: .061 * lean - .138 * liftHead,
-      yaw: .308 * follow,
+      pitch: .061 * lean - .138 * liftHead + .062 * flex - .048 * send + .087 * bow,
+      sweep: .112 * open,
+      yaw: .308 * follow - .164 * bow,
       tilt: bank * .81 * follow + .059 * lean,
-      settle: .014 * lift * sin(pi * s((t - 2.501) / .412)),
+      settle: .014 * lift * sin(pi * s((t - 2.501) / .412)) - .029 * open,
       hand: () => body.worldToLocal(g.localToWorld(grip.clone())),
     }
   }

@@ -11,10 +11,12 @@ import numpy as np
 if __package__:
     from . import refine_first
     from .font_paths import font_path
+    from .condensate import condensate
     from .vapor import closeup
 else:
     import refine_first
     from font_paths import font_path
+    from condensate import condensate
     from vapor import closeup
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -722,16 +724,7 @@ def noir(i, u, t):
 
 
 def fog(n, x, y, r, u):
-    q = ease((u - 0.12) * 1.8)
-    C(x, y, r, f"{round(q * 227):02x}" + ["deddd5", "c8f9f2", "f6dcc0"][n - 11])
-    rng = Random(700)
-    for j in range(84):
-        a, d = tau * rng.random(), r * 0.93 * sqrt(rng.random())
-        if rng.random() < q:
-            xx, yy = x + d * cos(a), y + d * sin(a)
-            C(xx, yy, 0.033 * r, "80ffffff")
-            if j % 7 == 0:
-                C(xx, yy, 0.052 * r, "65708382", r * 0.016)
+    condensate(g, n, -1 if x < 0 else 1, x, y, r, 4 * u)
     seg(x - 0.51 * r, y + 0.1 * r, x + 0.04 * r, y - 0.54 * r, "bfffffff", r * 0.08)
     seg(x - 0.26 * r, y + 0.2 * r, x + 0.12 * r, y - 0.29 * r, "aaffffff", r * 0.04)
 
