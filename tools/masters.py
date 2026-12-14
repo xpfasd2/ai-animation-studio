@@ -1,11 +1,40 @@
 """Create the optional 1080p offline gallery ZIP after web.py check-hd."""
 
-from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
-import json
 import argparse
 import hashlib
-from web import DOCS
+import json
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
+
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+
+
+def add_prompts(archive, prefix, moonbound=False):
+    """Keep only the prompt records whose posters and films ship with this player."""
+    source = DOCS / "prompts"
+    data = (source / "prompts.js").read_text(encoding="utf-8-sig").strip()
+    declaration, sep, payload = data.partition("=")
+    if not sep or declaration.strip() != "const PROMPTS":
+        raise ValueError("Expected a const PROMPTS array in docs/prompts/prompts.js")
+    records = json.loads(payload.strip().removesuffix(";"))
+    wanted = (
+        {str(i) for i in range(31, 40)}
+        if moonbound
+        else {f"{i:02}" for i in range(31)} | {"moon", "shadow"}
+    )
+    included = [row for row in records if row["id"] in wanted]
+    if len(included) != len(wanted) or {row["id"] for row in included} != wanted:
+        raise ValueError("Missing or duplicate prompt records")
+    for row in included:
+        for lang in ("zh", "en"):
+            if not row[lang] or not row["prompt_" + lang].strip() or row["topic_" + lang].count("__TOPIC__") != 1:
+                raise ValueError(f"Empty prompt for {row['id']} ({lang})")
+    archive.write(source / "index.html", prefix + "prompts/index.html", compress_type=ZIP_DEFLATED)
+    archive.writestr(
+        prefix + "prompts/prompts.js",
+        "const PROMPTS = " + json.dumps(included, ensure_ascii=False) + ";\n",
+        compress_type=ZIP_DEFLATED,
+    )
 
 
 def make(base, report, out):
@@ -18,6 +47,7 @@ def make(base, report, out):
         raise ValueError("Missing or unexpected MP4s")
     root = "Pixel-Explainer-HD/"
     with ZipFile(out, "w") as z:
+        add_prompts(z, root)
         for p in sorted(DOCS.rglob("*")):
             if not p.is_file() or p.suffix in (".webp",) or p.name == ".nojekyll":
                 continue
@@ -26,15 +56,13 @@ def make(base, report, out):
                 # The science-only archive stands on its own without Moonbound.
                 page = p.read_text(encoding="utf8")
                 page = "\n".join(line for line in page.splitlines() if 'id="moonbound"' not in line)
+                page = page.replace(
+                    "Explore 40 animation styles with Pixel Explainer. Compare 31 science explainers and nine Moonbound shorts",
+                    "Explore 31 science explainers and two bonus films",
+                )
                 z.writestr(root + name, page, compress_type=ZIP_DEFLATED)
                 continue
-            if p.name == "show.js":
-                script = p.read_text(encoding="utf8").replace(
-                    "$('#moonbound').href =", "if ($('#moonbound')) $('#moonbound').href ="
-                )
-                z.writestr(root + name, script, compress_type=ZIP_DEFLATED)
-                continue
-            if name.startswith("night/"):
+            if name.startswith(("night/", "prompts/")):
                 continue
             if p.suffix == ".mp4":
                 p = base / name
@@ -58,7 +86,10 @@ def make(base, report, out):
         )
         z.writestr(
             root + "START-HERE.txt",
-            "Open index.html to compare the 1080p films. English and Mandarin MP4 files are in en and zh.\n打开 index.html 观看和对比 1080p 视频。en 是英文，zh 是中文。\n",
+            "Open index.html to compare the 1080p films. English and Mandarin MP4 files are in en and zh.\n"
+            "Open prompts/index.html to edit or copy 33 bilingual prompts. Keep all folders together.\n"
+            "打开 index.html 观看和对比 1080p 视频。en 是英文，zh 是中文。\n"
+            "打开 prompts/index.html 编辑或复制 33 套中英文提示词。请保留完整目录结构。\n",
         )
     with ZipFile(out) as z:
         if z.testzip() is not None:

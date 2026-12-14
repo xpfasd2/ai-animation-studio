@@ -29,5 +29,7 @@ jobs:
       - name: Render both languages from the standalone ZIP
         run: |
           python -m zipfile -e docs/pixel-explainer.zip build
+          python build/pixel-explainer/scripts/brief.py 22 --lang zh
+          python build/pixel-explainer/scripts/brief.py 33 --lang en --topic "A new adventure"
           python build/pixel-explainer/scripts/demo.py build/output 0 26 --lang both --draft
           python build/pixel-explainer/assets/nightshift/render.py build/story 31 35 --lang both --draft

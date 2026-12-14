@@ -7,8 +7,10 @@ from PIL import Image
 import os
 
 if __package__:
+    from . import refine_first
     from .font_paths import font_path
 else:
+    import refine_first
     from font_paths import font_path
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -321,6 +323,7 @@ def tin(c, x, y, z, t, wet=1, angle=0):
     image(c, cherry_tin(), -132, -246, 264, 492)
     k = 76 * sin(1.75 * t)
     rect(c, -115, -172, 230, 356, lin(k - 45, 0, k + 45, 0, "00ff6268 15ffccaf 2dfdd199 00ff9c87"))
+    refine_first.finish(c, 9, t, wet)
     for xx, yy, r, f in dew():
         if wet > f * 0.7:
             drop(c, xx, yy, r * ease((wet - f * 0.7) * 3.34))
@@ -405,6 +408,21 @@ def h2o(c, x, y, z, a):
     c.restore()
 
 
+@lru_cache(4)
+def lightmap(layer):
+    # Keep expensive gradient fields in a fixed coordinate space.
+    sf,c=plate()
+    if layer=="air":
+        rect(c, 0, 0, 540, 960, rad(347, 489, 505, "4f244c 2f1031 110b1e 080614"))
+    elif layer=="shade":
+        rect(c, 0, 0, 540, 270, lin(0, 0, 0, 270, "ff110312 ec170517 00170812"))
+    elif layer=="mist":
+        circ(c,64,64,64,rad(64,64,64,"6affc7aa 00ffd7aa"))
+    elif layer=="wall":
+        rect(c, 0, 200, 127, 536, lin(0, 0, 126, 0, "460b2c b80039 f23548 580324"))
+    return sf.makeImageSnapshot()
+
+
 def studio9(c, idx, u, t):
     if idx in [0, 1, 2, 7]:
         image(c, stage())
@@ -433,7 +451,7 @@ def studio9(c, idx, u, t):
             z = 0.925 + 2.72 * q + 3 * ease((u - 0.76) * 4.2)
             tin(c, 151 - 780 * q, 465 + q * 110, z, t, 0)
             tin(c, 389 - 119 * q - 91 * q * z, 465 + q * 110, z, t, 1)
-            rect(c, 0, 0, 540, 270, lin(0, 0, 0, 270, "ff110312 ec170517 00170812"))
+            image(c, lightmap("shade"))
             r = 163 - 57 * q + 160 * ease((u - 0.71) * 3.5)
             circ(c, 270, 490, r, Vanilla, 1)
             for j in range(4):
@@ -441,12 +459,12 @@ def studio9(c, idx, u, t):
                 line(c, r - 8, 0, r + 13, 0, snow, 2)
                 c.restore()
     else:
-        rect(c, 0, 0, 540, 960, rad(347, 489, 505, "4f244c 2f1031 110b1e 080614"))
+        image(c, lightmap("air"))
         rng = random.Random(399)
         for j in range(54):
             x, y = rng.uniform(0, 544), (rng.uniform(0, 960) - t * rng.uniform(6, 25)) % 960
             rr = rng.uniform(1, 13)
-            circ(c, x, y, rr, rad(x, y, rr, "6affc7aa 00ffd7aa"))
+            c.drawImageRect(lightmap("mist"), R(0,0,256,256),R(x-rr,y-rr,rr*2,rr*2),sk.SamplingOptions(sk.FilterMode.kLinear))
         if idx == 6:
             for s in [-1, 1]:
                 x = 270 + s * 120
@@ -481,7 +499,7 @@ def studio9(c, idx, u, t):
                 star(c, x - 67, 382, 12 + 8 * sin(t * 5 + s))
             text(c, 270, 683, "冷镜片   ×   暖湿空气", 28, Vanilla)
         else:
-            rect(c, 0, 200, 127, 536, lin(0, 0, 126, 0, "460b2c b80039 f23548 580324"))
+            image(c, lightmap("wall"))
             for j in range(26):
                 x, y = rng.random() * 105, 201 + (rng.random() * 536 - t * rng.uniform(30, 65)) % 530
                 drop(c, x, y, rng.uniform(2, 11))
@@ -558,11 +576,12 @@ def svg(s):
 
 def draw(n, idx, u, t):
     pixels = np.empty((1920, 1080, 4), np.uint8)
-    sf = sk.Surface(pixels, colorType=sk.ColorType.kRGBA_8888_ColorType)
+    sf = sk.Surface(pixels, colorType=sk.ColorType.kBGRA_8888_ColorType, alphaType=sk.AlphaType.kPremul_AlphaType)
     c = sf.getCanvas()
     c.scale(2, 2)
     (studio9 if n == 9 else atlas)(c, idx, u, t)
-    result = Image.fromarray(pixels).convert("RGB")
+    refine_first.scene(c, n, idx, u, t)
+    result = Image.frombytes("RGB",(1080,1920),pixels,"raw","BGRX")
     if n == 10:
         result.paste((116, 83, 35), (0, 0, 1080, 1920), stock())
     return result
@@ -659,6 +678,7 @@ def dewprint(c, x, y, r):
 def green_can(c, x, y, z, wet, t, angle=0):
     group(c, x, y, z, angle)
     image(c, fruitcan(), -132, -241, 264, 482)
+    refine_first.finish(c, 10, t, wet)
     for i, (a, b, r, phase) in enumerate(dew()):
         if abs(a) < 81 and -110 < b < 119 or i % 3 or b > 154:
             continue

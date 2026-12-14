@@ -9,8 +9,10 @@ from PIL import Image
 import numpy as np
 
 if __package__:
+    from . import refine_first
     from .font_paths import font_path
 else:
+    import refine_first
     from font_paths import font_path
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -545,6 +547,7 @@ def can(n, x, y, z, a, t, wet):
     A.drawImageRect(
         stamp(n), sk.Rect.MakeXYWH(-130, -230, 260, 460), sk.SamplingOptions(sk.FilterMode.kLinear)
     )
+    refine_first.finish(A, n, t, wet)
     rng = Random(291)
     for i in range(39):
         xx, yy = rng.uniform(-96, 96), rng.uniform(-146, 158)
@@ -1037,6 +1040,7 @@ def draw(n, idx, u, t):
         fog(n, t, u)
     if idx == 2 and n != 1:
         box(0, 0, 540, 218, ["", P, D][n - 1])
+    refine_first.scene(A, n, idx, u, t)
     paste(top(n, idx))
 
     frame = Image.frombytes("RGB", (1080, 1920), arr, "raw", "BGRX")

@@ -222,6 +222,8 @@ def snack(im, x, y, d):
     d = round(d)
     part(im, x, y, d, d, "70daee")
     ell(im, x - d * 0.15, y - d * 0.2, d * 0.2, d * 0.22, "fffde8")
+    if d>14:
+        arc(im,x,y,.79*d,.76*d,18,83,"b7fbfb",max(1,d*.068))
     if d >= 10:
         ell(im, x + d * 0.21, y - d * 0.14, d * 0.087, d * 0.096, "f1fefe")
 
@@ -291,6 +293,11 @@ def kitten():
 
 def cat(im, x, y, t, gaze=0, glasses=None):
     paste(im, kitten(), x, y)
+    for k in (-1,1):
+        for j in range(3):
+            part(im,x+k*(113+j*9),y+42+4*(j%2),4,5,cocoa)
+        for j in range(2):
+            part(im,x+k*(121+j*12),y-95,7,7,"ffdc90")
     closed = abs(sin(t * 1.61 + 0.23)) < 0.12
     if glasses is not None:
         part(im, x, y + 7, 80, 11, black, 5)
@@ -344,6 +351,17 @@ def soda():
     for j in range(9):
         ang = tau * j / 9
         part(a, 121 + 30 * cos(ang), 183 + 30 * sin(ang), 59, 6, cream, 3, round(-j * 40))
+    # Tiny thumbprints of pulp, individually modeled in colored clay.
+    for j in range(9):
+        angle=(j+.5)*tau/9
+        for k in range(3):
+            r=35+8*k
+            xx=121+r*cos(angle+.05*k)
+            yy=183+r*sin(angle+.05*k)
+            part(a,xx,yy,8,10,"ed8935" if k==1 else "ffdf84")
+    for j in range(33):
+        angle=j*tau/33
+        part(a,121+70*cos(angle),183+70*sin(angle),4,4,"eeaf68")
     part(a, 121, 183, 19, 19, cream)
     part(a, 145, 114, 58, 26, "439f61", 0, 21)
     write(a, 121, 83, "P O M", 31, "256960", "arialbd.ttf")
@@ -354,6 +372,11 @@ def soda():
 
 def popcan(im, x, y, z, t, wet, rot=0):
     a = soda().copy()
+    for k in range(2):
+        xx=45+149*k
+        for j in range(5):
+            ell(a,xx,86+j*12,3,6,cream if (j+int(4*t))%4 else "479677")
+    ell(a,102+44*sin(2*t),11,12,3,"fffcec")
     rng = Random(540)
     for j in range(62):
         rx, ry = rng.uniform(-92, 92), rng.uniform(-128, 136)
@@ -765,6 +788,14 @@ def water(im, x, y, d):
 def tin2(im, x, y, z, rot, wet, t):
     a = delirium().copy()
     eye(a, 120, 190, 121, 65, t, aqua)
+    for j in range(22):
+        angle=t*.74+j*tau/22
+        twinkle(a,120+80*cos(angle),190+80*sin(angle),4.6 if j%2 else 2,ivory)
+    for k in range(2):
+        for j in range(3):
+            xx=120+(-1)**k*(68-j*23)
+            yy=69+178*k+10*sin(t*2+j)
+            twinkle(a,xx,yy,7+2*sin(j+t*3),lemon)
     rng = Random(128)
     for j in range(89):
         dx = rng.uniform(-96, 96)
@@ -789,6 +820,10 @@ def cosmic_atom(im, x, y, r, t):
         ell(im, xx, yy, 1.03 * r, 1.03 * r, ivory)
     ell(im, x, y, r * 2, r * 2, plum)
     ell(im, x, y, r * 1.78, r * 1.78, mag)
+    if r>14:
+        for j in range(11):
+            a=j*tau/11+t
+            ell(im,x+.74*r*cos(a),y+.74*r*sin(a),3,3,ivory)
     twinkle(im, x, y, r * 0.72, lemon)
 
 
@@ -890,6 +925,8 @@ def dream(idx, u, t):
         elif idx == 4:
             temp = 26 - round(20 * smooth((u - 0.21) * 1.6))
             write(im, 270, 359, "罐壁温度", 23, ivory)
+            for j in range(15):
+                twinkle(im,179+13*j,457,5 if 2*j<temp else 2,aqua if temp<18 else mag)
             write(im, 270, 419, f"{temp}°C", 66, aqua if temp < 18 else mag, "arialbd.ttf")
             write(im, 270, 479, "露点 18°C（示例）", 21, lemon)
         elif idx == 5:

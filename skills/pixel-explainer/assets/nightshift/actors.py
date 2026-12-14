@@ -234,7 +234,9 @@ def _coat(c, n, who, col, shoulder, lean, t):
         _line(c, (-8, 30), (7, 30), MINT, 1)
     elif n == 33:
         _disc(c, (-12, 32), 6, PAPER, 1)
-        patch([(-9, -4), (9, -3), (10, 13), (7, 21), (17, 41), (2, 44), (-19, 39), (-9, 20), (-13, 7)])
+        patch(
+            [(-9, -4), (9, -3), (10, 13), (7, 21), (17, 41), (2, 44), (-19, 39), (-9, 20), (-13, 7)]
+        )
         patch([(-8, -4), (10, 7), (-4, 20), (-4, 16), (5, 7)], gold, 0.45)
         _line(c, (-8, 21), (8, 21), gold, 5)
         _line(c, (2, 23), (9, 39), col, 3)
@@ -342,6 +344,9 @@ def _head(c, n, who, col, t):
         _poly(c, ps, color, edge)
 
     def eye(x, y, r=2.5):
+        if (t + who * 0.47 + n * 0.35) % 3.17 < 0.128:
+            _line(c, (x - r, y), (x + r, y + 0.5), INK, 1.5)
+            return
         _disc(c, (x, y), r, INK)
         _disc(c, (x + 0.6, y - 0.8), r * 0.36, PAPER)
 
@@ -432,7 +437,9 @@ def _head(c, n, who, col, t):
         return
     elif n == 36:
         _disc(c, (0, 0), 17, 0xFF182F49, 1.7)
-        patch([(-5, -9), (11, -9), (14, -2), (19, 2), (14, 4), (12, 12), (4, 15), (-7, 9)], 0xFFF8AD68)
+        patch(
+            [(-5, -9), (11, -9), (14, -2), (19, 2), (14, 4), (12, 12), (4, 15), (-7, 9)], 0xFFF8AD68
+        )
         patch(
             [
                 (-17, -5),
@@ -545,7 +552,7 @@ def _scarf(c, shoulder, col, t, wind):
     c.restore()
 
 
-def _plan(c, x, y, a, col):
+def _plan(c, x, y, a, col, t):
     c.save()
     c.translate(x, y)
     c.rotate(a)
@@ -558,6 +565,9 @@ def _plan(c, x, y, a, col):
     _line(c, (2, -9), (12, 10), PAPER, 1.1)
     _line(c, (-12, 10), (12, 10), PAPER, 1.1)
     c.drawCircle(1, 2, 5, _paint(PAPER, 0.9))
+    _line(c, (1, 2), _plus((1, 2), _polar(t * 113, 4.5)), col, 1.3)
+    bend = 5 + 2.25 * sin(t * 5.8)
+    _poly(c, [(17, -14), (17, -14 + bend), (17 - bend, -14)], PAPER, 0.4)
     _line(c, (-17, -14), (-17, 15), INK, 6)
     _line(c, (-17, -14), (-17, 15), 0xFFC3E5F3, 3.6)
     c.restore()
@@ -626,7 +636,9 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
 
         arms = (pump(-stride), pump(stride))
     elif action == "press":
-        push = _keys(u, (0, (0.0,)), (0.16, (0.16,)), (0.48, (1.0,)), (0.73, (1.0,)), (1, (0.14,)))[0]
+        push = _keys(u, (0, (0.0,)), (0.16, (0.16,)), (0.48, (1.0,)), (0.73, (1.0,)), (1, (0.14,)))[
+            0
+        ]
         lower = _mix(lower, (-5.0, -44.0), push)
         lean = 7 + 33 * push
         nod = 21 - 6 * push
@@ -711,7 +723,9 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
                 (1, (8, 39, -3, 39)),
             )
         bend1 = (
-            -1 + 2 * _ease((u - 0.28) / 0.44) if action == "rise" else 1 - 2 * _ease((u - 0.04) / 0.18)
+            -1 + 2 * _ease((u - 0.28) / 0.44)
+            if action == "rise"
+            else 1 - 2 * _ease((u - 0.04) / 0.18)
         )
         lower = vals[:2]
         lean, nod = vals[2:4]
@@ -747,7 +761,8 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
             _mix((-10, 36), (-25 + 4 * breath, -33), cheer),
         )
         bend1 = -1.0
-    elif action == "sit":
+    elif action in ("sit", "board", "bail"):
+        # Raising the knees is timed to the jump, independent of the seat pitch.
         lower = (-1.0, -4.8 + 1.1 * breath)
         foot0 = (30 + 6 * breath, 25 - 4 * breath)
         foot1 = (19 - 7 * breath, 32 + 2 * breath)
@@ -755,10 +770,48 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
         toe1 = 37.0
         lean = 9 + 6 * breath
         nod = -21 - 4 * breath
-        arms = ((30, 25), (-8, 34))
+        lean += 4 * sin(8 * t + n)
+        foot0 = (29 + 8 * sin(t * 6.5), 23 + 7 * sin(6 * t + 0.6))
+        foot1 = (18 + 8 * cos(6.8 * t), 34 + 6 * cos(6 * t + 2))
+        toe0 += 12 * sin(6 * t)
+        toe1 += 18 * sin(6 * t + 2)
+        arms = ((28, 24), (-8, 34))
+        if action == "sit":
+            point = _ease((u - 0.14) * 4) * (1 - _ease((u - 0.75) * 5))
+            arms = (_mix(arms[0], (27 + 4 * breath, -29), point), arms[1])
+            lean -= 8 * point
+            nod -= 6 * point
+        elif action == "board":
+            f = _ease((u - 0.10) / 0.9)
+            wave = sin(f * pi)
+            swing = sin(u * pi)
+            foot0 = _mix((-11, 56), foot0, f)
+            foot1 = _mix((12, 56), foot1, f)
+            foot0 = (foot0[0] - 24 * wave, foot0[1] - 33 * wave)
+            foot1 = (foot1[0] + 18 * wave, foot1[1] - 41 * wave)
+            toe0 = toe0 * f + 31 * wave
+            toe1 = toe1 * f - 20 * wave
+            lean += 17 * sin(2 * pi * u) * (1 - f)
+            nod += 20 * (1 - f)
+            arms = (_mix(arms[0], (21, -34), swing), _mix(arms[1], (-32, -23), swing))
+            bend1 = 1 - 2 * swing
+        else:
+            f = _ease(u)
+            wave = sin(pi * f)
+            lower = _mix(lower, (0, -64), f)
+            foot0 = _mix(foot0, (-12, -4), f)
+            foot1 = _mix(foot1, (12, -4), f)
+            toe0 *= 1 - f
+            toe1 *= 1 - f
+            lean += 17 * wave
+            nod += 31 * f
+            arms = (_mix(arms[0], (36, -21), wave), _mix(arms[1], (-34, -22), wave))
+            bend1 = 1 - 2 * wave
         wind = 1.0
     elif action == "shock":
-        shock = _keys(u, (0, (0.0,)), (0.14, (1.0,)), (0.35, (0.72,)), (0.8, (0.82,)), (1, (0.42,)))[0]
+        shock = _keys(
+            u, (0, (0.0,)), (0.14, (1.0,)), (0.35, (0.72,)), (0.8, (0.82,)), (1, (0.42,))
+        )[0]
         lower = (-5 * shock, -65 + 5 * shock)
         lean = -22 * shock
         nod = -16 * shock
@@ -797,9 +850,26 @@ def pose(c, n, who, action, t, u, x, y, face=1, scale=1, phase=0):
     _head(c, n, who, col, t)
     c.restore()
     if plan is not None:
-        _plan(c, shoulder[0] + plan[0], shoulder[1] + plan[1], plan[2], col)
+        _plan(c, shoulder[0] + plan[0], shoulder[1] + plan[1], plan[2], col, t)
     if hammer is not None:
         _hammer(c, h1, hammer, col)
+        # Small chips leave the hammer head on each strike.
+        age = ((u * 3 - 0.7 / (2 * pi)) - 0.25) % 1
+        if age < 0.56:
+            f = age / 0.56
+            origin = _plus(h1, _polar(hammer, 18))
+            for k in range(5):
+                angle = 68 - 29 * k
+                length = 9 + f * (21 + 4 * sin(k * 6.1))
+                p = _plus(origin, _polar(angle, length))
+                p = _plus(p, (0, 12 * f * f))
+                _line(
+                    c,
+                    p,
+                    _plus(p, _polar(angle, 6 * (1 - f))),
+                    GOLD if k % 2 else PAPER,
+                    2.3 * (1 - f),
+                )
     if cloth is not None:
         _poly(
             c,

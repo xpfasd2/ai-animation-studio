@@ -281,6 +281,7 @@ def gem(x, y, r, t):
         y - 0.06 * r,
     )
     if r > 7:
+        trace(reg(x,y,r*.66,r*.75,7,-pi/2),"9bffffff",.8)
         star(x - 0.34 * r, y - 0.49 * r, r * (0.24 + 0.17 * sin(x + t * 4)), SN)
 
 
@@ -393,6 +394,16 @@ def can27(x, y, z, t, wet, rot=0):
     txt(0, -75, "FOLD", 38, SN, "georgiab.ttf")
     txt(0, -53, "P O L A R    F I Z Z", 11, "fff5ac", "arialbd.ttf")
     dot(0, 20, 52, YL)
+    # Folded rays emerge behind the alpine cutout.
+    for j in range(13):
+        a=-.20-tau*j/27
+        trace([(52*cos(a-.075),20+52*sin(a-.075)),(61*cos(a),20+61*sin(a)),(52*cos(a+.075),20+52*sin(a+.075))],"ffeab3")
+    for j in range(12):
+        px=-77+j*14
+        pie(reg(px,-112,5,7,4),["ffad70",SN,"ffb562",YL],px,-112)
+    for j in range(11):
+        px=-81+j*16
+        star(px,108,2.7+1.7*sin(t*4+j),SN)
     for a, b, h in [(-44, 40, 39), (34, 39, 65), (0, 73, 75)]:
         pie([(a - 44, b + 18), (a, b - h), (a + 47, b + 20)], ["e7f8ff", "61c4d9", "2869a8"], a - 4, b)
         trace(
@@ -408,6 +419,13 @@ def can27(x, y, z, t, wet, rot=0):
     for j in range(3):
         pts = [(-92 + 23 * i, 69 + j * 9 + (-1) ** i * 5) for i in range(9)]
         trace(pts + [(92, 101), (-92, 101)], ["2581b4", "5bc1cf", "caf5ec"][j])
+    for j in range(8):
+        px=-81+23*j
+        trace([(px-8,71),(px,66),(px+7,71)],"f0fffb",1.4,False)
+    for j in range(6):
+        px=-70+8*j+3*sin(t+j)
+        py=-12+23*sin(t*1.6+j)
+        star(px,py,2.2+sin(j+t),SN)
     txt(0, 130, lang("雪 橙 汽 水", "ICE ORANGE"), 18, SN)
     rng = Random(56)
     for i in range(43):
@@ -544,6 +562,9 @@ def micro27(idx, u, t):
         for k in range(7):
             line(296, 464 - 23 * k, 304, 464 - 23 * k, BG)
         txt(384, 342, lang("罐壁温度", "Can surface"), 21, Q)
+        for j in range(7):
+            px=337+j*15
+            trace(reg(px,430,4,3,4),tint if j*4<temp else "aed1df")
         txt(383, 400, f"{temp}°C", 47, tint, "arialbd.ttf")
         txt(384, 443, lang("露点 18°C", "Dew point 18°C"), lang(22, 18), Q)
         txt(384, 475, lang("示例", "Example"), 15, Q)
@@ -974,6 +995,15 @@ def can28(x, y, z, a, t, wet):
     tagellipse(-14, -145, 26, 8, BL, 3)
     tagellipse(9, -153, 27, 8, WT, 3)
     ellipse(18, -153, 12, 4, BL)
+    for j in range(5):
+        for k in range(2):
+            dot(-79+j*9,-102+k*9,3-j*.34,BL)
+    for j in range(7):
+        line(49+j*6,-102,53+j*6,-111,WT,2)
+    for j in range(3):
+        line(-84+j*5,-70,-70+j*5,-87,CY,3)
+    line(46,64,70,42,WT,2)
+    star(72,39,9+4*sin(5*t),LM)
     tr(-1, -71, 1, -8)
     marker(0, -21, 0.71, -2, BL)
     g.restore()
@@ -983,8 +1013,10 @@ def can28(x, y, z, a, t, wet):
     line(-81, 34, 93, 28, WT, 4)
     g.restore()
     for x0, y0 in [(-61, 42), (-31, 33), (31, 14), (69, 4)]:
-        line(x0, y0, x0, y0 + 26, LM, 4)
-        ellipse(x0, y0 + 25, 4, 7, LM)
+        length = 23 + 6*sin(3*t+x0)
+        line(x0,y0,x0,y0+length,LM,4)
+        ellipse(x0,y0+length,4,7,LM)
+        dot(x0-1,y0+length-2,1.4,WT)
     card(0, 90, lang("橘 汽 水", "ORANGE"), 18, WT, BL, w=5)
     rng = Random(152)
     for i in range(42):
@@ -1093,6 +1125,8 @@ def spraylab(idx, u, t):
         tr(81, 9, 1, 6)
         rect(-107, -119, 217, 254, BL, 13)
         txt(0, -75, lang("罐壁温度", "Can surface"), 27, WT)
+        for j in range(16):
+            line(-80+j*10,40,-80+j*10,43+3*(j%3==0),WT,1.3)
         txt(0, 0, f"{temp}°C", 62, CY if temp < 18 else PI, "impact.ttf")
         line(-80, 31, 82, 31, PR, 8)
         line(-80, 31, temp * 5.4 - 80, 31, CY if temp < 18 else PI, 8)

@@ -39,6 +39,7 @@ python tools/web.py check-hd --masters masters --report masters/checks.json
 python tools/web.py check --report checks.json
 python tools/teaser.py
 python tools/package.py --chart
+python tools/prompts.py
 python tools/readmes.py
 python tools/audit.py
 python tools/masters.py masters masters/checks.json masters/Pixel-Explainer-HD.zip
@@ -47,6 +48,22 @@ python tools/masters.py masters masters/checks.json masters/Pixel-Explainer-HD.z
 For one style, pass its numeric ID to demo.py and a **two-digit ID** to tools/web.py with --ids, for example `python tools/web.py build --masters masters --ids 04`. The command replaces the selected assets. Rebuild the reel and the animated README headers if the changed art appears there. Keep the two language folders parallel. Run tools/package.py whenever you change skill files.
 
 只重做某一支时，demo.py 用整数编号，web.py 使用 --ids 和两位编号，可再加 --lang zh 或 --lang en。文件将写入对应语言目录。修改技能后运行 tools/package.py。需要更换主题时，参考[创作指南](skills/pixel-explainer/references/field-guide.md)和[脚本接口](skills/pixel-explainer/references/project.md)。
+
+## Prompts · 提示词
+
+Edit [directions.json](skills/pixel-explainer/assets/directions.json) for the individual art notes and [brief.py](skills/pixel-explainer/scripts/brief.py) for the story, delivery and topic templates. Run `python tools/prompts.py` to refresh the interactive library and both Markdown editions. Open [the library](docs/prompts/index.html) and check the matched movie and copy action in each language. The gallery needs no web service.
+
+逐款修改动作与材质时编辑 directions.json，系列节奏、换题和交付说明由 brief.py 生成。运行 `python tools/prompts.py` 同步网页及两份 Markdown。用同一时间点核对新版成片与旧版，确认改动能在手机上看清，之后再更新安装包。
+
+## Compare two editions · 精修对照
+
+With both versions on disk, generate a local review page. Each of the four folders contains zh and en directories. Paths in the result are relative to the HTML file. Keep the folders together when moving them. Add `--partial` during a batch render to show only finished pairs.
+
+```sh
+python tools/review.py old/science new/science old/moonbound new/moonbound review.html
+```
+
+准备两组科普和奔月母版，按上面命令生成本地对照页。空格键播放或暂停，左右方向键逐帧看动作，按住 Shift 加方向键前后跳一秒。点击放大按钮后可拖动查看同一处细节。生成的文件引用本地母版，请留在仓库之外。
 
 ## Review · 检查
 

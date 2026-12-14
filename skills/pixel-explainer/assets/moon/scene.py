@@ -103,6 +103,25 @@ def sky(valley, t):
     ):
         r = round(1.6 + 1.5 * math.sin(n * 16 + t * 3.9))
         spark(d, x, y, r, [ICE, "#fff7a4", "#ff9fc2", "#f4f7ff"][n % 4])
+    # A thin sweep of the Milky Way, using fixed stars with phased scintillation.
+    rng = random.Random(118)
+    for i in range(225):
+        x = rng.randrange(216)
+        y = round(201 - 0.61 * x + rng.gauss(0, 12))
+        if not 78 < y < 240:
+            continue
+        if math.sin(t * 1.8 + i * 83) > 0.91:
+            d.point((x, y), "#a99ddd")
+        else:
+            d.point((x, y), "#595795")
+    if valley and 0.08 < t < 1.39:
+        progress = ease((t - 0.08) / 1.31)
+        x = round(219 - 92 * progress)
+        y = round(67 + 49 * progress)
+        for i, c in enumerate(["#596695", "#b4aaff", "#ffe198", "#ffffff"]):
+            k = round((1 - i * 0.25) * min(28, progress * 90, 92 * (1 - progress)))
+            d.line((x, y, x + k, y - round(0.51 * k)), c)
+        spark(d, x, y, round(2 * math.sin(progress * math.pi)), GOLD)
     return im, d
 
 
@@ -131,6 +150,16 @@ def lunar_surface(r):
         tex[k < 1.11] = 1
         tex[k < 0.8] = -1
         tex[(k < 0.52) & (y < cy)] = -2
+    # Small crater rims share the same disk coordinates across shots and zooms.
+    craters = random.Random(11)
+    for i in range(47):
+        a = craters.random() * math.tau
+        rad = math.sqrt(craters.random()) * 0.92
+        cx, cy = rad * math.cos(a), rad * math.sin(a)
+        size = craters.uniform(0.018, 0.062)
+        limit = ((x - cx) / size) ** 2 + ((y - cy) / size) ** 2
+        tex[(limit < 1.37) & (limit > 0.78)] = 1
+        tex[limit <= 0.78] = -1
     rng = np.random.default_rng(318)
     tex[rng.random(x.shape) < 0.023] = -1
     return x, y, z, tex
@@ -170,6 +199,17 @@ def moon(im, cx, cy, r, angle, tilt=0):
     layer = Image.fromarray(MOON_COLORS[indices])
     mask = Image.fromarray(((x * x + y * y) <= 1).astype("uint8") * 255)
     d = ImageDraw.Draw(im)
+    if r > 20:
+        # Pixelated outer aureole is behind the face. Protect the light rays and guides.
+        for j in range(1, 7):
+            for q in range(110):
+                a = q * math.tau / 110
+                if math.cos(a) > 0.15 or (j * q) % 7 < j - 1:
+                    continue
+                px = cx + round((r + j + 1) * math.cos(a))
+                py = cy + round((r + j + 1) * math.sin(a))
+                if tilt and (j < 3 or q % 2):
+                    d.point((px, py), "#ac87be" if j < 3 else "#7773c3")
     rim(d, cx, cy, r + 1, "#14143e")
     im.paste(layer, (cx - r, cy - r), mask)
 
@@ -317,7 +357,7 @@ def sunlight(d, start, end, y, t, small=False):
         d.line((x, y, min(x + 6, end - r - 1), y), fill="#fff8c3", width=2 if not small else 1)
 
 
-def earth(im, x, y, r):
+def earth(im, x, y, r, t):
     d = ImageDraw.Draw(im)
     rim(d, x, y, r + 2, "#111845")
     rim(d, x, y, r + 1, "#8bfaff")
@@ -332,14 +372,16 @@ def earth(im, x, y, r):
                 math.sin(dx * 8 + dy * 3)
                 + math.cos(dy * 9)
                 + math.sin(dy * 5 - dx * 7)
-                + 0.35 * math.sin(dy * 21 - dx * 11)
+                + 0.35 * math.sin(dy * 21 - dx * 11 + t * 0.52)
             )
             if q > 0.38:
                 d.point((x + i, y + j), "#99ef8d" if dx < 0 else "#42c292")
             elif dx > 0.3:
                 d.point((x + i, y + j), "#2852a5")
     for a, b, l in [(-10, -7, 12), (-13, -5, 8), (2, 3, 11), (0, 4, 8), (-8, 11, 6)]:
-        d.line((x + a, y + b, x + a + l, y + b), "#d9fdff", width=2)
+        offset = round(2 * math.sin(t * 0.47 + b))
+        d.line((x + a + offset, y + b, x + a + l + offset, y + b), "#d9fdff", width=2)
+    d.arc((x - r - 2, y - r - 2, x + r + 2, y + r + 2), 134, 244, "#9edfff", 1)
 
 
 def draw(shot, u, t):
@@ -348,6 +390,18 @@ def draw(shot, u, t):
     im, d = sky(scene == "fruit", t)
     if scene == "fruit":
         valley(d)
+        # Tiny suspended reflections, a luminous lens cap and the ridge path.
+        for i in range(22):
+            x0 = round(68 + 17 * math.sin(53 * i + t * 0.74))
+            y0 = 273 + (i * 37) % 22
+            w = round(1 + 3 * (1 + math.sin(t * 5 + 7 * i)))
+            d.line((x0 - w, y0, x0 + w, y0), "#ffdf96" if i % 5 == 0 else "#a67ab6")
+        spark(d, 145, 224, round(1 + 2 * math.sin(3 * t) ** 6), ICE)
+        for j in range(5):
+            a = round(141 + 3 * math.cos(t + j * 0.54))
+            b = round(253 + j * 4)
+            rim(d, a, b, 1, "#ffcd71")
+            d.point((a + 1, b), "#f79a76")
         x, y = 82, 150 - round(2 * math.sin(3 * u))
         moon(im, x, y, 54, math.radians(129), 0.31)
         if u > 0.12:
@@ -375,6 +429,21 @@ def draw(shot, u, t):
             (43, "#fff281"),
         ]:
             rim(d, -24, y, k + round(math.sin(6 * t)), c)
+        for j in range(14):
+            a = j * math.tau / 14 + 0.15 * math.sin(t)
+            if math.cos(a) < 0.398:
+                continue
+            length = 68 + 3 * math.sin(t * 4 + j)
+            d.line(
+                (
+                    -24 + round(61 * math.cos(a)),
+                    y + round(61 * math.sin(a)),
+                    -24 + round(length * math.cos(a)),
+                    y + round(length * math.sin(a)),
+                ),
+                "#ffaf4a",
+                2,
+            )
         for dy in [-49, -25, 0, 25, 49]:
             start = round(-24 + math.sqrt(66**2 - dy**2)) + 2
             end = round(x - math.sqrt(r * r - dy**2)) - 4
@@ -393,12 +462,15 @@ def draw(shot, u, t):
         mx, my = round(ex + 67 * math.cos(theta)), round(ey - 67 * math.sin(theta))
         for k in range(7, 176, 6):
             d.arc((ex - 67, ey - 67, ex + 67, ey + 67), -k - 3, -k, "#8392d7", 1)
+        for k in range(23, round(math.degrees(theta)) - 6, 2):
+            a = math.radians(k)
+            d.point((round(ex + 67 * math.cos(a)), round(ey - 67 * math.sin(a))), "#ffc978")
         for dy in [-10, 0, 10]:
             sunlight(d, 4, mx - 17, my + dy, t, True)
         # Line of sight links the planet to the same moon shown below.
         for k in range(20, 53, 6):
             rim(d, round(ex + k * math.cos(theta)), round(ey - k * math.sin(theta)), 1, ICE)
-        earth(im, ex, ey, 17)
+        earth(im, ex, ey, 17, t)
         moon(im, mx, my, 13, math.pi / 2)
         labels.extend([(27, 168, "阳光", 8, GOLD), (ex, 191, "地球", 8, ICE)])
         d.line((24, 202, 192, 202), fill="#757bc5")

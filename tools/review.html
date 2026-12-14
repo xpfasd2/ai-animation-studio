@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>精修对照 · Pixel Explainer</title>
+<style>
+* {
+  box-sizing: border-box
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #eeebe3;
+  --dim: #a2abae;
+  --edge: #333838;
+  --signal: #edff94;
+  --deck: #1e2222
+}
+
+body {
+  background: #121515;
+  color: var(--paper);
+  margin: 0;
+  font: 15px/1.45 Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums
+}
+
+button,
+input {
+  font: inherit;
+  accent-color: var(--signal)
+}
+
+button {
+  padding: 0;
+  border: none;
+  color: inherit;
+  background: none;
+  cursor: pointer
+}
+
+button:hover {
+  color: var(--signal)
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 70px;
+  border-bottom: 1px solid var(--edge);
+  padding: 0 3.3vw
+}
+
+header strong {
+  letter-spacing: -.5px;
+  font-size: 18px
+}
+
+header span {
+  color: var(--dim);
+  border-left: 1px solid #525957;
+  padding-left: 16px
+}
+
+header button {
+  margin-left: auto;
+  min-width: 52px;
+  padding: 5px 13px;
+  border-radius: 6px;
+  border: 1px solid #4c5353
+}
+
+.logo {
+  display: flex;
+  gap: 4px;
+  transform: skew(-12deg)
+}
+
+.logo i {
+  width: 11px;
+  height: 24px;
+  border: 2px solid var(--signal)
+}
+
+.logo i+i {
+  background: var(--signal)
+}
+
+main {
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: clamp(230px, 24%, 344px) minmax(0, 1fr);
+  max-width: 1670px
+}
+
+aside {
+  height: calc(100dvh - 70px);
+  min-height: 630px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--edge);
+  padding: 25px 18px 0
+}
+
+#list {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #495253 transparent;
+  padding: 5px 8px 10px 0
+}
+
+#list button {
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  border-radius: 9px;
+  width: 100%;
+  margin: 2px 0
+}
+
+#list button:not([aria-current=true]):hover {
+  background: #232827
+}
+
+#list img {
+  display: block;
+  object-fit: cover;
+  width: 45px;
+  aspect-ratio: 4/5;
+  border-radius: 5px;
+  background: var(--deck)
+}
+
+#list button[aria-current=true] {
+  background: #313927;
+  color: var(--signal);
+  box-shadow: 0 0 0 1px #52613a inset
+}
+
+#list small {
+  display: block;
+  font: 12px/1.65 Consolas, monospace;
+  color: var(--dim);
+  text-transform: uppercase
+}
+
+#list b {
+  font-size: 14px;
+  font-weight: 600
+}
+
+#find {
+  width: 100%;
+  background: #1c2020;
+  border: 1px solid #393f3f;
+  color: var(--paper);
+  padding: 11px 14px;
+  border-radius: 8px;
+  outline-offset: 0
+}
+
+#count {
+  color: var(--dim);
+  margin: 15px 0 5px 3px;
+  font-size: 13px
+}
+
+article {
+  align-self: center;
+  min-width: 0;
+  padding: 16px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center
+}
+
+#heading {
+  width: min(100%, 910px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px
+}
+
+#id {
+  font: 18px/1.4 Consolas, monospace;
+  color: var(--signal);
+  text-transform: uppercase
+}
+
+h1 {
+  font-size: clamp(21px, 2.25vw, 32px);
+  margin: 0;
+  letter-spacing: -.03em
+}
+
+#heading div {
+  display: flex;
+  margin-left: auto;
+  gap: 9px
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #464c4c;
+  border-radius: 50%
+}
+
+svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+#stage {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  justify-content: center;
+  margin: 4px 0 14px
+}
+
+figure {
+  width: min(calc((100% - 14px)/2), max(266px, calc((100dvh - 321px)*.5625)), 495px);
+  margin: 0
+}
+
+figcaption {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 0 9px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--dim)
+}
+
+#after {
+  color: var(--signal)
+}
+
+figcaption:before {
+  content: '';
+  border-radius: 2px;
+  width: 7px;
+  height: 7px;
+  background: currentColor
+}
+
+.window {
+  overflow: hidden;
+  background: #080a0b;
+  border-radius: 10px;
+  aspect-ratio: 9/16
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none
+}
+
+#stage.zoom .window {
+  touch-action: none;
+  cursor: grab
+}
+
+#stage.zoom .window:active {
+  cursor: grabbing
+}
+
+footer {
+  width: min(100%, 910px);
+  background: var(--deck);
+  border: 1px solid #2c3231;
+  border-radius: 12px;
+  padding: 13px 18px
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 13px
+}
+
+#toggle {
+  color: #131514;
+  background: var(--signal);
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: bold 15px Arial
+}
+
+#time {
+  font-size: 13px;
+  color: #dee5e2;
+  white-space: nowrap
+}
+
+#seek {
+  min-width: 20px;
+  flex: 1;
+  height: 5px;
+  cursor: pointer
+}
+
+#sound,
+#zoom,
+#rate {
+  flex: none;
+  font-size: 13px;
+  color: #e3e8df
+}
+
+#zoom {
+  border: 1px solid #535d57;
+  border-radius: 5px;
+  min-width: 50px;
+  padding: 3px 7px
+}
+
+#zoom[aria-pressed=true] {
+  color: var(--signal);
+  border-color: var(--signal)
+}
+
+#sound {
+  display: grid;
+  place-items: center;
+  width: 24px
+}
+
+#cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 19px;
+  border-top: 1px solid #363c3a;
+  margin-top: 11px;
+  padding-top: 10px;
+  align-items: center
+}
+
+#cues button {
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center
+}
+
+#cues small {
+  font-size: 11px;
+  color: #b5bdbe
+}
+
+#cues button.active,
+#cues button.active small {
+  color: var(--signal)
+}
+
+#notice {
+  color: #ff967b
+}
+
+#notice:empty {
+  display: none
+}
+
+@media(max-width:900px) {
+  header {
+    height: 57px
+  }
+
+  header strong {
+    font-size: 16px
+  }
+
+  header span {
+    font-size: 13px
+  }
+
+  main {
+    display: flex;
+    flex-direction: column
+  }
+
+  article {
+    order: -1;
+    width: 100%;
+    padding: 14px 4vw
+  }
+
+  aside {
+    height: auto;
+    min-height: auto;
+    border: 0;
+    border-top: 1px solid var(--edge);
+    padding: 14px 4vw
+  }
+
+  #list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    max-height: 57dvh;
+    gap: 4px
+  }
+}
+
+@media(max-width:560px) {
+  header {
+    gap: 10px
+  }
+
+  .logo {
+    gap: 2px
+  }
+
+  .logo i {
+    width: 8px;
+    height: 17px
+  }
+
+  header span {
+    padding-left: 10px
+  }
+
+  header strong {
+    font-size: 14px
+  }
+
+  #id {
+    font-size: 14px
+  }
+
+  h1 {
+    font-size: 18px
+  }
+
+  #stage {
+    gap: 7px;
+    margin-bottom: 10px
+  }
+
+  figure {
+    width: calc((100% - 7px)/2)
+  }
+
+  .controls {
+    gap: 8px;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto auto
+  }
+
+  #seek {
+    grid-row: 1;
+    grid-column: 1/7;
+    width: 100%;
+    margin: 7px 0 12px
+  }
+
+  #time {
+    grid-column: 2/4
+  }
+
+  footer {
+    padding: 10px 12px
+  }
+
+  #cues {
+    gap: 11px 14px
+  }
+
+  #cues small {
+    font-size: 10px
+  }
+
+  #cues button {
+    font-size: 12px
+  }
+
+  #list {
+    display: flex;
+    overflow-x: auto
+  }
+
+  #list button {
+    flex: 0 0 108px;
+    display: block;
+    padding: 6px
+  }
+
+  #list img {
+    width: 100%
+  }
+
+  #list b {
+    font-size: 12px
+  }
+
+  #count {
+    margin-top: 9px
+  }
+}
+
+@media(max-width:365px) {
+  header span {
+    display: none
+  }
+
+  .icon {
+    width: 29px;
+    height: 29px
+  }
+
+  #heading {
+    gap: 5px
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="logo" aria-hidden="true"><i></i><i></i></div><strong>Pixel Explainer</strong><span id="label"></span><button id="lang">EN</button></header>
+<main>
+<aside>
+<input type="search" id="find" autocomplete="off"><div id="count"></div>
+<div id="list"></div>
+</aside>
+<article>
+<div id="heading"><strong id="id"></strong><h1 id="title"></h1><div>
+<button class="icon" id="prev"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<button class="icon" id="next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</div></div>
+<div id="stage">
+<figure><figcaption id="before"></figcaption><div class="window"><video playsinline muted preload="metadata"></video></div></figure>
+<figure><figcaption id="after"></figcaption><div class="window"><video playsinline muted preload="metadata"></video></div></figure>
+</div>
+<div id="notice" role="alert"></div>
+<footer>
+<div class="controls">
+<button id="toggle">▶</button>
+<input id="seek" type="range" min="0" max="30" step="0.001" value="0">
+<output id="time">0.00 / 30 s</output>
+<button id="rate">1×</button><button id="zoom" aria-pressed="false">1:1</button>
+<button id="sound"></button>
+</div>
+<div id="cues"></div>
+</footer>
+</article>
+</main>
+<script>
+'use strict';
+const FILMS = /*FILMS*/[];
+const $ = s => document.querySelector(s),
+  [a, b] = document.querySelectorAll('video');
+const query = new URLSearchParams(location.search);
+let film = FILMS.find(x => x.id === query.get('id')) || FILMS.find(x => x.id === '22') || FILMS[0];
+let lang = query.get('lang') === 'en' ? 'en' : 'zh',
+  zoom = 1,
+  px = 50,
+  py = 50,
+  speed = 1,
+  sound = false,
+  on = false,
+  drag = null;
+let busy = 0,
+  tick, fps;
+const t = (zh, en) => lang === 'zh' ? zh : en;
+const name = (el, s) => {
+  el.setAttribute('aria-label', s);
+  el.title = s
+};
+const stems = (item, side) => item[side] + '/' + lang + '/' + item.id;
+
+function search() {
+  const q = $('#find').value.toLowerCase().trim();
+  const items = FILMS.filter(r => [r.id, r.zh, r.en].join(' ').toLowerCase().includes(q));
+  $('#count').textContent = t('画风与番外', 'Styles & bonus films') + '　' + items.length + ' / ' + FILMS.length;
+  $('#list').replaceChildren(...items.map(r => {
+    const el = document.createElement('button'),
+      pic = document.createElement('img'),
+      span = document.createElement('span');
+    pic.loading = 'lazy';
+    pic.alt = '';
+    pic.src = stems(r, 'after') + '.jpg';
+    el.dataset.id = r.id;
+    el.setAttribute('aria-current', r.id === film.id);
+    const code = document.createElement('small'),
+      label = document.createElement('b');
+    code.textContent = r.id;
+    label.textContent = r[lang];
+    span.append(code, label);
+    el.append(pic, span);
+    el.onclick = () => {
+      if (r.id !== film.id) {
+        film = r;
+        load(0)
+      }
+    };
+    return el;
+  }));
+}
+
+function jump(n) {
+  const i = FILMS.indexOf(film);
+  film = FILMS[(i + n + FILMS.length) % FILMS.length];
+  $('#find').value = '';
+  load(0)
+}
+
+function cues() {
+  if (film.id === 'moon') return [
+    [0, '星谷', 'Valley'],
+    [2.25, '阳光', 'Sunlight'],
+    [4.5, '地球视角', 'View from Earth']
+  ];
+  if (film.id === 'shadow') return [
+    [0, '灯架', 'Lamp'],
+    [3, '挡光', 'Light path'],
+    [6, '反向移动', 'Reverse']
+  ];
+  if (+film.id >= 31) return [
+    [0, '起点', 'Start'],
+    [1.65, '首飞', 'First flight'],
+    [11.3, '起跳', 'Leap'],
+    [19.2, '第五次', 'Fifth try'],
+    [29.6, '冲刺', 'Ascent'],
+    [33.7, '抵达', 'Arrival']
+  ];
+  return [
+    [0, '罐身', 'Surface'],
+    [7.5, '放大', 'Close-up'],
+    [9.84, '微观', 'Vapor'],
+    [14, '露点', 'Dew point'],
+    [19, '合滴', 'Merger'],
+    [22.87, '镜片', 'Lenses'],
+    [27, '回看', 'Return']
+  ];
+}
+
+function refresh() {
+  document.documentElement.lang = t('zh-CN', 'en');
+  document.title = film[lang] + ' · ' + t('精修对照', 'Motion review');
+  $('#label').textContent = t('精修对照', 'Motion review');
+  $('#lang').textContent = t('EN', '中文');
+  $('#before').textContent = t('原版', 'Original');
+  $('#after').textContent = t('精修版', 'Refined');
+  $('#id').textContent = film.id;
+  $('#title').textContent = film[lang];
+  $('#find').placeholder = t('搜索画风或编号', 'Search by name or ID');
+  name($('#find'), $('#find').placeholder);
+  name($('#prev'), t('上一部', 'Previous'));
+  name($('#next'), t('下一部', 'Next'));
+  name($('#seek'), t('进度', 'Position'));
+  name($('#rate'), t('播放速度', 'Speed'));
+  $('#cues').replaceChildren(...cues().map(([p, z, e]) => {
+    const btn = document.createElement('button'),
+      stamp = document.createElement('small');
+    btn.dataset.time = p;
+    btn.textContent = t(z, e);
+    stamp.textContent = String(p) + 's';
+    btn.append(stamp);
+    btn.onclick = () => {
+      seek(p);
+      play()
+    };
+    return btn
+  }));
+  search();
+  updateSound();
+  view();
+  update();
+}
+
+function view() {
+  for (const el of [a, b]) {
+    el.style.transform = 'scale(' + zoom + ')';
+    el.style.transformOrigin = px + '% ' + py + '%'
+  }
+  $('#zoom').textContent = zoom === 1 ? t('放大', 'Zoom') : zoom + '×';
+  $('#zoom').setAttribute('aria-pressed', zoom > 1);
+  $('#stage').classList.toggle('zoom', zoom > 1);
+  name($('#zoom'), t('切换放大倍率，拖动画面查看细节', 'Zoom and drag to inspect a detail'))
+}
+
+function updateSound() {
+  b.muted = !sound;
+  name($('#sound'), sound ? t('静音', 'Mute') : t('开启声音', 'Unmute'));
+  $('#sound').innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="' + (sound ?
+    'M16 8q4 4 0 8m3-11q7 7 0 14' : 'M16 9l6 6m0-6-6 6') + '"/></svg>';
+}
+
+function update() {
+  const x = Number.isFinite(b.currentTime) ? b.currentTime : 0;
+  $('#seek').value = x;
+  $('#time').textContent = x.toFixed(2) + ' / ' + $('#seek').max + ' s';
+  const tabs = [...$('#cues').children];
+  let picked;
+  for (const el of tabs) {
+    el.classList.remove('active');
+    if (+el.dataset.time <= x + .001) picked = el
+  }
+  if (picked) picked.classList.add('active');
+  $('#toggle').textContent = on ? 'Ⅱ' : '▶';
+  name($('#toggle'), on ? t('暂停', 'Pause') : t('播放', 'Play'));
+}
+
+function seek(x) {
+  x = Math.min(+$('#seek').max, Math.max(0, x));
+  for (const el of [a, b])
+    if (el.readyState >= 1) el.currentTime = x;
+  update()
+}
+
+function loop() {
+  if (!on) return;
+  if (!a.seeking && !b.seeking && a.readyState >= 3 && b.readyState >= 3) {
+    const drift = b.currentTime - a.currentTime;
+    if (Math.abs(drift) > .12) {
+      a.currentTime = b.currentTime;
+      a.playbackRate = speed
+    } else a.playbackRate = speed * (Math.abs(drift) > 1 / fps ? 1 + .65 * drift : 1)
+  }
+  update();
+  tick = requestAnimationFrame(loop)
+}
+
+function pause() {
+  on = false;
+  cancelAnimationFrame(tick);
+  a.pause();
+  b.pause();
+  update()
+}
+async function play() {
+  if (a.readyState < 1 || b.readyState < 1) return;
+  if (b.ended || b.currentTime >= b.duration - .01) seek(0);
+  const id = busy;
+  on = true;
+  try {
+    await Promise.all([a.play(), b.play()]);
+    if (id === busy && on) {
+      cancelAnimationFrame(tick);
+      loop()
+    }
+  } catch (e) {
+    if (id === busy && e.name !== 'AbortError') {
+      pause();
+      error()
+    }
+  }
+}
+
+function toggle() {
+  if (on) {
+    pause();
+    seek(b.currentTime)
+  } else play()
+}
+
+function error() {
+  $('#notice').textContent = t('请检查同级目录中的原版和精修版文件。', 'Check the source folders for both editions.')
+}
+async function load(position = 0) {
+  const id = ++busy;
+  pause();
+  $('#notice').textContent = '';
+  zoom = 1;
+  px = py = 50;
+  fps = +film.id >= 31 ? 30 : 24;
+  $('#seek').max = ({
+    moon: 9,
+    shadow: 10
+  })[film.id] || (fps === 30 ? 36 : 30);
+  refresh();
+  const chosen = $('#list [aria-current=true]');
+  if (chosen) {
+    const list = $('#list');
+    if (list.scrollHeight > list.clientHeight + 1) list.scrollTop = chosen.offsetTop - list.offsetTop - list
+      .clientHeight / 2 + chosen.clientHeight / 2;
+    else list.scrollLeft = chosen.offsetLeft - list.offsetLeft - list.clientWidth / 2 + chosen.clientWidth /
+    2;
+  }
+  try {
+    history.replaceState({}, '', '?lang=' + lang + '&id=' + film.id)
+  } catch (e) {}
+  await Promise.all([a, b].map((el, i) => new Promise(resolve => {
+    el.onloadedmetadata = resolve;
+    el.onerror = () => {
+      if (id === busy) error();
+      resolve()
+    };
+    el.src = stems(film, i ? 'after' : 'before') + '.mp4';
+    el.playbackRate = speed
+  })));
+  if (id !== busy) return;
+  seek(position);
+  play();
+}
+$('#lang').onclick = () => {
+  lang = t('en', 'zh');
+  load(b.currentTime)
+};
+$('#find').oninput = search;
+$('#prev').onclick = () => jump(-1);
+$('#next').onclick = () => jump(1);
+$('#sound').onclick = () => {
+  sound = !sound;
+  updateSound()
+};
+$('#rate').onclick = () => {
+  speed = speed === 1 ? 0.5 : speed === 0.5 ? 0.25 : 1;
+  a.playbackRate = b.playbackRate = speed;
+  $('#rate').textContent = speed + '×'
+};
+$('#zoom').onclick = () => {
+  zoom = zoom === 1 ? 2 : zoom === 2 ? 3 : 1;
+  px = py = 50;
+  view()
+};
+$('#seek').oninput = ev => seek(+ev.target.value);
+$('#toggle').onclick = toggle;
+b.onended = pause;
+for (const el of document.querySelectorAll('.window')) {
+  el.onpointerdown = e => {
+    drag = {
+      x: e.clientX,
+      y: e.clientY,
+      u: px,
+      v: py,
+      d: el.getBoundingClientRect()
+    };
+    el.setPointerCapture(e.pointerId)
+  };
+  el.onpointermove = e => {
+    if (!drag || zoom === 1) return;
+    px = Math.max(0, Math.min(100, drag.u - 100 * (e.clientX - drag.x) / ((zoom - 1) * drag.d.width)));
+    py = Math.max(0, Math.min(100, drag.v - 100 * (e.clientY - drag.y) / ((zoom - 1) * drag.d.height)));
+    view()
+  };
+  el.onpointerup = e => {
+    if (drag && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) toggle();
+    drag = null
+  };
+  el.onpointercancel = () => {
+    drag = null
+  };
+}
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    toggle()
+  }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    pause();
+    seek(b.currentTime + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 1 : 1 / fps))
+  }
+});
+if (FILMS.length) window.addEventListener('DOMContentLoaded', () => load());
+else error();
+</script>
+</body></html>

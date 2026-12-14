@@ -1,6 +1,6 @@
 # Pixel Explainer
 
-**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [42 prompts](docs/prompts/en.md) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
 
 Make vertical animations in Python with this Codex skill. Explore **40 styles** across 31 science explainers and 9 new story shorts. The English and Chinese editions include **88 videos** with reels and bonus films.
 
@@ -35,6 +35,19 @@ The Doer starts building. The Perfectionist keeps refining the plans. Who gets t
 
 **Interactive gallery.** Open [docs/index.html](docs/index.html) in a local browser after downloading the repository. You can switch languages mid-shot, compare two styles at the same time and download any film. The table below links directly to the MP4 files. If GitHub displays a file preview, use its download button.
 
+## Direct the next shot
+
+[Browse the prompts](docs/prompts/en.md) · [中文提示词](docs/prompts/zh.md) · [Open the offline prompt library](docs/prompts/index.html)
+
+Follow a highlight across cobalt glaze, a rabbit’s ears after touchdown or a lamp rolling above its shadow. Each film has a bilingual brief with timing, surface details and a shot to review. The gallery pairs each editable brief with its film. Choose **New topic** to borrow the treatment for a different subject. This drafts a prompt locally. Paste it into a session with the skill to make the film. Open the HTML after downloading this repo, or read the Markdown on GitHub.
+
+From the skill directory, print a sample brief or adapt its visual language to a new subject. These commands print text. The rendering commands below produce videos.
+
+```sh
+python scripts/brief.py 33 --lang en
+python scripts/brief.py 04 --topic "How a bicycle pump works" --lang en
+```
+
 ## Try it
 
 1. Download [pixel-explainer.zip](docs/pixel-explainer.zip). Unzip the enclosed pixel-explainer folder into `~/.agents/skills/` or the [skill location for your Codex client](https://developers.openai.com/codex/skills/). Check for `pixel-explainer/SKILL.md`. If the folder already exists, back it up first.
@@ -50,7 +63,7 @@ python scripts/demo.py output 21 30 --lang both --jobs 2
 
 The first render creates Moonlit Sticks and Phosphor Radar (36 s, 30 fps). The two demo commands preview and render Shadow Play and Luminous Forest (30 s, 24 fps). Both collections export 1080 × 1920 masters to output/en and output/zh. Use one worker if memory is limited. Local rendering requires no API key.
 
-> $pixel-explainer Compare styles 21 and 30 at the instant the glasses fog up. Render both films with the bundled English voice.
+> $pixel-explainer Compare frames at 23 and 25 seconds in Shadow Play and Luminous Forest. Refine the fog on both lenses. Keep a clear rim and let fine beads form before they join. Render both films with the bundled English narration.
 
 > $pixel-explainer Make a 20-second explainer about why a pencil looks bent in water. Draw the rays crossing the waterline in blueprint style 04. Render English and Mandarin versions with captions and music.
 

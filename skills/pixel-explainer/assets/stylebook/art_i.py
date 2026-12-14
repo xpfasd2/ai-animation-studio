@@ -409,6 +409,18 @@ def rabbit(x, y, z, t, fog=None):
         line(0, -12, 0, -74, P, 1.8)
         end()
     hexast(4, 144, 36, G, V, D, t * 14)
+    for j in range(6):
+        start(-64+j*29,226+9*sin(j),1,(j-3)*-6)
+        for q in (0,1,2):
+            shape([(-6,-8-16*q),(0,-15-16*q),(6,-8-16*q),(0,-2-16*q)],G)
+        end()
+    for j in (-1,1):
+        start(77*j,68,1,6*sin(t*2+j))
+        for y0 in range(0,35,6):
+            circ(0,y0,3.3,D)
+            circ(0,y0,2,G)
+        hexast(0,42,11,P,V,D,t*29)
+        end()
     sleeve(-52, 98, 35 + 7 * a, V)
     sleeve(63, 99, -116 + 13 * a, V)
     line(-108, 154, -184, 412, D, 3)
@@ -509,11 +521,27 @@ def tin21(x, y, z, t, wet=1):
             hexast(k * 21, y0 + 9, 10, P, V, D, 15)
         line(-95, y0 - 6, 95, y0 - 6, D, 3)
         line(-95, y0 + 24, 95, y0 + 24, D, 3)
+    # Layered leather cutouts and a backlit, pivoting sunburst.
+    for sign in (-1,1):
+        for up in (-1,1):
+            start(0,0)
+            C.scale(sign,up)
+            polygon([(39,96),(61,90,72,64,78,50),(78,96)], M,D,1.6)
+            curve([(53,92),(72,82,72,69)],P,1.25)
+            star(71,88,5,G,6,.55)
+            for j in range(5):
+                circ(81-j*5,36+j*9,1.7,L)
+            end()
+    start(0,0,1,4*sin(1.9*t))
     for j in range(16):
         start(0, 0, 1, 22.5 * j)
         polygon([(0, -61), (-13, -74, 0, -95), (13, -74, 0, -61)], G, D, 2)
         oval(0, -80, 3, 6, V)
         end()
+    end()
+    for j in range(16):
+        a=(j+.5)*tau/16+.07*sin(1.9*t)
+        circ(70*cos(a),70*sin(a),2.3,L)
     stud(0, 0, 62, M, D, 4)
     circ(0, 0, 56, G, 1.5)
     kai(0, 0, lang("泉", "Fizz"), lang(73, 43), P, 2)
@@ -528,6 +556,9 @@ def tin21(x, y, z, t, wet=1):
         if xx > 63 and yy > 2:
             continue
         bead21(xx, yy, wet * (4 + k % 6))
+    phase=((t+.67)%2.7)/2.7
+    for j in range(1,7):
+        bead21(74+sin(j*2),-19+146*ease(phase-j*.021),wet*(4-.55*j)*min(1,phase*7))
     bead21(74, -19 + 146 * ease(((t + 0.67) % 2.7) / 2.7), wet * 14)
     end()
 
@@ -538,6 +569,12 @@ def bead21(x, y, r):
     stud(x, y, r, "55988a", D, min(r * 0.25, 2))
     circ(x - r * 0.26, y - r * 0.36, r * 0.3, L)
     circ(x + r * 0.27, y + r * 0.24, 0.23 * r, T)
+    if r>10:
+        start(x,y,r)
+        curve([(-.78,.15),(-.57,.92,.47,.87,.75,.22)],L,.047)
+        circ(.08,-.61,.077,L)
+        star(-.58,-.58,.21,L)
+        end()
 
 
 def doll_atom(x, y, z, a):
@@ -551,6 +588,10 @@ def doll_atom(x, y, z, a):
 
 
 def puppet(idx, u, t):
+    for j in range(31):
+        xx=44+(j*53+t*14)%448
+        yy=247+(73*j-t*22)%447
+        oval(xx,yy,1.9,2.8+sin(j+t),"85ffefa5")
     if idx in (0, 7):
         rabbit(121, 485 + 6 * sin(t * 2), 0.864, t)
         tin21(347, 483, 1.23, t)
@@ -611,6 +652,9 @@ def puppet(idx, u, t):
             temp = 26 - round(20 * ease((u - 0.2) * 1.55))
             rect(218, 305, 218, 203, D, 0, 20)
             kai(327, 342, lang("罐壁温度", "Can surface"), 22, P)
+            for j in range(15):
+                circ(257+j*10,436,2.8, (T if temp<18 else G) if j*2<temp else '67543b')
+            star(347,436,6,L,4,.37)
             text(327, 398, f"{temp}°C", 46, T if temp < 18 else G)
             kai(327, 465, lang("露点18°C（例）", "Dew point 18°C"), lang(21, 20), L)
             if EN:
@@ -847,6 +891,12 @@ def bluebead(x, y, r):
     circ(x - 1, y - r * 0.12, r * 0.81, F)
     circ(x - r * 0.35, y - r * 0.38, 0.29 * r, W)
     circ(x + 0.24 * r, y + r * 0.18, r * 0.29, "ccfbfa")
+    if r>10:
+        start(x,y,r)
+        curve([(-.78,.15),(-.57,.92,.47,.87,.75,.22)],W,.047)
+        circ(.08,-.61,.077,W)
+        star(-.58,-.58,.21,W)
+        end()
 
 
 def vase(x, y, z, a, wet, t):
@@ -855,6 +905,23 @@ def vase(x, y, z, a, wet, t):
     C.translate(-116, -190)
     potterybody()
     C.restore()
+    # Cobalt prunus sprays and moving kiln glaze.
+    for sign in (-1,1):
+        start(0,0)
+        C.scale(sign,1)
+        curve([(98,24),(69,-26,80,-60,43,-90)],B,2.1)
+        curve([(73,-43),(80,-66,93,-81)],B,1.2)
+        for xx,yy,sz in ((50,-83,.64),(68,-56,.72),(88,-76,.54),(86,-32,.3)):
+            bluebud(xx,yy,sz,43+yy)
+            circ(xx,yy,sz*4,"d29b53")
+        curve([(4,-103),(21,-104,45,-89,48,-59)],"ce9856",1)
+        curve([(4,93),(28,92,45,78,48,57)],"ce9856",1)
+        end()
+    xx=-74+19*sin(t*1.5)
+    oval(xx,-16,7,118,"67ffffff")
+    oval(xx+12,-54,2,71,"89ffffff")
+    for j in range(2):
+        star(61*j-22,-146+299*j,3+5*(.5+.5*sin(3*t+j*3)),W)
     for k in range(29):
         px = (-1) ** k * (88 - 10 * (k % 5))
         py = 131 * sin(947 * k)
@@ -969,6 +1036,11 @@ def ceramic(idx, u, t):
             rect(248, 373, 159, 168, W, 0, 27)
             rect(248, 373, 159, 168, B, 1.4, 27)
             kai(327, 410, lang("罐壁温度", "Can surface"), 21, N)
+            for k in range(2):
+                bluebud(269+116*k,395,.42,20*t+k)
+            line(270,484,384,484,F,3)
+            line(270,484,270+temp*3.8,484,B if temp<18 else V,3)
+            circ(338,484,3.4,"cb9052")
             text(327, 458, f"{temp}°C", 40, B if temp < 18 else V)
             kai(327, 503, lang("露点18°C（例）", "Dew point 18°C"), lang(17, 16), N)
             if EN:
@@ -1271,6 +1343,12 @@ def gem(x, y, r):
     circ(x, y, r * 0.77, "7fd8cb")
     circ(x - r * 0.33, y - r * 0.39, r * 0.25, Q)
     circ(x + r * 0.29, y + r * 0.24, r * 0.17, W)
+    if r>10:
+        start(x,y,r)
+        curve([(-.78,.15),(-.57,.92,.47,.87,.75,.22)],GOLD,.047)
+        circ(.08,-.61,.077,GOLD)
+        star(-.58,-.58,.21,GOLD)
+        end()
 
 
 def urn(x, y, z, a, t, wet=1):
@@ -1293,9 +1371,30 @@ def urn(x, y, z, a, t, wet=1):
             circ(i * 19, yy, 3, Y)
         for off in [-18, 18]:
             line(-86, yy + off, 86, yy + off, Y, 2)
+    for side in (-1,1):
+        for up in (-1,1):
+            start(0,0)
+            C.scale(side,up)
+            shape([(38,82),(71,69,83,36),(83,82)],H)
+            curve([(44,80),(68,76,84,50,77,71),(72,84,61,74,71,70)],GOLD,1.6)
+            star(57,80,3,Y)
+            end()
     wheel(0, 0, 83, t * 4)
     stud(0, 0, 47, RUS, Y, 2)
     kai(0, -1, lang("露", "Dew"), lang(58, 30), GOLD, 1.5)
+    for j in range(24):
+        a=tau*j/24+t*.07
+        circ(48*cos(a),48*sin(a),1.6,GOLD)
+    for j in range(2):
+        star(51*cos(1.3*t+j*pi),51*sin(1.3*t+j*pi),7+4*sin(j+3*t),"fff9b7")
+    for side in (-1,1):
+        start(side*77,119,1,side*5*sin(t*3))
+        for n in range(7):
+            circ(0,n*6,2.8,GOLD if n%2 else TEAL)
+        for q in range(-3,4):
+            line(0,38,q*2,59-abs(q),Y if q%2 else O,2)
+        stud(0,38,6,TEAL,Y)
+        end()
     for j in range(26):
         xx = (-1) ** j * (52 + 22 * sin(j * 461))
         yy = 119 * sin(j * 26)
@@ -1385,6 +1484,10 @@ def scroll(idx, u, t):
             rect(170, 312, 200, 190, RUS, 0, 55)
             rect(170, 312, 200, 190, Y, 2.2, 55)
             kai(270, 354, lang("罐壁温度", "Can surface"), 25, Z)
+            for j in range(15):
+                x0=200+10*j
+                shape([(x0-4,442),(x0,438),(x0+4,442),(x0,446)],(T if tmp<18 else GOLD) if j*2<tmp else "8f5144")
+            line(290,436,290,449,Z,1)
             text(270, 411, f"{tmp}°C", 44, T if tmp < 18 else GOLD)
             kai(270, 466, lang("露点18°C（例）", "Dew point 18°C"), lang(21, 19), Z)
             if EN:

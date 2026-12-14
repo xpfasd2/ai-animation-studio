@@ -272,6 +272,9 @@ def water(c, x, y, r, teal=False):
         dot(c, 0, -0.12, 0.72, "218f99")
         oval(c, -0.25, -0.38, 0.3, 0.17, H)
         dot(c, 0.42, 0.22, 0.12, L)
+    if r>9:
+        dot(c,.31,-.18,.088,H)
+        stroke(c,[(.09,.77),(.42,.77,.61,.48)],H,.07)
     c.restore()
 
 
@@ -329,6 +332,16 @@ def fizz(c, x, y, z, t, wet, dance=1, rev=1, glasses=False):
     shape(c, [(-91, 70), (-21, 84, 90, 70), (88, 96), (-87, 98)], D, 0)
     for k in [-1, 1]:
         line(c, k * 81, -34, k * 82, 25, D if k > 0 else "ff9973", 4)
+    # Show lights and two-tone dots wrap around the tap dancer.
+    for j in range(13):
+        x0=13*j-78
+        y0=86-x0*x0*.001
+        dot(c,x0,y0,3.8,K)
+        dot(c,x0,y0,2.9,H if (j+int(4*t))%3==0 else Y)
+    for k in (-1,1):
+        for j in range(6):
+            line(c,k*(58-10*j),-80+j*.92,k*(54-10*j),-73+j*.85,R,2)
+        star(c,k*59,44,6+2*sin(ph+k),H)
     oval(c, 0, 108, 81, 13, K)
     oval(c, 0, 105, 82, 10, W)
     oval(c, 0, 105, 82, 10, K, 4)
@@ -362,6 +375,12 @@ def fizz(c, x, y, z, t, wet, dance=1, rev=1, glasses=False):
     for k in [-1, 1]:
         oval(c, k * 43, 7, 11, 6, "ff9e72")
     shape(c, [(0, 65), (-32, 47, -45, 46, -40, 81), (0, 72), (33, 82, 45, 91, 41, 47)], Y, 3)
+    for k in (-1,1):
+        stroke(c,[(11*k,65),(28*k,61)],D,2)
+        for j in range(3):
+            dot(c,(22+j*6)*k,70,2.2,H)
+            dot(c,(38+j*4)*k,6,1.15,D)
+    star(c,56*sin(t*3),-107,6+3*beat,H)
     dot(c, 0, 67, 10, K)
     dot(c, 0, 67, 7, Y)
     for i, (xx, yy, r) in enumerate(
@@ -1020,6 +1039,14 @@ def still_can():
 def canister(c, x, y, z, t, wet, tilt=0, gears=True):
     trans(c, x, y, z, tilt)
     c.drawImageRect(still_can(), s.Rect.MakeXYWH(-113, -203, 226, 395))
+    for sign in (-1,1):
+        trans(c,sign*68,-111,.78)
+        gear(c,0,0,13,9,sign*71*t)
+        c.restore()
+    for j in range(48):
+        a=j*tau/48
+        dot(c,81*cos(a),-12+81*sin(a),1.6,H if j==int(t*8)%48 else L)
+    dot(c,0,-12,38,"9f9e733a",1)
     if gears:
         gear(c, -21, -14, 24, 14, 45 * t)
         gear(c, 18, -3, 19, 10, 4 - 63 * t)
@@ -1027,6 +1054,9 @@ def canister(c, x, y, z, t, wet, tilt=0, gears=True):
         line(c, 0, -12, r * sin(a), -12 - r * cos(a), G, 7)
         line(c, 0, -12, r * sin(a), -12 - r * cos(a), L if not i else C, 3)
     pin(c, 0, -12, 6)
+    stroke(c,[(-70,-35),(-48,-91,18,-87)],"55fff9e5",4)
+    stroke(c,[(-66,-27),(-42,-83,16,-81)],"76fff9e5",1.4)
+    star(c,77*cos(t),-12+77*sin(t),6,H)
     rng = Random(74)
     for j in range(25):
         f = (j * 0.318 + t * 0.24) % 1
@@ -1087,6 +1117,10 @@ def dial(c, x, y, r, val):
     trans(c, x, y, r / 110)
     brass(c, 0, 0, 110)
     dot(c, 0, 0, 90, "f6dca3")
+    for j in range(8):
+        pin(c,98*sin(j*tau/8),98*cos(j*tau/8),3)
+    dot(c,0,0,38,"af945d",1.6)
+    dot(c,0,0,34,"af945d",.7)
     for j in range(31):
         a = (j - 15) * pi / 24
         col = T if j < 18 else R

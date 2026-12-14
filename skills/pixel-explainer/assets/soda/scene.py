@@ -5,6 +5,7 @@ from functools import lru_cache
 from math import pi, tau, sin, cos
 from random import Random
 from coast import draw_coast
+from font_paths import font_path
 
 ink = "#25203c"
 milk = "#fff9d6"
@@ -183,7 +184,7 @@ def body():
     lettering(d)
     for x, y, r in [(23, 97, 5), (77, 130, 4), (67, 145, 2), (27, 44, 3), (82, 46, 2), (28, 147, 3)]:
         star(d, x, y, r)
-    f = ImageFont.truetype("arialbd.ttf", 8)
+    f = ImageFont.truetype(font_path("arialbd.ttf"), 8)
     d.text((50, 158), "O R A N G E", font=f, anchor="mm", fill="#ac2632")
     d.text((50, 157), "O R A N G E", font=f, anchor="mm", fill="#fff7c6")
     d.line((37, 165, 63, 165), "#ffb442")
@@ -207,6 +208,23 @@ def dots():
 def can(im, x, bottom, z, t, wet):
     a = body().copy()
     d = ImageDraw.Draw(a)
+    # A narrow specular lobe follows the can curvature. The lid glint passes the tab.
+    phase = t * tau / 5
+    sx = round(51 + 38 * sin(phase))
+    crest = round(12 - 8 * max(0, 1 - ((sx - 50) / 41) ** 2) ** 0.5)
+    if cos(phase) > 0.12:
+        d.line((sx - 4, crest, sx + 4, crest), white)
+        star(d, sx, crest, 2 + cos(phase) * 2)
+    shine = ImageDraw.Draw(a)
+    centre=x
+    for stripe in range(3):
+        x = 14 + round(70 * (0.5 + 0.49 * cos(phase + stripe * 0.078)))
+        k = round(cos(phase * 2) * 2)
+        for y0, y1 in [(29, 43), (83, 95), (167, 178)]:
+            if 29 < x < 72 and y0 == 83:
+                continue
+            shine.line((x, y0 + k, x + 1, y1 + k), ("#ffa854", "#ffc880", "#ff9649")[stripe])
+    x=centre
     for bx, by, r, f in dots():
         if (
             (14 < bx < 81 and 48 < by < 79)
@@ -226,6 +244,18 @@ def can(im, x, bottom, z, t, wet):
             (68, 138, 5),
         ]:
             bead(d, bx, by, round(wet * r))
+        # The left bead is pinned until it gains enough volume, then picks up its neighbors.
+        rcycle = (t / 2.5 + 0.42) % 1
+        slide = ease((rcycle - 0.45) / 0.47)
+        px = round(13 + 1.9 * sin(slide * 5))
+        py = round(88 + 77 * slide)
+        wetness = wet * min(1, rcycle * 11, (1 - rcycle) * 17)
+        if py > 92:
+            d.line((13, 90, 14, min(108, py), px, py), "#ee7045", 1)
+        for yy in (115, 138, 157):
+            if yy > py + 4:
+                bead(d, 13, yy, round(2 * wet))
+        bead(d, px, py, round(wetness * (2 + slide * 3)))
         p = ((t + 0.24) % 3) / 3
         y = 83 + round(88 * ease((p - 0.37) * 1.7))
         if y > 89:
@@ -248,6 +278,18 @@ def can(im, x, bottom, z, t, wet):
             py = round(bottom + cos(j * 14) * h * 0.024)
             oval(sh, px, py, z * 6 * wet, z * 2 * wet, "#bf7658")
             oval(sh, px, py - 1, z * 5 * wet, z * 1.5 * wet, "#ffcb86", "#fffdd9")
+        # Tiny rings run out over the varnished wood as a hanging drop lets go.
+        ripple = (t / 3 + 0.16) % 1
+        if ripple < 0.46 and z < 1.22:
+            f = ripple / 0.46
+            x0 = round(x + w * 0.33)
+            y0 = round(bottom + 2)
+            rw = round(z * (3 + 15 * f))
+            rh = round(z * (1 + 3 * f))
+            sh.arc((x0 - rw, y0 - rh, x0 + rw, y0 + rh), 5, 166, (255, 255, 227, round((1 - f) * 230)))
+            if f < 0.5:
+                for side in (-1, 1):
+                    oval(sh, x0 + side * (3 + 14 * f), y0 - 8 * sin(2 * pi * f), 1, 1, white)
     a = a.resize((w, h), NN)
     im.paste(a, (ox, oy), a)
 
@@ -259,6 +301,15 @@ def hero(t, z=1):
     leaf(d, 34, 265, -1.5)
     leaf(d, 35, 272, 0.87)
     citrus(d, 34, 267, 22)
+    # Backlit juice cells and small beads left by the freshly sliced orange.
+    for i in range(5):
+        a = t * tau / 3 + i * 1.26
+        k = max(0, sin(a)) ** 8
+        if k > 0.19:
+            star(d, round(34 + 15 * cos(1.26 * i)), round(267 + 15 * sin(1.26 * i)), round(4 * k), milk)
+    for x0, yy, r in [(10, 285, 2), (16, 291, 3), (48, 288, 2)]:
+        oval(d, x0, yy + 1, r + 1, 1, "#bc6946")
+        bead(d, x0, yy, r)
     can(im, 108, 292, z, t, 1)
     for x, y, i in [(45, 130, 0), (169, 177, 1), (51, 195, 2), (160, 114, 3), (176, 246, 4)]:
         star(d, x, y, 1 + 6 * max(0, cos(t * 3 - i * 2.3)) ** 4)
@@ -384,6 +435,13 @@ def puddle(d, y, r, t):
         (74 - int(r * 0.65), y - r + 3, 74 + int(r * 0.65), y + r - 3), 24, 83, "#38fffa", max(1, r // 7)
     )
     oval(d, 74 + r * 0.46, y - r * 0.26, max(1, r // 12), max(1, r // 10), white)
+    if r >= 10:
+        # Refraction, a warm reflected edge and a drifting internal caustic.
+        d.arc((74 - int(r * 0.69), y - r + 4, 74 + int(r * 0.69), y + r - 4), 49, 79, "#dbfffe", 2)
+        d.line((76, y - round(r * 0.64), 76, y + round(r * 0.66)), "#069ac7", 1)
+        for i in range(3):
+            yy = round(y + r * 0.53 * sin(2 * t + i))
+            d.point((78 + 2 * i, yy), "#aeedff")
     for j in range(r // 3):
         yy = round(y + sin(3 * t + j * 4) * r * 0.59)
         xx = round(76 + (r - 7) * (0.23 + 0.16 * cos(t * 3 + j * 5)))
@@ -445,6 +503,18 @@ def macro(kind, u, t):
         d.rounded_rectangle((119, 110, 207, 294), 7, fill="#092045", outline="#497399", width=1)
         d.rounded_rectangle((132, 127, 146, 268), 7, "#122c52", "#bcecff", 2)
         d.rectangle((136, ty, 142, 265), col)
+        d.line((137, ty + 1, 137, 261), "#eaffff")
+        d.line((135, ty, 143, ty), white)
+        d.polygon([(149, ty), (154, ty - 3), (154, ty + 3)], col)
+        if temp < 18:
+            k = ease((chill - 0.42) * 4)
+            r=round(9*k)
+            if r:
+                d.polygon([(177,249-round(r*1.63)),(177-r,250),(177+r,250)],"#45dbfc")
+                oval(d,177,251,r,r,"#45dbfc")
+                d.arc((177-r+1,252-r,177+r-1,250+r),30,139,"#158be2",2)
+                oval(d,174,248,1,2,white)
+                if r>7:star(d,181,246,3*max(0,sin(6*t))**5,white)
         oval(d, 139, 263, 10, 10, "#092045", "#acdffa", 2)
         oval(d, 139, 263, 6, 6, col)
         for j in range(131, 254, 10):
@@ -479,12 +549,23 @@ def macro(kind, u, t):
                 1.13 - f * 0.54,
             )
         if g < 0.645:
-            puddle(d, 170 + 23 * ease((g - 0.25) * 2.4), p * (8 + 12 * ease(g * 1.94)), t)
+            approach = ease((g - 0.22) / 0.425)
+            puddle(d, 170 + 17 * approach, p * (8 + 12 * ease(g * 1.94)), t)
             puddle(d, 224, p * (9 + 9 * ease(g * 2)), t)
+            if b and g > 0.557:
+                bridge = ease((g - 0.557) / 0.088)
+                w = round(3 + 15 * bridge)
+                d.polygon(
+                    [(74, 199), (74 + w, 199), (74 + w - 2, 206), (74 + w, 214), (74, 214)], "#0887dd"
+                )
+                d.line((74 + w, 199, 74 + w - 2, 206, 74 + w, 214), "#9dfaff", 2)
         else:
             yy = 207 + 152 * ease((g - 0.69) * 3.12)
             d.rectangle((74, 192, 77, round(yy)), "#18c2e3")
-            puddle(d, yy, 27 + 2 * sin(38 * g), t)
+            puddle(d, yy, 27 + 4 * cos((g - 0.645) * 65) * max(0, 1 - (g - 0.645) * 6), t)
+            if g < 0.743:
+                kr = round(5 + 29 * ease((g - 0.645) * 10.3))
+                d.arc((74 - kr, 207 - kr, 74 + kr, 207 + kr), -70, 70, "#b9faff", 1)
         if b:
             labels.extend(
                 [
@@ -547,6 +628,23 @@ def glasses(t, u):
                 d.point((a, b), white)
         d.line((x - 21, y + 8, x + 1, y - 22), (255, 255, 255, 153), 6)
         d.line((x - 11, y + 8, x + 8, y - 18), (255, 255, 255, 159), 2)
+        # A wave of microdroplets forms at the periphery of each cold lens.
+        for j in range(22):
+            ang = tau * j / 22 + k * 0.13
+            dist = 26 + 6 * sin(j * 9)
+            xx = x + round(dist * cos(ang))
+            yy = y + round(dist * 0.79 * sin(ang))
+            r=round((1.1+.88*cos(j*15))*ease((fog-.3-j*.017)*3))
+            if r:
+                oval(d,xx,yy,r,r,"#b7effc","#579ac9")
+                d.point((xx-r+1,yy-r+1),white)
+        if fog > 0.56:
+            bead(
+                d,
+                x + 20 * k,
+                y + round(4 + 13 * ease((u - 0.65) / 0.35)),
+                round(3 * ease((fog - 0.56) / 0.44)),
+            )
         d.rectangle((x + k * 44 - 2, y - 20, x + k * 44 + 2, y - 18), "#ffd76f")
         star(d, x + 20, y - 32, 6 * max(0, sin(t * 5 + k)), white)
     return im, [(108, 248, "冷镜片  +  暖湿空气", 11, "#fffedd")]

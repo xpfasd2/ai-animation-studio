@@ -12,7 +12,7 @@ from art_j import D, GRAY, P, ICE, B, O, Y, N, F
 @lru_cache(1)
 def static():
     pixels = np.zeros((1920, 1080, 4), np.uint8)
-    surface = art.setCanvas(pixels)
+    _surface = art.setCanvas(pixels)
     box(0, 0, 540, 960, "c2e7dc")
     for j in range(-30, 31):
         wire((j * 32, -1000, -30), (j * 32, 1000, -30), "9cd4cf", 0.8)
@@ -36,6 +36,18 @@ def static():
         for y in (-97, 97):
             oval(*iso(x, y, 1), 5, 3, GRAY)
             wire((x - 3, y, 1), (x + 3, y, 1), D)
+    # Brass rail markings, inset socket and countersunk scale fasteners.
+    for x in range(-180, 181, 10):
+        a, b = iso(x, -102, 1)
+        ln(a, b, a + 3, b + 1, "c9a758", 0.8)
+    for pos in [-123, 0, 123]:
+        oval(*iso(pos, 0, 0.5), 20, 10, "c59b6d", 1.4)
+        oval(*iso(pos, 0, 0.5), 15, 7.5, "ebe3ad", 1.2)
+    for y in (-93, 94):
+        for x in (-170, 170):
+            a, b = iso(x, y, 2)
+            oval(a, b, 4.8, 2.2, "687b85")
+            ln(a - 2, b, a + 2, b, "fff6c6", 1)
     # Rear power cabinet, indicator lights and lamp rail.
     art.tr(-38, 7)
     block(-166, -99, 0, 63, 36, 46, ICE, B, D)
@@ -80,7 +92,7 @@ def arrow(x, y, angle, col):
 
 def draw(shot, u, t):
     pixels = static().copy()
-    surface = art.setCanvas(pixels)
+    _surface = art.setCanvas(pixels)
     i = ("lamp", "block", "reverse").index(shot["id"])
     text(465, 58, f"{i + 1:02} / 03", 16, "9dfbf6", "consolab.ttf")
     text(270, 114, shot["title"], 34 if i == 1 else 38, D)
@@ -92,13 +104,26 @@ def draw(shot, u, t):
     # intersects z=0 at (-x,0,0). The post and shadow are drawn at true scale.
     lamp = iso(x, 0, 296)
     tip = iso(0, 0, 148)
-    foot = iso(0, 0, 0)
     shadow = iso(-x, 0, 0)
     floor = [iso(184 * cos(j * pi / 36), 105 * sin(j * pi / 36), 0) for j in range(72)]
     # A drawn light cone with its silhouette touching the floor ellipse.
     slope = lambda p: (p[0] - lamp[0]) / (p[1] - lamp[1])
     pg([lamp, min(floor, key=slope), max(floor, key=slope)], "4affee7d")
     pg(floor, "58ffed8a")
+    # Smooth falloff around the foot, with stationary scale lines showing through.
+    for k in range(7):
+        oval(*iso(x * 0.37, 0, 0), 118 - 13 * k, 58 - 6 * k, "0affeb91")
+    for k in range(19):
+        f = (k * 0.164 + t * 0.29) % 1
+        xx, yy = floor[(k * 41) % 72]
+        px, py = lamp[0] + (xx - lamp[0]) * f, lamp[1] + (yy - lamp[1]) * f
+        disc(px, py, 0.45 + 1.25 * sin(f * pi) ** 2, "b6fffad6")
+    # Project the moving end of the shadow onto the scale.
+    if abs(x) > 2:
+        for y in range(15, 49, 6):
+            wire((-x, y, 0), (-x, y + 2, 0), "488a88", 1)
+        oval(*iso(-x, 52, 1), 6, 3, "0e7e89")
+        oval(*iso(-x, 52, 1), 3, 1.5, "93fff6")
     pg([iso(0, -8, 0), iso(-x, -16, 0), iso(-x, 16, 0), iso(0, 8, 0)], "14344e")
     oval(*shadow, 16, 8.3, "14344e")
     if i:
@@ -110,6 +135,9 @@ def draw(shot, u, t):
             ln(a + dx * p, b + dy * p, a + dx * (p + 0.032), b + dy * (p + 0.032), "177f94", 3)
         if q > 0.98:
             oval(*shadow, 21, 11, "178a9d", 2.5)
+            phase = (t * 0.89) % 1
+            disc(a + dx * phase, b + dy * phase, 4.1, "125568")
+            disc(a + dx * phase, b + dy * phase, 2.4, "74ffe7")
     # Fixed red post.
     pipe(0, 0, 0, 13, 7, GRAY, B, D)
     pipe(0, 0, 7, 8, 139, Y, O, "ba392c")
@@ -128,7 +156,17 @@ def draw(shot, u, t):
         arrow(lamp[0] + 56 * d, lamp[1] + 29 * d, 30 + (180 if d < 0 else 0), Y)
         arrow(*iso(-x, 76, 0), 30 + (180 if d > 0 else 0), "73f2e5")
     # Motor, reflector and emitter.
+    # Guided carriage moves over the rail. The engaged rollers turn with distance.
+    for j in [-1, 1]:
+        hub = iso(x + j * 13, 5, 343)
+        disc(*hub, 7.5, D)
+        disc(*hub, 5, "6da7b0")
+        a = x * 0.1 + j * pi
+        ln(hub[0] - 3 * cos(a), hub[1] - 3 * sin(a), hub[0] + 3 * cos(a), hub[1] + 3 * sin(a), P, 1.8)
     block(x - 13, -12, 323, 26, 24, 22, P, B, D)
+    for j in range(3):
+        h = iso(x + 6 * j - 5, 12, 335)
+        disc(*h, 1.8, "ffe076" if (int(8 * t) + j) % 3 else "84fef5")
     pipe(x, 0, 313, 7, 11, GRAY, D, N)
     xx, yy = lamp
     for k in range(5):
@@ -139,6 +177,8 @@ def draw(shot, u, t):
     pg([(xx - 14, yy - 26), (xx + 14, yy - 26), (xx + 28, yy - 6), (xx - 28, yy - 6)], O)
     oval(xx, yy - 26, 14, 6, "ffbd46")
     box(xx - 29, yy - 9, 58, 7, D, 3)
+    ln(xx - 18, yy - 12, xx - 9, yy - 24, "fff0a8", 2)
+    ln(xx - 25, yy - 6, xx + 17, yy - 6, "68bbe2", 1.5)
     for a in (35, 62, 118, 145):
         dx, dy = cos(a * pi / 180), sin(a * pi / 180)
         ln(xx + 21 * dx, yy + 21 * dy, xx + 29 * dx, yy + 29 * dy, "ffb01c", 3)

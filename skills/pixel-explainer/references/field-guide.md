@@ -19,25 +19,41 @@ Write the answer a viewer should be able to give after one silent viewing. For t
 
 **Choose the right scale.** Follow one object across the cut. A stairwell echo needs a floor plan and a delayed return path. A towel absorbing a spill needs a close-up of gaps between fibers. For a product comparison, ask for a section drawing, test conditions and measured values before naming a model. If those are missing, demonstrate a generic mechanism and leave out performance numbers.
 
-### Four prompts to adapt
+### Six prompts to adapt
 
-Replace the bracketed fields. Each prompt can also run on its own.
+Pick a visual treatment with `python scripts/brief.py 22 --lang en`. The brief includes art direction, timing and delivery. Run commands from the skill folder. Add `--topic "How windows fog up"` for a subject-independent art brief focused on the new question. A different subject needs its own scene code.
 
 **1 · Art direction**
 
-> Use $pixel-explainer as a science animator for [audience]. Explain [question] in [style]. Give me a one-sentence answer, an opening clue, a recurring visual anchor and a key for any invisible quantities. Sketch the first, closest and final frames in words. Identify one visual choice that could teach the wrong mechanism and replace it.
+> Use $pixel-explainer for [audience] and [question]. Draw one situation that contains a clue. Give the main subject a clear silhouette, a fixed contact point, a light source and one material detail that changes with motion. Plan a phone-size crop. Explain what to simplify if the clue becomes hard to see.
 
 **2 · Topic selection**
 
-> Pitch six short experiments about [theme] using [available objects]. For each give a question, a variable to change, a condition to hold fixed and a visible result. Rank the two clearest silent demonstrations. For each finalist find a direct supporting source and describe a case where the expected result changes. Flag any missing evidence.
+> Suggest six short experiments about [theme] using [objects]. For each, name the one change, the constant conditions and a visible result. Choose the two clearest with sound off. Give a reliable source for each claim and flag conditions that could reverse the result.
 
-**3 · Script and timing**
+**3 · Shot timing**
 
-> Turn [question and evidence] into a [duration]-second vertical animation. Draft a shot table with time, action, narration, labels and the fact each shot demonstrates. Keep the camera oriented during the close-up. Write English and Simplified Chinese versions with matching shot IDs and durations. Read both aloud, shorten crowded lines, check the total and save plan.json in Chinese and en.json in English.
+> Turn [question and evidence] into a [duration]-second film. Write shot IDs, time spans, framing, actions, narration and labels in plan.json and en.json. Match each cut on a shape or motion. Give the audience one beat to see the result before naming it. Fit both recordings to the same cuts by shortening crowded lines.
 
 **4 · Render and review**
 
-> Use $pixel-explainer to produce [topic] in style [number or description] from [approved brief]. Create a new scene.py for the mechanism. Preview both languages, localize all on-screen text, check particle paths and leave room for two subtitle lines. Render separate English and Chinese MP4s with narration and SRT files. Inspect the opening, the crucial transition and the last frame, listen to both mixes and report any unresolved issues.
+> Use $pixel-explainer to build [subject] in style [ID]. Draw the mechanism in a new scene.py. Render both storyboards, then two vertical MP4s with local narration and SRT. Check the first frame, scale change, contact and final frame at phone width. Read every label and listen for music masking a word. Return both films and the editable source.
+
+**5 · Refine a shot**
+
+> Polish [scene and time] while preserving the cut and soundtrack. Keep the old render. Track one point on the object through its approach, contact and recovery. Stabilize outlines and texture, separate highlights from geometry, and time any trailing motion to the impact. Show a matched before and after crop and state which defect the edit fixes.
+
+**6 · Dialogue-free performance**
+
+> Use $pixel-explainer to develop [character and goal] in style [31–39]. Show intent with the eyes before moving the body. Anticipate the leap, keep the rider on the seat through the turn and delay loose fabric by a beat. Keep the observer’s gaze connected. Use original musical accents. Render Chinese and English nameplates and endings. Review the jump and arrival one frame at a time.
+
+### How to check the finish
+
+Compare the same times and framing at full size and at 360 pixels wide. Check a still for readability and a short loop for jitter. Record each issue with a time, visible cause and remedy.
+
+- On the can, lock the artwork to the metal while reflections move. A bead stays outside, makes contact, merges and only then slides. Use a drop by the gauge to distinguish dew from freezing.
+- Match the detail at 9.9–10.3 seconds and the lenses at 22.9–23.3 seconds. Look for broken paths, flashes and overlapping labels. Inspect the English line wraps separately.
+- In Moonbound, inspect the leap at 11.68 seconds, the fifth launch at 19.5 and the landing near 34.5. Watch the seat, feet, headwear and nameplates. In the bonus films, check the illuminated hemisphere or the shadow tip against its construction line.
 
 <a id="chinese"></a>
 
@@ -58,22 +74,38 @@ Replace the bracketed fields. Each prompt can also run on its own.
 
 **选能看清机制的尺度。** 转场前后留住同一个参照物。讲楼梯间的回声，可以俯看楼层平面，画出声音折返的路径和延迟。讲毛巾吸水，可以跟着一滴水钻进纤维间隙。做具体产品对比前，先索取剖面图、测试条件和实测值。资料不足时画通用原理，省去型号和性能数字。
 
-### 四条可直接改写的提示词
+### 六条可直接改写的提示词
 
-替换方括号内的内容即可，各条也可以单独使用。
+在 Skill 根目录运行 `python scripts/brief.py 22 --lang zh`，可以得到青花瓷境的构图、动作、节奏和交付要求。加上 `--topic "玻璃窗为什么起雾"` 即可换题，保留青花的笔触、光感和留白。再为新题材另画场景。
 
 **1 · 角色与美术设定**
 
-> 请用 $pixel-explainer 担任面向[观众]的科普动画导演，以[画风]解释[问题]。写出一句话答案、开场线索、贯穿镜头的参照物，以及不可见物理量的图例。用文字描述首帧、最近的特写和尾帧。找出一个容易让人误会原理的画法，并给出改法。
+> 请用 $pixel-explainer 为[观众]解释[问题]。先画一个藏着线索的生活场景。写清主角的剪影、接触点、主光方向，以及一处会随动作变化的材质细节。缩到手机宽度，若看不清线索，指出先减掉哪一层背景。
 
 **2 · 选题**
 
-> 围绕[主题]，利用[手头物品]设计六个短实验。每个写明问题、改变的变量、保持不变的条件和看得见的结果。选出静音也最容易看懂的两个，按清晰度排序。分别找一条直接支持原理的来源，再举一个结果会改变的情形。标出尚未核实的部分。
+> 围绕[主题]，用[手头物品]设计六个短实验。逐项说明只改变什么、哪些条件不变、观众能看见什么。选出静音时最清楚的两个，给出能支撑结论的来源和可能改变结果的条件。
 
 **3 · 脚本与时间轴**
 
-> 把[问题和证据]写成[时长]秒的竖屏动画。分镜表包含起止时间、动作、旁白、标注和该镜头能说明的事实。切入特写时保持画面方向一致。写出简体中文和英文两版，镜头编号与时长对齐。分别试读，精简说不完的句子，核对总时长。中文存为 plan.json，英文存为 en.json。
+> 把[问题和证据]写成[时长]秒的动画。分镜列出镜头编号、时间、景别、动作、旁白和标注。沿同一形状或动作切入近景，先让观众看到变化，再说出名称。压缩读不完的句子，两种语言共用切点，分别写入 plan.json 和 en.json。
 
 **4 · 制作与验收**
 
-> 用 $pixel-explainer 按[确认过的方案]制作[选题]，画风选[编号或描述]。为这个原理新写 scene.py。中英文分别预览，翻译所有画内文字，检查粒子运动路径，预留两行字幕位置。分别输出含旁白的英文和中文 MP4，并附对应的 SRT。检查开头、关键转折与尾帧，抽听两版混音，列出还有哪些问题。
+> 用 $pixel-explainer 按[画风编号]制作[主题]。在新的 scene.py 中画出原理。先看双语分镜，再输出有对应旁白、字幕和 SRT 的中英文竖屏成片。缩到手机宽度核对首帧、转场、接触瞬间与片尾。逐一读出标注，听配乐是否盖住人声。交付两版视频和源码。
+
+**5 · 精修现有镜头**
+
+> 请精修[片段和秒数]，保留原版、切点与配乐。选一个接触点，逐帧跟踪靠近、接触、回弹。固定轮廓和纹理，让材质高光独立移动，挂件和衣角延迟跟随。用相同时间、相同裁切展示修改前后，指出具体修复的问题。
+
+**6 · 无对白角色表演**
+
+> 用 $pixel-explainer 的[31 至 39 号画风]表现[角色和目标]。视线先动，身体再跟上。起跳前压低重心，转弯时乘客稳坐，衣摆晚一拍收住。让旁观者的眼神追随主角，原创配乐在落点回应。分别绘制中英文名牌与片尾，逐帧核对离地和抵达。
+
+### 精修时怎样验收
+
+在同一时刻、同一景别对比原版与新版。原尺寸看接缝，缩到 360 像素宽看信息层次。静帧检查文字，连续播放检查抖动。记录问题出现的时间、原因和改法。
+
+- 罐身图案贴住金属面，高光可独立移动。罐外水珠先接触，再合并、下滑。温标旁用水滴表达凝结，避免误读为结冰。
+- 比较 9.9 至 10.3 秒的微观切换和 22.9 至 23.3 秒的镜片转场。检查轨迹是否中断、画面是否闪白、字幕是否挡住关键动作，另查英文换行。
+- 奔月短片查看 11.68 秒起跳、19.5 秒第五次试飞和 34.5 秒附近的抵达。核对座位、脚底、帽饰和名牌。番外分别核对月球受光面与影尖落点。

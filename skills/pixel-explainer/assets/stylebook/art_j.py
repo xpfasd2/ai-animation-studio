@@ -187,6 +187,16 @@ def pc(x, y, s, t, wet=0):
     b(-24, -53, 2, 102, 0)
     for j in range(5):
         b(28 + j, -38 + j, 4, 2, 3)
+    # Dithered aluminum and a scrolling diagonal reflection.
+    for sign in (-1,1):
+        for j in range(8):
+            b(-18+j*5,sign*45,3,2,2)
+        for j in range(9):
+            b(22+j%2*3,sign*(6+j*4),2,2,2)
+        for j in range(6):
+            b(-35+10*j,sign*59,6,2,2)
+    for j in range(6):
+        b(-37+j,-45+int(t*42)%78-j,2,4,0)
     dd.polygon(
         [(round(x + a * s), round(y + h * s)) for a, h in [(-40, -14), (39, -38), (39, 14), (-40, 38)]],
         L[3],
@@ -194,6 +204,12 @@ def pc(x, y, s, t, wet=0):
     circ(x, y, round(30 * s))
     circ(x, y, round(26 * s), 0)
     circ(x, y, round(22 * s))
+    for j in range(8):
+        a=j*tau/8+t
+        b(23*cos(a)-1,23*sin(a)-1,3,3,2)
+    for j in (-1,1):
+        for k in range(5):
+            b(-6+k*3,15*j-1,2,2+(int(t*8)+k)%3,0)
     st(x, y, "POP", round(16 * s), 0, True)
     for i in range(14):
         a, h = Random(i).randint(-34, 35), Random(i + 8).randint(-49, 44)
@@ -238,6 +254,11 @@ def bot(x, y, z, t, fog=None):
                 p = j * 2.39996
                 r = 7 * sqrt((j * 1.31) % 1)
                 dot(k * 10 + cos(p) * r, -12 + sin(p) * r, 0.65, 2)
+    for side in (-1,1):
+        bx(side*10-2,-2,4,2,2)
+        bx(side*10-3,13,6,2,1)
+    for j in range(3):
+        bx(-3+3*j,7,2,2,0 if int(t*5)%3==j else 3)
     bx(-5, -1, 11, 2)
     bx(-3, 1, 7, 1)
     bx(-4, 6, 10, 4, 2)
@@ -334,6 +355,9 @@ def lcd(n, i, u, t):
         pbox(37, 65, 9, 168)
         for j in range(50):
             pbox(39, 65 + j * 4, 3, 2, 1)
+        for j in range(18):
+            pbox(1,90+8*j,3+j%3*2,1,2)
+            pbox(43,88+8*j,2,4,0 if j==int(t*9)%18 else 2)
         for j in range(9):
             circ(5 + j * 7 % 27, 89 + (j * 19 - t * 18) % 139, 2, 2)
         st(18, 77, lang("汽水", "SODA"), 10)
@@ -380,6 +404,9 @@ def lcd(n, i, u, t):
                 for k in (-1, 1):
                     plop(46 + r, 150 + k * (27 - 14 * ease(v * 1.65)), r)
             else:
+                for k in range(6):
+                    phase=k*tau/6+t
+                    tw(72+30*cos(phase),151+39*ease((v-.76)*3.9)+30*sin(phase),1+k%3)
                 plop(68, 151 + 39 * ease((v - 0.76) * 3.9), 22)
             if i == 5:
                 for j in range(3):
@@ -514,6 +541,10 @@ def dot(x, y, r):
     disc(x, y, r + 1, navy)
     disc(x, y, r, laser)
     disc(x, y - 1, 0.72 * r, "3877c9")
+    if r>7:
+        disc(x+.38*r,y+.29*r,.23*r,laser)
+        disc(x+.45*r,y+.23*r,.12*r,pearl)
+        disc(x-.60*r,y+.18*r,.065*r,pearl)
     disc(x - r * 0.23, y - r * 0.38, r * 0.31, pearl)
 
 
@@ -668,6 +699,11 @@ def anchor(x, y, z, t, fog=-1):
         box(k * 105 - 15, -40, 30, 61, navy, 9)
         box(k * 109 - 12, -35, 24, 45, hot, 7)
         ln(k * 111, -28, k * 111, 0, pearl, 4)
+    for j in range(15):
+        box(-58+8*j,57,5,6,laser if j<int(t*12)%16 else navy,1)
+    for k in (-1,1):
+        disc(k*99,-136,12+(t*16)%11,"73f3629b",1.6)
+        disc(k*99-2,-139,2.5,pearl)
     box(-84, -76, 168, 126, "0d1c4b", 28)
     box(-77, -70, 154, 110, "0e2258", 23)
     for j in range(5):
@@ -722,6 +758,16 @@ def tellycan(x, y, z, t, wet=1, ang=0):
     oval(7, -125, 15, 3, navy)
     pg([(-70, 21), (69, -87), (69, 4), (-69, 101)], hot)
     pg([(-69, 3), (69, -102), (69, -89), (-69, 17)], pearl)
+    for j in range(5):
+        ln(-67,102+j*3,68,6+j*3,[lemon,hot,navy,pearl,laser][j],2.3)
+    for j in range(8):
+        x0=-38+8*j
+        h=6+10*abs(sin(t*4+j))
+        box(x0,-97,4,h,navy,1)
+    for k in range(2):
+        spin(-36+k*77,-69+138*k,8+4*sin(4*t+k),pearl)
+    xx=-59+14*cos(2*t)
+    pg([(xx,-101),(xx+9,-100),(xx-4,92),(xx-10,93)],"59ffffff")
     tr(0, -3, 1, -15)
     text(0, 0, "ION", 53, pearl, "arialbi.ttf", navy, 11)
     text(0, 31, "W A V E", 15, navy, "arialbd.ttf", pearl, 2)
@@ -778,6 +824,11 @@ def crt(idx, u, t):
         box(60, 229, 86, 380, "b3335e")
         box(131, 229, 21, 380, "cddcff")
         ln(142, 229, 142, 607, "7077a7", 4)
+        for j in range(22):
+            ln(145,240+16*j,149,234+16*j,navy,1.6)
+            if j%3==0: ln(132,240+16*j,137,235+16*j,pearl,2)
+        for j in range(16):
+            box(171+j*19,589,13,3+9*abs(sin(t*5-j)),laser if j<12 else hot)
         text(96, 255, lang("汽水", "Soda"), 22, pearl)
         text(326, 259, lang("罐外空气", "Outside air"), 24, laser)
 
@@ -1012,6 +1063,9 @@ def worker(x, y, z, t, k=1):
     oval(1, -53, 15, 11, Y)
     oval(-2, -49, 18, 5, "eb7a17")
     oval(-2, -50, 18, 4, Y)
+    ln(6,-46,8,-42,ICE,1.7)
+    box(2,-58,5,6,P,1)
+    box(-8,-34,5,5,P,1)
     box(-5, -63, 6, 9, "ffd976", 2)
     end()
 
@@ -1127,10 +1181,23 @@ def tank(x, y, z, t, wet=1):
         [(-74, -95), (-52, -114), (-11, -125), (47, -133), (74, -150), (74, -112), (4, -75), (-74, -46)],
         "ffdd66",
     )
+    for j in range(20):
+        a=tau*j/20
+        disc(60*cos(a),-218+29*sin(a),1.5,D)
+    for j in range(9):
+        x0=-36+j*8
+        box(x0,-157,5,9,Y if int(t*6)%9==j else "b12b18",.8)
+    for j in range(5):
+        ln(-57+j*6,-34,-53+j*6,-41,P,2)
+        ln(36+j*6,-35,40+j*6,-42,Y,2)
     disc(0, -93, 42, D)
     disc(0, -93, 38, "007d88")
     disc(0, -93, 34, P)
     pg([(4, -122), (-22, -91), (-6, -91), (-15, -66), (19, -99), (4, -99), (17, -122)], O)
+    for j in range(16):
+        a=tau*j/16+t*.7
+        disc(36*cos(a),-93+36*sin(a),1.35,P if j%4 else Y)
+    oval(-47+5*cos(t*2),-92,4,72,"6fffee95")
     text(0, -29, "F I Z Z", 17, P, "arialbd.ttf")
     rng = Random(26)
     for i in range(35):
@@ -1155,6 +1222,13 @@ def microfactory(i, t, u):
     box(43, 519, 454, 7, "b2ced8")
     for j in range(33):
         ln(49 + j * 14, 548, 54 + j * 14, 533, D, 2)
+    for j in range(16):
+        y0=312+12*j
+        ln(51,y0,55+4*(j%4==0),y0,D,1.5)
+    for j in range(2):
+        x0=87+311*j
+        for k in range(7):
+            box(x0+k*9,522,6,4,Y if int(t*9)%7==k else D,.8)
     box(212, 523, 116, 23, D, 5)
     text(270, 535, lang("罐  壁", "CAN WALL"), 16, P)
     text(270, 607, lang("汽 水", "Soda"), 28, D)

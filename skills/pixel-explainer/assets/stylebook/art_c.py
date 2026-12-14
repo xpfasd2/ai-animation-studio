@@ -9,8 +9,10 @@ from PIL import Image
 import os
 
 if __package__:
+    from . import refine_first
     from .font_paths import font_path
 else:
+    import refine_first
     from font_paths import font_path
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -393,6 +395,7 @@ def can(t, x, y, z, a, wet, p):
             ell(28, Y - 1, 10, 3, ink)
             ell(1, Y, 3, 2, ink)
             arc(0, Y, 107, 21, 58, 84, white, 3)
+    refine_first.finish(C, 7 if p else 8, t, wet)
     if wet > 0:
         rng = Random(408)
         for i in range(32):
@@ -984,6 +987,7 @@ def draw(n, idx, u, t):
         lenses(t, u, p)
     else:
         micro(idx, u, t, p)
+    refine_first.scene(C, n, idx, u, t)
     title(idx, p)
     img = Image.frombytes("RGB", SIZE, a, "raw", "BGRX")
     return img.resize((1080, 1920), Image.Resampling.BICUBIC)

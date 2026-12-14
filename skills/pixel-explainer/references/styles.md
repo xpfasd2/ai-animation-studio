@@ -1,5 +1,9 @@
 # Soda 00–30 · 汽水系列 31 种画风
 
+Use `python scripts/brief.py 00 --lang en` from the skill root for a shot brief. [finishing.py](../scripts/finishing.py) controls the camera, optical transitions and caption accents in the stylebook. [refine_first.py](../assets/stylebook/refine_first.py) adds surfaces and local action to the early styles.
+
+运行 `python scripts/brief.py 00 --lang zh` 获取分镜提示词。改编号查看其他画风。00 号的水珠、反光、波纹在 [scene.py](../assets/soda/scene.py) 内绘制。
+
 [Moonbound 31–39 · 奔月计划新增九种画风](moonbound.md)
 
 The storyboard and narration are shared. The art, camera motion, labels and music vary. Numbers are stable across languages. To compare two styles render both IDs with the same language and seek to the same time.

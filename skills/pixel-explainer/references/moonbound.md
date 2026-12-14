@@ -1,5 +1,9 @@
 # Moonbound · 奔月计划
 
+Use `python scripts/brief.py 33 --lang en` from the skill root to print the Gilded Koi brief. [flourish.py](../assets/nightshift/flourish.py) draws the takeoff accents and arrival motifs. Review character contact before adding these details.
+
+可用 `python scripts/brief.py 33 --lang zh` 获取朱金漆鲤的分镜提示词。调试登乘和落地时先看接触点，再单独调整起飞、抵达时的装饰动作。
+
 Nine 36-second vertical films follow two characters through six attempts. The Doer builds, tests and tries again. The Perfectionist keeps working on a single design. Match cuts, synchronized sound effects and a common clock make it possible to compare styles at the same instant.
 
 一边做、一边改的实践派，在第六次试飞时终于抵达。完美派还在修改第一份设计。九支影片沿用同一时间轴，分别重绘角色、载具、景别、运动轨迹和环境。中文版与英文版分别使用跟随角色的名牌和收尾文字。两种语言共用每部短片自己的原创器乐与音效，全程无对白。

@@ -9,8 +9,10 @@ from functools import lru_cache as cache
 import numpy as np
 
 if __package__:
+    from . import refine_first
     from .font_paths import font_path
 else:
+    import refine_first
     from font_paths import font_path
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -580,6 +582,7 @@ def can(n, x, y, z, t, wet=1, a=0):
     g.drawImageRect(
         canart(n), s.Rect.MakeXYWH(-124, -228, 248, 462), s.SamplingOptions(s.FilterMode.kLinear)
     )
+    refine_first.finish(g, n, t, wet)
     rng = Random(n)
     for j in range(73):
         xx = rng.uniform(-105, 105)
@@ -838,6 +841,7 @@ def draw(n, idx, u, t):
         abyss(idx, u, t)
     elif n == 13:
         canyon(idx, u, t)
+    refine_first.scene(g, n, idx, u, t)
     im = Image.frombytes("RGB", (1080, 1920), arr, "raw", "BGRX")
     if n != 12:
         im.paste((40, 31, 31) if n == 11 else (129, 57, 22), (0, 0, 1080, 1920), grain(n))

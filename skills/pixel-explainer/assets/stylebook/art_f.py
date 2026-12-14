@@ -8,8 +8,10 @@ import skia as sk
 import numpy as np
 
 if __package__:
+    from . import refine_first
     from .font_paths import font_path
 else:
+    import refine_first
     from font_paths import font_path
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -546,6 +548,7 @@ def canpic(n):
 def tin(n, x, y, z, a, wet, t):
     start(x, y, z, a)
     put(canpic(n), -132, -240, 264, 480)
+    refine_first.finish(C, n, t, wet)
     if wet > 0:
         drop = gemdrop if n == 14 else threaddrop if n == 15 else wooddrop
         rng = Random(923)
@@ -758,6 +761,7 @@ def draw(n, idx, u, t):
     C = surf.getCanvas()
     C.scale(2, 2)
     (gemstage if n == 14 else sewstage if n == 15 else wavestage)(idx, u, t)
+    refine_first.scene(C, n, idx, u, t)
     im = Image.frombytes("RGB", (1080, 1920), arr, "raw", "BGRX")
     im.paste({14: (30, 18, 55), 15: (11, 25, 62), 16: (124, 75, 33)}[n], (0, 0, 1080, 1920), grain(n))
     return im

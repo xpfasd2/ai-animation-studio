@@ -1,6 +1,6 @@
 ---
 name: pixel-explainer
-description: Create or localize short science and product explainer animations with Python, original procedural art, narration, captions and MP4. Use for visual mechanism demos, bilingual shorts, 8-bit animation, dialogue-free animated stories, stick figures, or the 40 Pixel Explainer styles. 用于科普短片、产品原理动画、像素动画、中英双语视频、火柴人故事、奔月计划和画风对比。
+description: Create or localize short science and product explainer animations with Python, original procedural art, narration, captions and MP4. Use for visual mechanism demos, bilingual shorts, 8-bit animation, dialogue-free animated stories, stick figures, shot refinement, animation prompts, or the 40 Pixel Explainer styles. 用于科普短片、产品原理动画、像素动画、中英双语视频、火柴人故事、奔月计划、画风对比、动画精修和中英文提示词。
 ---
 
 # Pixel Explainer · 科普动画片场
@@ -9,10 +9,13 @@ Reply in the user's language. Resolve all paths in this file relative to the ins
 
 ## Choose the task
 
+- **Prompts and revision.** Use `python scripts/brief.py` to list 40 styles and two extra subjects. Print an editable brief with `python scripts/brief.py 22 --lang zh` or adapt it with `python scripts/brief.py 04 --lang en --topic "How a bicycle pump works"`. Omit --lang for both languages. For bonus IDs use moon (A) or shadow (B). The flag selects the prompt language. Adapt delivery languages when the user requests just one. These are creative instructions. Use the renderers below for MP4 output. For a prompt-only request, return the requested text. For an animation request, apply it and render. The art directions in [directions.json](assets/directions.json) are creative goals. Inspect the output before reporting any detail as present.
+- **Polish existing animation.** Work on a copy and keep a baseline. Check contact points before adding light, texture or particles. Inspect the frames just before, during and after the main action. Fix motion in scene coordinates, keep patterns attached and time secondary motion after the force. Use [the field guide](references/field-guide.md) for a comparison checklist. Preserve the original brief, timing, sound and languages unless a change is needed.
+
 - **Dialogue-free story or Moonbound (31–39).** Read [Moonbound](references/moonbound.md) for the visual guide, six trials, character motion and nine synthesized scores. After the dependency install below, use `python assets/nightshift/render.py output 31 33 --lang both --draft` to inspect storyboards. Remove `--draft` to render the full 36-second films. Omit the numbers for all nine. Each language has its own tracking labels and ending. Preserve a dialogue-free brief unless asked for voice-over. For a new style, redesign characters, framing, marks, lighting, props and movement in a working copy. Compare against both catalogs before claiming a new style.
 
 - **Reproduce or compare the existing cold-can films.** Consult [the illustrated catalog](references/styles.md) for style numbers. Run the following from the skill directory. Replace the output path with a new writable location. If a requested size or frame rate differs, adapt a working copy.
-- **New topic or product.** Write an original plan and draw the actual mechanism. Read [the project interface](references/project.md) before writing code. [Field guide and four prompts](references/field-guide.md) gives bilingual examples of story structure and evidence checks.
+- **New topic or product.** Write an original plan and draw the actual mechanism. Read [the project interface](references/project.md) before writing code. [Field guide and six prompts](references/field-guide.md) gives bilingual examples of story structure and evidence checks.
 - **Translate an existing project.** Preserve scene IDs and time boundaries when A/B playback matters. Localize every visible label, props with text, titles, captions, narration and numbers. Use separate outputs. See the [English soda plan](assets/soda/en.json) and [Chinese plan](assets/soda/plan.json).
 
 ```sh

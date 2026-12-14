@@ -1,8 +1,8 @@
 # Publishing to GitHub · 发布到 GitHub
 
-This directory is the repository root. The standalone installer is [docs/pixel-explainer.zip](docs/pixel-explainer.zip). Keep both the [science gallery](docs/index.html) and [Moonbound](docs/night/index.html) in docs. Together they contain 88 videos across 40 styles, including both languages, reels and bonus films. Keep the 1080p masters outside Git history for release downloads.
+This directory is the repository root. The standalone installer is [docs/pixel-explainer.zip](docs/pixel-explainer.zip). Keep both the [science gallery](docs/index.html) and [Moonbound](docs/night/index.html) in docs. Together they contain 88 videos across 40 styles, including both languages, reels and bonus films. Keep the [prompt library](docs/prompts/index.html) with its two Markdown editions and generated prompts.js. Keep the 1080p masters outside Git history for release downloads.
 
-以下命令供仓库所有者决定公开时使用。请保留 docs 下的科普展厅和 docs/night 下的《奔月计划》展厅。两者共 40 种画风，含中英文成片、混剪及番外共 88 支视频。安装包位于 docs/pixel-explainer.zip。1080p 母版单独打包，适合用作 Release 附件。
+以下命令供仓库所有者决定公开时使用。请保留 docs 下的科普展厅和 docs/night 下的《奔月计划》展厅。两者共 40 种画风，含中英文成片、混剪及番外共 88 支视频。保留 docs/prompts 里的提示词库及中英文文字版。安装包位于 docs/pixel-explainer.zip。1080p 母版单独打包，适合用作 Release 附件。
 
 1. Review [LICENSE](LICENSE), [credits and notices](skills/pixel-explainer/NOTICES.md), author identity and the public examples. Confirm that the proposed license matches your intent. Run `python tools/audit.py`.
 2. Create an empty repository under the intended owner, for example `pixel-explainer`. Skip GitHub's README, license and ignore-file generators. Use your own signed-in GitHub account. Keep it private until you intend to publish.

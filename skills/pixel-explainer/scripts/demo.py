@@ -11,6 +11,7 @@ import tempfile
 from functools import lru_cache
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageDraw, ImageFont
+from finishing import focus, handoff, rise, emphasis
 from voice import FF
 from narrate import cues
 from ensemble import read, store
@@ -64,6 +65,7 @@ def caption(n, lang, s):
             stroke_width=w,
             stroke_fill=edge,
         )
+        emphasis(d, part, 520, 88 + (j - (len(lines) - 1) * 0.5) * (size + 6), font, n)
     return plate.crop(plate.getbbox())
 
 
@@ -90,6 +92,12 @@ def render(n, lang, directory, draft=False, clean=False):
     module = importlib.import_module("art_" + MODULES[n - 1])
     sub = list(cues(ASSETS / "audio" / f"{lang}.srt")) if not clean else []
 
+    @lru_cache(2)
+    def last_still(idx):
+        t = TIMES[idx + 1] - 1 / 24
+        u = 1 - (1 / 24) / (TIMES[idx + 1] - TIMES[idx])
+        return focus(module.draw(n, idx, u, t).convert("RGB"), n, idx, u)
+
     def frame(t, cover=False):
         j = max(i for i, start in enumerate(TIMES[:-1]) if t >= start)
         u = (t - TIMES[j]) / (TIMES[j + 1] - TIMES[j])
@@ -99,10 +107,16 @@ def render(n, lang, directory, draft=False, clean=False):
         if pic.mode != "RGB":
             pic = pic.convert("RGB")
         if not cover:
+            pic = focus(pic, n, j, u)
+            local = t - TIMES[j]
+            if j in (3, 6) and local < 0.25:
+                pic = handoff(pic, last_still(j - 1), n, j, local)
             for a, b, text in sub:
                 if a <= t < b:
                     tile = caption(n, lang, text)
-                    pic.paste(tile, ((1080 - tile.width) // 2, 1620 - tile.height // 2), tile)
+                    pic.paste(
+                        tile, ((1080 - tile.width) // 2, 1620 - tile.height // 2 + rise(t - a)), tile
+                    )
                     break
         return pic
 

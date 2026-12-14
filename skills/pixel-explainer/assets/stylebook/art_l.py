@@ -270,6 +270,18 @@ def jewel(d, x, y, r):
 def sc(im, x, y, z, wet, t, rot):
     a = sand_can().copy()
     d = D.Draw(a)
+    # A migrating flock and a double halo of grain around the sun.
+    for j in range(39):
+        a0=pi+.12+j*(pi-.24)/38
+        el(d,147+68*cos(a0),180+68*sin(a0),1.65 if j%2 else 1.1,251)
+    for j in range(5):
+        xx=119+12*j+14*sin(.6*t)
+        yy=141+7*sin(j*2+t*.7)
+        flap=2.5+2*sin(6*t+j)
+        ln(d,[(xx-5,yy-flap),(xx,yy),(xx+5,yy-flap)],32,1.5)
+    for j in range(3):
+        arc(d,137,362+j*5,97,10,10,170,231,1.3)
+    star(d,105+39*sin(2*t),42,6+4*cos(t*3),255)
     r = Random(772)
     for i in range(95):
         xx, yy = r.uniform(38, 235), r.uniform(63, 375)
@@ -498,6 +510,10 @@ def amber(idx, u, t):
             rr(d, 325, 420, 107, 93, 17, 212)
             rr(d, 325, 420, 103, 89, 14, 51)
             txt(d, 325, 358, lang("罐壁温度", "Can surface"), 21, 233)
+            for j in range(15):
+                xx=255+10*j
+                poly(d,[(xx,450),(xx+4,454),(xx,458),(xx-4,454)],246 if 2*j<temp else 104)
+            ln(d,[(345,448),(345,460)],236,1)
             txt(d, 325, 418, str(temp) + "°C", 52, 246, "georgia.ttf")
             txt(d, 325, 479, lang("露点 18°C（示例）", "Dew point 18°C"), lang(19, 18), 244)
             if EN:
@@ -862,6 +878,21 @@ def bead(d, x, y, r):
 def luma(im, x, y, z, t, wet, rot=0):
     a = cylinder().copy()
     d = D.Draw(a)
+    # A luminous seed opens above the two leaves.
+    for j in range(11):
+        phi=tau*j/11+.5*t
+        r=17+2*sin(t*3+j*.3)
+        el(d,118+r*cos(phi),142+r*sin(phi),2.3,gold)
+        ln(d,[(118+10*cos(phi),142+10*sin(phi)),(118+r*cos(phi),142+r*sin(phi))],glow,1.1)
+    for sign in (-1,1):
+        for j in range(8):
+            xx=118+sign*(94+5*cos(.9*j))
+            yy=113+25*j
+            leaf(d,xx,yy,-pi/2+sign*.48,14,"#23c1ac","#dbffab")
+            star(d,xx,yy,3+2.1*sin(j+4*t),gold)
+    for j in range(3):
+        phi=tau*j/3+t*.65
+        star(d,118+77*cos(phi),197+99*sin(phi),5+3*cos(j+3*t),glow)
     rng = Random(208)
     for j in range(122):
         xx, yy = rng.uniform(20, 212), rng.uniform(55, 362)
@@ -911,6 +942,8 @@ def fairy(im, x, y, z, t, glasses=None):
             dy = 134 + 28 * j + 14 * sin(t * 16 + j)
             el(d, dx, dy, 55, "#8ce7ee", 21 + 6 * sin(t * 18))
             el(d, dx, dy, 50, "#ddf9e1", 17 + 6 * sin(t * 18))
+            for k0 in range(5):
+                el(d,dx-27+13*k0,dy+3*sin(k0+t*12),1.8,"#50caac")
             arc(d, dx, dy + 5, 44, 12, 182, 355, "#61d9db", 2)
     place(a, pixie(), 175, 126)
     for k in [-1, 1]:
@@ -1057,6 +1090,10 @@ def forest(idx, u, t):
             temp = 26 - round(20 * e((u - 0.21) * 1.6))
             rr(d, 313, 379, 133, 90, 28, "#193959")
             txt(d, 313, 318, lang("罐壁温度", "Can surface"), 19, fog, "msyhbd.ttc")
+            for j in range(15):
+                xx=236+j*11
+                el(d,xx,411,2.8,(gold if temp>=18 else glow) if j*2<temp else "#346182")
+            star(d,335,411,5,"#ffedaf")
             txt(d, 313, 377, str(temp) + "°C", 54, gold if temp >= 18 else glow, "arialbd.ttf")
             txt(
                 d,

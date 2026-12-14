@@ -5,13 +5,15 @@ from functools import lru_cache
 from math import cos, pi, sin, tau
 from random import Random
 
+import numpy as np
+import skia as s
+
 import actors
 import arts
 import detailing
 import dock
+import flourish
 import flyers
-import numpy as np
-import skia as s
 import world
 from dock import X, Y, Z
 from ink import (
@@ -46,7 +48,7 @@ W = [1.53, 0.87, 0.91, 1.16, 0.89, 0.92, 1.01, 1.02, 0.93]
 # Four curved waypoints for every vehicle. Each flight uses a different path.
 def fly(n, j, q):
     q = sat(q)
-    mx, my, r = world.moon(n)
+    mx, my, _r = world.moon(n)
     xx, yy = HITS[j] if j < 5 else (mx, my + 3)
     h = [81, 179, 335, 313, 340, 495][j]
     turn = sin(pi * q)
@@ -57,10 +59,18 @@ def fly(n, j, q):
         dx, dy, rot = [
             (129 * turn * q, -16 * turn, 11 * sin(tau * q) - 54 * smooth(0.68, 0.98, q)),
             (102 * sin(q * tau) * turn, 72 * turn * sin(q * 2 * tau), 31 * sin(tau * q)),
-            (188 * turn + 58 * sin(2 * tau * q) * turn, -60 * sin(tau * q), -19 - 20 * sin(tau * q)),
+            (
+                188 * turn + 58 * sin(2 * tau * q) * turn,
+                -60 * sin(tau * q),
+                -19 - 20 * sin(tau * q),
+            ),
             (-61 * sin(tau * q), -75 * turn, 10 * cos(tau * q)),
             (178 * turn, 7 * turn, -18 - 16 * turn),
-            (123 * sin(q * tau * 1.5) * turn, 68 * sin(2 * tau * q) * turn, -35 + 22 * sin(tau * q)),
+            (
+                123 * sin(q * tau * 1.5) * turn,
+                68 * sin(2 * tau * q) * turn,
+                -35 + 22 * sin(tau * q),
+            ),
             (234 * turn, -72 * sin(q * tau) * turn, -38 - 21 * cos(q * tau)),
             (43 * turn * sin(q * 3 * pi), -70 * turn, 7 * sin(tau * q * 3)),
             (260 * turn, 33 * turn * sin(q * tau * 2), -25 - 16 * sin(q * tau)),
@@ -231,7 +241,7 @@ def plume(c, n, j, t, q):
 def burst(c, n, x, y, u, num=1, final=False):
     if u < 0 or u > 1.66:
         return
-    v, z, w, d, r = colors(n)
+    v, z, w, _d, r = colors(n)
     hot = 0xFFFF9625 if n in (31, 36, 35) else z
     dr = sat(u / 1.66)
     p = 1 - (1 - dr) ** 3
@@ -284,10 +294,8 @@ def perform(c, n, t, tags):
     j = max(i for i, a in enumerate(START) if a <= t)
     a, b = TAKE[j], END[j]
     q = (t - a) / (b - a)
-    v, z, w, d, r = colors(n)
+    v, _z, w, d, _r = colors(n)
     # The second workshop tends one immaculate, stationary craft.
-    for xx in (232, 342):
-        oval(c, xx, Y - 2, 34, 5, 0x6A030716)
     flyers.draw(c, n, Z, 638, W[n - 31] * (0.94 if n != 31 else 1), 0, 0, t)
     detailing.embellish(c, n, Z, 638, W[n - 31] * (0.94 if n != 31 else 1), 0, 0, t, False)
     if n == 38:
@@ -313,6 +321,7 @@ def perform(c, n, t, tags):
         if t > a - 0.45:
             x += 1.5 * sin(93 * t)
             glow(c, x, y - 5, 64, v, smooth(a - 0.46, a, t) * 0.8)
+    flourish.ignition(c, n, X, 638, t, t - a, j)
     plume(c, n, j, t, q)
     if j and t < END[j - 1] + 1.15:
         plume(c, n, j - 1, t, 1.1)
@@ -332,6 +341,8 @@ def perform(c, n, t, tags):
                     for xx1 in (-27, -8, 11):
                         rect(c, xx1, -31, 12, 16, GOLD, 3)
                     c.restore()
+        if q >= 0:
+            flourish.slipstream(c, n, x, y, k, rot, t, q)
         flyers.draw(c, n, x, y, k, rot, j + 1, t, q >= 0)
         detailing.embellish(c, n, x, y, k, rot, j + 1, t, q >= 0)
         if j and lift < 1:
@@ -341,9 +352,29 @@ def perform(c, n, t, tags):
             burst(c, n, *HITS[h], t - tm, h)
 
     def dude(who, action, start, end, xx, yy=Y, face=1, scale=1, tag=True):
-        pos = actors.pose(c, n, who, action, t, sat((t - start) / (end - start)), xx, yy, face, scale)
+        phase = sat((t - start) / (end - start))
+        if yy == Y and scale == 1:
+            oval(c, xx, Y - 1, 32, 4, 0x68030716)
+            oval(c, xx, Y - 1, 19, 2.6, 0x72030716)
+        if action == "shock" and phase < 0.62:
+            amp = sin(phase / 0.62 * pi)
+            for m in range(3):
+                angle = -0.9 + 0.45 * m
+                px, py = xx - face * 23, yy - 109
+                line(
+                    c,
+                    px + sin(angle) * 26,
+                    py - cos(angle) * 26,
+                    px + sin(angle) * (26 + amp * 11),
+                    py - cos(angle) * (26 + amp * 11),
+                    alpha(w, amp),
+                    2.8,
+                )
+        pos = actors.pose(c, n, who, action, t, phase, xx, yy, face, scale)
         if tag:
-            tags.append((who, pos[0], pos[1] - [35, 40, 54, 42, 51, 44, 44, 46, 43][n - 31] * scale))
+            tags.append(
+                (who, pos[0], pos[1] - [35, 40, 54, 42, 51, 44, 44, 46, 43][n - 31] * scale)
+            )
 
     if t < 1.27:
         dude(0, "run", 0, 1.27, 267 - 36 * smooth(0, 1.12, t), face=-1)
@@ -373,39 +404,58 @@ def perform(c, n, t, tags):
         # Leap from the edge of the deck onto the prototype.
         final = t > 20
         a0 = 28.48 if final else 11.68
-        f = smooth(a0, a0 + (0.91 if final else 0.74), t)
-        u = sat((t - a0) / (0.91 if final else 0.74))
+        duration = 0.91 if final else 0.74
+        u = sat((t - a0) / duration)
+        jump = sat((u - 0.11) / 0.89)
+        f = smooth(0, 1, jump)
+        # A planted crouch precedes the push. The seat compresses on contact.
+        squash = 10 * sin(pi * sat(u / 0.14))
+        rebound = sat((t - a0 - duration) / 0.33)
+        settle = 9 * sin(tau * rebound) * (1 - rebound)
+        if u < 1:
+            oval(c, 227, Y - 2, 32 * (1 - f), 4, alpha(d, 0.5 * (1 - f)))
         sc = mix(1, 0.72 * k, f)
         if not final:
             sc = max(0.49, sc)
         radius = ht * k * [1, 0.80, 0.72, 0.99, 0.86, 0.75, 0.69, 0.95, 0.83][n - 31]
+        if n == 38 and not final:
+            radius *= 0.81
+        if n == 32:
+            radius *= 0.93
+        if n in (33, 35, 37):
+            radius *= {33: 1.16, 35: 1.13, 37: 0.95}[n]
+        if n == 36:
+            radius *= 1.23
         desty = y - radius * cos(rot * pi / 180)
         destx = x + radius * sin(rot * pi / 180)
         if not final and t >= 14.24:
             e = smooth(14.24, 15.18, t)
             px, py, ra = fly(n, 3, (14.24 - 12.5) / 3)
-            rad = ht * ksize(n, 3, 0.58) * [1, 0.80, 0.72, 0.99, 0.86, 0.75, 0.69, 0.95, 0.83][n - 31]
+            rad = (
+                ht * ksize(n, 3, 0.58) * [1, 0.80, 0.72, 0.99, 0.86, 0.75, 0.69, 0.95, 0.83][n - 31]
+            )
+            rad *= {32: 0.93, 33: 1.16, 35: 1.13, 36: 1.23, 37: 0.95, 38: 0.81}.get(n, 1)
             px += rad * sin(ra * pi / 180)
             py -= rad * cos(ra * pi / 180)
             dude(
                 0,
-                "jump",
+                "bail",
                 14.24,
                 15.18,
                 mix(px, 229, e),
-                mix(py, 671, e) - 144 * sin(e * pi),
-                -1,
-                mix(0.56, 1, e),
+                mix(py, 671, e) - 70 * sin(pi * sat((t - 14.24) / 0.94)),
+                1,
+                mix(max(0.49, ksize(n, 3, 0.58) * 0.72), 1, e),
                 False,
             )
         else:
             dude(
                 0,
-                "sit",
-                a0,
-                END[j],
+                "board" if u < 1 else "sit",
+                a0 if u < 1 else a,
+                a0 + duration if u < 1 else END[j],
                 mix(227, destx, f),
-                mix(Y - 56, desty, f) - 93 * sin(pi * u),
+                mix(Y - 60, desty, f) + squash + settle - 89 * 4 * jump * (1 - jump),
                 1,
                 sc,
                 tag=(q < 0.20),
@@ -421,7 +471,14 @@ def perform(c, n, t, tags):
     elif t < 23.28:
         dude(0, "shock", 21.95, 23.28, 231)
     elif t < 24.84:
-        dude(0, "run", 23.28, 24.84, 231 + 57 * sin((t - 23.28) / 1.56 * pi), face=1 if t < 24.06 else -1)
+        dude(
+            0,
+            "run",
+            23.28,
+            24.84,
+            231 + 57 * sin((t - 23.28) / 1.56 * pi),
+            face=1 if t < 24.06 else -1,
+        )
     elif t < 27.84:
         dude(0, "build", 24.84, 27.84, 230, face=-1)
     elif t < 28.48:
@@ -454,14 +511,37 @@ def perform(c, n, t, tags):
             if act == "polish" or act == "build":
                 xx = mix(353, xx, min(smooth(t0, t0 + 0.18, t), 1 - smooth(t1 - 0.18, t1, t)))
                 star(c, xx + 46, 594 + sin(t * 7) * 10, 5 + 3 * cos(t * 13), ICE, t * 61)
-            dude(1, act, t0, t1, xx, face=-1 if act in ("point", "shock", "duck") else 1, tag=t < 30.9)
+            dude(
+                1,
+                act,
+                t0,
+                t1,
+                xx,
+                face=-1 if act in ("point", "shock", "duck") else 1,
+                tag=t < 30.9,
+            )
             break
     if t >= 34.5:
         x, y, radius = world.moon(n)
         burst(c, n, x, y, t - 34.5, n % 5, True)
+        flourish.wreath(c, n, x, y, radius, t)
         star(c, x, y, 20 + 5 * cos(t * 12), ICE)
         glow(c, x, y, 75, GOLD, 0.42)
-        dude(0, "cheer", 34.5, 35.9, x, y - radius + 3, 1, 0.32, False)
+        landing = smooth(34.5, 34.81, t)
+        # Plant the feet on the lit rim with a short settling bounce.
+        foot = y - radius + 3 - 8 * sin(landing * pi)
+        oval(c, x, foot, 15 * landing, 3, 0xAB0D1324)
+        dude(
+            0,
+            "cheer",
+            34.5,
+            35.9,
+            x,
+            foot,
+            1,
+            mix(0.07, 0.365 if n in (33, 34, 36, 37, 38, 39) else 0.415, landing),
+            False,
+        )
 
 
 def camera(t, n):
@@ -500,9 +580,9 @@ def camera(t, n):
             k = smooth(p[0], t1[0], t)
             zoom, x, y = [mix(p[j], t1[j], k) for j in [1, 2, 3]]
             break
-    shake = sum(6.3 * math.exp(-6.6 * (t - b)) for b in END[:-1] if b < t) + 3 * smooth(29.88, 30, t) * (
-        1 - smooth(30, 31.3, t)
-    )
+    shake = sum(6.3 * math.exp(-6.6 * (t - b)) for b in END[:-1] if b < t) + 3 * smooth(
+        29.88, 30, t
+    ) * (1 - smooth(30, 31.3, t))
     # Variations on the same cuts. The compass drifts, the radar locks in steps.
     depth, travel, period = [
         (0, 0, 1),
@@ -520,6 +600,9 @@ def camera(t, n):
         lock = round(lock * 4) / 4
     x += travel * lock
     zoom += shake * 0.006 + depth * (0.6 + 0.4 * lock)
+    finish = smooth(33.6, 35.62, t)
+    y = mix(y, 0, finish)
+    zoom = mix(zoom, 1.095, finish)
     return zoom, (1 - zoom) * x + shake * sin(t * 114), (1 - zoom) * y + shake * cos(t * 97)
 
 
@@ -586,7 +669,13 @@ def image(n, t, width=1080):
             x = i * 377 % 573 - 11
             q = y + 10 + (i * 37 % 209) + 3 * sin(i * 31 + t * 1.1)
             line(
-                c, x, q, x + 6 + 13 * sin(i + t), q, alpha(colors(n)[4], 0.135 + 0.085 * cos(i + t)), 1.1
+                c,
+                x,
+                q,
+                x + 6 + 13 * sin(i + t),
+                q,
+                alpha(colors(n)[4], 0.135 + 0.085 * cos(i + t)),
+                1.1,
             )
     arts.finish(c, n, t, buf)
     # Only the names and the epilogue differ between language editions.

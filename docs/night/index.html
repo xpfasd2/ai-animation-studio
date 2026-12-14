@@ -190,6 +190,23 @@ h1 {
   gap: 14px;
   margin-top: 35px
 }
+#prompts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--amber);
+  font-size: 15px;
+  font-weight: bold
+}
+#prompts:hover {
+  transform: translateX(3px);
+  color: var(--light)
+}
+#prompts svg {
+  width: 18px;
+  height: 18px
+}
 .btn {
   justify-content: center;
   min-height: 50px;
@@ -420,6 +437,7 @@ dialog {
   max-height: 98vh;
   max-height: 98dvh;
   width: min(96vw, calc(54vh - 20px), 560px);
+  min-width: min(96vw, 325px);
   max-width: 96vw
 }
 dialog::backdrop {
@@ -472,6 +490,7 @@ dialog.dual {
   font-size: 14px
 }
 select {
+  margin-right: auto;
   font-weight: 600;
   min-width: 0;
   max-width: 78%;
@@ -491,6 +510,13 @@ option {
 }
 .pairHead svg {
   width: 16px
+}
+.pairHead .film-prompt {
+  color: var(--light);
+  font: 600 13px Arial, "Microsoft YaHei", sans-serif
+}
+.pairHead .film-prompt:hover {
+  color: var(--amber)
 }
 video {
   display: block;
@@ -619,6 +645,7 @@ video {
   }
 }
 @media(max-width:690px) {
+  #prompts {font-size: 14px; margin-top: 16px}
   .hero {
     display: flex;
     flex-direction: column;
@@ -823,6 +850,7 @@ video {
 <div class="actions">
 <button class="btn" id="reel"><svg><use href="#start"/></svg><span></span><b>0:36</b></button>
 <button class="btn" id="compare"><svg><use href="#compareIcon"/></svg><span></span></button></div>
+<a id="prompts" href="../prompts/index.html?lang=zh&amp;series=night"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m6 0h6"/></svg><span></span> →</a>
 </div>
 <div class="art">
 <svg class="orbit" viewBox="0 0 700 480" aria-hidden="true"><ellipse cx="350" cy="224" rx="351" ry="157" transform="rotate(-15 350 224)"/><ellipse cx="350" cy="224" rx="366" ry="175" transform="rotate(-15 350 224)" opacity=".35"/><circle cx="653" cy="76" r="4" fill="currentColor" stroke="none"/></svg>
@@ -841,8 +869,8 @@ video {
 <div class="row"><strong id="title"></strong><div class="lang"><button lang="zh-CN" data-lang="zh">中文</button><i></i><button lang="en" data-lang="en">EN</button></div>
 <button id="close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div>
 <div id="slots">
-<section class="side"><div class="pairHead"><select id="a"></select><a download><svg><use href="#save"/></svg>MP4</a></div><video preload="none" playsinline></video></section>
-<section class="side" hidden><div class="pairHead"><select id="b"></select><a download><svg><use href="#save"/></svg>MP4</a></div><video preload="none" playsinline muted></video></section>
+<section class="side"><div class="pairHead"><select id="a"></select><a download><svg><use href="#save"/></svg>MP4</a><a class="film-prompt"></a></div><video preload="none" playsinline></video></section>
+<section class="side" hidden><div class="pairHead"><select id="b"></select><a download><svg><use href="#save"/></svg>MP4</a><a class="film-prompt"></a></div><video preload="none" playsinline muted></video></section>
 </div>
 <div class="bar"><button id="play"><svg><use href="#start"/></svg></button><input id="seek" type="range" value="0" min="0" max="36" step=".01"><output id="time"></output><button id="sound"></button></div>
 <div class="menu"><button id="prev"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12 11 20"/></svg></button><button id="mode"></button><button id="next"><svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12 13 20"/></svg></button></div>
@@ -912,6 +940,10 @@ function stars() {
   }
 }
 
+function promptUrl(id) {
+  return '../prompts/index.html?lang=' + lang + '&series=night' + (id && id !== 'reel' ? '&id=' + id : '');
+}
+
 function pageText() {
   document.documentElement.lang = tr('zh-CN', 'en');
   document.title = nameOfCollection() + ' · Pixel Explainer';
@@ -922,6 +954,8 @@ function pageText() {
     'The Doer builds. The Perfectionist plans.<br>Six launches, nine styles. Who gets there first?');
   $('#reel span').textContent = tr('播放预告', 'Play trailer');
   $('#compare span').textContent = tr('双片对照', 'Compare');
+  $('#prompts').href = promptUrl();
+  $('#prompts span').textContent = tr('奔月计划提示词', 'Moonbound prompts');
   $('#collection').textContent = tr('全部短片', 'All films');
   $('#total').textContent = tr('9 部短片', '9 films');
   $('#length').textContent = tr('每部 36 秒', '36s each');
@@ -954,7 +988,8 @@ function playerText() {
   label($('#next'), tr('下一部', 'Next film'));
   sides.forEach((side, i) => {
     const sel = selectors[i],
-      down = side.querySelector('a');
+      down = side.querySelector('a[download]'),
+      prompt = side.querySelector('.film-prompt');
     sel.replaceChildren();
     for (const id of ['reel', ...numbers]) {
       const prefix = id === 'reel' ? '' : id + ' · ';
@@ -965,6 +1000,9 @@ function playerText() {
     label(down, tr('下载 ', 'Download ') + nameOf(pair[i]));
     down.href = path(pair[i], 'mp4');
     down.download = 'Moonbound-' + pair[i] + '-' + lang + '.mp4';
+    prompt.href = promptUrl(pair[i]);
+    prompt.textContent = tr('提示词 ↗', 'Prompt ↗');
+    label(prompt, tr('提示词 · ', 'Prompt · ') + nameOf(pair[i]));
   });
   paintAudio();
   paintBar();

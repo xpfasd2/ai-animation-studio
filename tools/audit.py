@@ -8,6 +8,10 @@ import zipfile
 import ast
 from urllib.parse import unquote
 from PIL import Image
+if __package__:
+    from .prompts import library, booklet
+else:
+    from prompts import library, booklet
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/pixel-explainer"
@@ -46,7 +50,7 @@ def check_bundle():
 
 
 def check_links():
-    docs = list(ROOT.glob("*.md")) + list(SKILL.rglob("*.md"))
+    docs = list(ROOT.glob("*.md")) + list(SKILL.rglob("*.md")) + list((SITE / "prompts").glob("*.md"))
     for doc in docs:
         for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf8")):
             if target.startswith(("https://", "http://", "#")):
@@ -55,6 +59,15 @@ def check_links():
             need(path.is_relative_to(ROOT) and path.exists(), f"{doc} -> {target}")
     for name in ("index.html", "show.js", "catalog.js", "style.css", "mark.svg", ".nojekyll"):
         need((SITE / name).is_file(), name)
+
+
+def check_prompts():
+    folder = SITE / "prompts"
+    need((folder / "prompts.js").read_text("utf8") == library(), "Run tools/prompts.py")
+    need("prompts.js" in (folder / "index.html").read_text("utf8"), "Prompt gallery")
+    for lang in ("en", "zh"):
+        need((folder / f"{lang}.md").read_text("utf8") == booklet(lang), f"Outdated {lang} prompts")
+    print("OK: 42 film briefs in English and Chinese, interactive gallery data and Markdown")
 
 
 def check_media():
@@ -128,10 +141,9 @@ def check_stories():
 
 
 if __name__ == "__main__":
+    check_prompts()
     check_bundle()
     check_links()
     check_media()
     check_stories()
-    print(
-        "OK: local links, catalog, posters, README animations, skill archive, subtitles and video hashes"
-    )
+    print("OK: local links, catalog, posters, README animations, skill archive, subtitles and video hashes")

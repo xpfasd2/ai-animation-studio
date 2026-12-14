@@ -1,0 +1,159 @@
+"""Print an editable direction prompt for any film. Standard library only."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+SOURCE = Path(__file__).resolve().parents[1] / "assets/directions.json"
+DIRECTIONS = json.loads(SOURCE.read_text(encoding="utf8"))
+INDEX = {item["id"]: item for item in DIRECTIONS}
+
+
+def prompt(key, lang, topic=None):
+    """Language selects the briefing text. Both deliverables stay in the brief."""
+    item = INDEX[key]
+    zh = lang == "zh"
+    title = item[lang]
+    look = item["art_" + lang]
+    night = key.isdigit() and int(key) >= 31
+    if topic:
+        look = item["transfer_" + lang]
+        if night:
+            start = (
+                f"用 $pixel-explainer 的 {key}「{title}」为《{topic}》制作 36 秒原创竖屏无对白动画。"
+                "另画角色和道具。用目光交代愿望，用一次受挫和一次改变推动故事，片尾回到开场的构图。"
+                if zh
+                else f"Use $pixel-explainer for a new 36-second vertical, dialogue-free story about “{topic}” in {key} {title}. "
+                "Design original characters and props. Show a wish through a glance. Stage a setback and a change of approach, "
+                "then return to the opening composition."
+            )
+        else:
+            start = (
+                f"用 $pixel-explainer 的 {key}「{title}」为《{topic}》制作 30 秒原创竖屏科普。"
+                "先写出静音观看后观众能说出的答案。重画主体、场景和举例，开场留下线索，"
+                "用三个连续动作讲清因果，再用第二个例子验证，最后回到开场。"
+                if zh
+                else f"Use $pixel-explainer to create an original 30-second vertical explainer about “{topic}” in {key} {title}. "
+                "Write the takeaway for a muted viewing. Draw the new subject and setting. Plant a clue, stage three "
+                "linked actions that show why it happens, test a second example and return to the opening."
+            )
+    elif night:
+        start = (
+            f"用 $pixel-explainer 的 {key}「{title}」拍一部 36 秒竖屏无对白奔月短片。"
+            "左边的实践派反复试飞，右边的完美派留在地面。第 2、5、8、12.5、19.5、30 秒起飞。"
+            "每次试飞突出一次动作改进，第六次冲向月亮。"
+            if zh
+            else f"Use $pixel-explainer to animate a 36-second vertical, dialogue-free Moonbound story in {key} {title}. "
+            "The Doer on the left tests each ride. The Perfectionist stays on the ground. Launch at 2, 5, 8, 12.5, "
+            "19.5 and 30 seconds. Show an improvement at each attempt and reach the Moon on the sixth."
+        )
+    elif key == "moon":
+        start = (
+            "用 $pixel-explainer 制作 9 秒像素天文短片《月亮怎么像香蕉？》。前 2.25 秒并排展示两条弧线，"
+            "接着用 2.25 秒展示阳光照亮的半球，最后 4.5 秒同时展示绕行和地面视角。标明示意比例。"
+            if zh
+            else "Use $pixel-explainer to make a nine-second pixel astronomy short. Why does the Moon look like a banana? "
+            "Show the two arcs for 2.25 seconds, reveal the sunlit hemisphere for 2.25 seconds and spend 4.5 seconds "
+            "comparing the orbit with the view from Earth. Mark the scale as illustrative."
+        )
+    elif key == "shadow":
+        start = (
+            "用 $pixel-explainer 制作 10 秒等距动画《影子会往哪边走？》。示意点光源高度取立柱的两倍。"
+            "前 3 秒灯向左移，中间 3 秒指出挡光位置，后 4 秒向右反向验证。"
+            if zh
+            else "Use $pixel-explainer to animate a ten-second isometric short about which way a shadow moves. "
+            "Place the point source twice as high as the post in this example. Move it left for three seconds, "
+            "show where light is blocked for three and reverse the experiment in the last four."
+        )
+    else:
+        start = (
+            f"用 $pixel-explainer 的 {key}「{title}」制作 30 秒竖屏科普《冰汽水为什么会冒汗？》。"
+            "前 7.5 秒对照同环境的两罐密封汽水，随后推进罐壁。14–23 秒演示外壁降至露点以下、"
+            "空气中的水蒸气凝结。用眼镜起雾呼应，最后回到开场的水珠。"
+            if zh
+            else f"Use $pixel-explainer to make a 30-second vertical short in {key} {title}. Why does a cold can sweat? "
+            "Compare two sealed cans in the same air for 7.5 seconds, then push toward the metal. From 14 to 23 seconds "
+            "show water vapor condensing outside as the surface cools below the dew point. Match to fogging glasses "
+            "and return to the opening drop."
+        )
+    if night and topic:
+        finish = (
+            "动作分为蓄势、接触和回弹。逐帧核对重心与视线，用原创配乐和音效回应关键动作。"
+            "输出 1080×1920、每秒 30 帧的两版 MP4，分别绘制中英文名牌和片尾，附分镜与源码。"
+            if zh
+            else "Separate anticipation, contact and recovery. Step through changes in balance and gaze. Score the key "
+            "movements with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with English and "
+            "Chinese labels and endings, plus storyboards and source."
+        )
+    elif night:
+        finish = (
+            "给动作留出蓄势、接触和回弹。逐帧检查登乘和落地，确认坐稳、视线连贯。用原创配乐和音效标出撞击。"
+            "输出 1080×1920、每秒 30 帧的两版 MP4，分别使用中英文名牌与片尾，附分镜与源码。"
+            if zh
+            else "Separate anticipation, contact and recovery. Step through boarding and landing to check the seat and gaze. "
+            "Score the impacts with original music and effects. Deliver two 1080×1920 MP4s at 30 fps with Chinese and "
+            "English labels and endings, plus boards and source."
+        )
+    else:
+        test = (
+            ("核实关键说法，注明示例条件。" if zh else "Verify claims and qualify the example. ")
+            if topic or not key.isdigit()
+            else (
+                "检查罐体与高光独立，温标用水滴表示凝结，水珠始终在罐外。"
+                if zh
+                else "Keep reflections independent of the can, use a drop on the gauge and keep all beads outside. "
+            )
+        )
+        finish = test + (
+            "缩到手机宽度检查关键帧和字幕。输出 1080×1920、每秒 24 帧的中英文两版 MP4，各配对应旁白和字幕，附 SRT 和源码。"
+            if zh
+            else "Check the key poses and captions at phone width. Deliver separate Mandarin and English 1080×1920 MP4s "
+            "at 24 fps with matching narration and captions, SRT files and source."
+        )
+    return "\n\n".join((start, look, finish))
+
+
+def catalog():
+    return [
+        {
+            **{k: item[k] for k in ("id", "zh", "en")},
+            **{"topic_" + lg: prompt(item["id"], lg, "__TOPIC__") for lg in ("zh", "en")},
+            **{"prompt_" + lg: prompt(item["id"], lg) for lg in ("zh", "en")},
+        }
+        for item in DIRECTIONS
+    ]
+
+
+def main():
+    # Keep prompts portable when the Windows console is redirected to a pipe or file.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("id", nargs="?", help="00–39, moon (A) or shadow (B). Omit for the catalog.")
+    p.add_argument("--lang", choices=("zh", "en", "both"), default="both")
+    p.add_argument("--topic", help="Transfer the visual direction to a new subject")
+    args = p.parse_args()
+    if not args.id:
+        if args.topic:
+            p.error("choose a style ID before using --topic")
+        for item in DIRECTIONS:
+            print(item["id"], item["zh"], "/", item["en"])
+        return
+    value = args.id.strip().lower().removeprefix("#")
+    if not value:
+        p.error("use a film number, moon or shadow")
+    key = {"a": "moon", "b": "shadow"}.get(value, value.zfill(2))
+    if args.topic is not None:
+        args.topic = args.topic.strip()
+        if not args.topic:
+            p.error("supply a topic")
+    if key not in INDEX:
+        p.error("use 00–39, moon or shadow")
+    for lang in ("zh", "en") if args.lang == "both" else (args.lang,):
+        print(prompt(key, lang, args.topic))
+
+
+if __name__ == "__main__":
+    main()

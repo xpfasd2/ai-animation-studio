@@ -1,7 +1,9 @@
 'use strict';
 const copy = {
   en: {
-    moonbound: 'Moonbound · 9 new shorts',
+    moonbound: 'Moonbound · 9 shorts',
+    studio: 'Prompt Studio',
+    filmPrompt: 'Prompt ↗',
     more: 'More experiments',
     moon: 'A banana in the sky?',
     shadow: 'Which way will the shadow go?',
@@ -29,7 +31,7 @@ const copy = {
     two: 'Inside the skill folder, install the dependencies with Python 3.12.',
     one: 'Unzip the download into your Codex skills directory. The folder should look like this.',
     three: 'Open a new Codex session and try this prompt.',
-    prompt: '$pixel-explainer Render the English and Mandarin versions of the Shadow Play soda film, style 21. Use the bundled voices.',
+    prompt: '$pixel-explainer Animate the cold can in style 21, Shadow Play. Stagger the puppet joints and tassels. Show drops merging outside the can. Check the close-up at phone width and render both languages with the bundled voices.',
     make: 'Make your own film',
     error: 'Could not load this clip. Check that the media folders are next to index.html.',
     previous: 'Previous',
@@ -41,7 +43,9 @@ const copy = {
     reelName: 'Showreel'
   },
   zh: {
-    moonbound: '奔月计划 · 9 部全新故事短片',
+    moonbound: '奔月计划 · 9 部短片',
+    studio: '提示词工坊',
+    filmPrompt: '提示词 ↗',
     more: '换个问题试试',
     moon: '月亮怎么像香蕉？',
     shadow: '影子会往哪边走？',
@@ -69,7 +73,7 @@ const copy = {
     two: '进入 Skill 文件夹，使用 Python 3.12 安装依赖。',
     one: '下载 ZIP，解压到 Codex 技能目录。检查文件是否位于这个路径。',
     three: '打开新的 Codex 会话，试试这条提示词。',
-    prompt: '$pixel-explainer 用 21 号灯影奇谈画风，分别制作中英文版的冰汽水科普片，使用内置旁白。',
+    prompt: '$pixel-explainer 用 21 号灯影奇谈制作冰汽水科普片。让皮影关节先动，流苏随后摆回，近景看清罐外的小水珠如何汇合。按手机宽度检查字幕，用内置旁白导出中英文两版。',
     make: '做自己的科普片',
     error: '无法加载影片，请检查语言文件夹与 index.html 是否保存在同一目录。',
     previous: '上一支',
@@ -103,10 +107,12 @@ let group = 0,
 const key = n => n === -1 ? 'reel' : films[n].id;
 const src = (n, ext) => lang + '/' + key(n) + '.' + ext;
 const label = n => n === -1 ? t('reelName') : key(n) + '  ' + films[n][lang];
+const promptUrl = id => 'prompts/index.html?lang=' + lang + (id ? '&id=' + id : '');
 
 function render() {
   document.documentElement.lang = lang;
-  $('#moonbound').href = 'night/index.html?lang=' + lang;
+  if ($('#moonbound')) $('#moonbound').href = 'night/index.html?lang=' + lang;
+  $('#prompts').href = promptUrl();
   document.title = 'Pixel Explainer · ' + t('can') + ' ' + t('worlds');
   all('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   all('[data-lang]').forEach(el => el.setAttribute('aria-pressed', el.dataset.lang === lang));
@@ -221,12 +227,16 @@ function change() {
   active().forEach((v, j) => {
     const n = ids[j],
       p = picks[j],
-      link = slots[j].querySelector('a');
+      link = slots[j].querySelector('a[download]'),
+      prompt = slots[j].querySelector('.film-prompt');
     p.replaceChildren(...[...(dual ? [] : [-1]), ...films.map((_, i) => i)].map(i => new Option(label(i), i)));
     p.value = n;
     p.setAttribute('aria-label', t('style') + ' ' + (j ? 'B' : 'A'));
     link.href = src(n, 'mp4');
     link.download = 'pixel-explainer-' + key(n) + '-' + lang + '.mp4';
+    prompt.href = promptUrl(n < 0 ? '' : key(n));
+    prompt.textContent = n < 0 ? t('studio') + ' ↗' : t('filmPrompt');
+    prompt.setAttribute('aria-label', t('studio') + ' · ' + label(n));
     v.setAttribute('aria-label', label(n));
     v.poster = src(n < 0 ? 0 : n, 'jpg');
     v.src = link.href;
@@ -357,7 +367,8 @@ function story(id, at) {
   extra.poster = lang + '/' + id + '.jpg';
   extra.currentTime = at;
   extra.play().catch(() => {});
-  all('#save a').forEach((link, k) => {
+  $('#save .film-prompt').href = promptUrl(id);
+  all('#save a[download]').forEach((link, k) => {
     link.href = lang + '/' + id + (k ? '.srt' : '.mp4')
   })
 }

@@ -1,6 +1,6 @@
 # Pixel Explainer · 动画片场
 
-[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
+[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [42 条提示词](docs/prompts/zh.md) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
 
 用这套 Codex Skill 和 Python 制作竖屏动画。**40 种画风**涵盖 31 款科普动画和 9 款全新故事短片。每款都有中英文版，连同混剪和番外共 **88 支视频**。
 
@@ -35,6 +35,19 @@
 
 **互动放映室**　下载仓库后，双击 [docs/index.html](docs/index.html)。播放中可以切换语言，还能在同一秒比较两种画风、切换两侧声音和保存单片。下表也可以直接打开 MP4。若 GitHub 只显示文件信息，可点下载按钮观看。
 
+## 找一条提示词，改出下一个镜头
+
+[逐条看中文提示词](docs/prompts/zh.md) · [English prompts](docs/prompts/en.md) · [打开离线提示词库](docs/prompts/index.html)
+
+青花瓷的釉光怎样沿弧面游走？玉兔坐稳后，耳朵什么时候弹起？灯架滚轮和影尖怎样同步移动？40 款画风与两支番外各有一份中英文提示词，写明节奏、材质、关键动作与验收位置。下载仓库后打开提示词库，可以一边看片一边改写。点 **换主题**，输入新题材，就能在本地生成沿用这款画风的新提示词。复制到已安装 Skill 的会话中即可继续制作。GitHub 上可以直接阅读文字版。
+
+在 Skill 目录执行下列命令，分别获取样片提示词和换题提示词。生成视频请使用下方的渲染命令。
+
+```sh
+python scripts/brief.py 33 --lang zh
+python scripts/brief.py 04 --topic "自行车打气筒怎样工作" --lang zh
+```
+
 ## 快速上手
 
 1. 下载 [pixel-explainer.zip](docs/pixel-explainer.zip)，将里面的 pixel-explainer 目录解压到 `~/.agents/skills/` 或[当前 Codex 客户端的技能目录](https://developers.openai.com/codex/skills/)。检查下一级文件是否为 `pixel-explainer/SKILL.md`。已有同名目录时先备份。
@@ -50,7 +63,7 @@ python scripts/demo.py output 21 30 --lang both --jobs 2
 
 第一条渲染命令生成月夜火柴人和磷光雷达，每支 36 秒、每秒 30 帧。后两条命令预览并渲染灯影奇谈和夜光菌林，每支 30 秒、每秒 24 帧。两个系列的 1080 × 1920 母版都写入 output/zh 和 output/en。内存有限时把 --jobs 改为 1。渲染内置示例无需 API 密钥。
 
-> $pixel-explainer 用 21 号灯影奇谈和 30 号夜光菌林各做一版冰汽水动画，使用内置中文配音，比较眼镜起雾的镜头。
+> $pixel-explainer 对比 21 号灯影奇谈和 30 号夜光菌林第 23 秒与第 25 秒的画面。精修镜片起雾的过程，保留清晰的镜框，先出现细雾珠，再逐渐连成一片。用内置中文配音输出两版成片。
 
 > $pixel-explainer 为什么铅笔插进水里看起来会弯？请沿用 04 号工程蓝图的画法，画出光线经过水面时的路径，做成 20 秒中英文双语短片，配字幕和音乐。
 

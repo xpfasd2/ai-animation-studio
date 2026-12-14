@@ -7,6 +7,7 @@ from PIL import Image, ImageFont, ImageDraw
 import numpy as np
 from voice import mix, FF, ff, SR
 from soundtrack import compose
+from finishing import rise, WORDS
 
 INK = "#102546"
 WHITE = "#fffef2"
@@ -142,13 +143,30 @@ def produce(project, out, mode, draft=False, fps=24, clean=False, manifest="plan
         if not clean:
             for a, b, txt in subs:
                 if a <= t < b:
+                    sy = rise(t - a) / 5
+
+                    def accent(line):
+                        if "*" in line:
+                            return line
+                        for word in ("月球","月亮","阳光","影子","左移","右走","shadow","sunlight","moon","left","right",*WORDS):
+                            start = line.casefold().find(word.casefold())
+                            if start >= 0:
+                                return (
+                                    line[:start]
+                                    + "*"
+                                    + line[start : start + len(word)]
+                                    + "*"
+                                    + line[start + len(word) :]
+                                )
+                        return line
+
                     if len(txt) > 26 and " " in txt:
                         cuts = [i for i, k in enumerate(txt) if k == " "]
                         cut = min(cuts, key=lambda i: abs(i - len(txt) / 2))
                         for j, part in enumerate((txt[:cut], txt[cut + 1 :])):
-                            label(im, 108, 314 + 15 * j, part, 11.7, WHITE, "sub", 190)
+                            label(im, 108, 314 + 15 * j + sy, accent(part), 11.7, WHITE, "sub", 190)
                     else:
-                        label(im, 108, 321, txt.rstrip("，。"), 13.5, WHITE, "sub", 189)
+                        label(im, 108, 321 + sy, accent(txt.rstrip("，。")), 13.5, WHITE, "sub", 189)
                     break
         return im
 

@@ -8,8 +8,10 @@ import skia as s
 import os
 
 if __package__:
+    from . import refine_first
     from .font_paths import font_path
 else:
+    import refine_first
     from font_paths import font_path
 
 EN = os.environ.get("PIXEL_LANG", "zh") == "en"
@@ -206,6 +208,7 @@ def marks():
 
 
 def wet(c, kind, t, amount):
+    refine_first.finish(c, kind, t, amount)
     if amount <= 0:
         return
     for i, (x, y, r, v) in enumerate(
@@ -1053,6 +1056,7 @@ def swiss(c, idx, u, t):
 def draw(n, idx, u, t):
     surf, c = plate(CREAM)
     [blueprint, neon, swiss][n - 4](c, idx, u, t)
+    refine_first.scene(c, n, idx, u, t)
     data = surf.makeImageSnapshot()
     order = "BGRX" if data.colorType() == s.kBGRA_8888_ColorType else "RGBX"
     return Image.frombytes("RGB", (1080, 1920), data.tobytes(), "raw", order)

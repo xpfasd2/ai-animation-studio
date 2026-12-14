@@ -22,7 +22,10 @@
 <h1><span data-t="can"></span><br><strong data-t="worlds"></strong></h1>
 <p data-t="desc"></p>
 <div class="actions"><button class="btn primary" id="reel"><i class="play"></i><span data-t="reel"></span><b>0:30</b></button><button class="btn ghost" id="compare"><svg viewBox="0 0 24 24"><path d="M2 4h8v16H2zM14 4h8v16h-8z"/></svg><span data-t="pair"></span></button></div>
+<div class="collections">
 <a id="moonbound" href="night/index.html?lang=en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path fill="#ffd74c" d="M15 5a7 7 0 1 0 4 10A7 7 0 0 1 15 5Z"/></svg><span data-t="moonbound"></span> →</a>
+<a id="prompts" href="prompts/index.html?lang=en"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="22" height="22" x="1" y="1" rx="5"/><path fill="none" stroke="#ffd74c" stroke-width="2" d="m6 7 5 5-5 5m6 0h6"/></svg><span data-t="studio"></span> →</a>
+</div>
 </div>
 <div class="feature">
 <svg class="burst" viewBox="0 0 100 100"><path d="m50 0 5 35 21-26-11 29 35-9-30 20 29 8-32 4 18 30-29-23-7 32-5-30-29 22 20-32-35-3 30-9-26-18 32 7-12-28 20 25Z"/></svg>
@@ -38,12 +41,12 @@
 </main>
 <footer class="frame"><a href="#top" class="brand"><img alt="" src="mark.svg">Pixel Explainer</a>
 <small data-t="credit"></small><a href="#top" data-t="up"></a></footer>
-<dialog id="example"><div class="moviehead"><b id="subject"></b><div class="spacer"></div><div class="locale"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button></div><button class="close" id="closeStory">×</button></div><video controls playsinline preload="none"></video><div id="save"><a download>↓ MP4</a><a download>↓ SRT</a></div></dialog>
+<dialog id="example"><div class="moviehead"><b id="subject"></b><div class="spacer"></div><div class="locale"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button></div><button class="close" id="closeStory">×</button></div><video controls playsinline preload="none"></video><div id="save"><a download>↓ MP4</a><a download>↓ SRT</a><a class="film-prompt" data-t="filmPrompt"></a></div></dialog>
 <dialog id="player"><div class="viewer">
 <div class="moviehead"><span class="badge" id="badge"></span><div class="spacer"></div><div class="locale"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button></div><button class="close" id="exit">×</button></div>
 <div id="slots">
-<div class="slot"><div class="picker"><select id="a"></select><a download>↓ MP4</a></div><video preload="none" playsinline></video></div>
-<div class="slot" hidden><div class="picker"><select id="b"></select><a download>↓ MP4</a></div><video muted preload="none" playsinline></video></div>
+<div class="slot"><div class="picker"><select id="a"></select><a download>↓ MP4</a><a class="film-prompt" data-t="filmPrompt"></a></div><video preload="none" playsinline></video></div>
+<div class="slot" hidden><div class="picker"><select id="b"></select><a download>↓ MP4</a><a class="film-prompt" data-t="filmPrompt"></a></div><video muted preload="none" playsinline></video></div>
 </div>
 <div class="ctrl"><button id="pause">▶</button><input type="range" id="seek" step=".04" min="0" max="30" value="0"><output id="time">0:00</output><button id="mute"></button></div>
 <div class="tools"><button id="prev">←</button><button id="toggle"></button><a id="srt" download>↓ SRT</a><button id="next">→</button></div>
