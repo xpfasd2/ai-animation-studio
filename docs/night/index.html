@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>奔月计划 · Moonbound</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #090d16;
+  --light: #fff8ea;
+  --amber: #ffd28c;
+  --soft: #b3b9c8;
+  --line: #ffffff24;
+  --serif: Georgia, 'Songti SC', 'STSong', SimSun, serif;
+  --mono: Consolas, 'SFMono-Regular', monospace
+}
+* {
+  box-sizing: border-box
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--light);
+  font: 16px/1.5 Arial, 'Microsoft YaHei', sans-serif
+}
+body:has(dialog[open]) {
+  overflow: hidden
+}
+a,
+button,
+select,
+input {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none
+}
+button,
+a,
+.art img {
+  transition: color .23s, background .23s, transform .35s, border-color .23s
+}
+button:hover,
+a:hover {
+  color: var(--amber)
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px
+}
+h1,
+h2,
+p {
+  margin: 0
+}
+svg {
+  display: block;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.65;
+  width: 20px;
+  height: 20px
+}
+.wrap {
+  width: min(89%, 1390px);
+  margin: auto
+}
+nav,
+.brand,
+.lang,
+.actions,
+.btn,
+.section,
+.tiletext,
+.tiletext span,
+.meta,
+footer,
+.row,
+.bar,
+.pairHead,
+.menu {
+  display: flex;
+  align-items: center
+}
+nav,
+footer {
+  justify-content: space-between
+}
+nav {
+  height: 80px;
+  border-bottom: 1px solid var(--line)
+}
+.brand {
+  gap: 12px;
+  font: bold 15px Arial, sans-serif;
+  letter-spacing: .14em
+}
+.brand svg {
+  height: 38px;
+  width: 38px;
+  color: var(--amber)
+}
+.brand small {
+  border-left: 1px solid var(--line);
+  padding-left: 19px;
+  margin-left: 6px;
+  font: 13px var(--mono);
+  color: var(--soft)
+}
+.lang {
+  gap: 14px;
+  font-size: 14px;
+  color: #a2a8ba
+}
+.lang button[aria-pressed=true] {
+  color: var(--amber);
+  font-weight: bold
+}
+.lang i {
+  display: block;
+  height: 13px;
+  border-left: 1px solid #ffffff52
+}
+#sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse 52% 77% at 76% 48%, #33304d66, #18223c55 53%, transparent 100%), linear-gradient(180deg, #0d1220 0%, var(--bg) 100%)
+}
+#dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .72
+}
+.hero {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  padding: clamp(38px, 4.1vw, 78px) 0 clamp(30px, 3.5vw, 65px)
+}
+.kicker {
+  font: 12px/1.5 var(--mono);
+  letter-spacing: .21em;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 13px
+}
+.kicker:before {
+  content: "";
+  display: inline-block;
+  height: 1px;
+  width: 39px;
+  background: var(--amber)
+}
+h1 {
+  font: normal clamp(64px, 7.9vw, 126px)/1.17 var(--serif);
+  margin: 15px 0 18px;
+  letter-spacing: .04em;
+  white-space: nowrap
+}
+:lang(en) h1 {
+  font-size: clamp(52px, 7.35vw, 116px);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  margin: 10px 0 16px
+}
+.story {
+  font-size: clamp(15px, 1.15vw, 19px);
+  color: #c2c8d4;
+  line-height: 1.85;
+  max-width: 25em
+}
+:lang(en) .story {
+  max-width: 24em;
+  line-height: 1.63
+}
+.actions {
+  gap: 14px;
+  margin-top: 35px
+}
+.btn {
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 21px;
+  gap: 10px;
+  border: 1px solid #ffffff47;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: bold
+}
+.btn:hover {
+  border-color: var(--amber);
+  transform: translateY(-2px)
+}
+#reel {
+  color: #161719;
+  background: var(--amber);
+  border-color: var(--amber)
+}
+#reel:hover {
+  background: #ffe4b5
+}
+.btn b {
+  font: 14px var(--mono);
+  margin-left: 6px;
+  padding-left: 14px;
+  border-left: 1px solid #8e6e48aa
+}
+.art {
+  position: relative;
+  aspect-ratio: 1.52;
+  isolation: isolate
+}
+.art .orbit {
+  position: absolute;
+  inset: -6% -8%;
+  width: 116%;
+  height: 112%;
+  stroke-width: 1px;
+  color: #efc38a90;
+  z-index: -1;
+  overflow: visible
+}
+.panel {
+  position: absolute;
+  width: 31.2%;
+  top: 0;
+  bottom: 0;
+  border-radius: 50% 50% 4px 4px/24% 24% 4px 4px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px #0005;
+  background: #101521
+}
+.panel:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #090c17be, transparent 18%);
+  border: 1px solid #ffffff29;
+  border-radius: inherit
+}
+.panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  display: block
+}
+.panel:hover img,
+.panel:focus-visible img {
+  transform: scale(1.07)
+}
+.panel:nth-of-type(1) {
+  top: 15%;
+  left: 1%;
+  bottom: 4%
+}
+.panel:nth-of-type(2) {
+  left: 34.4%
+}
+.panel:nth-of-type(3) {
+  top: 8%;
+  left: 67.8%;
+  bottom: 12%
+}
+.spark {
+  position: absolute;
+  color: var(--amber);
+  z-index: 2;
+  fill: currentColor;
+  stroke: none;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 0 7px #ffb25377)
+}
+
+.art .gem {
+  left: 31%;
+  top: 13%;
+  width: 38px;
+  height: 38px
+}
+.art .small {
+  left: 91%;
+  bottom: 4%;
+  width: 15px;
+  height: 15px
+}
+.section {
+  border-top: 1px solid var(--line);
+  padding: 30px 0 24px;
+  gap: 15px
+}
+h2 {
+  font: normal clamp(26px, 2.4vw, 38px) var(--serif);
+  letter-spacing: .035em
+}
+:lang(en) h2 {
+  letter-spacing: -.035em
+}
+.meta {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 14px;
+  gap: 12px
+}
+.meta span+span:before {
+  content: "·";
+  margin-right: 12px
+}
+.section svg {
+  color: var(--amber);
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  stroke: none
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 32px)
+}
+.tile {
+  position: relative;
+  isolation: isolate;
+  background: #101624;
+  border-radius: 6px;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  text-align: left
+}
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  transition: transform .45s;
+  z-index: -2
+}
+.tile:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, #04050afc, #080a12ba 10%, transparent 28%);
+  border: 1px solid #ffffff21;
+  border-radius: inherit;
+  z-index: -1
+}
+.tile:hover img,
+.tile:focus-visible img {
+  transform: scale(1.045)
+}
+.tiletext {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 6%;
+  justify-content: space-between
+}
+.tiletext span {
+  font: normal clamp(21px, 1.8vw, 31px)/1.15 var(--serif);
+  gap: 14px
+}
+.tile em {
+  font: 15px var(--mono);
+  color: var(--amber);
+  letter-spacing: 1px
+}
+.tile .round {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff6b;
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  transition: background .2s, color .2s;
+  flex: none
+}
+.tile .round svg {
+  width: 16px;
+  height: 16px
+}
+.tile:hover .round {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--bg)
+}
+footer {
+  margin-top: 55px;
+  padding: 26px 0 40px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--soft);
+  gap: 10px
+}
+footer a {
+  white-space: nowrap
+}
+dialog {
+  background: #101520;
+  color: var(--light);
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-height: 98vh;
+  max-height: 98dvh;
+  width: min(96vw, calc(54vh - 20px), 560px);
+  max-width: 96vw
+}
+dialog::backdrop {
+  background: #02040acc;
+  backdrop-filter: blur(10px)
+}
+dialog.dual {
+  width: min(96vw, calc(100vh - 42px), 1050px)
+}
+.row,
+.pairHead,
+.bar,
+.menu {
+  gap: 12px
+}
+.row {
+  justify-content: space-between
+}
+.row .lang {
+  margin-left: auto;
+  font-size: 13px
+}
+#title {
+  font-size: 14px;
+  font-weight: bold
+}
+#close,
+#play,
+#prev,
+#next {
+  height: 32px;
+  width: 32px;
+  display: grid;
+  place-items: center
+}
+#close {
+  margin-right: -4px
+}
+#slots {
+  display: flex;
+  gap: 12px
+}
+.side {
+  min-width: 0;
+  flex: 1
+}
+.pairHead {
+  justify-content: space-between;
+  min-height: 42px;
+  font-size: 14px
+}
+select {
+  font-weight: 600;
+  min-width: 0;
+  max-width: 78%;
+  text-overflow: ellipsis
+}
+option {
+  color: var(--light);
+  background: var(--bg)
+}
+.pairHead a {
+  font: 14px var(--mono);
+  white-space: nowrap;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 4px
+}
+.pairHead svg {
+  width: 16px
+}
+video {
+  display: block;
+  cursor: pointer;
+  aspect-ratio: 9/16;
+  object-fit: contain;
+  margin: auto;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(95vh - 198px);
+  max-height: calc(95dvh - 198px);
+  background: #070910;
+  border-radius: 4px
+}
+.bar {
+  min-height: 50px
+}
+#seek {
+  flex: 1;
+  min-width: 30px;
+  accent-color: var(--amber)
+}
+#sound {
+  font-size: 13px;
+  min-height: 32px;
+  white-space: nowrap
+}
+#time {
+  color: var(--soft);
+  font: 13px var(--mono)
+}
+.menu {
+  justify-content: space-between;
+  font-size: 14px
+}
+.menu button {
+  background: #1e2636;
+  border-radius: 5px;
+  padding: 6px 12px;
+  min-width: 42px
+}
+.warn {
+  color: var(--amber);
+  padding: 10px 0 0
+}
+@media(max-width:1040px) {
+  .wrap {
+    width: 92%
+  }
+  .hero {
+    grid-template-columns: 47% 53%
+  }
+  .brand {
+    font-size: 14px
+  }
+  nav {
+    height: 68px
+  }
+  .story {
+    max-width: 22em;
+    font-size: 15px
+  }
+  :lang(en) .story {
+    max-width: 22em
+  }
+  .btn {
+    min-height: 45px;
+    padding: 0 16px;
+    font-size: 14px
+  }
+  .actions {
+    gap: 10px;
+    margin-top: 24px
+  }
+  .tiletext span {
+    gap: 10px
+  }
+  .tile .round {
+    width: 35px;
+    height: 35px
+  }
+  .tiletext span {
+    font-size: 20px
+  }
+  .tile em {
+    font-size: 13px
+  }
+}
+@media(max-width:810px) {
+  .hero {
+    grid-template-columns: 50% 50%
+  }
+  .brand small {
+    display: none
+  }
+  .btn b {
+    display: none
+  }
+  .btn {
+    padding: 0 14px
+  }
+  h1 {
+    font-size: 7.7vw
+  }
+  .kicker {
+    font-size: 11px
+  }
+  .story,
+  :lang(en) .story {
+    font-size: 14px;
+    max-width: 92%
+  }
+  .art {
+    aspect-ratio: 1.33
+  }
+  .art .gem {
+    width: 25px;
+    height: 25px
+  }
+  .tile .round {
+    width: 30px;
+    height: 30px
+  }
+  .tiletext span {
+    font-size: 18px
+  }
+}
+@media(max-width:690px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0;
+    text-align: center
+  }
+  .kicker,
+  .actions {
+    justify-content: center
+  }
+  .kicker:before,
+  .kicker:after {
+    content: "";
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--amber)
+  }
+  h1,
+  :lang(en) h1 {
+    font-size: clamp(55px, 12vw, 78px);
+    margin: 12px 0
+  }
+  .story,
+  :lang(en) .story {
+    margin: auto;
+    line-height: 1.7;
+    max-width: min(92%, 360px)
+  }
+  .actions {
+    margin-top: 20px
+  }
+  .btn b {
+    display: block;
+    font-size: 12px;
+    padding-left: 9px;
+    margin: 0
+  }
+  .art {
+    width: min(97%, 520px);
+    aspect-ratio: 1.66;
+    margin: 25px 0 0
+  }
+  nav {
+    height: 60px
+  }
+  .brand {
+    font-size: 13px;
+    gap: 8px;
+    letter-spacing: .1em
+  }
+  .brand svg {
+    width: 30px;
+    height: 30px
+  }
+  .lang {
+    font-size: 13px;
+    gap: 10px
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px
+  }
+  .tile {
+    aspect-ratio: 9/13
+  }
+  .tile:last-child {
+    grid-column: 1/3;
+    aspect-ratio: 1.1
+  }
+  .tile:last-child img {
+    object-position: 50% 52%
+  }
+  .tiletext span {
+    font-size: clamp(17px, 3.5vw, 21px);
+    gap: 8px
+  }
+  .tile em {
+    font-size: 12px
+  }
+  .tile .round {
+    width: 28px;
+    height: 28px
+  }
+  .section {
+    gap: 9px;
+    padding: 20px 0 18px
+  }
+  .section svg {
+    width: 16px;
+    height: 16px
+  }
+  .meta {
+    font-size: 12px;
+    gap: 7px
+  }
+  .meta span+span:before {
+    margin-right: 7px
+  }
+  footer {
+    margin-top: 32px;
+    padding: 20px 0 25px;
+    font-size: 12px
+  }
+  dialog {
+    padding: 10px 12px
+  }
+  #slots {
+    gap: 8px
+  }
+  .dual .pairHead {
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 8px 0
+  }
+  .dual select {
+    font-size: 13px;
+    max-width: 100%;
+    width: 100%
+  }
+  .dual .pairHead a {
+    font-size: 12px
+  }
+  .bar {
+    gap: 8px
+  }
+  .menu button {
+    padding: 5px 9px;
+    font-size: 13px
+  }
+  #time {
+    font-size: 12px
+  }
+}
+@media(max-width:495px) {
+  .grid {
+    gap: 10px
+  }
+  .tile .round {
+    display: none
+  }
+  .tiletext span {
+    font-size: 17px
+  }
+  .tiletext span {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px
+  }
+  .tile:after {
+    background: linear-gradient(0deg, #04050afc, #080a12aa 16%, transparent 35%)
+  }
+  .tile:last-child .tiletext {
+    padding: 4%
+  }
+  .meta span:last-child {
+    display: none
+  }
+}
+@media(max-width:365px) {
+  .btn b {
+    display: none
+  }
+  .tiletext span {
+    font-size: 16px
+  }
+  .brand {
+    font-size: 12px
+  }
+  .row {
+    gap: 8px
+  }
+  #title {
+    font-size: 13px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    transition: none !important
+  }
+}
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="star" viewBox="0 0 48 48"><path d="M24 0C26 19 29 22 48 24 29 26 26 29 24 48 22 29 19 26 0 24 19 22 22 19 24 0Z"/></symbol>
+<symbol id="start" viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><path d="M6 4H10V20H6ZM14 4H18V20H14Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="compareIcon" viewBox="0 0 24 24"><path d="M3 4H10V20H3ZM14 4H21V20H14Z"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M4 17V21H20V17"/></symbol>
+</defs></svg>
+<div id="sky">
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav><a href="#top" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" stroke-width="1.4"/><ellipse cx="20" cy="20" rx="21" ry="6" transform="rotate(-34 20 20)" stroke-width="1.1"/><circle cx="35" cy="5" r="2.6" fill="currentColor" stroke="none"/><path d="M15 13L26 20 15 27Z" stroke="none" fill="currentColor"/></svg>PIXEL EXPLAINER<small>VOL. 04</small></a>
+<div class="lang"><button lang="zh-CN" data-lang="zh">中文</button><i></i><button lang="en" data-lang="en">EN</button></div></nav>
+<section class="hero">
+<div>
+<p id="eyebrow" class="kicker"></p>
+<h1 id="name"></h1>
+<p class="story" id="story"></p>
+<div class="actions">
+<button class="btn" id="reel"><svg><use href="#start"/></svg><span></span><b>0:36</b></button>
+<button class="btn" id="compare"><svg><use href="#compareIcon"/></svg><span></span></button></div>
+</div>
+<div class="art">
+<svg class="orbit" viewBox="0 0 700 480" aria-hidden="true"><ellipse cx="350" cy="224" rx="351" ry="157" transform="rotate(-15 350 224)"/><ellipse cx="350" cy="224" rx="366" ry="175" transform="rotate(-15 350 224)" opacity=".35"/><circle cx="653" cy="76" r="4" fill="currentColor" stroke="none"/></svg>
+<svg class="spark gem" aria-hidden="true"><use href="#star"/></svg><svg class="spark small" aria-hidden="true"><use href="#star"/></svg>
+<button class="panel" data-id="33"><img alt=""></button><button class="panel" data-id="31"><img alt=""></button><button class="panel" data-id="37"><img alt=""></button>
+</div>
+</section>
+</div>
+</div>
+<main class="wrap">
+<div class="section"><svg><use href="#star"/></svg><h2 id="collection"></h2><div class="meta"><span id="total"></span><span id="length"></span><span id="soundtrack"></span></div></div>
+<div class="grid" id="grid"></div>
+<footer><span id="credits"></span><a id="toplink" href="#top"></a></footer>
+</main>
+<dialog id="player" aria-labelledby="title">
+<div class="row"><strong id="title"></strong><div class="lang"><button lang="zh-CN" data-lang="zh">中文</button><i></i><button lang="en" data-lang="en">EN</button></div>
+<button id="close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div>
+<div id="slots">
+<section class="side"><div class="pairHead"><select id="a"></select><a download><svg><use href="#save"/></svg>MP4</a></div><video preload="none" playsinline></video></section>
+<section class="side" hidden><div class="pairHead"><select id="b"></select><a download><svg><use href="#save"/></svg>MP4</a></div><video preload="none" playsinline muted></video></section>
+</div>
+<div class="bar"><button id="play"><svg><use href="#start"/></svg></button><input id="seek" type="range" value="0" min="0" max="36" step=".01"><output id="time"></output><button id="sound"></button></div>
+<div class="menu"><button id="prev"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12 11 20"/></svg></button><button id="mode"></button><button id="next"><svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12 13 20"/></svg></button></div>
+<div class="warn" role="status" hidden></div>
+</dialog>
+<script>
+'use strict';
+const $ = s => document.querySelector(s),
+  all = s => Array.from(document.querySelectorAll(s));
+const player = $('#player'),
+  videos = all('video'),
+  sides = all('.side'),
+  selectors = all('select');
+const films = {
+  31: ['月夜火柴人', 'Moonlit Sticks'],
+  32: ['磷光雷达', 'Phosphor Radar'],
+  33: ['朱金漆鲤', 'Gilded Koi'],
+  34: ['粉雪绘本', 'Pastel Ascent'],
+  35: ['铜版飞艇', 'Etched Airship'],
+  36: ['航空海报', 'Air Rally'],
+  37: ['透视飞鲼', 'X-Ray Manta'],
+  38: ['新艺术花庭', 'Art Nouveau'],
+  39: ['星盘列车', 'Astral Express'],
+  reel: ['混剪预告', 'Trailer']
+};
+const numbers = Object.keys(films).filter(id => id !== 'reel');
+const query = new URL(location.href).searchParams.get('lang');
+let lang = ['zh', 'en'].includes(query) ? query : /^en/i.test(navigator.language) ? 'en' : 'zh';
+let pair = ['31', '37'],
+  dual = false,
+  audio = 0,
+  clock = 0,
+  playing = false,
+  loading = false,
+  revision = 0;
+const tr = (zh, en) => lang === 'zh' ? zh : en;
+const nameOf = id => tr(...films[id]);
+const path = (id, ext) => lang + '/' + id + '.' + ext;
+const visible = () => dual ? videos : [videos[0]];
+const label = (el, text) => {
+  el.title = text;
+  el.setAttribute('aria-label', text);
+};
+const stamp = n => '0:' + String(Math.floor(n)).padStart(2, '0');
+const duration = () => !loading && Number.isFinite(videos[0].duration) ? videos[0].duration : 36;
+
+// Paint once at the current screen density. Keep the same stars after a resize.
+function stars() {
+  const canvas = $('#dust'),
+    ctx = canvas.getContext('2d'),
+    scale = Math.min(2, devicePixelRatio);
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  canvas.width = w * scale;
+  canvas.height = h * scale;
+  ctx.scale(scale, scale);
+  let s = 984;
+  const random = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < w * h / 2120; i++) {
+    const x = random() * w,
+      y = random() * h;
+    ctx.fillStyle = i % 4 ? '#acc8f6' : '#ffdfb6';
+    ctx.globalAlpha = (.14 + random() * .63) * Math.min(1, (h - y) / 120);
+    ctx.beginPath();
+    ctx.arc(x, y, .35 + random() ** 5 * 1.25, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function pageText() {
+  document.documentElement.lang = tr('zh-CN', 'en');
+  document.title = nameOfCollection() + ' · Pixel Explainer';
+  all('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $('#eyebrow').textContent = tr('MOONBOUND  /  31 — 39', 'ANIMATED SHORTS  /  31 — 39');
+  $('#name').textContent = nameOfCollection();
+  $('#story').innerHTML = tr('实践派先动手，完美派先画图。<br>六次试飞，九种画风。谁先抵达？',
+    'The Doer builds. The Perfectionist plans.<br>Six launches, nine styles. Who gets there first?');
+  $('#reel span').textContent = tr('播放预告', 'Play trailer');
+  $('#compare span').textContent = tr('双片对照', 'Compare');
+  $('#collection').textContent = tr('全部短片', 'All films');
+  $('#total').textContent = tr('9 部短片', '9 films');
+  $('#length').textContent = tr('每部 36 秒', '36s each');
+  $('#soundtrack').textContent = tr('配乐 · 无对白', 'Music, no dialogue');
+  $('#credits').textContent = tr('奔月计划　/　无对白动画短片集', 'Moonbound  /  Animated shorts');
+  $('#toplink').textContent = tr('回到顶部 ↑', 'Back to top ↑');
+  $('#grid').innerHTML = numbers.map(id =>
+    '<button class="tile" data-id="' + id + '"><img alt=""><span class="tiletext"><span><em>' + id +
+    '</em>' + nameOf(id) + '</span><i class="round"><svg><use href="#start"/></svg></i></span></button>').join('');
+  for (const b of all('[data-id]')) {
+    const id = b.dataset.id;
+    label(b, tr('播放 ', 'Play ') + id + ' · ' + nameOf(id));
+    b.querySelector('img').src = path(id, 'jpg');
+    b.onclick = () => openFilm(id);
+  }
+}
+
+function nameOfCollection() {
+  return tr('奔月计划', 'Moonbound');
+}
+
+function playerText() {
+  player.classList.toggle('dual', dual);
+  sides[1].hidden = !dual;
+  $('#title').textContent = dual ? tr('双片对照', 'Compare') : nameOfCollection();
+  $('#mode').textContent = dual ? tr('单片播放', 'Single film') : tr('双片对照', 'Compare');
+  label($('#close'), tr('关闭', 'Close'));
+  label($('#seek'), tr('播放进度', 'Seek'));
+  label($('#prev'), tr('上一部', 'Previous film'));
+  label($('#next'), tr('下一部', 'Next film'));
+  sides.forEach((side, i) => {
+    const sel = selectors[i],
+      down = side.querySelector('a');
+    sel.replaceChildren();
+    for (const id of ['reel', ...numbers]) {
+      const prefix = id === 'reel' ? '' : id + ' · ';
+      sel.add(new Option(prefix + nameOf(id), id));
+    }
+    sel.value = pair[i];
+    label(sel, tr('选择短片 ', 'Select film ') + (i ? 'B' : 'A'));
+    label(down, tr('下载 ', 'Download ') + nameOf(pair[i]));
+    down.href = path(pair[i], 'mp4');
+    down.download = 'Moonbound-' + pair[i] + '-' + lang + '.mp4';
+  });
+  paintAudio();
+  paintBar();
+  paintPlay();
+}
+
+function paintAudio() {
+  videos.forEach((v, i) => v.muted = i !== audio);
+  $('#sound').textContent = audio < 0 ? tr('静音', 'Muted') : dual ? tr('配乐 ', 'Sound ') + (audio ? 'B' : 'A') : tr('有声',
+    'Sound');
+  label($('#sound'), tr('切换音轨', 'Switch soundtrack'));
+}
+
+function paintBar() {
+  const len = duration();
+  $('#time').textContent = stamp(clock) + ' / ' + stamp(Math.round(len));
+  $('#seek').max = len;
+  $('#seek').value = clock;
+}
+
+function paintPlay() {
+  $('#play use').setAttribute('href', playing ? '#stop' : '#start');
+  label($('#play'), playing ? tr('暂停', 'Pause') : tr('播放', 'Play'));
+}
+
+function pause() {
+  playing = false;
+  videos.forEach(v => v.pause());
+  paintPlay();
+}
+
+function seekTo(t) {
+  clock = Math.min(Math.max(0, t), duration());
+  if (!loading) visible().forEach(v => {
+    if (v.readyState) v.currentTime = clock;
+  });
+  paintBar();
+}
+
+function start() {
+  if (clock >= duration() - .02) seekTo(0);
+  playing = true;
+  paintPlay();
+  if (loading) return;
+  const token = revision;
+  Promise.all(visible().map(v => v.play())).catch(() => {
+    if (token === revision) pause();
+  });
+}
+
+function toggle() {
+  playing ? pause() : start();
+}
+
+// A revision guards against metadata from a superseded language or film selection.
+function loadFilms(autostart = playing) {
+  const token = ++revision;
+  pause();
+  loading = true;
+  playing = autostart;
+  $('.warn').hidden = true;
+  playerText();
+  let remaining = visible().length;
+  videos.forEach((v, i) => {
+    v.onloadedmetadata = v.onerror = null;
+    if (i === 1 && !dual) {
+      v.removeAttribute('src');
+      v.load();
+      return;
+    }
+    v.onloadedmetadata = () => {
+      if (token !== revision || --remaining > 0) return;
+      loading = false;
+      seekTo(clock);
+      if (playing) start();
+    };
+    v.onerror = () => {
+      if (token !== revision) return;
+      loading = false;
+      pause();
+      $('.warn').hidden = false;
+      $('.warn').textContent = tr('视频无法播放，请检查 MP4 文件。', 'This video is unavailable. Check the MP4 file.');
+    };
+    v.poster = path(pair[i], 'jpg');
+    v.src = path(pair[i], 'mp4');
+    v.load();
+    // Retain the user gesture for browsers that require it for unmuted playback.
+    if (autostart && clock === 0) v.play().catch(() => {});
+  });
+}
+
+function openFilm(id, compare = false) {
+  pair = [id, id === '37' ? '31' : '37'];
+  dual = compare;
+  clock = audio = 0;
+  player.showModal();
+  $('#play').focus({
+    preventScroll: true
+  });
+  loadFilms(true);
+  requestAnimationFrame(tick);
+}
+let lastSync = 0;
+
+function tick(now) {
+  if (!player.open) return;
+  if (!loading && playing) {
+    const [a, b] = videos;
+    clock = a.currentTime;
+    if (dual && now - lastSync > 450 && !a.seeking && !b.seeking) {
+      if (Math.abs(clock - b.currentTime) > .11) b.currentTime = clock;
+      lastSync = now;
+    }
+    paintBar();
+  }
+  requestAnimationFrame(tick);
+}
+
+function step(delta) {
+  const ids = ['reel', ...numbers],
+    i = ids.indexOf(pair[0]);
+  pair[0] = ids[(i + delta + ids.length) % ids.length];
+  if (!dual) clock = 0;
+  loadFilms(dual ? playing : true);
+}
+for (const b of all('[data-lang]')) {
+  b.onclick = () => {
+    if (lang === b.dataset.lang) return;
+    lang = b.dataset.lang;
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    try {
+      history.replaceState(null, '', url);
+    } catch {}
+    pageText();
+    if (player.open) loadFilms();
+  };
+}
+selectors.forEach((sel, i) => sel.onchange = () => {
+  pair[i] = sel.value;
+  if (!dual) clock = 0;
+  loadFilms();
+});
+videos.forEach(v => v.onclick = toggle);
+videos[0].onended = () => {
+  if (loading) return;
+  pause();
+  seekTo(duration());
+};
+$('#play').onclick = toggle;
+$('#sound').onclick = () => {
+  audio = audio === (dual ? 1 : 0) ? -1 : audio + 1;
+  paintAudio();
+};
+$('#seek').oninput = e => seekTo(+e.target.value);
+$('#reel').onclick = () => openFilm('reel');
+$('#compare').onclick = () => openFilm('31', true);
+$('#close').onclick = () => player.close();
+$('#mode').onclick = () => {
+  dual = !dual;
+  if (dual && pair[1] === pair[0]) pair[1] = pair[0] === '31' ? '37' : '31';
+  if (!dual && audio === 1) audio = 0;
+  loadFilms();
+};
+$('#prev').onclick = () => step(-1);
+$('#next').onclick = () => step(1);
+player.onclose = () => {
+  revision++;
+  pause();
+  videos.forEach(v => {
+    v.onerror = v.onloadedmetadata = null;
+    v.removeAttribute('src');
+    v.load();
+  });
+};
+player.onclick = e => {
+  if (e.target !== player) return;
+  const rect = player.getBoundingClientRect();
+  if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) player.close();
+};
+pageText();
+stars();
+addEventListener('resize', stars);
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ def make(base, report, out):
         raise ValueError("Save large archives outside the gallery")
     rows = json.loads(report.read_text(encoding="utf8"))
     files = {item["file"]: item for item in rows}
-    movies = {p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*.mp4")}
+    movies = {p.relative_to(DOCS).as_posix() for p in DOCS.glob("*/*.mp4")}
     if len(files) != 68 or set(files) != movies:
         raise ValueError("Missing or unexpected MP4s")
     root = "Pixel-Explainer-HD/"
@@ -22,6 +22,20 @@ def make(base, report, out):
             if not p.is_file() or p.suffix in (".webp",) or p.name == ".nojekyll":
                 continue
             name = p.relative_to(DOCS).as_posix()
+            if name == "index.html":
+                # The science-only archive stands on its own without Moonbound.
+                page = p.read_text(encoding="utf8")
+                page = "\n".join(line for line in page.splitlines() if 'id="moonbound"' not in line)
+                z.writestr(root + name, page, compress_type=ZIP_DEFLATED)
+                continue
+            if p.name == "show.js":
+                script = p.read_text(encoding="utf8").replace(
+                    "$('#moonbound').href =", "if ($('#moonbound')) $('#moonbound').href ="
+                )
+                z.writestr(root + name, script, compress_type=ZIP_DEFLATED)
+                continue
+            if name.startswith("night/"):
+                continue
             if p.suffix == ".mp4":
                 p = base / name
                 if (

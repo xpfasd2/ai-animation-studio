@@ -1,6 +1,6 @@
 ---
 name: pixel-explainer
-description: Create or localize short science and product explainer animations with Python, original procedural art, narration, captions and MP4. Use for visual mechanism demos, bilingual shorts, 8-bit animation, or the 31 Pixel Explainer styles. 用于科普短片、产品原理动画、像素动画、中英双语视频和画风对比。
+description: Create or localize short science and product explainer animations with Python, original procedural art, narration, captions and MP4. Use for visual mechanism demos, bilingual shorts, 8-bit animation, dialogue-free animated stories, stick figures, or the 40 Pixel Explainer styles. 用于科普短片、产品原理动画、像素动画、中英双语视频、火柴人故事、奔月计划和画风对比。
 ---
 
 # Pixel Explainer · 科普动画片场
@@ -8,6 +8,8 @@ description: Create or localize short science and product explainer animations w
 Reply in the user's language. Resolve all paths in this file relative to the installed skill. Use a separate writable project and output directory for the user's work. Work through to playable films unless the request stops at concepts, a script, storyboards, or code.
 
 ## Choose the task
+
+- **Dialogue-free story or Moonbound (31–39).** Read [Moonbound](references/moonbound.md) for the visual guide, six trials, character motion and nine synthesized scores. After the dependency install below, use `python assets/nightshift/render.py output 31 33 --lang both --draft` to inspect storyboards. Remove `--draft` to render the full 36-second films. Omit the numbers for all nine. Each language has its own tracking labels and ending. Preserve a dialogue-free brief unless asked for voice-over. For a new style, redesign characters, framing, marks, lighting, props and movement in a working copy. Compare against both catalogs before claiming a new style.
 
 - **Reproduce or compare the existing cold-can films.** Consult [the illustrated catalog](references/styles.md) for style numbers. Run the following from the skill directory. Replace the output path with a new writable location. If a requested size or frame rate differs, adapt a working copy.
 - **New topic or product.** Write an original plan and draw the actual mechanism. Read [the project interface](references/project.md) before writing code. [Field guide and four prompts](references/field-guide.md) gives bilingual examples of story structure and evidence checks.

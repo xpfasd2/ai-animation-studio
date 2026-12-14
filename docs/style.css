@@ -224,6 +224,25 @@ html[lang=zh] .stamp {
   margin-top: 28px
 }
 
+#moonbound {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: bold
+}
+
+#moonbound svg {
+  width: 22px;
+  fill: var(--ink)
+}
+
+#moonbound:hover {
+  color: var(--accent);
+  transform: translateX(3px)
+}
+
 .primary {
   background: var(--sun);
   box-shadow: 3px 3px 0 var(--ink)

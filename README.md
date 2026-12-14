@@ -1,8 +1,33 @@
 # Pixel Explainer
 
-**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Browse all 62 films](#gallery) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
 
-**One can. 31 worlds.** A Codex skill for making short science animations with Python. Start with a question, draw a mechanism, add a voice and export a vertical film. The same cold can appears here in 31 visual styles, each with its own score, in English and Mandarin.
+Make vertical animations in Python with this Codex skill. Explore **40 styles** across 31 science explainers and 9 new story shorts. The English and Chinese editions include **88 videos** with reels and bonus films.
+
+<a id="moonbound"></a>
+## Moonbound · Nine ways to reach the Moon
+
+The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. The characters never speak. Their moving name tags and the closing message change with the language.
+
+[![All nine Moonbound styles, from Moonlit Sticks to Astral Express](docs/night/en.webp)](docs/night/en/reel.mp4)
+
+**[Play the English reel](docs/night/en/reel.mp4)** · [中文混剪](docs/night/zh/reel.mp4) · [Style chart](docs/night/styles.jpg) · [Compare films locally](docs/night/index.html) · [Animation guide](skills/pixel-explainer/references/moonbound.md)
+
+| ID | Style | English | 中文 |
+| --- | --- | --- | --- |
+| 31 | Moonlit Sticks | [EN](docs/night/en/31.mp4) | [中文](docs/night/zh/31.mp4) |
+| 32 | Phosphor Radar | [EN](docs/night/en/32.mp4) | [中文](docs/night/zh/32.mp4) |
+| 33 | Gilded Koi | [EN](docs/night/en/33.mp4) | [中文](docs/night/zh/33.mp4) |
+| 34 | Pastel Ascent | [EN](docs/night/en/34.mp4) | [中文](docs/night/zh/34.mp4) |
+| 35 | Etched Airship | [EN](docs/night/en/35.mp4) | [中文](docs/night/zh/35.mp4) |
+| 36 | Air Rally | [EN](docs/night/en/36.mp4) | [中文](docs/night/zh/36.mp4) |
+| 37 | X-Ray Manta | [EN](docs/night/en/37.mp4) | [中文](docs/night/zh/37.mp4) |
+| 38 | Art Nouveau | [EN](docs/night/en/38.mp4) | [中文](docs/night/zh/38.mp4) |
+| 39 | Astral Express | [EN](docs/night/en/39.mp4) | [中文](docs/night/zh/39.mp4) |
+
+## The soda collection · Science in motion
+
+**One can. 31 worlds.** Why do water droplets form on a cold soda can? Follow the same explanation in 31 visual styles, each with its own score and narration in English and Mandarin.
 
 [![Five short excerpts from Shadow Play, Clay Cat, Pixel Beach, Monster Graffiti and Luminous Forest](docs/en.webp)](docs/en/reel.mp4)
 
@@ -18,11 +43,12 @@
 
 ```sh
 python -m pip install -r scripts/requirements.txt
+python assets/nightshift/render.py output 31 32 --lang both --jobs 2
 python scripts/demo.py output 21 30 --lang both --draft
 python scripts/demo.py output 21 30 --lang both --jobs 2
 ```
 
-The demo recreates Shadow Play and Luminous Forest in output/en and output/zh. Each file is 30 seconds at 1080 × 1920 and 24 fps. Use one worker if memory is limited. Local rendering requires no API key. The 720p gallery and the full-resolution render use the same animation code.
+The first render creates Moonlit Sticks and Phosphor Radar (36 s, 30 fps). The two demo commands preview and render Shadow Play and Luminous Forest (30 s, 24 fps). Both collections export 1080 × 1920 masters to output/en and output/zh. Use one worker if memory is limited. Local rendering requires no API key.
 
 > $pixel-explainer Compare styles 21 and 30 at the instant the glasses fog up. Render both films with the bundled English voice.
 
@@ -30,7 +56,7 @@ The demo recreates Shadow Play and Luminous Forest in output/en and output/zh. E
 
 ### Make a new subject
 
-The numbered presets reproduce one complete science story. For another subject, the skill writes a fresh plan.json and scene.py. Reuse the drawing primitives, then illustrate the mechanism specific to the new question. See the [project interface](skills/pixel-explainer/references/project.md), [field guide](skills/pixel-explainer/references/field-guide.md), [moon phases example](skills/pixel-explainer/assets/moon) and [31 style sources](skills/pixel-explainer/references/styles.md).
+Science presets 00–30 reproduce the soda story. For another subject, the skill writes a fresh plan.json and scene.py. Reuse the drawing primitives, then illustrate the mechanism specific to the new question. See the [project interface](skills/pixel-explainer/references/project.md), [field guide](skills/pixel-explainer/references/field-guide.md), [moon phases example](skills/pixel-explainer/assets/moon) and [31 science style sources](skills/pixel-explainer/references/styles.md).
 
 ```sh
 python scripts/studio.py assets/moon output/moon --speech none

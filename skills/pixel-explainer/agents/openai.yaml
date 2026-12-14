@@ -1,4 +1,4 @@
 interface:
   display_name: "Pixel Explainer"
-  short_description: "Animate science and product ideas in English or Chinese"
+  short_description: "Animate explainers and silent stories in English or Chinese"
   default_prompt: "Use $pixel-explainer to turn my question into a narrated 30-second animation with a visual explanation and captions."

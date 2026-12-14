@@ -1,6 +1,7 @@
 'use strict';
 const copy = {
   en: {
+    moonbound: 'Moonbound · 9 new shorts',
     more: 'More experiments',
     moon: 'A banana in the sky?',
     shadow: 'Which way will the shadow go?',
@@ -15,7 +16,7 @@ const copy = {
     desc: 'Why do cold soda cans sweat? Watch the same 30-second story unfold in 31 animation styles, in English and Mandarin.',
     reel: 'Watch the reel',
     pair: 'Compare',
-    heading: 'All styles',
+    heading: 'Science styles',
     sets: ['All', '01–10', '11–20', '21–30'],
     credit: 'Procedural animation and music · Synthetic voices by Kokoro · MIT',
     up: 'Back to top ↑',
@@ -40,6 +41,7 @@ const copy = {
     reelName: 'Showreel'
   },
   zh: {
+    moonbound: '奔月计划 · 9 部全新故事短片',
     more: '换个问题试试',
     moon: '月亮怎么像香蕉？',
     shadow: '影子会往哪边走？',
@@ -54,7 +56,7 @@ const copy = {
     desc: '冰汽水为什么会冒汗？同一段 30 秒的解说，用 31 种画风演绎。每支都有中英文版。',
     reel: '播放混剪',
     pair: '双屏对比',
-    heading: '画风图鉴',
+    heading: '科普画风图鉴',
     sets: ['全部', '01–10', '11–20', '21–30'],
     credit: '程序绘图与配乐 · Kokoro 合成旁白 · MIT',
     up: '回到顶部 ↑',
@@ -104,6 +106,7 @@ const label = n => n === -1 ? t('reelName') : key(n) + '  ' + films[n][lang];
 
 function render() {
   document.documentElement.lang = lang;
+  $('#moonbound').href = 'night/index.html?lang=' + lang;
   document.title = 'Pixel Explainer · ' + t('can') + ' ' + t('worlds');
   all('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   all('[data-lang]').forEach(el => el.setAttribute('aria-pressed', el.dataset.lang === lang));

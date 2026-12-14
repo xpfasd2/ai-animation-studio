@@ -1,16 +1,56 @@
-"""Generate the bilingual indexes so the 62 per-film links stay in sync."""
+"""Generate the bilingual indexes for the science and Moonbound collections."""
 
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "skills/pixel-explainer/assets/styles.json").read_text("utf8"))
+MOONBOUND = [
+    (31, "月夜火柴人", "Moonlit Sticks"),
+    (32, "磷光雷达", "Phosphor Radar"),
+    (33, "朱金漆鲤", "Gilded Koi"),
+    (34, "粉雪绘本", "Pastel Ascent"),
+    (35, "铜版飞艇", "Etched Airship"),
+    (36, "航空海报", "Air Rally"),
+    (37, "透视飞鲼", "X-Ray Manta"),
+    (38, "新艺术花庭", "Art Nouveau"),
+    (39, "星盘列车", "Astral Express"),
+]
+
+
+def moonbound_table(lang):
+    rows = []
+    for number, zh, en in MOONBOUND:
+        left = f"[中文](docs/night/zh/{number}.mp4)"
+        right = f"[EN](docs/night/en/{number}.mp4)"
+        if lang == "en":
+            left, right = right, left
+        name = en if lang == "en" else zh
+        rows.append(f"| {number} | {name} | {left} | {right} |")
+    return "\n".join(rows)
 
 EN = """# Pixel Explainer
 
-**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Browse all 62 films](#gallery) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md)　|　[Download the skill](docs/pixel-explainer.zip) · [Moonbound](#moonbound) · [Science gallery](#gallery) · [MIT](LICENSE)
 
-**One can. 31 worlds.** A Codex skill for making short science animations with Python. Start with a question, draw a mechanism, add a voice and export a vertical film. The same cold can appears here in 31 visual styles, each with its own score, in English and Mandarin.
+Make vertical animations in Python with this Codex skill. Explore **40 styles** across 31 science explainers and 9 new story shorts. The English and Chinese editions include **88 videos** with reels and bonus films.
+
+<a id="moonbound"></a>
+## Moonbound · Nine ways to reach the Moon
+
+The Doer starts building. The Perfectionist keeps refining the plans. Who gets there first? Each 36-second film follows six attempts through movement, original music and Foley. The characters never speak. Their moving name tags and the closing message change with the language.
+
+[![All nine Moonbound styles, from Moonlit Sticks to Astral Express](docs/night/en.webp)](docs/night/en/reel.mp4)
+
+**[Play the English reel](docs/night/en/reel.mp4)** · [中文混剪](docs/night/zh/reel.mp4) · [Style chart](docs/night/styles.jpg) · [Compare films locally](docs/night/index.html) · [Animation guide](skills/pixel-explainer/references/moonbound.md)
+
+| ID | Style | English | 中文 |
+| --- | --- | --- | --- |
+@MOONBOUND@
+
+## The soda collection · Science in motion
+
+**One can. 31 worlds.** Why do water droplets form on a cold soda can? Follow the same explanation in 31 visual styles, each with its own score and narration in English and Mandarin.
 
 [![Five short excerpts from Shadow Play, Clay Cat, Pixel Beach, Monster Graffiti and Luminous Forest](docs/en.webp)](docs/en/reel.mp4)
 
@@ -26,11 +66,12 @@ EN = """# Pixel Explainer
 
 ```sh
 python -m pip install -r scripts/requirements.txt
+python assets/nightshift/render.py output 31 32 --lang both --jobs 2
 python scripts/demo.py output 21 30 --lang both --draft
 python scripts/demo.py output 21 30 --lang both --jobs 2
 ```
 
-The demo recreates Shadow Play and Luminous Forest in output/en and output/zh. Each file is 30 seconds at 1080 × 1920 and 24 fps. Use one worker if memory is limited. Local rendering requires no API key. The 720p gallery and the full-resolution render use the same animation code.
+The first render creates Moonlit Sticks and Phosphor Radar (36 s, 30 fps). The two demo commands preview and render Shadow Play and Luminous Forest (30 s, 24 fps). Both collections export 1080 × 1920 masters to output/en and output/zh. Use one worker if memory is limited. Local rendering requires no API key.
 
 > $pixel-explainer Compare styles 21 and 30 at the instant the glasses fog up. Render both films with the bundled English voice.
 
@@ -38,7 +79,7 @@ The demo recreates Shadow Play and Luminous Forest in output/en and output/zh. E
 
 ### Make a new subject
 
-The numbered presets reproduce one complete science story. For another subject, the skill writes a fresh plan.json and scene.py. Reuse the drawing primitives, then illustrate the mechanism specific to the new question. See the [project interface](skills/pixel-explainer/references/project.md), [field guide](skills/pixel-explainer/references/field-guide.md), [moon phases example](skills/pixel-explainer/assets/moon) and [31 style sources](skills/pixel-explainer/references/styles.md).
+Science presets 00–30 reproduce the soda story. For another subject, the skill writes a fresh plan.json and scene.py. Reuse the drawing primitives, then illustrate the mechanism specific to the new question. See the [project interface](skills/pixel-explainer/references/project.md), [field guide](skills/pixel-explainer/references/field-guide.md), [moon phases example](skills/pixel-explainer/assets/moon) and [31 science style sources](skills/pixel-explainer/references/styles.md).
 
 ```sh
 python scripts/studio.py assets/moon output/moon --speech none
@@ -54,11 +95,28 @@ Voice options include your own WAV files, installed Windows voices and optional 
 | --- | --- | --- | --- |
 """
 
-ZH = """# Pixel Explainer · 科普动画片场
+ZH = """# Pixel Explainer · 动画片场
 
-[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [62 支完整视频](#gallery) · [MIT](LICENSE)
+[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
 
-**一罐汽水，31 个世界。** 用 Python 把一个科学问题做成竖屏动画。这个 Codex Skill 从脚本、分镜和程序绘图，一直做到旁白、音乐、字幕和 MP4。这里用 31 种画风讲同一个故事，每种都有中文版和英文版。
+用这套 Codex Skill 和 Python 制作竖屏动画。**40 种画风**涵盖 31 款科普动画和 9 款全新故事短片。每款都有中英文版，连同混剪和番外共 **88 支视频**。
+
+<a id="moonbound"></a>
+## 奔月计划 · 九种奔向月亮的方式
+
+实践派先动手，完美派反复改图纸。谁先到达月亮？每支短片用 36 秒讲完六次试飞。角色全程无对白，动作、原创配乐和拟音带着故事往前走。跟随角色移动的名牌和片尾文字都有中英文版。
+
+[![从月夜火柴人到星盘列车，奔月计划九款画风](docs/night/zh.webp)](docs/night/zh/reel.mp4)
+
+**[播放中文混剪](docs/night/zh/reel.mp4)** · [English reel](docs/night/en/reel.mp4) · [画风对照图](docs/night/styles.jpg) · [本地双片对照](docs/night/index.html) · [制作指南](skills/pixel-explainer/references/moonbound.md)
+
+| 编号 | 画风 | 中文 | English |
+| --- | --- | --- | --- |
+@MOONBOUND@
+
+## 冰汽水系列 · 科普动画
+
+**一罐汽水，31 个世界。** 冰汽水罐上的水珠从哪里来？同一个问题用 31 种画风讲清楚，每款都有独立配乐和中英文旁白。
 
 [![灯影奇谈、黏土猫屋、海滩像素、怪兽涂鸦与夜光菌林的动画片段](docs/zh.webp)](docs/zh/reel.mp4)
 
@@ -74,11 +132,12 @@ ZH = """# Pixel Explainer · 科普动画片场
 
 ```sh
 python -m pip install -r scripts/requirements.txt
+python assets/nightshift/render.py output 31 32 --lang both --jobs 2
 python scripts/demo.py output 21 30 --lang both --draft
 python scripts/demo.py output 21 30 --lang both --jobs 2
 ```
 
-两条命令依次生成分镜和成片，在 output/zh 和 output/en 中各得到一版灯影奇谈、一版夜光菌林。每支 30 秒，1080 × 1920，24 帧。内存有限时把 --jobs 改为 1。渲染内置示例无需 API 密钥。展示页视频为 720p，源程序可以重做 1080p 母版。
+第一条渲染命令生成月夜火柴人和磷光雷达，每支 36 秒、每秒 30 帧。后两条命令预览并渲染灯影奇谈和夜光菌林，每支 30 秒、每秒 24 帧。两个系列的 1080 × 1920 母版都写入 output/zh 和 output/en。内存有限时把 --jobs 改为 1。渲染内置示例无需 API 密钥。
 
 > $pixel-explainer 用 21 号灯影奇谈和 30 号夜光菌林各做一版冰汽水动画，使用内置中文配音，比较眼镜起雾的镜头。
 
@@ -86,7 +145,7 @@ python scripts/demo.py output 21 30 --lang both --jobs 2
 
 ### 换一个选题
 
-编号命令用于复现冰汽水样片。新主题由 Skill 编写对应的 plan.json 与 scene.py，复用笔触、角色或镜头动作，重新绘制科学机制。可参考[项目接口](skills/pixel-explainer/references/project.md)、[创作指南](skills/pixel-explainer/references/field-guide.md)、[月相示例](skills/pixel-explainer/assets/moon)和[全部画风源码](skills/pixel-explainer/references/styles.md)。
+00 至 30 号用于复现冰汽水样片。新主题由 Skill 编写对应的 plan.json 与 scene.py，复用笔触、角色或镜头动作，重新绘制科学机制。可参考[项目接口](skills/pixel-explainer/references/project.md)、[创作指南](skills/pixel-explainer/references/field-guide.md)、[月相示例](skills/pixel-explainer/assets/moon)和[科普画风源码](skills/pixel-explainer/references/styles.md)。
 
 ```sh
 python scripts/studio.py assets/moon output/moon --speech none
@@ -104,6 +163,7 @@ python scripts/studio.py assets/moon output/moon --speech none
 """
 
 for lang, content in [("en", EN), ("zh", ZH)]:
+    content = content.replace("@MOONBOUND@", moonbound_table(lang))
     for row in CATALOG:
         i = row["id"]
         zh = f"[中文](docs/zh/{i}.mp4)"

@@ -1,8 +1,33 @@
-# Pixel Explainer · 科普动画片场
+# Pixel Explainer · 动画片场
 
-[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [62 支完整视频](#gallery) · [MIT](LICENSE)
+[English](README.md) · **简体中文**　|　[下载 Skill](docs/pixel-explainer.zip) · [奔月计划](#moonbound) · [科普作品库](#gallery) · [MIT](LICENSE)
 
-**一罐汽水，31 个世界。** 用 Python 把一个科学问题做成竖屏动画。这个 Codex Skill 从脚本、分镜和程序绘图，一直做到旁白、音乐、字幕和 MP4。这里用 31 种画风讲同一个故事，每种都有中文版和英文版。
+用这套 Codex Skill 和 Python 制作竖屏动画。**40 种画风**涵盖 31 款科普动画和 9 款全新故事短片。每款都有中英文版，连同混剪和番外共 **88 支视频**。
+
+<a id="moonbound"></a>
+## 奔月计划 · 九种奔向月亮的方式
+
+实践派先动手，完美派反复改图纸。谁先到达月亮？每支短片用 36 秒讲完六次试飞。角色全程无对白，动作、原创配乐和拟音带着故事往前走。跟随角色移动的名牌和片尾文字都有中英文版。
+
+[![从月夜火柴人到星盘列车，奔月计划九款画风](docs/night/zh.webp)](docs/night/zh/reel.mp4)
+
+**[播放中文混剪](docs/night/zh/reel.mp4)** · [English reel](docs/night/en/reel.mp4) · [画风对照图](docs/night/styles.jpg) · [本地双片对照](docs/night/index.html) · [制作指南](skills/pixel-explainer/references/moonbound.md)
+
+| 编号 | 画风 | 中文 | English |
+| --- | --- | --- | --- |
+| 31 | 月夜火柴人 | [中文](docs/night/zh/31.mp4) | [EN](docs/night/en/31.mp4) |
+| 32 | 磷光雷达 | [中文](docs/night/zh/32.mp4) | [EN](docs/night/en/32.mp4) |
+| 33 | 朱金漆鲤 | [中文](docs/night/zh/33.mp4) | [EN](docs/night/en/33.mp4) |
+| 34 | 粉雪绘本 | [中文](docs/night/zh/34.mp4) | [EN](docs/night/en/34.mp4) |
+| 35 | 铜版飞艇 | [中文](docs/night/zh/35.mp4) | [EN](docs/night/en/35.mp4) |
+| 36 | 航空海报 | [中文](docs/night/zh/36.mp4) | [EN](docs/night/en/36.mp4) |
+| 37 | 透视飞鲼 | [中文](docs/night/zh/37.mp4) | [EN](docs/night/en/37.mp4) |
+| 38 | 新艺术花庭 | [中文](docs/night/zh/38.mp4) | [EN](docs/night/en/38.mp4) |
+| 39 | 星盘列车 | [中文](docs/night/zh/39.mp4) | [EN](docs/night/en/39.mp4) |
+
+## 冰汽水系列 · 科普动画
+
+**一罐汽水，31 个世界。** 冰汽水罐上的水珠从哪里来？同一个问题用 31 种画风讲清楚，每款都有独立配乐和中英文旁白。
 
 [![灯影奇谈、黏土猫屋、海滩像素、怪兽涂鸦与夜光菌林的动画片段](docs/zh.webp)](docs/zh/reel.mp4)
 
@@ -18,11 +43,12 @@
 
 ```sh
 python -m pip install -r scripts/requirements.txt
+python assets/nightshift/render.py output 31 32 --lang both --jobs 2
 python scripts/demo.py output 21 30 --lang both --draft
 python scripts/demo.py output 21 30 --lang both --jobs 2
 ```
 
-两条命令依次生成分镜和成片，在 output/zh 和 output/en 中各得到一版灯影奇谈、一版夜光菌林。每支 30 秒，1080 × 1920，24 帧。内存有限时把 --jobs 改为 1。渲染内置示例无需 API 密钥。展示页视频为 720p，源程序可以重做 1080p 母版。
+第一条渲染命令生成月夜火柴人和磷光雷达，每支 36 秒、每秒 30 帧。后两条命令预览并渲染灯影奇谈和夜光菌林，每支 30 秒、每秒 24 帧。两个系列的 1080 × 1920 母版都写入 output/zh 和 output/en。内存有限时把 --jobs 改为 1。渲染内置示例无需 API 密钥。
 
 > $pixel-explainer 用 21 号灯影奇谈和 30 号夜光菌林各做一版冰汽水动画，使用内置中文配音，比较眼镜起雾的镜头。
 
@@ -30,7 +56,7 @@ python scripts/demo.py output 21 30 --lang both --jobs 2
 
 ### 换一个选题
 
-编号命令用于复现冰汽水样片。新主题由 Skill 编写对应的 plan.json 与 scene.py，复用笔触、角色或镜头动作，重新绘制科学机制。可参考[项目接口](skills/pixel-explainer/references/project.md)、[创作指南](skills/pixel-explainer/references/field-guide.md)、[月相示例](skills/pixel-explainer/assets/moon)和[全部画风源码](skills/pixel-explainer/references/styles.md)。
+00 至 30 号用于复现冰汽水样片。新主题由 Skill 编写对应的 plan.json 与 scene.py，复用笔触、角色或镜头动作，重新绘制科学机制。可参考[项目接口](skills/pixel-explainer/references/project.md)、[创作指南](skills/pixel-explainer/references/field-guide.md)、[月相示例](skills/pixel-explainer/assets/moon)和[科普画风源码](skills/pixel-explainer/references/styles.md)。
 
 ```sh
 python scripts/studio.py assets/moon output/moon --speech none

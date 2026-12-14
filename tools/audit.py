@@ -100,10 +100,38 @@ def check_media():
     print(f"OK: {len(rows)} films, {total} seconds, {len(cat)} styles in two languages")
 
 
+def check_stories():
+    folder = SITE / "night"
+    page = (folder / "index.html").read_text(encoding="utf8")
+    archive = json.loads((ROOT / "night-checks.json").read_text(encoding="utf8"))
+    rows = {s["file"]: s for s in archive}
+    expected = {f"{l}/{k}.mp4" for l in ["zh", "en"] for k in [*range(31, 40), "reel"]}
+    need(set(rows) == expected and len(archive) == 20, "Moonbound IDs")
+    need(len({s["sha256"] for s in archive}) == 20, "Duplicate Moonbound video")
+    for lang in ["zh", "en"]:
+        with Image.open(folder / f"{lang}.webp") as preview:
+            need(preview.n_frames == 32, "Moonbound preview")
+    for key, row in rows.items():
+        movie = folder / key
+        need(hashlib.sha256(movie.read_bytes()).hexdigest() == row["sha256"], key)
+        need(0 < movie.stat().st_size == row["bytes"] < 50_000_000, key)
+        need(row["frames"] == 1080 and row["seconds"] == 36 and row["format"] == "720x1280", key)
+        need(row["fps"] == 30 and min(row["rms_db"]) > -38, key)
+        need(movie.stem in page, key)
+        with Image.open(movie.with_suffix(".jpg")) as cover:
+            need(cover.size == (540, 960), key)
+            cover.verify()
+    for path in [ROOT / "README.md", ROOT / "README.zh-CN.md"]:
+        text = path.read_text(encoding="utf8")
+        need(all(f"docs/night/{file}" in text for file in rows), str(path))
+    print("OK: Moonbound, 20 films, 9 styles in two languages")
+
+
 if __name__ == "__main__":
     check_bundle()
     check_links()
     check_media()
+    check_stories()
     print(
         "OK: local links, catalog, posters, README animations, skill archive, subtitles and video hashes"
     )

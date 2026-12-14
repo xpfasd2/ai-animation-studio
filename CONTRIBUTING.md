@@ -2,7 +2,31 @@
 
 Use Python 3.12 from the repository root. The scripts assume the Python files and models you provide are trusted. Keep the master videos outside docs. A virtual environment is convenient. A full rebuild can take a while on CPU. Preview one ID before starting the batch.
 
-在仓库根目录运行命令，建议使用 Python 3.12 虚拟环境。请仅运行可信项目。先检查一支预览，再批量渲染。母版保存在 masters 目录，展示页使用 docs 下的压缩副本。
+在仓库根目录运行命令，建议使用 Python 3.12 虚拟环境。请仅运行可信项目。先检查一支预览，再批量渲染。科普母版保存在 masters 目录，奔月母版另存到 OUT，展示页使用 docs 下的压缩副本。
+
+## Moonbound · 奔月计划 31–39
+
+Use a separate output directory for Moonbound. Omit film IDs to render all nine shorts. Once `OUT/en/31.mp4` through `39.mp4` and their Chinese counterparts in `OUT/zh` are ready, build the two reels and the [gallery](docs/night/index.html). See the [animation guide](skills/pixel-explainer/references/moonbound.md).
+
+《奔月计划》单独使用 OUT 目录。省略编号可渲染全部九部。等 OUT/en 和 OUT/zh 都生成 31 至 39 号成片后，再依次运行 night.py 与 mosaic.py，制作中英文混剪、展厅和九宫格预览。
+
+```sh
+python -m pip install -r skills/pixel-explainer/scripts/requirements.txt
+python skills/pixel-explainer/assets/nightshift/render.py OUT 31 --lang both --draft
+python skills/pixel-explainer/assets/nightshift/render.py OUT --lang both --jobs 2
+python tools/night.py OUT --jobs 2
+python tools/mosaic.py OUT
+```
+
+Run `python tools/night.py OUT --verify --jobs 2` to check all 20 videos at both resolutions without re-encoding. Review the moving name tags, all six trials, the final message, music and Foley in both languages.
+
+加上 `--verify` 可复查 20 支视频的母版和展示版，无需重新编码。逐一检查两种语言的跟随名牌、六次试飞、片尾文字、配乐及拟音。
+
+The mosaic step exports two synchronized 3 × 3 comparisons to OUT and refreshes the four-second previews in both READMEs. To package the nine shorts per language, both reels and the offline player, run `python tools/pack_moonbound.py OUT ../Moonbound-HD.zip`. Keep the output ZIP outside the repository.
+
+九宫格脚本将两支同步对照片写入 OUT，同时更新中英文首页的四秒循环预览。运行 `python tools/pack_moonbound.py OUT ../Moonbound-HD.zip`，打包 18 支高清单片、两支混剪和离线展厅。请把压缩包存放在仓库之外。
+
+## Science collection · 冰汽水系列 00–30
 
 ```sh
 python -m pip install -r skills/pixel-explainer/scripts/requirements.txt
@@ -24,11 +48,11 @@ For one style, pass its numeric ID to demo.py and a **two-digit ID** to tools/we
 
 只重做某一支时，demo.py 用整数编号，web.py 使用 --ids 和两位编号，可再加 --lang zh 或 --lang en。文件将写入对应语言目录。修改技能后运行 tools/package.py。需要更换主题时，参考[创作指南](skills/pixel-explainer/references/field-guide.md)和[脚本接口](skills/pixel-explainer/references/project.md)。
 
-## Review
+## Review · 检查
 
 - Use deterministic seeds. Verify that text fits in both languages and that the picture explains the claim without relying on the subtitles. Check terms such as dew point with the sources listed in the plan.
 - Run the offline gallery in a browser. Open a clip, seek to 19 seconds, compare two styles, switch the voice, change languages, and check the downloads. A local web server is optional. Run `python -m http.server 8000 --directory docs --bind 127.0.0.1` and visit [the local gallery](http://127.0.0.1:8000/).
-- The video checks decode every frame and the full audio, compare speech with the correct local narration, test motion in each shot and record SHA-256 checksums. Rendered bytes may vary with the font set, encoder, OS and dependencies. The manifest identifies the bundled edition.
+- The video checks decode every frame and the full audio, test motion and record SHA-256 checksums. Science clips also undergo narration checks. Rendered bytes may vary with the font set, encoder, OS and dependencies. The manifest identifies the bundled edition.
 - Submit only original or properly licensed material. Keep private customer information, credentials, generated caches, font files and model weights out of contributions.
 
 检查中英文标题和细小标注，核对解说与画面。在浏览器中测试切换画风、跳转时间、切换语言、两侧声音和下载。自动检查读取全部音视频，比较旁白、镜头变化与校验值。编码器或字体变化可能造成文件哈希不同。提交前请检查作品授权和隐私。

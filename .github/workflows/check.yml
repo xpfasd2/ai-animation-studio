@@ -30,3 +30,4 @@ jobs:
         run: |
           python -m zipfile -e docs/pixel-explainer.zip build
           python build/pixel-explainer/scripts/demo.py build/output 0 26 --lang both --draft
+          python build/pixel-explainer/assets/nightshift/render.py build/story 31 35 --lang both --draft
