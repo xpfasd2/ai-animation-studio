@@ -87,14 +87,16 @@ def gallery(lang):
             first += cols
         grid.append("</table>")
         groups.append("\n".join(grid))
+        if slug == "fantasy":
+            groups.append(widescreen(lang))
     return "\n\n".join(groups)
 
 
 EN = """# AI Animation Studio
 
-**English** · [简体中文](README.zh-CN.md)　|　[Moving Pictures](#atlas) · [3D](#fantasy) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
+**English** · [简体中文](README.zh-CN.md)　|　[Fantasy Express](#fantasy) · [Moving Pictures](#atlas) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
 
-**[▶ 33 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)** · **[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
+**[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)** · **[▶ 33 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
 
 @GALLERY@
 
@@ -204,14 +206,14 @@ For offline viewing, download the full repository and open [docs/watch/index.htm
 
 Tested on Windows with Python 3.12. The portable font resolver also looks for Linux and macOS fonts. Different fonts may change text spacing. The artwork simulates materials such as clay, sand and cut paper in 2D. Narration uses offline Kokoro inference. Models, third-party binaries and fonts are separate from this repository. See the [MIT license](LICENSE) and the usage notes before distributing your own versions.
 
-[↑ Back to the films](#atlas)
+[↑ Back to the films](#fantasy)
 """
 
 ZH = """# AI 动画生成工作室
 
-[English](README.md) · **简体中文**　|　[流动画册](#atlas) · [魔幻 3D](#fantasy) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
+[English](README.md) · **简体中文**　|　[幻境列车 · 魔幻 3D](#fantasy) · [流动画册](#atlas) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
 
-**[▶ 流动画册 33 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)** · **[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
+**[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)** · **[▶ 流动画册 33 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
 
 @GALLERY@
 
@@ -321,12 +323,12 @@ python assets/fantasy/render.py output 54 --lang both
 
 在 Windows 与 Python 3.12 下测试。程序也会查找 Linux 和 macOS 上的字体，替换字体后请检查排版。黏土、沙画、剪纸等材质均为二维程序模拟。旁白由本地 Kokoro 合成。仓库不含模型、第三方可执行文件和字体。发行自己的版本前请阅读 [MIT 许可](LICENSE) 与使用说明。
 
-[↑ 回到作品库](#atlas)
+[↑ 回到作品库](#fantasy)
 """
 
 
 def readme(lang):
-    return (ZH if lang == "zh" else EN).replace("@GALLERY@", widescreen(lang)+"\n\n"+gallery(lang))
+    return (ZH if lang == "zh" else EN).replace("@GALLERY@", gallery(lang))
 
 
 if __name__ == "__main__":

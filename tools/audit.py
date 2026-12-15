@@ -94,12 +94,15 @@ def check_showcase():
         gallery, marker, _ = text.partition('<a id="start"></a>')
         cards = re.findall(r"<td\b[^>]*>(.*?)</td>", gallery, re.S)
         need(marker and len(cards)==len(films)+len(landscapes.IDS), f"{name}: expected 97 cards before #start")
-        for key,card in zip(landscapes.IDS,cards):
+        first = len(dict(showcase.SECTIONS)["fantasy"])
+        end = first + len(landscapes.IDS)
+        need(first == 20 and gallery.index('id="fantasy"') < gallery.index('id="atlas"'), name)
+        for key,card in zip(landscapes.IDS,cards[first:end]):
             base=showcase.PUBLIC+"atlas/"
             links=[unescape(u) for u in re.findall(r'<a href="([^"]+)"',card)]
             need(links==[base+f"?id={key}&lang={lang}",base+f"zh/{key}.mp4",base+f"en/{key}.mp4"],key)
             need(f'src="docs/atlas/{key}.webp"' in card,key)
-        cards=cards[len(landscapes.IDS):]
+        cards=cards[:first]+cards[end:]
         for film, card in zip(films, cards):
             key = film["id"]
             player = f"{showcase.PUBLIC}watch/?id={key}&lang={lang}"
