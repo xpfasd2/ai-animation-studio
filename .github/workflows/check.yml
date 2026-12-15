@@ -39,6 +39,7 @@ jobs:
           test -s build/comparison/pairs/zh/217.mp4
           python build/pixel-explainer/scripts/finish_cut.py 217 build/wide/zh/217.mp4 --out build/finished/atlas/zh/217.mp4
           python build/pixel-explainer/scripts/screening.py build/finished --before docs --out build/pair.html
+          python tools/check_finishing.py build/pixel-explainer
           python build/pixel-explainer/scripts/screening.py docs --out docs/screening.html
           git diff --exit-code -- docs/screening.html
           python build/pixel-explainer/scripts/atlas.py review 104 211 217 --films docs/atlas --out build/atlas-review

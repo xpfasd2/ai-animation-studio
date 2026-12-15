@@ -13,6 +13,7 @@ video{display:block;width:100%;max-height:57vh;aspect-ratio:9/16;object-fit:cont
 section{margin:12px 0}input{flex:1;min-width:70px;accent-color:#ffc16b;cursor:pointer}
 output,small{font:14px ui-monospace,monospace;color:#c6ccd1}aside{padding:14px 18px;background:#1d2024;border-radius:12px}p{margin:10px 0 0;color:#ece8dc}aside button{font-variant-numeric:tabular-nums;background:#30343b;padding:6px 10px}
 a{color:#ffca7a;text-decoration:none}footer{margin:16px 0;font-size:14px}#error{color:#ff9980}
+#cues{display:flex;gap:6px;flex-wrap:wrap}#cues .detail{border-color:#ffca7a;color:#ffda9d}#cues [aria-current=true]{box-shadow:inset 0 -3px #ffca7a}
 @media(max-width:640px){main{padding:12px}article{gap:5px}strong{font-size:11px}button{padding:8px 10px}aside{padding:12px}input{order:-1;flex-basis:100%}output{margin-left:auto;font-size:12px}section{gap:6px}p{font-size:14px}}
 </style>
 <main>
@@ -44,6 +45,9 @@ let animation;
 function tick(){
   cancelAnimationFrame(animation);
   const f=Math.min(+seek.max,Math.round(v.currentTime*film.fps));
+  if(+seek.value!==f||v.paused){
+    for(const button of $('cues').children)button.setAttribute('aria-current',Number(button.value)===f);
+  }
   seek.value=f;
   $('clock').textContent=(f/film.fps).toFixed(2)+' s · '+f+'f';
   $('play').textContent=v.paused?tr('播放','Play'):tr('暂停','Pause');
@@ -87,6 +91,11 @@ function show(frame=0){
   }
   $('cues').replaceChildren(...film.frames.map(f=>{
     const btn=document.createElement('button');btn.textContent=(f/film.fps).toFixed(2)+' s';
+    btn.value=f;
+    if(f===film.detail){
+      btn.className='detail';
+      btn.prepend(tr('精修细节 · ','Detail · '));
+    }
     btn.onclick=()=>jump(f);return btn;
   }));
   seek.max=9999;seek.value=0;
@@ -117,5 +126,5 @@ pick.onchange=()=>{i=pick.selectedIndex;show()};
 $('next').onclick=()=>{i=(i+1)%films.length;show()};
 $('prev').onclick=()=>{i=(i+films.length-1)%films.length;show()};
 for(const l of ['zh','en'])$(l).onclick=()=>{lang=l;show(+seek.value)};
-show();
+show(params.get('cue')==='detail'?films[i].detail:0);
 </script></html>

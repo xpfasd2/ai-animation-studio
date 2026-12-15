@@ -9,6 +9,24 @@ import atlas
 import brief
 
 
+# The action markers may precede the follow-through (e.g. crumbs after a catch).
+# Select an extra inspection frame at the visible result, in source seconds.
+ACCENTS = {
+    "103": 5.0, "104": 2.42, "108": 2.5, "111": 4.83, "113": 4.58,
+    "204": 3.33, "207": 4.83, "211": 3.83,
+}
+
+
+def detail_time(key, folder, times):
+    if folder == "fantasy":
+        return 0.8
+    if folder == "night":
+        return 34.9
+    if (key.isdigit() and not folder) or key == "reel":
+        return 24.8
+    return ACCENTS.get(key, times[1])
+
+
 def entries():
     titles = {
         "night-reel": (["奔月合集", "Moonbound reel"], [4, 16, 32]),
@@ -38,8 +56,9 @@ def entries():
                 elif folder == "fantasy":
                     times = [0.8, *times, 4.2]
             fps = 30 if folder in ("fantasy", "night") else 24
+            detail = round(detail_time(key, folder, times)*fps)
             yield dict(key=key, title=title, fps=fps, folder=folder, notes=brief.CUT_NOTES[key],
-                       frames=sorted({round(t*fps) for t in times}))
+                       detail=detail, frames=sorted({round(t*fps) for t in times} | {detail}))
 
 
 def build(root, before, out):

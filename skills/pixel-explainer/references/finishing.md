@@ -28,9 +28,9 @@ python scripts/screening.py revised --out revised/index.html
 
 ## Review and deliver
 
-Open the HTML beside the media folders. The page links to local files, so keep the relative paths intact. It works with a subset. Every included edition must have a matching path under `--before` when comparing. The left player is muted. Use the cue buttons, ±1 frame and half speed to compare the same action. A browser can drift during playback. Pause on a cue to realign. For a hosted page, append `?id=51&lang=en` to open a specific edition.
+Open the HTML beside the media folders. The page links to local files, so keep the relative paths intact. It works with a subset. Every included edition must have a matching path under `--before` when comparing. The left player is muted. The gold Detail button locates the finishing accent. Use the cue buttons, ±1 frame and half speed to compare the same action. A browser can drift during playback. Pause on a cue to realign. For a hosted page, append `?id=51&lang=en&cue=detail` to open the marked frame.
 
-在本地打开 review.html。左侧为旧版，右侧为新版。用时间按钮定位，再逐帧查看反光是否越界、切点是否跳变、字幕是否被挡。回到正常速度检查节奏与声音。若只看新版，省略 `--before`。移交时保留视频和网页的相对位置。
+在本地打开 review.html。左侧为旧版，右侧为新版。点金色「精修细节」跳到本片的重点画面，再逐帧查看反光是否越界、切点是否跳变、字幕是否被挡。回到正常速度检查节奏与声音。若只看新版，省略 `--before`。移交时保留视频和网页的相对位置。
 
 The output is H.264 with copied audio, 720×1280 portrait or 1280×720 landscape. The command checks the decoded frame count before replacing the destination. `--replace` permits replacing a previous output only. Preserve masters and keep a copy of the preceding release. Compare the list of paths and frame counts against that release and verify copied audio before publishing.
 
