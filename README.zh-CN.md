@@ -216,6 +216,8 @@
 
 安装好下方依赖后，在 Skill 目录运行 `python scripts/atlas.py render 104 202b --out wide --lang both` 即可生成两部双语样片。
 
+打开[《一爪夏天》的精修页](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&lang=zh&mode=polish)，点时间定位到抬爪、停蝶和收爪，也能半速循环。每部均配双语精修提示词。运行 `python scripts/atlas.py review 104 202b --films wide --out boards` 从成片抽帧。加上 `--before older` 可对照旧版。
+
 [下载 Skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [提示词编辑器](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh) · [MIT 许可](LICENSE)
 
 ### 快速上手

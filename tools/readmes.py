@@ -110,6 +110,8 @@ The [Frame Atlas](https://lhlgithub.github.io/frame-atlas/) style index inspired
 
 After installing the skill dependencies, run `python scripts/atlas.py render 104 202b --out wide --lang both` from the skill directory.
 
+Open [Polish for A Pawful of Summer](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&lang=en&mode=polish) to inspect three specific frames or loop the reach at half speed. Each clip has a bilingual revision prompt. Run `python scripts/atlas.py review 104 202b --films wide --out boards` to check the encoded films. Add `--before older` to compare two cuts.
+
 [Download the skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [Prompt editor](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en) · [MIT license](LICENSE)
 
 ### Quick start
@@ -222,6 +224,8 @@ ZH = """# AI 动画生成工作室
 参照[画风志](https://lhlgithub.github.io/frame-atlas/)的风格目录设计了 33 个原创镜头。编号 202 有两支，一支从列车上看山城，另一支看星仪里飞出金鱼。每支都有中英文片名和原创器乐配乐。立体材质由二维绘制和光影模拟，五支使用 AI 生成的原创底景配合程序动画。[中文提示词](docs/atlas/zh.md) · [英文提示词](docs/atlas/en.md) · [离线放映](docs/atlas/index.html) · [渲染指南](skills/pixel-explainer/references/atlas.md)
 
 安装好下方依赖后，在 Skill 目录运行 `python scripts/atlas.py render 104 202b --out wide --lang both` 即可生成两部双语样片。
+
+打开[《一爪夏天》的精修页](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&lang=zh&mode=polish)，点时间定位到抬爪、停蝶和收爪，也能半速循环。每部均配双语精修提示词。运行 `python scripts/atlas.py review 104 202b --films wide --out boards` 从成片抽帧。加上 `--before older` 可对照旧版。
 
 [下载 Skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [提示词编辑器](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh) · [MIT 许可](LICENSE)
 

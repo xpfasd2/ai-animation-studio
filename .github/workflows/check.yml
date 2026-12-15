@@ -31,6 +31,9 @@ jobs:
           python -m zipfile -e docs/pixel-explainer.zip build
           python build/pixel-explainer/scripts/atlas.py proof 101 105 202b 219 --out build/frames
           python build/pixel-explainer/scripts/atlas.py prompt 202b --lang en
+          python build/pixel-explainer/scripts/atlas.py prompt 217 --lang zh --part polish
+          python build/pixel-explainer/scripts/atlas.py review 104 211 217 --films docs/atlas --out build/atlas-review
+          test -s build/atlas-review/index.html
           python build/pixel-explainer/scripts/brief.py 54 --lang en --topic "The journey of a seed"
           python build/pixel-explainer/assets/fantasy/render.py build/audio 40 45 59 --scores-only
           python build/pixel-explainer/scripts/brief.py 22 --lang zh

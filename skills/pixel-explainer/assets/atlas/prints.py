@@ -1,5 +1,5 @@
 """Eight original short films. Coordinates are in a 960 by 540 drawing space."""
-from math import cos,sin,pi,atan2,degrees
+from math import cos,sin,pi,atan2,degrees,hypot
 from functools import lru_cache
 from random import Random
 import re
@@ -14,6 +14,10 @@ white='fff9e8'
 def sm(t,a,b):
     v=min(1,max(0,(t-a)/(b-a)))
     return v*v*(3-2*v)
+
+def turn(x,y,deg):
+    a=deg*pi/180
+    return x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)
 
 def blink(t,*at):
     return max(.06,min(1,min(abs(t-x) for x in at)*9))
@@ -161,42 +165,70 @@ def draw(canvas,key,t):
 def film101(t):
     bg='fff7ea'; red='f14a19'; deep='bf2f20'; navy='17365b'; blue='087e81'; yellow='ffb409'; skin='ffb380'
     c.clear(color(bg))
-    a=t*4.7; j=4*sin(2*a)
+    a=t*4.7; j=2.8*sin(2*a)
     # Wheel contact and brush trails.
     e(495,487,363,7,'51355472')
     for i in range(27):
-        x=(i*203.4-t*482)%1150-130
+        x=(i*203.4-t*490)%1150-130
         l(x,493-10*cos(i),x+20+58*(1+sin(i)),491-10*cos(i),'60335579',1.2)
     for x in (304,691):
-        g(x,369,degrees(t*490/115))
+        e(x,487,53,3,'80304c63')
+        g(x,369,degrees(t*490/118))
         o(0,0,113,ink,10);o(0,0,106,blue,2.5)
         for i in range(17):
             c.rotate(360/17);l(0,0,20,103,'99404651',1.2)
+        l(78,-38,87,-42,yellow,7)
         o(0,0,11,navy);o(0,0,6,yellow);end()
         d(blue,f'M{x-111} 308Q{x} 158 {x+112} 308',6)
     def pedal(phi,back):
         x=457+57*cos(phi);y=371+57*sin(phi)
-        l(457,371,x,y,navy,6);l(x-21,y,x+24,y,ink,6)
-        kx=502+46*cos(phi-.96);ky=238+42*sin(phi-.96)
-        l(kx,ky,x-11,y-17,skin,24)
-        g(x-13,y-10,8*sin(phi))
+        # The sole pivots about the pedal. Solve the knee from the two fixed leg lengths.
+        tilt=8*sin(phi+.35)
+        dx,dy=turn(-13,-17,tilt)
+        hx,hy=389,219+j
+        ax,ay=x+dx,y+dy
+        u,v=ax-hx,ay-hy
+        dist=hypot(u,v)
+        reach=(dist*dist+113**2-118**2)/(2*dist)
+        bow=max(0,113**2-reach**2)**.5
+        kx=hx+(u*reach+v*bow)/dist
+        ky=hy+(v*reach-u*bow)/dist
+        l(457,371,x,y,navy,6)
+        g(x,y,tilt)
+        l(-21,1,24,1,ink,6)
+        end()
+        l(kx,ky,ax,ay,skin,24)
+        dx,dy=turn(-13,-10,tilt)
+        g(x+dx,y+dy,tilt)
         d(navy,'M-13-17L9-16Q21-6 44 0Q51 3 47 9L-18 10Z')
         d(white,'M-18 7L48 6L47 11L-18 11Z')
         for i in (12,20,28):l(i,-6,i-3,0,white,2)
         end()
         col='e28b13' if back else yellow
-        l(389,218+j,kx,ky,col,66)
-        g(kx,ky,degrees(atan2(y-17-ky,x-11-kx)))
-        poly(col,-17,-30,85,-25,89,25,-17,33)
+        l(hx,hy,kx,ky,col,64)
+        g(kx,ky,degrees(atan2(ay-ky,ax-kx)))
+        poly(col,-17,-30,76,-25,76,25,-17,31)
+        poly('a55925' if back else 'f28d15',-7,22,76,12,76,25,-17,31)
+        poly('ffcf53',67,-27,82,-27,82,26,67,26)
         l(81,-24,83,23,cream,3);end()
         l(413,220+j,kx,ky+13,'65a56417',2)
     pedal(a+pi,True)
     poly(blue,304,369,399,261,457,371,304,369,w=9)
-    l(371,210,457,371,blue,11)
+    l(390,247,457,371,blue,11)
+    d(navy,'M304 357L455 340M304 381L455 403',3)
+    o(304,369,12,navy,3)
     d(blue,'M457 371Q570 376 649 239L691 369',11)
     l(656,257,626,173,ink,6)
     l(355,248,424,248,ink,14);l(624,171,587,172,ink,11)
     o(457,371,33,'fff6de');o(457,371,33,navy,5);o(457,371,19,blue,4)
+    for i in range(5):
+        g(457,371,degrees(a)+72*i)
+        l(0,0,23,0,navy,3)
+        end()
+    l(691,369,776,269,navy,3)
+    l(691,369,682,269,navy,3)
+    d(navy,'M652 234L668 268L787 268',5)
+    o(630,159,10,yellow);l(619,163,641,163,navy,4)
     # Flower market basket.
     q=Random(51)
     for i in range(26):
@@ -207,6 +239,11 @@ def film101(t):
     poly('da813b',656,194,804,194,786,271,680,271)
     for i in range(12):l(659+i*13,196,682+i*9.2,269,'ffc054',4)
     for i in range(5):l(658+i*5,198+i*15,802-i*3.8,198+i*15,'ac542b',3)
+    poly('60924a21',657,196,710,196,697,270,680,270)
+    for i in range(5):
+        for n in range(i%2,12,2):
+            u=660+n*12.8+(1.7-n*.57)*i
+            l(u,195+i*15,u+1,202+i*15,'ffda85',3)
     l(655,194,805,194,'ec9933',9)
     pedal(a,False)
     # Striped pullover, articulated arms.
@@ -232,7 +269,8 @@ def film101(t):
     for i in range(3):l(593+i*5,177,595+i*5,182,'be6748',1.6)
     # Hair, ear, face, and a nose-to-nose encounter.
     mt=sm(t,1.6,3.23)-sm(t,4.43,5.62)
-    g(458,78+j,-2-13*mt)
+    tilt=-2-13*mt
+    g(458,78+j,tilt)
     l(-18,39,-5,13,skin,22)
     d(ink,'M17-30C-34-77-100-1-53 31Q-26 45 0 16')
     for i in range(8):
@@ -243,23 +281,34 @@ def film101(t):
     e(3,11,12,8,'f58266');o(-27,12,10,yellow)
     for i in range(3):l(-3+i*4,10,-5+i*4,15,deep,.8)
     d(ink,'M-34-6Q-38-50 9-42Q11-22-21-8L-9-27Q-12-11-23 2')
-    e(20,-5,8,9*blink(t,1.18,3.52,5.24),white)
-    e(24,-6,3.7,6*blink(t,1.18,3.52,5.24),ink)
+    eye=blink(t,1.18,3.52,5.24)
+    e(20,-5,8,9*eye,white)
+    e(23+mt,-5+1.7*mt*eye,3.7,6*eye,ink)
     d(ink,'M11-18Q15-23 23-21',2.4)
     d(deep,'M20 14Q25 19 32 14',2)
     end()
-    x=834-327*sm(t,.18,3.26)+440*sm(t,4.3,6)
-    y=119-55*sm(t,0,3.25)+46*sin(t*4)*(1-mt)+j*mt-130*sm(t,4.3,6)
-    g(x,y,-30+11*sin(t*6),1,1)
+    # Keep open wings above and to the right of the lifted nose.
+    nx,ny=turn(46,3,tilt)
+    near=sm(t,.49,3.21)
+    away=sm(t,4.12,5.93)
+    x=800*(1-near)+(458+nx+25)*near+392*away+9*sin(6*t)*(1-near)
+    y=100*(1-near)+(78+j+ny-5)*near+sin(t*4.6)*(30-27*near)-154*away
+    g(x,y,23+9*sin(t*6))
     for k in [-1,1]:
-        g(0,0,0,k*(.27+.73*abs(sin(t*16))),1)
-        d('5f45ae','M0 0C2-44 52-38 23-9Q32 19 0 0')
-        o(17,-19,6,'ff99aa');o(14,0,3,cream);end()
-    l(0,5,0,-12,ink,3);end()
+        g(0,0,0,k*(.24+.76*abs(sin(t*14))),1)
+        d('502978','M0 0C1-47 56-44 25-9Q35 24 0 0')
+        d('9154cc','M2-5Q9-41 29-32Q35-22 2-5M4-3Q32-10 19 5Q11 5 4-3')
+        o(18,-22,6,'ff99aa');o(14,0,3,cream)
+        for i in range(3):o(29-2*i,-27+6*i,1.5,cream)
+        end()
+    l(0,6,0,-12,ink,3)
+    d(ink,'M0-11Q-3-20-8-19M0-11Q4-20 9-19',1.4)
+    end()
     for i in range(18):
         x=(i*361-t*152)%1120-90
         y=(183*i+40*sin(i+t*2))%478
-        if x<280 or x>770:leaf(x,y,143*i+t*130,27,11,[yellow,red,blue][i%3])
+        size=1-sm(x,209,280)+sm(x,770,841)
+        if size:leaf(x,y,143*i+t*130,27*size,11*size,[yellow,red,blue][i%3])
 
 
 def film106(t):
@@ -281,7 +330,8 @@ def film106(t):
         for j in range(15):
             leaf(x,q.randint(248,353),q.randrange(-171,-8),q.randint(22,110),q.randint(16,61),red)
     # The striped sentinel.
-    g(-54+67*s,-64+51*s,3*s)
+    tx,ty,rot=-54+52*s,-64+50*s+2.2*sin(3*t),3*s
+    g(tx,ty,rot)
     d(shadow,'M-80-80L536-70Q469-11 482 37Q539 62 583 157L687 306L659 370Q587 413 501 365L442 412L458 364Q348 439 222 460L256 420L-30 571Z')
     d(indigo,'M-14 379L125 269L-16 317L-37 125L178 39L494-27L392 58L167 111L333 99L311 132L141 165L245 171L88 257L217 229Z')
     d('29254a','M238 189Q329-28 208-33Q86-20 155 163L166 104Z')
@@ -290,8 +340,10 @@ def film106(t):
     d(violet,'M612 252L685 306L659 369Q628 393 542 373L561 349L504 365L548 313L541 342L589 314L577 336Z')
     poly(shadow,627,298,687,306,678,335,656,346,657,326)
     poly(red,627,298,684,307,665,312)
+    d(shadow,'M655 344Q637 372 590 364L625 358L609 358Z')
+    d('ffd591','M658 368L687 306L680 338Z')
     for j in range(5):
-        g(544-j*17,310+j*10,j*7-22)
+        g(544-j*17,310+j*10,j*7-22+2*sin(t*3-.3*j))
         d('cca5a6d7','M0 0Q-143 0-274 58',1.6)
         o(0,0,3,shadow);end()
     for j in range(3):
@@ -305,7 +357,11 @@ def film106(t):
     g(437,193,-22,1,1-.94*(1-blink(t,1.26,4.12)))
     d('c13941','M-103-73Q-82 65 84 25Q-12 5-103-73')
     d('ff573d','M-98-64Q-57 40 76 24Q51-51-98-64')
-    poly(shadow,20,-8,42,1,28,23,19,4);o(31,-2,4,cream)
+    d('fc843e','M-88-57Q-2-45 49 8Q-5-25-88-57')
+    g(-7*s,5*s)
+    poly(shadow,13,-19,42,-5,28,23,13,-2)
+    o(31,-2,4,cream);o(24,3,1.6,white)
+    end()
     end()
     d(violet,'M345 118L424 132L412 109L504 177Q429 124 345 118')
     end()
@@ -314,23 +370,46 @@ def film106(t):
     for i in range(45):
         x=q.randint(-30,1010)
         leaf(x,q.uniform(501,581),q.randint(-170,-12),q.randint(54,138),q.randint(9,38),q.choice([shadow,indigo,'cd3546',red]))
-    # Little white stag lowers its head and steps into the light.
-    g(799-25*sm(t,0,2.35),410+8*sm(t,0,2.35),0,1.04)
-    for i,x in enumerate((-21,27,-8,39)):
-        j=sin(7*t+i*1.7)*(1-sm(t,1.6,2.35))
-        poly('dc965b' if i<2 else white,x,-50,x+10,-50,x+6+j*8,-21,x+11+j*15,7-7*abs(j),x+6+j*15,7-7*abs(j),x-2+j*7,-20)
+    # Stance feet hold their world coordinates until the opposite pair lands.
+    stride=sm(t,.14,2.18)
+    ox=809-33*stride
+    oy=416-(ox-776)*.185+2*sin(4*pi*stride)
+    g(ox,oy,0,1.04)
+    for i,x in enumerate((-24,22,-9,35)):
+        step=sm(t,.13+i*.45,.75+i*.45)
+        foot=(809-33*step-ox)/1.04+x
+        ground=(424-(ox+foot*1.04-756)*.18-oy)/1.04
+        lift=sin(step*pi)
+        h=ground-14*lift
+        knee=x+(foot-x)*.42+(-6 if x<0 else 6)*lift
+        e(foot,ground,11-5*lift,2,shadow)
+        poly('e5a663' if i<2 else white,x-4,-51,x+8,-51,knee+4,-20,foot+2,h,foot-3,h,knee-3,-20)
+        poly(shadow,foot-3,h-3,foot+2,h-3,foot+3,h+1,foot-5,h+1)
+    d('f9cf83','M-40-62L-23-48L31-40L24-31L-16-42')
     d(white,'M-56-99L-26-98Q-18-66 16-72Q48-79 46-53Q45-24 24-33L-14-46Q-39-40-42-58Z')
     leaf(32,-67,-34+13*sin(5*t),26,13,white)
+    for i in range(3):poly('ffce82',-6+i*10,-62,1+i*10,-64,-3+i*10,-57)
     g(-43,-93,13*s)
     for i in (0,12):
         g(i,0,i)
         d(shadow,'M-2-9Q-18-57 24-76M-11-33L-29-58M-4-51L-5-79M4-63L26-59',3);end()
     leaf(0,-10,-25,34,15,white)
     d(white,'M-38-3L-13-18L5-15L9 0L-14 6L-37 5Z')
-    o(-38,1,3,shadow);o(-12,-6,3,shadow)
+    o(-38,1,3,shadow);e(-12,-6,3,3*blink(t,2.14,4.73),shadow)
+    d('efa648','M5-11L27-21L15-12Z')
     end();end()
-    x=692+12*sin(3*t); y=99+225*sm(t,.1,3.6)-295*sm(t,4,6)
-    halo(x,y,64);star(x,y,18+6*sin(7*t),white)
+    # A small ember floats midway between the two moving silhouettes.
+    a,b=turn(687,306,rot)
+    u,v=turn(-38,1,13*s)
+    midx=(a+tx+ox+1.04*(u-43))/2
+    midy=(b+ty+oy+1.04*(v-93))/2
+    rise=sm(t,4.05,6)
+    fall=sm(t,.11,2.96)
+    x=midx+19*sin(3*t)*(1-fall)+47*rise
+    y=midy-(1-fall)*231-301*rise
+    halo(x,y,52)
+    star(x,y,9+3*sin(7*t),white,4,.27,.6*(1-fall+rise))
+    o(x,y,3,cream)
     for i in range(29):
         x=(q.uniform(0,1150)-97*t)%1150-100
         y=(q.uniform(0,640)+46*t+20*sin(3*t+i))%640-40
@@ -373,39 +452,73 @@ def film111(t):
     for i in range(105):
         x=q.uniform(0,991);y=q.uniform(311,532)
         e(x+13*sin(2*t+i),y,q.uniform(8,71),q.uniform(.5,2.6),'8bc8cc' if abs(x-716)>83 else 'ffd278')
-    jump=sm(t,1.7,4.25)
+    # Paper cutouts pass through a single horizontal slit at the waterline.
+    jump=max(0,min(1,(t-1.41)/3.12))
+    shore=402
+    fishx=531+jump*316
+    fishy=509-1284*jump*(1-jump)
+    angle=degrees(atan2(1284*(2*jump-1),316))
+    if 0<jump<1:e(fishx,shore,(46-16*sin(jump*pi))*sin(pi*jump),4,'7414283b')
     if 0<jump<1:
-        g(555+jump*259,421-225*sin(pi*jump),-66+135*jump)
-        paper('fa9a23','M-42 0L-84-33Q-73 0-92 30L-41 9Q21 41 68 0Q9-45-42 0')
-        d('fcd46a','M-38 2Q16 13 64 0Q12 44-38 2')
+        c.save()
+        c.clipRect(skia.Rect.MakeXYWH(0,0,960,shore))
+        g(fishx,fishy,angle)
+        g(-35,2,14*sin(10*t))
+        paper('ed631d','M0-5L-51-33Q-39 0-54 31L0 7Z')
+        d('ffc349','M-8 1L-44-25L-29-2L-46 21Z')
+        end()
+        paper('eb5b24','M-21-14L-9-41Q21-40 31-12Z')
+        paper('fa9a23','M-42 0Q9-50 68 0Q21 41-42 6Z')
+        d('ffe384','M-38 2Q16 13 64 0Q12 44-38 2')
+        d('bc4320','M24-18Q10-1 26 16',2)
         for i in range(4):
-            for j in range(3):d('fff3ba',f'M{i*13-28} {j*9-15}Q{i*13-21} {j*9-9} {i*13-28} {j*9-4}',1.5)
-        o(39,-7,8,white);o(41,-8,5,ink);end()
-    for x,h in [(554,1.75),(808,3.93)]:
-        v=sm(t,h,h+1.65)
-        for i in range(3):e(x,408,133*v-i*22,19*v-i*3,'fff0bd',3*(1-v)+.01)
-        for i in range(19):
-            z=i/18-.5
-            if v>.02:leaf(x+z*295*v,412-(45+60*sin(i*5)**2)*sin(v*pi*1.45),-70+168*v,18*(1-v),9*(1-v),'ffedc9')
+            for j in range(3):
+                a=i*10-24; b=j*8-12+abs(i-2)*2
+                d('fff3ba',f'M{a} {b}Q{a-7} {b+4} {a} {b+8}',1.5)
+        g(18,5,8*sin(7*t));paper('eb6121','M0 0Q-24 3-35 25Q-6 27 0 0');end()
+        o(39,-7,8,white);o(41,-8,5,ink);o(43,-10,1.6,white)
+        end();end()
+    for x,h in [(559,1.49),(819,4.02)]:
+        v=min(1,max(0,(t-h)/1.64))
+        for i in range(3):
+            if 0<v<1:e(x,shore+2,137*v-i*21,18*v-i*3,'fff0bd',3*(1-v))
+        for i in range(15):
+            z=i/14-.5
+            a=v*(1.32+.3*cos(i))
+            if 0<a<1:
+                leaf(x+z*252*a,shore-(48+59*sin(i*5)**2)*4*a*(1-a),-78+172*a,22*(1-a),11*(1-a),'ffedc9')
+    boatx=304+t*29
+    boaty=382+7*sin(t*2.8)
+    rock=3.5*sin(t*3)+4*sin((t-4.2)*7)*(sm(t,4.2,4.6)-sm(t,4.6,5.82))
+    e(boatx,boaty+45,128,12,'7d092337')
+    for i in range(5):
+        e(boatx+sin(t*3+i)*17,boaty+54+i*6,95-i*16,2,'87ffd38c')
     # Red fox folded against a paper boat.
-    g(304+t*29,382+7*sin(t*2.8),3.5*sin(t*3))
+    g(boatx,boaty,rock)
     paper('bb3e21','M-17-15Q-43-118-143-153Q-150-35-17-15')
     d('ffedbf','M-143-153Q-88-138-73-98L-104-105L-97-82Q-114-74-143-87Z')
     paper('ee5924','M-83-3Q-88-84-29-104L-10-145L46-102L38 7Z')
     d('ffefca','M-8-78L49-106L30-15L-12-15Z')
-    g(6,-122,10*sin(2*t)-19*sin(jump*pi))
+    look=degrees(atan2(fishy-(boaty-122),fishx-boatx))
+    g(6,-122,max(-22,min(16,look*.76))-rock)
     paper('ed5923','M-66-73L-20-40L19-45L48-86L64-24L112 4L26 43L-65-4Z')
     d('602b31','M-55-55L-29-34L-56-22ZM31-43L47-68L54-29Z')
     paper('fff0c8','M-66-7Q-27-31 16 12Q43-16 100 3L110 6L26 44Z')
-    o(108,4,10,ink)
+    o(108,4,10,ink);o(111,1,2.6,white)
+    d('744136','M47 22Q68 23 81 12',2)
     for x in (-3,48):e(x,-11,5,8*blink(t,1.29,4.5),ink)
     e(-20,2,10,6,'f69f7e');end()
+    paper('df8e25','M-34-84L-95-56L-74-51L-82-38L-27-61Z')
     paper('e4a532','M-52-96L50-82L46-57L-52-69Z')
     for i in range(5):l(-43+i*19,-91+i*2,-46+i*19,-71+i*2,white,3)
     paper('fff9df','M-60-22L-11-81L50-3Z')
     paper('cdb58c','M-181-63L0-5L169-59L78 48L-102 48Z')
     paper('fff2d1','M-181-63L102 39L-99 47Z')
     paper('f5daab','M-42 42L169-59L102 44Z')
+    d('b2936a','M-98 44L-58-13L-43 41M103 42L76-8',1.5)
+    paper('ed6428','M36-56L57-49L80-15Q90 10 65 0L49-22Z')
+    d('522f30','M59-7Q70-19 80-15Q92 11 65 0Z')
+    for i in range(3):l(68+i*6,-7,70+i*6,0,'a56243',1.3)
     end()
     for side in [0,1]:
         g(960*side,540,0,1-2*side,1)
@@ -421,7 +534,9 @@ def film111(t):
         end()
     for i in range(13):
         x=(i*234+53*t)%1060-20
-        leaf(x,(i*117+52*t+14*sin(i+t*2))%570-25,55*t+47*i,26,14,'fd9e38','e5602b')
+        y=(i*117+52*t+14*sin(i+t*2))%570-25
+        if i in (5,10):x+=69
+        leaf(x,y,55*t+47*i,26,14,'fd9e38','e5602b')
 
 
 r_blue='193eca'; r_pink='ff4e92'; r_violet='702caa'; r_orange='ff7713'; r_cream='fff0ce'
@@ -463,38 +578,45 @@ def film201(t):
     blue=r_blue;pink=r_pink;violet=r_violet;orange=r_orange
     cached(riso_sky)
     q=Random(17)
-    v=sm(t,-.04,6.2)
-    y=356-189*sin(pi*(.12+.84*v))
+    v=sm(t,.39,5.64)
+    y=449-283*sin(pi*v)
+    # Keep the whale clear of the rider through the leap.
     # Large breaching humpback tucked behind the foreground rollers.
     c.save();c.clipRect(skia.Rect.MakeXYWH(0,0,960,344))
-    g(616+184*v,y-4,-27+61*v,.83)
+    g(629+121*v+24*sm(v,.56,.89),y-4,-34+75*v,.82)
     path='M-252 35Q-179 54-83-20Q-70-43-105-53Q-84-65-46-45C3-78 110-82 174-61Q282-18 168 51Q72 119-81 57Q-177 18-243 58Z'
     g(-5,3);d(pink,path);end();d(blue,path)
-    g(-241,45,15*sin(t*4))
+    g(-241,45,11*sin(t*4)-12*sin(pi*v))
     d(blue,'M7-12Q-18-96-136-74Q-104-72-83-34Q-65-9-21-2Q-97 0-148 64Q-50 27-26 54Q2 49 7-12')
     d(pink,'M-27-9Q-102-35-98-66Q-88-29-27-9M-132 58Q-64 5-18 20Q-52 12-132 58')
     end()
     d(pink,'M-156 34Q-11-9 125-32Q0 1-6 47L-52 38Q-87 22-156 34')
-    d(cream,'M-113 39Q-16 69 106 14Q194-2 219-26Q222 18 164 55Q59 122-113 39')
     mask(path)
+    d(cream,'M-113 39Q-16 69 106 14Q194-2 219-26Q222 18 164 55Q59 122-113 39')
     for i in range(8):
         d(violet if i<4 else pink,f'M{-83+i*25} 53 Q149 {106+12*i} 229 {-26+4*i}',1.9)
     for i in range(175):
         x=q.uniform(-250,223);h=q.uniform(-83,61)
         e(x,h,q.uniform(.4,2.1),q.uniform(.5,1.5),q.choice(['99ffede6','90ff4089']))
     end()
-    e(105,-2,10,8,cream);o(107,-2,6,blue)
-    g(17,23,-8+13*sin(t*1.45))
+    d(blue,'M106 15Q191 3 214-27',3.4)
+    for i in range(6):
+        e(150+10*i,-51+1.06*i*i,4.4,2.6,cream)
+    e(105,-2,10,8,cream);o(107,-2,6,blue);o(109,-4,2,white)
+    g(17,23,-28+45*sin(pi*v))
     d(violet,'M2-14Q-43 14-103 111Q-3 98 28 9')
     d(blue,'M0-7Q-43 14-106 103Q-3 98 30 11')
     d(pink,'M-94 99Q-43 24-17 22Q-48 39-94 99')
     end()
     end();end()
-    for i in range(31):
-        k=(.3*t+i*.164)%1
-        x=697+155*sin(i)*k
-        h=343-(103+43*cos(i))*sin(k*pi)*(.2+abs(v-.5)*1.78)
-        leaf(x,h,80+83*k+i,16,7,pink if i%4 else blue)
+    # Entry and re-entry have separate spray fans, behind the foreground crest.
+    for center,hit in [(689,1.05),(829,4.02)]:
+        for i in range(48):
+            u=(t-hit-i%7*.08)/(1.11+.42*sin(i))
+            if 0<u<1:
+                x=center+(i-23)*7*u
+                h=343-(128+52*cos(i))*4*u*(1-u)
+                leaf(x,h,80+113*u+2*i,24-13*u,8-5*u,[pink,blue,cream][i%3])
     # Moving sheets of water.
     for j in range(3):
         col=[pink,blue,violet][j]
@@ -509,6 +631,8 @@ def film201(t):
     # Longboard and surfer.
     bend=sin(3*t+.7)
     g(292+23*sin(t*1.7),396+23*bend,-6+6*sin(t*3.2))
+    d(blue,'M-195 2Q-12 2 205-12L111 19L-145 29Z')
+    d(cream,'M-189 3Q-151-5-148-38Q-134-6-105-6L28 20L-158 32Q-203 37-247 9')
     d(orange,'M-183-3Q-26 7 219-24Q194 14-156 19Z')
     d(cream,'M-176-3Q-26 5 222-26Q176-9-176 9Z')
     for i in range(28):
@@ -516,23 +640,33 @@ def film201(t):
         leaf(-81-v*177,-1-v*(1-v)*q.uniform(58,290),160-60*v,46*(1-v),10*(1-v),cream if i%3 else pink)
     skin='ffb68a';knee=-74+13*bend
     for back in (True,False):
-        x=-100 if back else 98
-        k=9 if back else 90
-        y=knee+(24 if back else -4)
-        l(-10,-124+14*bend,k,y,pink if back else cream,38)
-        l(k,y,x,-14,skin,21)
-        if back:l(k,y,x,-14,pink,18)
-        l(k-2,y,x+4,-14,blue,4)
-        g(x,-12,-3)
-        d(blue,'M-12-19L10-12Q13-1 41 2L41 6L-14 7Z')
+        # Both soles sit on the curved deck. Leave a sliver of outline at ink overlaps.
+        x=-97 if back else 88
+        h=-2 if back else -12
+        k=-15+13*bend if back else 79+8*bend
+        y=knee+(17 if back else -9)
+        l(-14,-125+14*bend,k,y,blue,40)
+        l(-14,-125+14*bend,k,y,pink if back else cream,35)
+        l(k,y,x,h-12,blue,25)
+        l(k,y,x,h-12,pink if back else skin,20)
+        l(k-3,y,x+2,h-12,blue,3)
+        g(x,h,-1 if back else -5)
+        d(blue,'M-12-18L10-17Q13-8 37-7L41-1L-14 1Z')
+        l(12,-6,33,-5,cream,2)
         end()
     g(-21,-134+14*bend,9-8*bend)
     d(blue,'M-23-4Q-9-53 31-86Q53-91 60-69L27-21L38 14L-38 17Z')
     d(pink,'M-23-5L30-82L37-63L4-11L27 15L-41 14Z')
     for x in range(-5,20,7):l(x,-22,x+18,6,cream,2)
+    # Counterbalance the dive with a downward sweep clear of the whale's tail.
+    brace=sm(t,3.07,3.72)-sm(t,4.6,5.26)
+    g(35,-59,28*brace)
+    c.translate(-35,59)
+    d(blue,'M38-66L78-44L167-56L187-65L209-62L204-59L184-57L175-51L185-48L175-44L160-47L77-28L21-52',3)
     d(skin,'M38-66L78-44L167-56L187-65L209-62L204-59L184-57L175-51L185-48L175-44L160-47L77-28L21-52')
     d(pink,'M30-67L76-35L153-47L73-30L19-54')
-    g(39,-98,-12)
+    end()
+    g(39,-98,-12-9*sin(pi*sm(t,1,4.6)))
     l(-12,27,-4,3,skin,20)
     d(blue,'M-21-15Q-7-35 18-21L25-8L33-4L29 1L28 11Q19 27-6 17Z',3)
     d(skin,'M-21-15Q-7-35 18-21L25-8L33-4L29 1L28 11Q19 27-6 17Z')
@@ -543,7 +677,7 @@ def film201(t):
         d('adff5397',f'M-14-24Q-61 {v-15}-86 {v+4}Q-106 {v+12}-155 {v}',1.6)
     o(20,-7,2.5,blue);l(22,5,27,4,pink,1.6)
     end()
-    g(22,-68,-18+11*sin(t*3))
+    g(22,-68,-14+14*sin(t*3))
     d(skin,'M0-8L-52 36L-137 47L-178 63L-158 65L-136 57L-41 51L8 14')
     d(pink,'M-4 0L-47 45L-132 52L-48 52L15 15');end()
     end();end()
@@ -595,7 +729,9 @@ def highlands():
     for x in range(-25,1080,51):
         y=318+21*sin(.011*x)
         o(x,y+41,68,'7a8997')
-        pavilion(x,y,q.uniform(.28,.65),q.choice([1,1,1,2]))
+        # Keep the open arch free from unsupported roof silhouettes.
+        size=q.uniform(.28,.65);stories=q.choice([1,1,1,2])
+        if abs(x-403)>136:pavilion(x,y,size,stories)
     pavilion(579,292,.75,5)
     for i in range(103):
         x=q.uniform(0,990);h=312+42*sin(.011*x)
@@ -607,6 +743,7 @@ def highlands():
     # Moon bridge and crossing.
     for side in [0,1]:
         g(403,367,0,1-2*side,1)
+        d('435879','M-161-50Q-51-103 0-99L0-96Q-87-91-98 6L-160 11')
         d('69788b','M-525-7Q-227-57-141-93Q-30-133 0-125L0-99Q-108-95-115 5L-525 13')
         d('94a6b0','M-525-7Q-227-57-141-93Q-30-133 0-125L0-118Q-93-111-153-76L-525 2')
         d('677687','M-525-24Q-227-74-141-110Q-30-150 0-142',3)
@@ -647,12 +784,26 @@ def film203(t):
         e(x+14*sin(i+1.3*t),y,4+q.random()*42,.94,'ddffe2c7')
     # Crimson junk, with reflection broken by the small waves.
     x=787-44*t
-    g(x,436+3*sin(3*t),1.3*sin(2.6*t))
+    pitch=1.3*sin(2.6*t)
+    water=436+3*sin(3*t)
+    # The hull rocks, reflected strips stay horizontal in river coordinates.
+    for i in range(14):
+        z=i/14
+        e(x+sin(2*t+i)*7,water+14+4*i,151*(1-z)**2,2,'65233140')
+    for u in [-31,151]:
+        xx,_=turn(u,-56,pitch)
+        for i in range(16):
+            e(x+xx+6*sin(i+3*t),water+14+i*4,4+8*sin(i+t)**2,1.25,'ceffb870' if i<7 else '78ffd08b')
     for i in range(34):
-        e(6*sin(t*5+i)+q.uniform(-39,79),20+i*2.5,q.uniform(14,105),q.uniform(.3,2.9),'76a14150' if i>7 else '91344652')
+        e(x+6*sin(t*5+i)+q.uniform(-39,79),water+20+i*2.5,q.uniform(14,105),q.uniform(.3,2.9),'76a14150' if i>7 else '91344652')
+    g(x,water,pitch)
     d('253342','M-186-49Q-53-17 182-45L137 1Q-6 31-128 1Z')
     d('6e4236','M-186-49Q-53-17 182-45L171-33Q0-13-173-39')
     d('d09468','M-186-49Q-53-17 182-45M-145-11Q-29 9 148-12',2)
+    for n in range(15):
+        a=n*19-134
+        l(a,-21-.00036*a*a,a,-14-.00036*a*a,'935d42',1.8)
+        o(a,-18-.00036*a*a,1.5,'dc9b62')
     l(21,-322,21,-19,'302937',6)
     for u in [-172,151]:l(21,-297,u,-39,'5b4a4d',1.3)
     g(18,-285,1.8*sin(2*t))
@@ -664,7 +815,11 @@ def film203(t):
         d('e4573d',f'M-143 {y+24}Q-62 {y+31} 131 {y-12}L138 {y+9}Q-14 {y+50}-161 {y+44}')
         d('833a36',f'M-144 {y+24}Q-62 {y+31} 131 {y-12}',3)
     d('a3552b3b','M-153-20L-17-20L-17 249L-166 268')
+    for n in range(6):
+        u=-116+n*38
+        d('84ff9371',f'M{u} 0Q{u+18} 129 {u} 232',1.6)
     l(0,-5,0,269,'a1422d35',3);end()
+    d('702d32','M-79 30L69-12Q154 115 72 227L-119 219',2.6)
     end()
     f=7*sin(8*t)
     d('b7282a',f'M22-321Q71-336 124 {-310+f}Q89-322 72 {-300+f}L22-303')
@@ -676,8 +831,11 @@ def film203(t):
     d('202d39','M-27-76L4-112L114-110L162-83Q113-72-27-76')
     l(-25,-78,156,-82,'875044',3)
     for xx in [-31,151]:
-        g(xx,-79,5*sin(t*3))
-        l(0,0,0,44,'c79c50',2);halo(0,23,41,'aaffc950');e(0,21,10,14,'ff8b39');e(0,21,6,11,'ffd277');end()
+        g(xx,-79,10*sin(t*3+xx*.01-.6))
+        l(0,0,0,44,'c79c50',2);halo(0,23,41,'aaffc950');e(0,21,10,14,'ff8b39');e(0,21,6,11,'ffd277')
+        for yy in (7,35):l(-5,yy,5,yy,'593438',3)
+        for k in (-2,1,3):l(k,37,k+2*sin(t*6),47,'b44432',1.4)
+        end()
     # Passenger with traveling cape and bamboo hat.
     g(-107,-36)
     l(-11,0,-11,-37,ink,9);l(7,1,3,-37,ink,9)
@@ -687,15 +845,29 @@ def film203(t):
     e(-5,-68,9,11,'312d34')
     poly('c69a63',-33,-69,-4,-87,25,-69);poly('895e47',-33,-69,-4,-87,-13,-69)
     d('d44a33',f'M0-60Q44-66 82 {-54+f}L52 {-55+f}L67 {-46+f}L0-56')
+    l(-29,-68,22,-68,'4c3834',2)
+    for j in range(-3,4):l(-4,-86,-4+j*7,-69,'ffce83',.85)
     end();end()
+    d('dbedfcff',f'M{x-159} {water-15}Q{x-145} {water+13} {x-53} {water+16}Q{x-131} {water+20} {x-172} {water+4}Q{x-153} {water+7} {x-159} {water-15}')
     for j in range(26):
         e(x-164+j*15,449+j%4*3+sin(5*t+j)*2,10+7*cos(j+t*3),1.5,'cde8f7fb')
+    # The flock lifts successively from a ripple at the foot of the arch.
     for i in range(9):
-        v=sm(t,.43+i*.13,5.44+i*.13)
-        g(230+361*v+52*cos(i*1.91),352-i*7-259*v+26*sin(i*1.5),-8,.7+.4*v)
-        y=13*sin(9*t+i*.71)
-        d('fcf7e6',f'M-26 {y}Q-9 -8 0 0Q11-10 24 {y}Q13 {y-3} 0 6Q-15 {y-3}-26 {y}')
-        l(-6,2,14,2,'f4eada',3);end()
+        age=t-1.28-i*.134
+        v=sm(age,0,3.88)
+        start=335+52*cos(i*1.91)-6*t
+        if age<1:
+            e(start,392+6*sin(i),10+23*sm(age,0,1),1,'fff9db',1.3*(1-sm(age,0,1)))
+        g(start+243*v,387+6*sin(i)-v*(283+42*sin(i*1.5))-35*sin(pi*v),-9,.53+.51*v)
+        beat=sm(age,-.1,.25)
+        h=13*sin(9*t+i*.71)*beat
+        g(0,0,0,.25+.75*beat,.19+.81*beat)
+        d('a1596676',f'M-26 {h+2}Q-9 -6 0 2Q11-8 24 {h+2}Q14 3 0 8Q-16 1-26 {h+2}')
+        d('fcf7e6',f'M-26 {h}Q-9 -8 0 0Q11-10 24 {h}Q14 1 0 6Q-16-1-26 {h}')
+        end()
+        e(2,2,9,3.7,white);l(7,2,11,-4,white,2)
+        o(11,-4,2.1,white);l(13,-4,16,-3,'da9652',1.4)
+        end()
     # Close hanging branch and silhouettes.
     g(-17*t,-6)
     d('263747','M-5-10L78-4L187 62L397-45L303 26L470 55L294 45L165 94L-25 39')
@@ -803,19 +975,39 @@ def film209(t):
         v=j/14
         g(264+163*v,346+20*sin(v*pi)-32*v**3,13-57*v*v)
         d('ffe596','M-4-7Q7 8 12 4Q15-11 22-4Q28 16 3 0L-4-7',2.6);end()
-    ring(407,352,29,28,gold);o(407,352,22,deep);star(407,352,21,'ffdb80',8,.54)
-    g(387,209+14*sin(t*1.2)-22*s,8-22*s)
+    g(407,329,5*sin(t*2.8))
+    ring(0,23,29,28,gold);o(0,23,22,deep);star(0,23,21,'ffdb80',8,.54)
+    o(0,23,6,deep);o(0,23,3,light)
+    end()
+    lean=sm(t,2.04,4.34)
+    hy=215+9*sin(t*1.24)-18*lean
+    tilt=9-23*lean
+    g(387,hy,tilt)
     # Crown of branching gold.
     for j in [-1,1]:
-        g(-25,0,17*j,1 if j<0 else .83,1)
+        g(-25,0,17*j,1 if j<0 else .83,.95 if j<0 else .81)
         for col,w in [('503f27',12),(gold,10),('ffdf7a',4)]:
-            d(col,'M-7 6Q-30-86-138-96Q-217-94-263-169M-107-89Q-164-137-163-208M-44-58Q-105-133-52-183M-94-119Q-132-138-111-197M-179-99Q-239-99-255-124',w)
+            d(col,'M-7 6Q-30-86-138-96Q-217-94-263-169M-107-89Q-164-137-163-208M-44-58Q-105-133-52-183M-73-112Q-132-138-111-197M-179-99Q-239-99-255-124',w)
         for x,y,b in [(-162,-202,3),(-52,-183,2),(-262,-169,-2)]:
             spiral(x+17 if b==3 else x+8,y+1 if b==3 else y+17,19,b,'f2cb73',4)
-            for i in range(4):leaf(x,y,90*i+t*4,34*s,13*s,'e8b848','fff2b3')
         end()
+    # Flower stems share the antler transforms but sit in front of both branches.
+    tips=[(-1,-255,-124,-44),(1,-255,-124,-60),(-1,-163,-208,-52),(-1,-111,-197,-46),(-1,-52,-183,-12)]
+    for i,(j,x,y,angle) in enumerate(tips):
+        grow=sm(t,4.53+.15*i,5.27+.15*i)
+        if grow:
+            g(-25,0,17*j,1 if j<0 else .83,.95 if j<0 else .81)
+            g(x,y,angle,grow)
+            for side in (1,-1):
+                leaf(0,0,side*(10+46*grow),29,15,'d9a03e','fff0a8')
+            l(0,0,30,0,gold,3)
+            blossom(31,0,15*grow,'ffca57',deep,7,32*grow)
+            blossom(31,0,8*grow,light,gold,6)
+            end();end()
+    g(-31,21,6*sin(t*4)+14*(sm(t,2.48,2.7)-sm(t,2.7,3.06)));c.translate(31,-21)
     d(light,'M-28 23Q-112 40-145-33Q-57-40-28 23')
     d('648d79','M-41 16Q-90 22-131-26Q-69-30-41 16')
+    end()
     d(light,'M-10-25Q-8-66 38-91Q55-26 13-18')
     d(sage,'M2-23L32-73Q40-43 2-23')
     d(light,'M-62 22Q-36-59 29-31L57-11L148 27Q173 50 136 67L36 50Q7 87-54 50')
@@ -831,17 +1023,27 @@ def film209(t):
     for j in range(7):o(32+7*j,14+2*j,2.3,gold)
     end()
     # Flight of light from the grass to the muzzle and the crown.
-    v=sm(t,.1,2.6);u=sm(t,3.7,5.85)
-    x=782-237*v-290*u+21*sin(3*t)
-    y=404-172*v-156*u+13*cos(4*t)
-    for i in range(62):
-        a=i*.35+2.5*t
-        xx=x+(7+i)*cos(a);yy=y+(8+i*.68)*sin(a)
-        star(xx,yy,2+2*sin(.3*i+4*t),'fff6b5')
-    halo(x,y,65);star(x,y,19+4*sin(t*6),white)
+    v=sm(t,.1,2.59);u=sm(t,3.51,5.14)
+    nx,ny=turn(181,35,tilt)
+    x=(786+22*sin(4*t))*(1-v)+(387+nx)*v
+    y=(401+13*cos(4*t))*(1-v)+(hy+ny)*v
+    # Arc above the brow, clear of the eye, then settle into the lowest blossom.
+    ax,ay=turn(-255,-124*.95,-17)
+    ax,ay=turn(ax-25,ay,tilt)
+    x+=(387+ax-x)*u
+    y+=(hy+ay-y)*u-94*sin(pi*u)
+    fade=1-sm(t,4.93,5.44)
+    for i in range(27):
+        a=i*.52+2.5*t
+        r=(7+1.65*i)*(1-.57*v+.72*sin(pi*u))*fade
+        star(x+r*cos(a),y+.81*r*sin(a),(2.6+1.7*sin(.3*i+4*t))*fade,'fff6b5')
+    g(x,y,0,max(.001,fade))
+    halo(0,0,67);star(0,0,19+4*sin(t*6),white)
+    x=y=0
     for j in range(5):
         g(x,y,72*j+45*t)
         leaf(6,0,0,15,9,'ffcf43','fff7ac');end()
+    end()
     end()
     d('0c3935','M-10 451Q75 528 267 491Q449 455 715 450Q827 421 988 385L999 561L-10 559')
     for i in range(96):
@@ -930,7 +1132,8 @@ def film210(t):
         o(182+9*sin(j*4),332+j*11,3,cream)
         o(177+j*11,272+j*5,3,cream)
     # Asymmetric bob and cheek in warm reflected light.
-    g(258,207,2+4*lift)
+    head=2+4*lift-2.4*(sm(t,2.92,3.36)-sm(t,3.36,3.73))
+    g(258,207,head)
     d(black,'M-84 66Q-158 79-198-28Q-175-15-171-71L-133-131Q-123-177-33-155Q31-187 64-126Q163-109 109-37Q91-23 91 24L-33 56Z')
     d(skin,'M-64-75L37-111L80-75L83-17L104 10L84 21L77 50L60 70Q17 71-44 18L-63 28L-88 0L-80-25L-59-14Z')
     d('ffcd8e','M37-109L80-75L83-17L104 10L88 15L71-17L60-70')
@@ -953,28 +1156,60 @@ def film210(t):
     d('544342','M-132-66Q-62-155 27-124Q-62-134-132-66M-119-29Q-93-101-29-94Q-86-93-119-29M54-119Q99-106 108-64L92-88Z')
     d(black,'M-4-82Q-34-67-45-10L-67-71ZM54-130Q116-92 80-64L74-94L77-65')
     d(skin,'M-62 18Q-98-4-85-20Q-81-28-56-12L-40 11')
-    e(-69,40,16,29,'ffd779',5);o(-68,12,7,'ffefbc')
+    g(-68,12,-head+4*sin(t*4.2))
+    e(0,28,16,29,'ffd779',5);o(0,0,7,'ffefbc')
+    o(-2,-2,2.8,white);l(-11,43,-7,49,cream,3);end()
     g(-54,-119,-24);l(-33,0,47,1,gold,7)
-    for j in range(4):o(-24+14*j,0,5,'ffdfad')
+    for j in range(5):
+        o(-24+14*j,0,5.8,'ffdfad');o(-25+14*j,-2,2,white)
     end();end()
     # Espresso cup reaches her lips, wrist and forearm pivot at different rates.
-    x=510-126*lift;y=350-91*lift
-    l(261,542,x-68,y+38,skin,47)
-    l(218,572,298+9*lift,472-60*lift,jade,107)
-    g(x,y,-2-13*lift)
-    e(-56,7,22,17,cream,8)
+    sip=sm(t,2.9,3.34)-sm(t,3.34,3.67)
+    angle=-2-4*lift-10*sip
+    lipx,lipy=turn(82,34,head)
+    rimx,rimy=turn(-53,-23,angle)
+    x=510*(1-lift)+(258+lipx-rimx)*lift
+    y=350*(1-lift)+(207+lipy-rimy)*lift-16*sin(pi*lift)
+    dx,dy=turn(-91,52,angle)
+    wristx,wristy=x+dx,y+dy
+    ex,ey=259-14*lift,538-28*lift
+    g(ex,ey,degrees(atan2(wristy-ey,wristx-ex)))
+    forearm=hypot(wristx-ex,wristy-ey)
+    poly(skin,0,-34,forearm,-19,forearm,21,0,33)
+    poly(blush,0,7,forearm,17,forearm,21,0,33)
+    end()
+    l(218,572,ex+29,ey-48,jade,107)
+    g(ex+29,ey-48,40-25*lift)
+    d('2d6063','M-57 4Q-6-51 53-5L47 35Q3 3-59 41Z')
+    d('c49a5c','M-53 8Q-6-38 49 1',3)
+    o(34,10,6,gold);o(34,10,3,'8e5b37')
+    end()
+    g(x,y,angle)
+    e(-58,6,21,18,'bb7748',10)
+    e(-58,5,21,18,cream,8)
     d('f9d3a1','M-54-23Q-52 48 0 42Q53 45 54-23')
     d('ffefc7','M-2-22Q-21 1 16 40Q48 36 53-22')
     e(0,-23,54,10,white);e(0,-23,47,7,'633726')
+    mask(skia.Path().addOval(skia.Rect.MakeXYWH(-47,-30,94,14)))
+    e(7,-23,38,5,'b7653e')
+    g(0,-23,-angle)
+    d('ffd692','M-37 1Q-18-2-3 1Q8 3 23 0',1.8)
+    end();end()
     d('b64128','M-53-13Q-6 1 52-13M-51-6Q0 7 50-6',3.5)
-    d(skin,'M-115 77L-103 15L-68-15Q-40-25-44-10L-69 2L-47 29L-75 70')
-    for j in range(3):l(-75,5+j*9,-46-6*j,14+j*10,'d7835a',7)
-    l(-53,-14,-46,-15,red,4)
+    d(skin,'M-117 68L-108 15L-86-6Q-78-17-56-16Q-42-11-59-6L-76-1L-55 23L-74 70')
+    for j in range(3):
+        g(-84,3+j*11,9+j*5)
+        d(blush,'M-6 2Q-5-8 20-4Q31-1 21 8L1 8')
+        d('ffc38d','M-5 2Q-4-6 20-4Q27-1 20 4L1 5')
+        l(15,-1,20,0,red,3)
+        end()
+    l(-65,-12,-57,-12,red,4)
+    g(0,-32,-angle)
     for j in range(3):
         u=(t+.43*j)%1.45/1.45
-        g(-23+20*j,-34-u*45,0,1-u,1-u)
+        g(-19+20*j+sin(8*u)*6,-u*49,0,(1-u)*(1-.55*lift),1-u)
         d('90ffefd3','M0 0Q-29-20 0-31Q16-41-2-64',4);end()
-    end();end()
+    end();end();end()
     poly('7c3a26',459,551,592,467,960,462,960,541)
     poly('da9759',459,551,592,463,960,458,960,492)
     e(696,492,101,12,'4b2827')
@@ -1160,37 +1395,72 @@ def film213(t):
     leaf(0,0,-78,68,27,teal,blue);l(0,0,13,-61,gold,2)
     blossom(0,0,14,gold,red,8);end()
     end()
-    dip=sm(t,3.74,4.02)-sm(t,4.07,4.65)
-    rot=-9-6*sm(t,.4,2.73)+5*dip
+    dip=sm(t,3.65,3.91)-sm(t,3.91,4.56)
+    rot=-3-5*sm(t,.4,2.73)+4*dip
     g(38,-12,rot)
     d(ivory,'M-10-21L109-9L141-33L164 9L102 50L-4 30')
     d(blue,'M0-19Q69 6 130-26L165 28Q70 79-4 21')
     for j in range(6):tile(13+j*22,11+8*sin(j*.63),11,blue)
     d(gold,'M-4 24Q68 78 164 27M130-30L161 31',5)
-    d('7b4428','M129-17L161-23L190-36L193-26L210-36L221-30L210-6L153 17')
+    glove='M129-17L161-23Q176-41 188-34L215-34Q232-31 223-22L215-18L210-6L153 17Z'
+    d('7b4428',glove);d(dark,glove,2)
+    d('b56b3e','M163-20Q180-34 189-33L218-33Q226-32 222-28L186-23L153-5')
+    d(gold,'M167-19Q184-28 193-27L220-28',1.4)
     l(145,-18,155,11,gold,4)
     for i in range(3):l(189,-10+5*i,211,-17+4*i,gold,1.5)
     end();end()
     # Falcon's feet meet the glove. Fold wings in three stages.
-    v=sm(t,.3,3.98)
-    x=257+198*cos(rot*pi/180)+30*sin(rot*pi/180)
-    y=224+198*sin(rot*pi/180)-30*cos(rot*pi/180)
-    g(893*(1-v)+v*x,224*(1-v)+v*y-22*sin(pi*v),-8+11*v,.59+.23*v)
-    fold=sm(t,3.77,4.61)
+    v=sm(t,.13,3.65)
+    x,y=turn(202,-34,rot)
+    flare=sm(t,2.66,3.57)
+    fold=sm(t,4.08,4.98)
+    tailfold=sm(t,3.82,4.55)
+    g(885*(1-v)+(257+x)*v,207*(1-v)+(224+y)*v-32*sin(pi*v)-16*sin(pi*flare),-5*(1-v),.62+.26*v)
+    # Spread the striped tail before lowering the legs.
+    for j in range(-2,3):
+        g(27,-32+dip*7,23+j*(4+12*flare*(1-tailfold)))
+        d(dark,'M0-7L72-5Q82 0 72 5L0 7Z')
+        l(63,-4,63,4,ivory,3);l(49,-4,49,4,gold,2)
+        end()
     for side in [-1,1]:
-        g(14,-44,(-25+35*sin(10*t)+20*side)*(1-fold)+20*fold,1-.41*fold,.77-.08*fold)
+        stroke=34*sin(t*9+side*.32)*(1-flare)
+        ang=(-19+stroke+side*24-36*flare)*(1-fold)+(13+side*3)*fold
+        g(14,-44+dip*7,ang,.95-.33*fold,.78-.36*fold)
         for j in range(10):
-            leaf(0,0,-52+7*j,86+20*sin(.41*j),24,'382435','85604a' if side>0 else '553735')
-            leaf(0,0,-52+7*j,66+11*sin(.41*j),16,'dcb06d','bc8150')
+            spread=-45+7*j
+            reach=85+21*sin(.41*j)
+            leaf(0,0,spread,reach,28,'382435','85604a' if side>0 else '553735')
+            leaf(0,0,spread,.71*reach,18,'dcb06d','bc8150')
+            g(0,0,spread)
+            d(ivory,f'M{reach*.75} -6Q{reach*.86} 0 {reach*.75} 6',2.6)
+            l(15,0,reach*.85,0,'643730',1)
+            end()
+        d(dark,'M-1-16Q11-39 58-20Q53 11-3 17Z')
+        for j in range(4):
+            leaf(3,-5,-22+j*10,52-j*5,10,'b77d43',gold)
         end()
         if side<0:
-            for xx in [-6,9]:
-                l(xx,-22,xx-8,-2,'bb7c32',5);l(xx-11,-2,xx-1,-2,gold,4)
-            d(ivory,'M-31-52Q-40-1 9-10L64-16L16-61Q-11-78-31-52')
-            for j in range(5):leaf(-25+9*j,-37,43,12,6,dark)
-            e(-19,-56,24,22,dark)
-            d(gold,'M-35-63L-53-56L-48-44L-31-54')
-            o(-26,-60,6,gold);o(-26,-60,4,ink);o(-27,-62,1.4,white)
+            for xx in [-8,9]:
+                foot=(xx*-.26+15)*(1-flare)
+                yy=-13*(1-flare)+xx*rot*.01745
+                l(xx,-22+dip*7,xx+foot,yy-3,dark,6)
+                l(xx,-22+dip*7,xx+foot,yy-3,'e8a440',3)
+                g(xx+foot,yy,rot)
+                for j in (-4,2):
+                    d(gold,f'M4-4Q-2-5 {j-4} -1',3.8)
+                    d(dark,f'M{j-4}-1Q{j-7} 1 {j-5} 5',2)
+                end()
+            g(0,dip*7)
+            bird='M-31-52Q-40-1 9-10L64-16L16-61Q-11-78-31-52'
+            d(ivory,bird);d(dark,bird,2)
+            for i in range(3):
+                for j in range(4):leaf(-25+9*j+i*3,-45+i*9,43,10,5,dark)
+            g(-19,-56,-12*sm(t,4.5,5.3))
+            e(0,0,24,22,dark)
+            d('ecd197','M-21-6Q-2-23 15-10L5-9L-3 9L-12-6Z')
+            d(gold,'M-16-7Q-40-5-30 13Q-27 3-11 1')
+            o(-7,-4,6,gold);o(-7,-4,4,ink);o(-8,-6,1.4,white)
+            end();end()
     end()
     for i in range(37):
         x=(q.uniform(0,1011)+33*t)%1021;y=(q.uniform(0,625)+32*t+15*cos(3*t+i))%616-43

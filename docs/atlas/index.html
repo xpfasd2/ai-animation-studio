@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf8f2">
   <title>流动画册 · Moving Pictures | AI Animation Studio</title>
   <link rel="icon" href="../mark.svg">
-  <link rel="stylesheet" href="screen.css">
-  <script defer src="collection.js"></script>
-  <script defer src="screen.js"></script>
+  <link rel="stylesheet" href="screen.css?v=2">
+  <script defer src="collection.js?v=2"></script>
+  <script defer src="screen.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -32,7 +32,11 @@
       <span id="style"></span>
       <h2 id="film"></h2>
       <div id="tabs">
-        <button data-mode="full" data-i="prompt"></button><button data-mode="art" data-i="art"></button><button data-mode="action" data-i="motion"></button>
+        <button data-mode="full" data-i="prompt"></button><button data-mode="art" data-i="art"></button><button data-mode="action" data-i="motion"></button><button data-mode="polish" data-i="polish"></button>
+      </div>
+      <div id="marks" hidden>
+        <button data-point="0"></button><button data-point="1"></button><button data-point="2"></button>
+        <button id="slow" aria-pressed="false" data-i="slow"></button>
       </div>
       <textarea id="text" spellcheck="false"></textarea>
       <div class="actions"><button id="copy" data-i="copy"></button><button id="reset" data-i="reset"></button><a id="note" download>↓ TXT</a></div>

@@ -9,16 +9,25 @@
       "Handcrafted Textile Puppet Stop Motion"
     ],
     "art": [
-      "横幅微距，木窗框住雪山和一轮乳黄的冬日。左侧的毛毡娃娃用一只手托住编织鸟巢，铜红色毛线盘成大小不同的卷，脸颊针毡比外套细软，玻璃珠瞳仁映着窗光。孔雀绿呢外套缝着浅色明线，颈间绕两圈蜂蜜色罗纹围巾。乳白色斑点蛋里钻出一只朱红绒鸟，胸前一小块黄奶油色，绒毛在逆光里透亮。近处冬青果遮住窗台两角。",
-      "Widescreen macro of a handmade wool diorama. A copper-haired felt doll on the left steadies a braided nest at a wooden window. Tight yarn spirals surround soft needle-felt cheeks and glossy bead eyes. A double ribbed honey scarf sits above visible running stitches on a teal duffel coat. A scarlet chick with a buttercream bib emerges from a speckled ivory egg. Backlight from a pale winter sun picks out stray fibers. Holly berries frame the sill against snow hills and fir trees."
+      "横幅微距，木窗框住雪山和一轮乳黄的冬日。左侧的毛毡娃娃用一只手托住编织鸟巢，铜红色毛线盘成大小不同的卷，脸颊针毡比外套细软，玻璃珠瞳仁映着窗光。孔雀绿呢外套缝着浅色明线，颈间绕两圈蜂蜜色罗纹围巾。乳白色斑点蛋里钻出一只朱红绒鸟，胸前一小块黄奶油色，绒毛在逆光里透亮。近处冬青果遮住窗台两角。两半蛋壳的锯齿能拼合，鸟翅缝一排奶黄短针。",
+      "Widescreen macro of a handmade wool diorama. A copper-haired felt doll on the left steadies a braided nest at a wooden window. Tight yarn spirals surround soft needle-felt cheeks and glossy bead eyes. A double ribbed honey scarf sits above visible running stitches on a teal duffel coat. A scarlet chick with a buttercream bib emerges from a speckled ivory egg. Backlight from a pale winter sun picks out stray fibers. Holly berries frame the sill against snow hills and fir trees. The shell halves have matching serrated edges. A row of pale yellow stitches follows the wing."
     ],
     "action": [
-      "0–2 秒，镜头沿窗台缓推，雪花错速下落，娃娃眨眼，蛋向两边轻晃。2–4 秒，蛋壳旋向右上，小鸟从巢里弹起，娃娃低头张圆嘴。4–6 秒，鸟振翅升到眼睛附近，娃娃抬头笑起来。每秒十二次姿态变化，围巾随呼吸起伏。",
-      "0–2 s, ease closer along the sill as snow falls at several speeds. The doll blinks and the egg rocks. 2–4 s, the shell spins up to the right and the chick springs clear. The doll dips her head in surprise. 4–6 s, quick wing beats lift the bird almost to eye level. She looks up and smiles. Use twelve distinct poses per second and a tiny breathing motion in the scarf."
+      "0–2 秒，沿窗台缓推，雪落在窗外，蛋摇晃着裂开。2–4 秒，鸟伸头张喙，娃娃低头，顶壳翻转一圈，落在右侧木台上弹了一下。4–6 秒，绒鸟振翅飞至眼前，娃娃抬头笑。每秒十二个姿态，罗纹围巾随呼吸轻动。",
+      "0–2 s, ease along the sill. Snow falls outside and a jagged crack opens in the rocking egg. 2–4 s, the chick chirps and the doll looks down. The cap tumbles once and bounces on the sill to the right. 4–6 s, wing beats lift the chick to eye level and the doll looks up with a smile. Hold twelve poses a second with a little breath in the ribbed scarf."
     ],
     "avoid": [
-      "避免塑胶头发、硬亮皮肤、脸上粗黑长纤维、鸟巢悬空和连续运动模糊。",
-      "Avoid plastic hair, glossy skin, coarse dark hairs on the cheeks, a floating nest and continuous motion blur."
+      "避免塑胶头发、硬亮皮肤、脸上粗黑长纤维、鸟巢悬空、连续运动模糊、裂口错齿和半空消失的蛋壳。",
+      "Avoid plastic hair, glossy skin, coarse dark hairs on the cheeks, a floating nest, continuous motion blur, mismatched breaks or a vanishing cap."
+    ],
+    "focus": [
+      1.75,
+      2.58,
+      4.8
+    ],
+    "polish": [
+      "沿锯齿检查开裂和探头，保留下半壳遮住鸟腹的关系。飞起后核对顶壳的落点与窗台阴影。",
+      "Match the crack to the broken rim. Keep the lower shell in front of the emerging belly and check the cap meets its sill shadow by lift-off."
     ]
   },
   "103": {
@@ -31,16 +40,25 @@
       "Handcrafted Clay Stop Motion Animation"
     ],
     "art": [
-      "平视中近景，青绿色上釉方砖和橙红格砖拼成小厨房，调料罐沿木架排开。画面左边是留翘胡子的黏土厨师，蓬松白帽下两颗凸眼盯着平底锅，橙色长鼻子向右突出。脸侧留有弧形工具刻痕，红条纹上衣外系芥黄围裙。深色锅沿上方，一块焦糖色煎饼生出短胳膊和两粒豆子般的眼睛。暖光擦过哑光捏塑表面。",
-      "Eye-level medium close-up of a sculpted clay kitchen with glazed teal tiles, an orange checker border and spice jars on a shelf. A mustachioed cook at left wears a puffy toque, a striped shirt and a mustard apron. Bulging eyes follow the pan past a long orange nose. Curved tool impressions run across his cheek. Above the dark skillet, a caramel pancake sprouts tiny arms and bean eyes. Warm grazing light describes the matte hand-shaped forms."
+      "平视中近景，青绿色上釉方砖和橙红格砖拼成小厨房，调料罐沿木架排开。画面左边是留翘胡子的黏土厨师，蓬松白帽下两颗凸眼盯着平底锅，橙色长鼻子向右突出。脸侧留有弧形工具刻痕，红条纹上衣外系芥黄围裙。深色锅沿上方，一块焦糖色煎饼生出短胳膊和两粒豆子般的眼睛。暖光擦过哑光捏塑表面。围裙口袋有压线，浅锅内侧露出两颗铆钉，饼边留一圈烤色。",
+      "Eye-level medium close-up of a sculpted clay kitchen with glazed teal tiles, an orange checker border and spice jars on a shelf. A mustachioed cook at left wears a puffy toque, a striped shirt and a mustard apron. Bulging eyes follow the pan past a long orange nose. Curved tool impressions run across his cheek. Above the dark skillet, a caramel pancake sprouts tiny arms and bean eyes. Warm grazing light describes the matte hand-shaped forms. Pressed seams border the apron pocket, two rivets catch the light inside the pan and a toasted band wraps the pancake."
     ],
     "action": [
-      "0–2 秒，镜头小幅推进，厨师先稳住锅，再抖腕把煎饼抛高，空着的手伸过去接。2–4 秒，饼在最高处翻面露出笑脸，落回锅中，厨师睁眼张嘴。4–6 秒，再翻一个较低的跟头，小短手张开，锅沿晃两下停住。动作按十二帧定格节奏分段。",
-      "0–2 s, push in slightly. The cook steadies the pan, flicks the pancake upward and reaches after it. 2–4 s, a smile appears as it turns at the apex. It drops back into the pan while the cook gapes. 4–6 s, a second lower flip ends with its arms outstretched and a small wobble of the rim. Step the performance at twelve poses a second."
+      "0–2 秒，缓推，厨师先压锅再抖腕抛饼。2–4 秒，饼在顶点附近翻成窄边，露出笑脸，朝厨师挥手。落锅一瞬压扁，锅沿下沉回弹。4–6 秒，再翻一个低跟头，手臂张开，锅在掌中收稳。每秒十二个姿态。",
+      "0–2 s, push in as the cook dips the skillet and flicks his wrist. 2–4 s, the pancake turns edge-on near the apex, shows its smile and waves back. It squashes on landing as the rim dips and springs back. 4–6 s, a lower somersault ends with both arms out as the skillet settles in his grip. Use twelve poses per second."
     ],
     "avoid": [
-      "避免油亮胶皮、写实食物摄影、无重量的匀速旋转、手指熔合和锅柄断裂。",
-      "Avoid shiny rubber, photoreal food photography, constant-speed weightless turns, fused fingers and a broken pan handle."
+      "避免油亮胶皮、写实食物摄影、无重量的匀速旋转、手指熔合、锅柄断裂、锅沿穿饼和饼脸倒挂。",
+      "Avoid shiny rubber, photoreal food photography, constant-speed weightless turns, fused fingers, a broken pan handle, a rim slicing through the pancake or an inverted smile."
+    ],
+    "focus": [
+      2.2,
+      2.96,
+      3.58
+    ],
+    "polish": [
+      "对照翻至窄边、挥手、落锅三帧。笑脸只画在翻出的那面，落锅压缩和锅沿回摆都从接触点起。",
+      "Compare edge-on, wave and landing. Keep the smile on the exposed reverse and start compression and rim recoil at contact."
     ]
   },
   "110": {
@@ -53,16 +71,25 @@
       "Ethereal Oriental Stylized 3D Animation"
     ],
     "art": [
-      "正面广角全身群像，五位奉灯使以浅弧形站在抛光石台上，月白圆轮映在雾蓝空间。中央银发使者戴放射金冠，身旁分列青灰斗笠、双髻玉簪、绯红纱笠与淡紫珠饰。长袍从腰际展开多层扇形缎褶，薄纱宽袖有星点绣边，腰珠垂到裙前。每人掌心托一盏莲花，裙角与鞋尖下有冷色倒影。漫反射天光和淡金轮廓光。",
-      "Frontal wide full-length portrait of five lantern bearers in a shallow arc on polished stone, framed by a pearl moon in a mist-blue void. The silver-haired central figure wears a radiant gold diadem. Slate and coral bamboo hats alternate with jade hairpins and lilac pearls. Layered satin pleats fan from fitted waists. Star embroidery edges transparent silk sleeves, and beaded pendants hang over the skirts. A luminous lotus rests in each pair of palms. Soft skylight, pale gold rims and cool reflections below the shoes."
+      "正面广角全身群像，五位奉灯使以浅弧形站在抛光石台上，月白圆轮映在雾蓝空间。中央银发使者戴放射金冠，身旁分列青灰斗笠、双髻玉簪、绯红纱笠与淡紫珠饰。长袍从腰际展开多层扇形缎褶，薄纱宽袖有星点绣边，腰珠垂到裙前。每人掌心托一盏莲花，裙角与鞋尖下有冷色倒影。漫反射天光和淡金轮廓光。莲瓣沿脉描金，袖边双线之间缀圆玉扣。",
+      "Frontal wide full-length portrait of five lantern bearers in a shallow arc on polished stone, framed by a pearl moon in a mist-blue void. The silver-haired central figure wears a radiant gold diadem. Slate and coral bamboo hats alternate with jade hairpins and lilac pearls. Layered satin pleats fan from fitted waists. Star embroidery edges transparent silk sleeves, and beaded pendants hang over the skirts. A luminous lotus rests in each pair of palms. Soft skylight, pale gold rims and cool reflections below the shoes. Gold traces the petal veins, with small jade clasps on double-piped cuffs."
     ],
     "action": [
-      "0–2 秒，正面缓推，五人错开脚步，裙褶与腰坠有轻微滞后。2–4 秒，双手从腰间捧到胸口，莲瓣依次展开，第一盏灯沿脸侧画弧升起。4–6 秒，其余灯从左至右跟上，在发冠上方停稳，石面同步映出步伐。",
-      "0–2 s, make a gentle frontal push as five offset steps set pleats and pendants swinging behind the bodies. 2–4 s, hands lift from waist to chest. Petals open in sequence and the first lantern arcs past a cheek. 4–6 s, the remaining lights follow from left to right and settle above the headdresses. Keep each footfall synchronized with its reflection."
+      "0–2 秒，正面缓推，五人错步，落脚带动裙摆。2–4 秒，掌心托莲从腰间抬至胸前，花瓣打开，双掌松开，灯依次绕过面颊。4–6 秒，五盏莲灯从帽檐外侧回到头顶，留一线空隙，步伐收小。",
+      "0–2 s, push forward as five staggered steps set the pleats moving. 2–4 s, lift the lotuses from waist to chest. Petals unfold, palms open and the light passes each cheek in turn. 4–6 s, the lanterns sweep outside the brims, return to center and hover clear of the crowns as the steps slow."
     ],
     "avoid": [
-      "避免拥挤遮脸、脚底裁切、镜面人物错位、厚重盔甲和不透明硬纱。",
-      "Avoid obscured faces, cropped feet, displaced reflections, heavy armor and opaque rigid gauze."
+      "避免拥挤遮脸、脚底裁切、镜面人物错位、厚重盔甲、不透明硬纱、灯底与指尖脱节和莲瓣穿进斗笠。",
+      "Avoid obscured faces, cropped feet, displaced reflections, heavy armor, opaque rigid gauze, a gap over the supporting fingers or petals cutting into a hat."
+    ],
+    "focus": [
+      2.9,
+      3.9,
+      5.55
+    ],
+    "polish": [
+      "检查托灯时双手对齐灯座，离手后花瓣从脸侧绕过，最后核对五个头饰上方的留白和足下倒影。",
+      "Line up both palms under each base. Check the petals clear the cheeks on release, then inspect the gaps above all five crowns and the reflections at the soles."
     ]
   },
   "204": {
@@ -75,16 +102,25 @@
       "Stylized Romantic 3D"
     ],
     "art": [
-      "蓝紫暮色中的河桥双人近景，左边卷发青年穿深蓝翻领外套，右边棕发姑娘的朱红围巾向画外飘。两人侧身相望，修长下颌、珊瑚色面颊、发梢暖边光和瞳孔中的小亮点清晰可见。两支手持仙女棒从画面下方斜向中央，后景摩天轮正好落在两张脸之间。临水窗灯、琥珀街灯与碎金倒影拉开景深。",
-      "An intimate two-shot on a riverside bridge at blue hour. A curly-haired young man in a navy lapel coat faces a chestnut-haired woman with a vermilion scarf streaming out of frame. Slender jaws, coral cheeks, warm edges on the curls and tiny eye reflections. Two handheld sparklers angle up from the lower corners. A distant Ferris wheel fills the space between their faces. Amber streetlamps, lit windows and broken gold reflections layer the river behind them."
+      "蓝紫暮色中的河桥双人近景，左边卷发青年穿深蓝翻领外套，右边棕发姑娘的朱红围巾向画外飘。两人侧身相望，修长下颌、珊瑚色面颊、发梢暖边光和瞳孔中的小亮点清晰可见。两支手持仙女棒从画面下方斜向中央，后景摩天轮正好落在两张脸之间。临水窗灯、琥珀街灯与碎金倒影拉开景深。袖口露出浅色里衬，拇指压住握棒的其余手指，围巾尾端有针脚。",
+      "An intimate two-shot on a riverside bridge at blue hour. A curly-haired young man in a navy lapel coat faces a chestnut-haired woman with a vermilion scarf streaming out of frame. Slender jaws, coral cheeks, warm edges on the curls and tiny eye reflections. Two handheld sparklers angle up from the lower corners. A distant Ferris wheel fills the space between their faces. Amber streetlamps, lit windows and broken gold reflections layer the river behind them. Pale cuffs frame the thumbs crossing the grips. Fine stitches run down the scarf tail."
     ],
     "action": [
-      "0–2 秒，镜头沿两人视线的中点缓推，人物从两侧探身靠近，抬手让仙女棒相遇。2–4 秒，交会处迸出一圈金火花，两个人先后笑起来。4–6 秒，火星下坠熄灭又有新火星亮起，围巾随风摆，远处摩天轮慢转。",
-      "0–2 s, track gently toward the midpoint of their gaze. Both lean inward and bring the sparklers together. 2–4 s, a ring of sparks blooms where the tips meet and their smiles widen a beat apart. 4–6 s, sparks fall and fade as new ones appear. A breeze moves the scarf while the wheel turns slowly in the distance."
+      "0–2 秒，沿视线中点缓推，两人探身，先看移近的棒尖。2–4 秒，两点火合为一点，金火星从接触处迸开，暖色反光扫过脸颊。两人先后抬眼微笑。4–6 秒，手腕分开，火星落下，围巾随风扬起，远岸摩天轮缓转。",
+      "0–2 s, move gently toward center as the pair lean in, watching the tips approach. 2–4 s, the lights touch and a spray of gold throws warmth across both cheeks. Their eyes lift and their smiles follow a beat apart. 4–6 s, the wrists part and the sparks fall. A breeze lifts the scarf past the slowly turning wheel."
     ],
     "avoid": [
-      "避免真人磨皮感、正面证件照构图、眼神错开、火光盖住脸、霓虹过曝和无节制镜头光斑。",
-      "Avoid airbrushed live-action faces, stiff frontal posing, divergent gazes, sparks covering the faces, clipped neon and excessive lens flare."
+      "避免真人磨皮感、正面证件照构图、眼神错开、火光盖住脸、霓虹过曝、无节制镜头光斑、棒尖尚未相碰就迸火和火星贴着手腕移动。",
+      "Avoid airbrushed live-action faces, stiff frontal posing, divergent gazes, sparks covering the faces, clipped neon, excessive lens flare, a burst before contact or falling sparks stuck to the wrists."
+    ],
+    "focus": [
+      1.8,
+      2.92,
+      4.7
+    ],
+    "polish": [
+      "沿两支棒尖检查靠近、重合和分开。第一圈火星固定从交点飞出，分手后仍按原抛物线下坠。",
+      "Track the tips in, together and apart. Launch the burst from the shared point and let each spark finish its own arc as the wrists separate."
     ]
   },
   "205": {
@@ -97,16 +133,25 @@
       "Gothic Porcelain Animation"
     ],
     "art": [
-      "雨夜的木饰房间，尖拱窗外一轮满月照亮城市屋顶。半身瓷偶旅人站在左侧，象牙肤色透出桃红，茶褐眼珠有细小釉光，深色高帽缠酒红缎带和金羽饰，披肩边缘缝着铜叶。右边木箱上停着蓝黑渡鸦，鸟喙衔一把黄铜钥匙。窗外冷光刻画分层翅羽，两支蜡烛从左侧照亮瓷面转折。",
-      "A wood-paneled chamber on a rainy night. A full moon illuminates rooftops beyond a pointed arch. A porcelain traveler at left has warm ivory skin, peach blush and fine glaze highlights in brown glass eyes. A wine ribbon and gold feathers encircle a tall dark hat. Brass leaves trim the cape. Across from her, a blue-black raven perches on a trunk with a brass key in its beak. Cold window light separates its wing feathers. Two candles model her face from the left."
+      "雨夜的木饰房间，尖拱窗外一轮满月照亮城市屋顶。半身瓷偶旅人站在左侧，象牙肤色透出桃红，茶褐眼珠有细小釉光，深色高帽缠酒红缎带和金羽饰，披肩边缘缝着铜叶。右边木箱上停着蓝黑渡鸦，鸟喙衔一把黄铜钥匙。窗外冷光刻画分层翅羽，两支蜡烛从左侧照亮瓷面转折。翼轴嵌铜星，细爪扣住箱边，钥匙的三环与箱上锁孔相呼应。",
+      "A wood-paneled chamber on a rainy night. A full moon illuminates rooftops beyond a pointed arch. A porcelain traveler at left has warm ivory skin, peach blush and fine glaze highlights in brown glass eyes. A wine ribbon and gold feathers encircle a tall dark hat. Brass leaves trim the cape. Across from her, a blue-black raven perches on a trunk with a brass key in its beak. Cold window light separates its wing feathers. Two candles model her face from the left. A brass star marks the wing pivot. Claws grip the trunk above a keyhole that echoes the three-loop bow."
     ],
     "action": [
-      "0–2 秒，缓推双主体，窗上雨线下滑，烛火轻偏，渡鸦垂着头。2–4 秒，鸟抬喙献上钥匙，钥匙绕圆环摆动，旅人的目光跟着上移。4–6 秒，钥匙齿旁亮起一枚金星，旅人轻轻微笑，鸟头与烛焰继续细动。",
-      "0–2 s, creep toward both figures. Rain trails down the glass, candle flames lean and the raven bows. 2–4 s, the bird raises its beak. The key swings from its ring and the traveler follows it with her eyes. 4–6 s, a gold glint catches beside the key teeth. Her expression softens while the raven and the flames make small settling motions."
+      "0–2 秒，缓推，雨丝沿窗滑落，烛火微偏，渡鸦低头。2–4 秒，鸟抬喙，钥匙绕衔住的铜环摆荡，幅度逐渐收小。旅人循着钥匙抬眼。4–6 秒，光在钥匙齿上闪一下，瓷偶浅笑，烛火继续摇动。",
+      "0–2 s, creep closer as rain trails down the pane, the flames lean and the raven bows. 2–4 s, the beak lifts and the key swings with diminishing travel about its loop. The traveler follows with her eyes. 4–6 s, light catches briefly at the teeth and a slight smile crosses her face as the candles flicker."
     ],
     "avoid": [
-      "避免惨白瓷面、恐怖裂脸、平涂黑羽、钥匙悬空和雨落在室内人物上。",
-      "Avoid chalk-white skin, horror cracks, featureless black feathers, a detached key and indoor rain."
+      "避免惨白瓷面、恐怖裂脸、平涂黑羽、钥匙悬空、雨落在室内人物上、钥匙尖碰箱和亮点离开钥匙齿。",
+      "Avoid chalk-white skin, horror cracks, featureless black feathers, a detached key, indoor rain, teeth colliding with the trunk or a drifting glint."
+    ],
+    "focus": [
+      1.7,
+      3.55,
+      4.22
+    ],
+    "polish": [
+      "从低头到抬喙，逐帧看铜环是否扣在喙尖。摆幅缩小时核对爪位，亮点只随齿尖闪过一次。",
+      "Track the top of the loop against the beak through the lift. Check the claws stay planted as the swing settles and the glint strikes the teeth once."
     ]
   },
   "208": {
@@ -119,16 +164,25 @@
       "Moody Designer Toy 3D"
     ],
     "art": [
-      "云端的哑光搪胶收藏玩偶坐姿全景，头大身小，乌梅色齐刘海压住半睁的灰眼睛。宽大深色连帽衫配星形贴片、蜂黄色耳机和厚底运动鞋，双膝屈起。一团带小表情的灰云停在右上方，身后藏着迷你太阳。蓝天渐变到蜜桃粉，柔软云团托住鞋底，右上侧的大面积柔光勾出耳罩与脸颊的弧度。",
-      "Full view of a seated matte vinyl collectible high above the clouds. An oversized round head, plum-black blunt bangs over half-lidded gray eyes, a dark roomy hoodie with a star patch, honey-yellow headphones and chunky sneakers. Both knees are drawn up. A tiny expressive rain cloud floats at upper right, concealing a toy sun. A cobalt-to-peach sky and pillowy clouds support the shoes. Broad upper-right light rounds the ear cups and cheeks."
+      "云端的哑光搪胶收藏玩偶坐姿全景，头大身小，乌梅色齐刘海压住半睁的灰眼睛。宽大深色连帽衫配星形贴片、蜂黄色耳机和厚底运动鞋，双膝屈起。一团带小表情的灰云停在右上方，身后藏着迷你太阳。蓝天渐变到蜜桃粉，柔软云团托住鞋底，右上侧的大面积柔光勾出耳罩与脸颊的弧度。耳罩边缘排着小孔，袖口有罗纹，两只鞋各嵌一颗星。",
+      "Full view of a seated matte vinyl collectible high above the clouds. An oversized round head, plum-black blunt bangs over half-lidded gray eyes, a dark roomy hoodie with a star patch, honey-yellow headphones and chunky sneakers. Both knees are drawn up. A tiny expressive rain cloud floats at upper right, concealing a toy sun. A cobalt-to-peach sky and pillowy clouds support the shoes. Broad upper-right light rounds the ear cups and cheeks. Tiny perforations rim the ear cups. Ribbed cuffs and a star on each sneaker echo the headphones."
     ],
     "action": [
-      "0–2 秒，镜头慢慢靠近，云海向左漂，小乌云带着几滴斜雨靠近，玩偶先转动瞳孔。2–4 秒，玩偶歪头，云团升高、变白，雨停了，太阳从背后露出。4–6 秒，云朵与玩偶都露出很小的笑，光芒慢旋，眼皮轻眨一次。",
-      "0–2 s, move in slowly as the cloud bank slides left. A small gray cloud approaches with slanting drops. The toy glances sideways first. 2–4 s, the head tilts, the cloud lifts and turns creamy white, the rain stops and the sun peeks out. 4–6 s, both faces show a very small smile. The rays turn slowly and the toy blinks once."
+      "0–2 秒，镜头慢推，云海左移，小雨云凑近，玩偶先转动瞳孔。2–4 秒，头微倾，斜雨收住，灰云变白，太阳从背后露出。4–6 秒，两张脸露出浅笑，鞋尖踩拍，耳罩的星随节拍亮起，日光沿另一侧耳机滑过。",
+      "0–2 s, move closer as the cloud bank drifts left. A rain cloud approaches and the toy glances sideways. 2–4 s, the head tilts, rain eases off and the cloud turns white to reveal the sun. 4–6 s, both faces soften into faint smiles. One toe taps in time with the glowing star while sunlight grazes the opposite ear cup."
     ],
     "avoid": [
-      "避免真人比例、过度兴奋的大眼笑脸、硬镜面塑料、耳机穿过头发、脚下无接触阴影。",
-      "Avoid human proportions, wide-eyed exuberance, mirror-gloss plastic, headphones intersecting hair and missing contact shadows."
+      "避免真人比例、过度兴奋的大眼笑脸、硬镜面塑料、耳机穿过头发、脚下无接触阴影、鞋跟离地和耳罩灯乱闪。",
+      "Avoid human proportions, wide-eyed exuberance, mirror-gloss plastic, headphones intersecting hair, missing contact shadows, a bouncing heel or offbeat flashes."
+    ],
+    "focus": [
+      1.79,
+      3.85,
+      5.1
+    ],
+    "polish": [
+      "对照雨滴、太阳露出和随后的踩拍，固定鞋跟，让鞋尖与耳罩星同拍起落，保持另一只脚的接触阴影。",
+      "Compare rain, sun reveal and the following beat. Pivot at the heel, time the toe to the ear-cup star and preserve the resting shoe’s contact shadow."
     ]
   },
   "211": {
@@ -141,16 +195,25 @@
       "Tactile Sculpted Puppet Cinema"
     ],
     "art": [
-      "微缩剧院侧台，枣红丝绒幕布垂着黄铜小星，右端一支蜡烛照亮木桌纹理。左侧是颈部修长的雕塑偶师，栗色发髻插着金叶与绿宝石，蓝绿色呢制服上有细滚边和圆铜扣，卷翘睫毛下散着雀斑。她的指尖碰近桌上的红漆机关盒，一只青绿珐琅小鸟从黄铜弹簧上探出头。近景保留木纹、呢绒和金属三种反光差别。",
-      "In the wings of a miniature theater, little brass stars hang against garnet velvet. A candle at far right grazes a wooden worktable. A long-necked sculpted puppeteer at left wears a chestnut bun pinned with gold leaves and a green stone, a teal wool uniform with piping and brass buttons, and freckles beneath curled lashes. Her fingers reach toward a red lacquer box. A turquoise enamel bird rises on a brass spring. Frame close enough to distinguish the sheen of timber, wool and metal."
+      "微缩剧院侧台，枣红丝绒幕布垂着黄铜小星，右端一支蜡烛照亮木桌纹理。左侧是颈部修长的雕塑偶师，栗色发髻插着金叶与绿宝石，蓝绿色呢制服上有细滚边和圆铜扣，卷翘睫毛下散着雀斑。她的指尖碰近桌上的红漆机关盒，一只青绿珐琅小鸟从黄铜弹簧上探出头。近景保留木纹、呢绒和金属三种反光差别。星盘下有三枚小灯，鸟足下的窄铜托连着螺旋簧，盖角有一枚圆铰钉。",
+      "In the wings of a miniature theater, little brass stars hang against garnet velvet. A candle at far right grazes a wooden worktable. A long-necked sculpted puppeteer at left wears a chestnut bun pinned with gold leaves and a green stone, a teal wool uniform with piping and brass buttons, and freckles beneath curled lashes. Her fingers reach toward a red lacquer box. A turquoise enamel bird rises on a brass spring. Frame close enough to distinguish the sheen of timber, wool and metal. Three lights sit beneath the star dial. A narrow brass perch joins the feet to a coil and a round pin anchors the lid."
     ],
     "action": [
-      "0–2 秒，偶师俯身看向盒盖，手腕轻转，镜头向机关盒慢推。2–4 秒，盖子绕右侧铰链掀起，铜簧向上伸，小鸟弹出并快速扇翅，偶师抬头。4–6 秒，弹簧经过两次逐渐减小的回摆，翅膀停下，偶师笑着眨眼，幕前金尘上浮。",
-      "0–2 s, the maker studies the lid and turns her wrist slightly as the camera creeps toward the box. 2–4 s, the lid pivots on the right hinge. A brass coil extends and the bird pops up with fluttering wings. She lifts her head. 4–6 s, the spring rebounds with diminishing travel. The wings settle, she smiles and blinks, and gold dust drifts upward."
+      "0–2 秒，偶师连按三下侧钮，星盘逐次转动，三枚灯依次亮起。2–4 秒，手腕收回，盒盖绕右铰钉转开，小鸟踩着铜托弹出，扇动镶金的翅膀。4–6 秒，铜簧的回弹逐次减弱，鸟翼停稳，偶师微笑眨眼。",
+      "0–2 s, three presses on a side button turn the dial in steps and light three lamps in sequence. 2–4 s, the wrist draws back as the lid pivots on its right pin. The bird springs up on its perch and flutters gilt-edged wings. 4–6 s, the coil rebounds with less travel each time, the wings settle and the maker blinks with a smile."
     ],
     "avoid": [
-      "避免真人尺度布景、无铰链浮盖、弹簧脱节、镜面塑料制服和动作等速滑动。",
-      "Avoid life-size scenery, an unhinged floating lid, disconnected coils, a plastic-looking uniform and uniform sliding motion."
+      "避免真人尺度布景、无铰链浮盖、弹簧脱节、镜面塑料制服、动作等速滑动、指尖穿进侧钮和鸟足浮离托板。",
+      "Avoid life-size scenery, an unhinged floating lid, disconnected coils, a plastic-looking uniform, uniform sliding motion, fingertips through the button or feet floating off the perch."
+    ],
+    "focus": [
+      1.65,
+      3.45,
+      4.57
+    ],
+    "polish": [
+      "第三下按键时对齐指尖与钮边。弹起和回落时逐帧核对鸟足、托板和弹簧顶端，三者一起升降。",
+      "Align the fingertip with the button on the third press. Follow the toes, perch and top coil together through the spring peak and return."
     ]
   },
   "219": {
@@ -163,16 +226,25 @@
       "Material-Rich Stylized 3D"
     ],
     "art": [
-      "粉紫暮光中的双主体特写，守星人的紫罗兰卷发像盘绕的绸带，额前是放射金冠和紫晶，脑后悬着同心金环。桃色面颊有细雀斑，淡紫虹膜映出星光。奶油色褶领下露出深紫星绣披肩，一只琥珀眼白鼬将两只小爪搭在肩头。金属细边、毛尖、布面绣线与皮肤柔光各有层次，画面右侧留给一颗漂浮的小星。",
-      "An intimate double portrait in rose-lilac twilight. The star keeper wears ribbon-like violet curls, a gold fan diadem set with amethyst and thin concentric halos. Fine freckles cross peach cheeks below lilac irises. A cream ruff rises from a deep purple mantle embroidered with gold stars. An amber-eyed white ermine rests both paws on her shoulder. Fine metallic edges, stray fur, silk threads and diffused skin light remain distinct. Leave room at right for one floating star."
+      "粉紫暮光中的双主体特写，守星人的紫罗兰卷发像盘绕的绸带，额前是放射金冠和紫晶，脑后悬着同心金环。桃色面颊有细雀斑，淡紫虹膜映出星光。奶油色褶领下露出深紫星绣披肩，一只琥珀眼白鼬将两只小爪搭在肩头。金属细边、毛尖、布面绣线与皮肤柔光各有层次，画面右侧留给一颗漂浮的小星。小星有交替明暗的切面，白鼬举起的爪上露出粉色肉垫。",
+      "An intimate double portrait in rose-lilac twilight. The star keeper wears ribbon-like violet curls, a gold fan diadem set with amethyst and thin concentric halos. Fine freckles cross peach cheeks below lilac irises. A cream ruff rises from a deep purple mantle embroidered with gold stars. An amber-eyed white ermine rests both paws on her shoulder. Fine metallic edges, stray fur, silk threads and diffused skin light remain distinct. Leave room at right for one floating star. The star has alternating facets of light and shade. One raised paw reveals soft pink pads."
     ],
     "action": [
-      "0–2 秒，沿人物与白鼬之间缓推，星从脸颊旁轻轻浮起，金环缓转。2–4 秒，星向右上游动拖出短光尾，白鼬先扬鼻，守星人转眼抬头，耳坠滞后摆动。4–6 秒，小星悬在画角轻旋，两道视线会合，守星人露齿微笑，卷发随动作收稳。",
-      "0–2 s, ease toward the space between keeper and ermine as a star rises beside her cheek and the halo ornaments turn. 2–4 s, the star swims toward the upper right with a short luminous tail. The ermine lifts its nose and the keeper looks up. Her earring lags behind. 4–6 s, the star turns near the corner. Their gazes converge, the keeper smiles and her curls settle."
+      "0–2 秒，镜头向双主体缓推，白鼬先仰头，小星在金环外浮动。2–4 秒，白鼬探出一爪，另一只仍搭在肩头，星沿弧线上游，耳坠稍后摆动。4–6 秒，爪子收回，星悬在右上角，两道视线追上它，守星人展颜微笑。",
+      "0–2 s, push in as the ermine tips its nose toward a star beyond the halo. 2–4 s, one paw reaches after it while the other stays on the shoulder. The star climbs in an arc and the earring swings a beat behind. 4–6 s, the paw returns. Both gazes follow the star into the upper corner and the keeper smiles."
     ],
     "avoid": [
-      "避免金色材质一律发光、动物爪悬空、眼睛失焦、大片白色过曝和头发糊成整块。",
-      "Avoid uniformly glowing gold, hovering paws, unfocused eyes, clipped white highlights and hair merged into a solid mass."
+      "避免金色材质一律发光、动物爪悬空、眼睛失焦、大片白色过曝、头发糊成整块、抬爪挡眼和星尾脱离轨迹。",
+      "Avoid uniformly glowing gold, hovering paws, unfocused eyes, clipped white highlights, hair merged into a solid mass, a paw covering the eyes or a disconnected trail."
+    ],
+    "focus": [
+      1.17,
+      2.91,
+      5.36
+    ],
+    "polish": [
+      "对照抬头、探爪和收爪。留出眼睛与肉垫间的空隙，固定支撑爪，按小星经过的真实位置画光尾。",
+      "Compare the head lift, reach and return. Leave air between the eyes and pads, plant the supporting paw and trace the trail through the star’s earlier positions."
     ]
   }
 }

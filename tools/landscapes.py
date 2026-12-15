@@ -19,8 +19,6 @@ INDEX = ROOT/"atlas-checks.json"
 SCENES = atlas.catalog()
 IDS = sorted([str(n) for n in (*range(101,114),*range(201,220))]+["202b"])
 LANG = ("zh","en")
-TIMES = {"102":3.8, "103":3.06, "104":2.25, "105":4.8, "108":3.18,
-         "110":2.4, "205":3.8, "208":4.7, "209":2.5, "211":3.65, "217":2.35, "219":3.9}
 
 
 def require(ok, message):
@@ -33,17 +31,21 @@ def documents():
     for j in (0,1):
         require(len({v["style"][j] for v in SCENES.values()})==32, "Expected 32 styles")
         require(SCENES["202"]["style"]==SCENES["202b"]["style"], "Check the second scene")
-        for field in ("art","action","title"):
+        for field in ("art","action","title","polish"):
             require(len({v[field][j] for v in SCENES.values()})==33, f"Repeated {field}")
-    rows = [dict(id=k, **{f:v for f,v in o.items() if f!="module"}) for k,o in SCENES.items()]
+    rows = [dict(id=k, frames=atlas.frame_ids(o), polishText=[atlas.prompt(o,lg,"polish") for lg in LANG],
+                 **{f:v for f,v in o.items() if f not in ("module","polish")}) for k,o in SCENES.items()]
     yield "collection.js", "const collection = "+json.dumps(rows,ensure_ascii=False,indent=2)+";\n"
     for j,lang in enumerate(LANG):
         title = ("流动画册 · 32 种画风与 33 个原创镜头","Moving Pictures · 32 styles and 33 original scenes")[j]
         lines = ["# "+title, "", "[▶ "+("播放短片","Watch the films")[j]+"](index.html)", ""]
         for key,item in SCENES.items():
             name = item["title"][j]
-            lines += [f'## {key} · [{name}]({lang}/{key}.mp4)',"",atlas.prompt(item,lang),""]
+            label = ("逐镜精修","Polish the shot")[j]
+            lines += [f'## {key} · [{name}]({lang}/{key}.mp4)',"",atlas.prompt(item,lang),"",
+                      f"### {label}", "", atlas.prompt(item,lang,"polish"),""]
             yield f"{lang}/{key}.txt", atlas.prompt(item,lang)+"\n"
+            yield f"polish/{lang}/{key}.txt", atlas.prompt(item,lang,"polish")+"\n"
         yield f"{lang}.md","\n".join(lines)
 
 
@@ -73,19 +75,24 @@ def publish(job):
         meta = next(frames)
         require(meta["source_size"]==(1280,720) and meta["fps"]==24 and
                 abs(meta["duration"]-6)<.05 and meta.get("audio_codec")=="aac", (name,meta))
+        start, peak, end = atlas.frame_ids(SCENES[key])
+        # Leave the localized opening out of the shared previews.
+        first = max(48, min(start, peak-14))
+        last = min(143, max(end, peak+14))
+        cuts = {round(first+(last-first)*i/11) for i in range(12)}
         motion=set()
         preview=[]
         for n,raw in enumerate(frames):
             motion.add(hash(raw))
             if lang=="zh":
-                if n==round(TIMES.get(key,3)*24):
+                if n==peak:
                     Image.frombytes("RGB",(768,432),raw).save(SITE/f"{key}.jpg",quality=91)
-                if n in range(48,144,8):
+                if n in cuts:
                     preview.append(Image.frombytes("RGB",(768,432),raw).resize((288,162),Image.Resampling.LANCZOS))
         require(n==143 and len(motion)>40, f"Incomplete or frozen movie {name}")
         if preview:
             preview[0].save(SITE/f"{key}.webp",save_all=True,append_images=preview[1:],loop=0,
-                            duration=245,quality=70,method=4)
+                            duration=max(95,round((last-first)*1000/(24*11))),quality=76,method=4)
         result.append(dict(file=name,bytes=public.stat().st_size,sha256=digest(public),
                            frames=n+1,fps=24,seconds=6,format="1280x720",audio="aac"))
     print(key,flush=True)

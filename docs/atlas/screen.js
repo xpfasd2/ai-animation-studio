@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s);
 const each = (s,fn) => document.querySelectorAll(s).forEach(fn);
 const labels = {
   heading:['流动画册','Moving Pictures'], jump:['选片','Browse'],
+  polish:['精修','Polish'],slow:['半速循环','Loop ½×'],point:['定位到','Seek to'],
   subtitle:['32 种画风 · 33 部短片 · 每部 6 秒','32 styles · 33 short films · 6 seconds each'],
   art:['画面','Keyframe'], motion:['动作','Motion'], prompt:['完整提示词','Full prompt'],
   prev:['上一部','Previous film'],next:['下一部','Next film'], playAll:['连播','Play all'],
@@ -16,12 +17,56 @@ const labels = {
 const params=new URLSearchParams(location.search);
 let lang=params.get('lang')==='en'?'en':'zh';
 let film=collection.find(o=>o.id===params.get('id'))||collection[0];
-let mode='full',filter='',visible=collection;
+let mode=params.get('mode')==='polish'?'polish':'full',filter='',visible=collection;
 const j=()=>lang==='en'?1:0, tr=k=>labels[k][j()];
 const player=$('video'), drafts=new Map();
 const draftKey=()=>film.id+'-'+lang+'-'+mode;
-let timer;
+let timer, frameRequest, loopShot=false, downloadURL;
+function stopShot(){
+  loopShot=false;
+  cancelAnimationFrame(frameRequest);
+  player.playbackRate=1;
+  player.loop=!$('#cycle').checked;
+  $('#slow').setAttribute('aria-pressed','false');
+}
+function shotTime(i){
+  return film.frames[i]/24;
+}
+function jump(i){
+  stopShot();
+  player.pause();
+  player.currentTime=shotTime(i);
+  each('[data-point]',b=>b.setAttribute('aria-pressed',Number(b.dataset.point)===i));
+}
+function watchShot(){
+  if(!loopShot) return;
+  if(player.currentTime>=shotTime(2)+1/24 || player.currentTime<shotTime(0)-.05)
+    player.currentTime=shotTime(0);
+  frameRequest=requestAnimationFrame(watchShot);
+}
+$('#slow').onclick=()=>{
+  if(loopShot){stopShot();player.pause();return;}
+  $('#cycle').checked=false;
+  locationBar();
+  loopShot=true;
+  player.loop=true;
+  player.playbackRate=.5;
+  player.currentTime=shotTime(0);
+  $('#slow').setAttribute('aria-pressed','true');
+  player.play().catch(stopShot);
+  watchShot();
+};
+each('[data-point]',b=>b.onclick=()=>jump(Number(b.dataset.point)));
+player.addEventListener('play',()=>each('[data-point]',b=>b.setAttribute('aria-pressed','false')));
+function updateDownload(){
+  if(downloadURL) URL.revokeObjectURL(downloadURL);
+  const link=$('#note');
+  link.download=film.id+'-'+lang+'-'+mode+'.txt';
+  downloadURL=URL.createObjectURL(new Blob([$('#text').value+'\n'],{type:'text/plain;charset=utf-8'}));
+  link.href=downloadURL;
+}
 function promptText(){
+  if(mode==='polish') return film.polishText[j()];
   const art=film.art[j()];
   const ratio=art.includes('16:9')?'':j()?'Landscape 16:9. ':'16:9 横构图。';
   const lines=[film.style[j()]+' · '+film.title[j()]];
@@ -35,17 +80,26 @@ function updateText(){
   $('#copy').textContent=tr('copy');
   $('#text').value=drafts.get(draftKey())??promptText();
   $('#text').scrollTop=0;
+  $('#marks').hidden=mode!=='polish';
+  each('[data-point]',b=>{
+    b.textContent=shotTime(Number(b.dataset.point)).toFixed(2)+'s';
+    b.setAttribute('aria-label',tr('point')+' '+b.textContent);
+    b.setAttribute('aria-pressed','false');
+  });
+  updateDownload();
   each('[data-mode]',b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
 }
 function locationBar(){
   const url=new URL(location.href);
   url.searchParams.set('id',film.id);
   url.searchParams.set('lang',lang);
+  if(mode==='polish') url.searchParams.set('mode','polish'); else url.searchParams.delete('mode');
   if($('#cycle').checked) url.searchParams.set('auto','1'); else url.searchParams.delete('auto');
   url.hash='';
   history.replaceState(null,'',url);
 }
 function select(row,play=false,scroll=false){
+  stopShot();
   film=row;
   const file=lang+'/'+row.id;
   player.poster=row.id+'.jpg';
@@ -57,7 +111,6 @@ function select(row,play=false,scroll=false){
   player.setAttribute('aria-label',row.title[j()]);
   $('#position').textContent=String(collection.indexOf(row)+1).padStart(2,'0')+' / '+collection.length;
   $('#file').href=file+'.mp4';
-  $('#note').href=file+'.txt';
   each('.card',b=>b.setAttribute('aria-current',b.dataset.id===row.id));
   updateText();
   locationBar();
@@ -113,18 +166,23 @@ each('[data-lang]',b=>b.onclick=()=>{
   translate();
   select(film,!player.paused);
 });
-each('[data-mode]',b=>b.onclick=()=>{mode=b.dataset.mode;updateText();});
+each('[data-mode]',b=>b.onclick=()=>{
+  stopShot();
+  mode=b.dataset.mode;updateText();locationBar();
+  if(mode==='polish') jump(1);
+});
 $('#query').oninput=cards;
 $('#prev').onclick=()=>advance(-1);
 $('#next').onclick=()=>advance(1);
 $('#cycle').checked=params.get('auto')==='1';
 $('#cycle').onchange=()=>{
+  stopShot();
   player.loop=!$('#cycle').checked;
   locationBar();
   if(!player.loop) player.play().catch(()=>{});
 };
 player.onended=()=>{if($('#cycle').checked)advance(1);};
-$('#text').oninput=()=>drafts.set(draftKey(),$('#text').value);
+$('#text').oninput=()=>{drafts.set(draftKey(),$('#text').value);updateDownload();};
 $('#reset').onclick=()=>{drafts.delete(draftKey());updateText();};
 $('#copy').onclick=async()=>{
   const el=$('#text');

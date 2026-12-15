@@ -89,3 +89,10 @@ h1{font-size:34px}
 }
 @media(max-width:420px){header a[href="#shelf"]{display:none}#tabs{gap:14px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.card img{transition:none}}
+#marks:not([hidden]){display:flex;align-items:center;gap:6px;margin:0 0 14px}
+#marks button{flex:1;border:1px solid var(--line);font:600 13px/32px system-ui;border-radius:6px;white-space:nowrap}
+#marks [aria-pressed=true]{background:var(--red);color:white;border-color:var(--red)}
+#marks #slow{flex:1.54}
+#tabs button[data-mode="polish"]::before{content:"✦ ";color:var(--red)}
+@media(max-width:1150px){#tabs{gap:14px;font-size:13px}}
+@media(max-width:410px){#tabs{justify-content:space-between;gap:5px}#marks button{font-size:12px}}

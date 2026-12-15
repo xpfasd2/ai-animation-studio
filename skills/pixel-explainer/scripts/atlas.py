@@ -1,6 +1,7 @@
 """List, prompt, proof and render the landscape collection. No network access."""
 
 import argparse
+import hashlib
 import importlib
 import json
 import sys
@@ -21,7 +22,12 @@ def catalog():
         for key, obj in json.loads(path.read_text("utf8")).items():
             if key in items:
                 raise ValueError(f"Duplicate scene {key}")
-            for field in ("style", "title", "art", "action", "avoid"):
+            focus = obj.get("focus", [])
+            if not (len(focus) == 3 and 0 <= focus[0] < focus[1] < focus[2] < SECONDS
+                    and focus[1] >= 1.96
+                    and len(set(frame_ids(obj))) == 3):
+                raise ValueError(f"Expected three distinct in-range frames for {key}")
+            for field in ("style", "title", "art", "action", "avoid", "polish"):
                 pair = obj[field]
                 if len(pair) != 2 or not all(isinstance(t, str) and t.strip() for t in pair):
                     raise ValueError(f"Expected Chinese and English for {key}/{field}")
@@ -29,9 +35,20 @@ def catalog():
     return dict(sorted(items.items()))
 
 
+def frame_ids(item):
+    return [min(FPS * SECONDS - 1, round(t * FPS)) for t in item["focus"]]
+
+
 def prompt(item, lang, part="full"):
     j = int(lang == "en")
     lines = [item["style"][j] + " · " + item["title"][j]]
+    if part == "polish":
+        markers = " → ".join(f"{n/FPS:.2f} s" for n in frame_ids(item))
+        lines.append(("Review at " if j else "逐帧检查 ") + markers)
+        lines.append(item["polish"][j])
+        lines.append("Keep the six-second cut, character design, title and music. Compare both editions at these frames."
+                     if j else "保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。")
+        return "\n\n".join(lines)
     if part != "action":
         art = item["art"][j]
         prefix = "16:9 横构图。" if not j else "Landscape 16:9. "
@@ -115,13 +132,57 @@ def lettering(key, title, lang, width):
     return overlay
 
 
+def signature(key, item, width, lang):
+    """Invalidate old renders after edits to art, timing, fonts or the encoder."""
+    from font_paths import font_path
+    import imageio_ffmpeg
+    import skia
+    import numpy
+    files = [Path(__file__), HOME/(item["module"]+".py"),
+             Path(font_path("georgia.ttf")), Path(font_path("msyhbd.ttc" if lang=="zh" else "georgiab.ttf"))]
+    plate = HOME/f"{key}.png"
+    if plate.exists():
+        files.append(plate)
+    h = hashlib.sha256()
+    for path in files:
+        h.update(path.read_bytes())
+    h.update(json.dumps([key, lang, width, item, skia.__version__, numpy.__version__,
+                         imageio_ffmpeg.get_ffmpeg_version()], sort_keys=True).encode())
+    return h.hexdigest()
+
+
+def outputs(out, lang, key):
+    return [out/lang/f"{key}.mp4", out/lang/f"{key}.txt", out/"polish"/lang/f"{key}.txt"]
+
+
+def hashes(paths):
+    return [hashlib.sha256(p.read_bytes()).hexdigest() for p in paths]
+
+
+def current(out, lang, key, stamp):
+    record = out/".atlas-cache"/f"{key}-{lang}.json"
+    files = outputs(out, lang, key)
+    if not record.is_file() or not all(p.is_file() for p in files):
+        return False
+    try:
+        return json.loads(record.read_text("utf8")) == [stamp, *hashes(files)]
+    except (OSError, ValueError):
+        return False
+
+
 def render(job):
     import numpy as np
     import skia as s
     import imageio_ffmpeg as ff
     from PIL import Image
     from contextlib import ExitStack
-    key, item, out, width, languages, preview = job
+    key, item, out, width, languages, preview, resume = job
+    if not preview:
+        stamps = {lg: signature(key,item,width,lg) for lg in languages}
+        if resume:
+            languages = tuple(lg for lg in languages if not current(out,lg,key,stamps[lg]))
+            if not languages:
+                return key+" verified, skipping"
     draw = importlib.import_module(item["module"]).draw
     height = width*9//16
     frame = s.Surface(width, height)
@@ -145,7 +206,8 @@ def render(job):
         return image.toarray(colorType=s.ColorType.kRGBA_8888_ColorType)
     if preview:
         sheet = Image.new("RGB",(3*width, height))
-        for i, t in enumerate((.38, 2.92, 5.45)):
+        for i, index in enumerate(frame_ids(item)):
+            t = index / FPS
             sheet.paste(Image.fromarray(pixels(still(t))), (i*width,0))
         sheet.save(out/f"{key}.jpg", quality=95)
         return key
@@ -181,8 +243,14 @@ def render(job):
                 if pipe.wait():
                     raise RuntimeError(f"Encoding failed for {key}")
         for lg in languages:
-            (tmp/f"{lg}.mp4").replace(out/lg/f"{key}.mp4")
-            (out/lg/f"{key}.txt").write_text(prompt(item,lg)+"\n","utf8")
+            video, create, polish = outputs(out, lg, key)
+            polish.parent.mkdir(exist_ok=True, parents=True)
+            (tmp/f"{lg}.mp4").replace(video)
+            create.write_text(prompt(item,lg)+"\n", "utf8")
+            polish.write_text(prompt(item,lg,"polish")+"\n", "utf8")
+            record = out/".atlas-cache"/f"{key}-{lg}.json"
+            record.parent.mkdir(exist_ok=True)
+            record.write_text(json.dumps([stamps[lg], *hashes([video,create,polish])]), "utf8")
     return key
 
 
@@ -191,14 +259,23 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=["list","prompt","proof","render"])
+    p.add_argument("command", choices=["list","prompt","proof","render","review"])
     p.add_argument("ids", nargs="*", help="IDs such as 105 202b, or vol1, vol2, all")
     p.add_argument("--out",type=Path)
     p.add_argument("--lang",choices=["zh","en","both"],default="both")
-    p.add_argument("--part",choices=["full","art","action"],default="full")
+    p.add_argument("--part",choices=["full","art","action","polish"],default="full")
+    p.add_argument("--resume",action="store_true",help="Skip unchanged, verified render outputs")
+    p.add_argument("--films",type=Path,help="Root of rendered language folders for review")
+    p.add_argument("--before",type=Path,help="Optional previous render root for matched-frame review")
     p.add_argument("--width",type=int,choices=[640,960,1280,1920])
     p.add_argument("--jobs",type=int,default=1,choices=range(1,9))
     args = p.parse_args()
+    if args.resume and args.command!="render":
+        p.error("--resume only works with render")
+    if (args.films or args.before) and args.command!="review":
+        p.error("--films and --before are review inputs")
+    if args.command=="review" and not args.films:
+        p.error("review needs --films with the path to rendered language folders")
     items = catalog()
     langs = ("zh","en") if args.lang=="both" else (args.lang,)
     keys = []
@@ -221,10 +298,14 @@ def main():
                     print(k,prompt(items[k],lg,args.part),"\n")
         return
     if args.out is None:
-        p.error("--out is required for proof and render")
+        p.error("--out is required for proof, render and review")
     args.out.mkdir(parents=True,exist_ok=True)
+    if args.command=="review":
+        from atlas_review import review
+        review({k:items[k] for k in keys}, langs, args.films, args.before, args.out, args.jobs)
+        return
     proof = args.command=="proof"
-    jobs = [(k,items[k],args.out,args.width or (640 if proof else 1280),langs,proof) for k in keys]
+    jobs = [(k,items[k],args.out,args.width or (640 if proof else 1280),langs,proof,args.resume) for k in keys]
     with ProcessPoolExecutor(args.jobs) as pool:
         for k in pool.map(render,jobs):
             print(k,"OK",flush=True)
