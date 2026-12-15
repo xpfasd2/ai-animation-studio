@@ -76,17 +76,11 @@ def motif(c,form,k,b,t):
 
 def express(c,n,t):
     k,b,shape=WORLDS[n-40]
-    # The forward running lights spread with the dolly-in. Stop at the cut.
+    from cut_glass import reflection
+    reflection(c,n,t,k)
     if t<1.67:
         q=smooth(t/1.68)
         x=76+32*q
-        y=124+17*q*q
-        for side in (-1,1):
-            u=x+side*(11+5*q)
-            a=(.58+.36*sin(5*t+side))*smooth((1.67-t)*5)
-            glow(c,k,u,y,13+4*q,a)
-            oval(c,'ffffe1',u,y,1.4+q,.89+q,a)
-            ink(c,k,(u-9,y),(u+9,y),w=.33,a=a)
         # Reflected flicker and a short wake along the track.
         for i in range(14):
             age=(t*1.67+i*.618)%1

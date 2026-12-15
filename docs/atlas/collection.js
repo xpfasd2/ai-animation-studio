@@ -7,8 +7,8 @@ const collection = [
       109
     ],
     "polishText": [
-      "现代艺术水粉插画风 · 花篮里的乘客\n\n逐帧检查 1.83 s → 3.25 s → 4.54 s\n\n逐帧核对鞋底与踏板。飘带的结要固定在篮沿，发束分开起伏。悬停时展翅不能挡眼，离开时目光跟上转向。\n\n让车轮边的落叶向车后掠过，别盖住脚踏。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Contemporary Graphic Gouache Illustration · A Passenger in the Basket\n\nReview at 1.83 s → 3.25 s → 4.54 s\n\nCheck the soles against both pedals. Keep the knot pinned as the two tails and separate locks trail. Leave the eye clear at full wingspan and turn the gaze into the departure.\n\nSweep leaves back at wheel height and keep the pedals visible.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "现代艺术水粉插画风 · 花篮里的乘客\n\n逐帧检查 1.83 s → 3.25 s → 4.54 s\n\n逐帧核对鞋底与踏板。飘带的结要固定在篮沿，发束分开起伏。悬停时展翅不能挡眼，离开时目光跟上转向。\n\n轮圈上方依次掠过暖色反光。让车轮边的落叶向车后掠过，别盖住脚踏。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Contemporary Graphic Gouache Illustration · A Passenger in the Basket\n\nReview at 1.83 s → 3.25 s → 4.54 s\n\nCheck the soles against both pedals. Keep the knot pinned as the two tails and separate locks trail. Leave the eye clear at full wingspan and turn the gaze into the departure.\n\nCatch the sunlight on each wheel rim in turn. Sweep leaves back at wheel height and keep the pedals visible.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "现代艺术水粉插画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n暖白纸上平铺海军蓝、青绿和姜黄水粉，用重复的小块朱红牵引视线，散射光下留几道露纸的干笔边。横幅侧视跟拍，运动前方留白，主体节拍稳定，让轻薄的边角稍晚跟上。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -49,8 +49,8 @@ const collection = [
       "Lay opaque navy, teal and saffron gouache on warm white paper. Repeat small vermilion accents and let dry edges show paper in diffuse light. Track in profile with space ahead, keeping the main rhythm steady while lighter edges follow a beat later."
     ],
     "finish": [
-      "让车轮边的落叶向车后掠过，别盖住脚踏。",
-      "Sweep leaves back at wheel height and keep the pedals visible."
+      "轮圈上方依次掠过暖色反光。让车轮边的落叶向车后掠过，别盖住脚踏。",
+      "Catch the sunlight on each wheel rim in turn. Sweep leaves back at wheel height and keep the pedals visible."
     ]
   },
   {
@@ -61,8 +61,8 @@ const collection = [
       115
     ],
     "polishText": [
-      "手工织物布偶定格动画风 · 雪窗初啼\n\n逐帧检查 1.75 s → 2.58 s → 4.79 s\n\n对照壳缝、探头和振翅。核对两半壳的齿尖，鸟腹先被下壳遮住，飞起后才露脚。顶壳投影在落台时收深。\n\n雪片每两帧移动一次，靠近窗沿时渐隐。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Handcrafted Textile Puppet Stop Motion · First Song in the Snow\n\nReview at 1.75 s → 2.58 s → 4.79 s\n\nMatch the teeth across the crack. Let the lower rim hide the belly until takeoff exposes the feet. Deepen the cap shadow as it meets the sill.\n\nMove snow on twos and fade flakes near the window sill.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "手工织物布偶定格动画风 · 雪窗初啼\n\n逐帧检查 1.75 s → 2.58 s → 4.79 s\n\n对照壳缝、探头和振翅。核对两半壳的齿尖，鸟腹先被下壳遮住，飞起后才露脚。顶壳投影在落台时收深。\n\n月光斜穿雪窗，光束的节奏与毛毡人物一致。雪片每两帧移动一次，靠近窗沿时渐隐。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Handcrafted Textile Puppet Stop Motion · First Song in the Snow\n\nReview at 1.75 s → 2.58 s → 4.79 s\n\nMatch the teeth across the crack. Let the lower rim hide the belly until takeoff exposes the feet. Deepen the cap shadow as it meets the sill.\n\nStep the window light in time with the felt figures. Move snow on twos and fade flakes near the window sill.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "手工织物布偶定格动画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以针毡和捻线搭微缩景，蜂蜜黄与铜红落在孔雀绿、冰蓝之间，让逆光只挑亮轮廓处的短绒。横幅微距沿前景缓推，主体每秒换十二个姿态，先压低重心，再让松软的细节晚一拍跟上。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -103,8 +103,8 @@ const collection = [
       "Build a miniature in needle felt and twisted yarn, balancing honey and copper against teal and ice blue. Pick out short fibers with backlight in a slow widescreen macro push. Hold twelve poses a second, compressing the main form first and letting loose fibers follow a beat later."
     ],
     "finish": [
-      "雪片每两帧移动一次，靠近窗沿时渐隐。",
-      "Move snow on twos and fade flakes near the window sill."
+      "月光斜穿雪窗，光束的节奏与毛毡人物一致。雪片每两帧移动一次，靠近窗沿时渐隐。",
+      "Step the window light in time with the felt figures. Move snow on twos and fade flakes near the window sill."
     ]
   },
   {
@@ -115,8 +115,8 @@ const collection = [
       86
     ],
     "polishText": [
-      "手工雕塑黏土定格动画风 · 煎饼会招手\n\n逐帧检查 2.21 s → 2.96 s → 3.58 s\n\n窄边时应只见烤色。露出笑脸后看清厨师回礼，落锅时让饼底压在暗影上，前沿遮住锅内，手腕随后回弹。\n\n煎饼回落后才弹起碎屑，热气从后沿上升。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Handcrafted Clay Stop Motion Animation · The Pancake Waves Back\n\nReview at 2.21 s → 2.96 s → 3.58 s\n\nCheck for a clean toasted edge at mid-turn. Read the cook’s answering gesture after the smile appears. At the catch, seat the cake on its shadow inside the front lip and follow through at the wrist.\n\nKick up crumbs after the catch. Lift steam from behind the pan.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "手工雕塑黏土定格动画风 · 煎饼会招手\n\n逐帧检查 2.21 s → 2.96 s → 3.58 s\n\n窄边时应只见烤色。露出笑脸后看清厨师回礼，落锅时让饼底压在暗影上，前沿遮住锅内，手腕随后回弹。\n\n沿炉盘内圈加一圈轻微起伏的橘色热光。煎饼回落后才弹起碎屑，热气从后沿上升。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Handcrafted Clay Stop Motion Animation · The Pancake Waves Back\n\nReview at 2.21 s → 2.96 s → 3.58 s\n\nCheck for a clean toasted edge at mid-turn. Read the cook’s answering gesture after the smile appears. At the catch, seat the cake on its shadow inside the front lip and follow through at the wrist.\n\nPulse an amber reflection around the inside of the hotplate. Kick up crumbs after the catch. Lift steam from behind the pan.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "手工雕塑黏土定格动画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用哑光彩泥捏出圆润体块，保留工具压痕，让暖侧光掠过橙红与芥黄的凸面，背景铺冷青。平视中近景留出动作上方的空间，按每秒十二个姿态做预压、抛物线运动和短促的挤压回弹。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -157,8 +157,8 @@ const collection = [
       "Shape matte modeling clay into rounded volumes with visible tool marks. Rake warm light across orange and mustard ridges against cool turquoise. Frame an eye-level medium close-up with space overhead and animate anticipation, an arc and a short squash and rebound at twelve poses a second."
     ],
     "finish": [
-      "煎饼回落后才弹起碎屑，热气从后沿上升。",
-      "Kick up crumbs after the catch. Lift steam from behind the pan."
+      "沿炉盘内圈加一圈轻微起伏的橘色热光。煎饼回落后才弹起碎屑，热气从后沿上升。",
+      "Pulse an amber reflection around the inside of the hotplate. Kick up crumbs after the catch. Lift steam from behind the pan."
     ]
   },
   {
@@ -169,8 +169,8 @@ const collection = [
       76
     ],
     "polishText": [
-      "超现实自然主义电影摄影风 · 鲸过灯塔\n\n逐帧检查 1.29 s → 2.29 s → 3.17 s\n\n看喷气从背部升起，水雾越散越薄。循着一条腹褶看鲸身弯曲，尾柄应比肩背晚转，尾尖再晚一点。\n\n把灯束钉在塔顶，海面高光分散闪过。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Surreal Naturalist Cinema · A Whale Above the Cape\n\nReview at 1.29 s → 2.29 s → 3.17 s\n\nTrace the spout from its source into thinning mist. Follow a throat pleat through the roll. Let the tail stock turn after the shoulders and the fluke tips last.\n\nPin the beam to the beacon and stagger glints on the sea.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "超现实自然主义电影摄影风 · 鲸过灯塔\n\n逐帧检查 1.29 s → 2.29 s → 3.17 s\n\n看喷气从背部升起，水雾越散越薄。循着一条腹褶看鲸身弯曲，尾柄应比肩背晚转，尾尖再晚一点。\n\n上方云隙投下倾斜的晨光，保留鲸背的轮廓。把灯束钉在塔顶，海面高光分散闪过。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Surreal Naturalist Cinema · A Whale Above the Cape\n\nReview at 1.29 s → 2.29 s → 3.17 s\n\nTrace the spout from its source into thinning mist. Follow a throat pleat through the roll. Let the tail stock turn after the shoulders and the fluke tips last.\n\nLet morning rays rake across the whale without losing its outline. Pin the beam to the beacon and stagger glints on the sea.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "超现实自然主义电影摄影风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n低机位广角，前景保留细碎的实景纹理，中景用连续明暗塑形，以远处的小尺度参照衬出体量。青灰阴影衔接暖白轮廓，锁定地平线，让运动沿形体从受力处向末端传递。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -211,8 +211,8 @@ const collection = [
       "Use a low wide lens, fine photographic foreground textures, continuous midtone modelling and a small distant scale cue. Set a warm white rim against slate shadows. Lock the horizon and pass movement along the form from its point of effort."
     ],
     "finish": [
-      "把灯束钉在塔顶，海面高光分散闪过。",
-      "Pin the beam to the beacon and stagger glints on the sea."
+      "上方云隙投下倾斜的晨光，保留鲸背的轮廓。把灯束钉在塔顶，海面高光分散闪过。",
+      "Let morning rays rake across the whale without losing its outline. Pin the beam to the beacon and stagger glints on the sea."
     ]
   },
   {
@@ -223,8 +223,8 @@ const collection = [
       125
     ],
     "polishText": [
-      "有机生物发光奇幻电影风 · 苔泉初羽\n\n逐帧检查 4.29 s → 4.79 s → 5.21 s\n\n收起翅面时触角根部不动。沿尾带金点从上看到下，末端应晚于根部转向，水中的金色回光随展幅变化。\n\n远近水圈错开扩散，倒影留在潭面。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Bioluminescent Fantasy · Wings at Moss Spring\n\nReview at 4.29 s → 4.79 s → 5.21 s\n\nPin the antenna roots while the wings close. Follow the dots down a tail. Its tip must turn after its base. The width of the gold reflection tracks the wingspan.\n\nStagger the expanding rings under the reflection.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "有机生物发光奇幻电影风 · 苔泉初羽\n\n逐帧检查 4.29 s → 4.79 s → 5.21 s\n\n收起翅面时触角根部不动。沿尾带金点从上看到下，末端应晚于根部转向，水中的金色回光随展幅变化。\n\n4.8 秒蝶翼打开时，让树隙透光与低处萤光同时可见。远近水圈错开扩散，倒影留在潭面。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Bioluminescent Fantasy · Wings at Moss Spring\n\nReview at 4.29 s → 4.79 s → 5.21 s\n\nPin the antenna roots while the wings close. Follow the dots down a tail. Its tip must turn after its base. The width of the gold reflection tracks the wingspan.\n\nAt 4.8 s catch the opening wings with canopy light and low fireflies. Stagger the expanding rings under the reflection.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "有机生物发光奇幻电影风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用微距构图，在墨绿暗部留大片负空间，金色细线勾透光薄面，局部带青蓝虹彩。用材质转角控制反光，次级细节稍晚转向，背景散景保持柔和。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -265,8 +265,8 @@ const collection = [
       "Frame a macro study with generous deep-green negative space, gold filigree over translucent planes and small cyan iridescent accents. Drive highlights by surface rotation, delay secondary motion and keep distant bokeh quiet."
     ],
     "finish": [
-      "远近水圈错开扩散，倒影留在潭面。",
-      "Stagger the expanding rings under the reflection."
+      "4.8 秒蝶翼打开时，让树隙透光与低处萤光同时可见。远近水圈错开扩散，倒影留在潭面。",
+      "At 4.8 s catch the opening wings with canopy light and low fireflies. Stagger the expanding rings under the reflection."
     ]
   },
   {
@@ -277,8 +277,8 @@ const collection = [
       119
     ],
     "polishText": [
-      "先锋图形艺术动画风 · 两息之间\n\n逐帧检查 1.50 s → 3.46 s → 4.96 s\n\n核对支撑蹄是否稳在斜坡。低头时星芒要跟两鼻尖的中点，虎眼高光沿眼睑裁切，等鹿耳弹回后再送走亮芯。\n\n前景落叶沿画面下半部穿行，给两张侧脸留白。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Avant-garde Graphic Animation · Between Two Breaths\n\nReview at 1.50 s → 3.46 s → 4.96 s\n\nCheck the planted hooves on the incline. Track the midpoint through the nod, clip the reflected light to the eyelid and let the ear return before the spark rises.\n\nHold falling leaves low and leave open space around both profiles.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "先锋图形艺术动画风 · 两息之间\n\n逐帧检查 1.50 s → 3.46 s → 4.96 s\n\n核对支撑蹄是否稳在斜坡。低头时星芒要跟两鼻尖的中点，虎眼高光沿眼睑裁切，等鹿耳弹回后再送走亮芯。\n\n把飘扬的金屑压在画面左侧，给对视留出空间。前景落叶沿画面下半部穿行，给两张侧脸留白。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Avant-garde Graphic Animation · Between Two Breaths\n\nReview at 1.50 s → 3.46 s → 4.96 s\n\nCheck the planted hooves on the incline. Track the midpoint through the nod, clip the reflected light to the eyelid and let the ear return before the spark rises.\n\nKeep windblown gold on the left, clear of the shared gaze. Hold falling leaves low and leave open space around both profiles.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "先锋图形艺术动画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用带铅粉颗粒的靛黑与紫蓝楔形切出巨大侧影，在杏黄逆光中以极小的乳白形体平衡重量。斜线两端留出窄缝，镜头缓推到两者将触未触处，让朱红里的单点反光随停顿收放。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -319,8 +319,8 @@ const collection = [
       "Cut a vast silhouette from graphite-grained wedges of indigo and violet. Counterweight it with a tiny ivory shape against apricot backlight. Push along a diagonal toward a narrow interval and let a single glint in vermilion expand and contract through the pause."
     ],
     "finish": [
-      "前景落叶沿画面下半部穿行，给两张侧脸留白。",
-      "Hold falling leaves low and leave open space around both profiles."
+      "把飘扬的金屑压在画面左侧，给对视留出空间。前景落叶沿画面下半部穿行，给两张侧脸留白。",
+      "Keep windblown gold on the left, clear of the shared gaze. Hold falling leaves low and leave open space around both profiles."
     ]
   },
   {
@@ -331,8 +331,8 @@ const collection = [
       101
     ],
     "polishText": [
-      "梦幻繁花艺术插画风 · 月下访花客\n\n逐帧检查 1.83 s → 2.88 s → 4.21 s\n\n对照悬停、啜蜜和抬喙。让前排花药压住喙尖，鸟身绕接触点轻转。离花时把蜜滴系在喙尖，露水随花瓣回弹。\n\n把飘动的花瓣留在花丛一侧，保留喙尖接触点。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Dreamy Botanical Fantasy Illustration · A Caller in the Camellias\n\nReview at 1.83 s → 2.88 s → 4.21 s\n\nCompare hover, sip and lift. Pin the bill behind the near anthers and pivot the body around that contact. Let the nectar travel with the bill while the dew rebounds with the petals.\n\nConfine drifting petals to the flowers and protect the beak contact.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "梦幻繁花艺术插画风 · 月下访花客\n\n逐帧检查 1.83 s → 2.88 s → 4.21 s\n\n对照悬停、啜蜜和抬喙。让前排花药压住喙尖，鸟身绕接触点轻转。离花时把蜜滴系在喙尖，露水随花瓣回弹。\n\n花间光斑从右上角落下，亮度在触花时达到峰值。把飘动的花瓣留在花丛一侧，保留喙尖接触点。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Dreamy Botanical Fantasy Illustration · A Caller in the Camellias\n\nReview at 1.83 s → 2.88 s → 4.21 s\n\nCompare hover, sip and lift. Pin the bill behind the near anthers and pivot the body around that contact. Let the nectar travel with the bill while the dew rebounds with the petals.\n\nPeak the upper-right light as the beak meets the bloom. Confine drifting petals to the flowers and protect the beak contact.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "梦幻繁花艺术插画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用半透明彩墨层层罩染蓝绿底色，暖杏、象牙白与细金线勾出受光的弧面。宽景两侧繁密，中央偏右留出一块干净的冷色。镜头缓推，先动主体轮廓，再让边缘的轻薄部分依次回摆。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -373,8 +373,8 @@ const collection = [
       "Layer translucent colored washes over a blue-green ground, rounding the lit edges with apricot, ivory and fine gold strokes. Frame a clear pocket of cool color just right of center with richly painted margins. Push in slowly and let the lightest details follow the main silhouette in sequence."
     ],
     "finish": [
-      "把飘动的花瓣留在花丛一侧，保留喙尖接触点。",
-      "Confine drifting petals to the flowers and protect the beak contact."
+      "花间光斑从右上角落下，亮度在触花时达到峰值。把飘动的花瓣留在花丛一侧，保留喙尖接触点。",
+      "Peak the upper-right light as the beak meets the bloom. Confine drifting petals to the flowers and protect the beak contact."
     ]
   },
   {
@@ -385,8 +385,8 @@ const collection = [
       99
     ],
     "polishText": [
-      "暗夜荧光森林手绘幻想风 · 极光踏水\n\n逐帧检查 2.08 s → 3.00 s → 4.12 s\n\n从蹬地看到腾空，检查角尖余光记录刚才的高度。回到水面时每只蹄尖分别停住，涟漪留在落点，水珠随后落回。\n\n流星斜过树冠之间的天空，随白鹿跃起淡出。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Hand-Painted Luminous Forest · Antlers Under the Aurora\n\nReview at 2.08 s → 3.00 s → 4.12 s\n\nCheck that the antler trail retains earlier heights through takeoff. Plant each hoof separately as it lands. Leave each ring at its contact point until the drops fall back.\n\nFade the meteor between the treetops as the stag leaps.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "暗夜荧光森林手绘幻想风 · 极光踏水\n\n逐帧检查 2.08 s → 3.00 s → 4.12 s\n\n从蹬地看到腾空，检查角尖余光记录刚才的高度。回到水面时每只蹄尖分别停住，涟漪留在落点，水珠随后落回。\n\n月光穿过极光，在鹿跃起时照亮薄雾。流星斜过树冠之间的天空，随白鹿跃起淡出。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Hand-Painted Luminous Forest · Antlers Under the Aurora\n\nReview at 2.08 s → 3.00 s → 4.12 s\n\nCheck that the antler trail retains earlier heights through takeoff. Plant each hoof separately as it lands. Leave each ring at its contact point until the drops fall back.\n\nLight the haze under the aurora as the deer leaps. Fade the meteor between the treetops as the stag leaps.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "暗夜荧光森林手绘幻想风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用深蓝平涂剪影框住亮青色中景，按明度叠出三层纵深。侧面固定镜头，主轮廓用冷白色，先收后放，只让一条运动轨迹留下短暂余光。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -427,8 +427,8 @@ const collection = [
       "Frame a bright cyan middle distance with flat indigo silhouettes in three distinct values. Hold a side view. Compress and release a cold-white silhouette, giving one path a short luminous afterimage."
     ],
     "finish": [
-      "流星斜过树冠之间的天空，随白鹿跃起淡出。",
-      "Fade the meteor between the treetops as the stag leaps."
+      "月光穿过极光，在鹿跃起时照亮薄雾。流星斜过树冠之间的天空，随白鹿跃起淡出。",
+      "Light the haze under the aurora as the deer leaps. Fade the meteor between the treetops as the stag leaps."
     ]
   },
   {
@@ -439,8 +439,8 @@ const collection = [
       117
     ],
     "polishText": [
-      "复古欧洲雕塑感手绘动画风 · 鼻尖的月蛾\n\n逐帧检查 1.75 s → 3.17 s → 4.88 s\n\n比较接近、歪头和飞离。停栖时把足尖和鼻梁系在同一颈部支点上，让翅根与触角分别转动。起飞时先抬足，再淡出鼻尖落影。\n\n花瓣沿舞台侧幕下落，留出鼻尖上停蛾的位置。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Vintage European Stylized Animation · The Moth and the Harlequin\n\nReview at 1.75 s → 3.17 s → 4.88 s\n\nCompare approach, tilt and departure. Couple the feet and nose to the neck pivot, with independent hinges for the wings and antennae. Lift the feet and fade the contact shadow on takeoff.\n\nLet petals fall in the wings, clear of the moth on the nose.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "复古欧洲雕塑感手绘动画风 · 鼻尖的月蛾\n\n逐帧检查 1.75 s → 3.17 s → 4.88 s\n\n比较接近、歪头和飞离。停栖时把足尖和鼻梁系在同一颈部支点上，让翅根与触角分别转动。起飞时先抬足，再淡出鼻尖落影。\n\n让两边的细小金箔交替闪动，别压住鼻尖。花瓣沿舞台侧幕下落，留出鼻尖上停蛾的位置。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Vintage European Stylized Animation · The Moth and the Harlequin\n\nReview at 1.75 s → 3.17 s → 4.88 s\n\nCompare approach, tilt and departure. Couple the feet and nose to the neck pivot, with independent hinges for the wings and antennae. Lift the feet and fade the contact shadow on takeoff.\n\nAlternate the gold flecks on either side of the portrait. Let petals fall in the wings, clear of the moth on the nose.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "复古欧洲雕塑感手绘动画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以哑光水粉厚涂赭石与乳白，边缘叠一层暗栗色，侧光把暖色体积从橄榄绿背景里托出来。正面中近景保持左右均衡，细节只在焦点附近密集。镜头稳住，让局部先试探、停顿，再带动整体偏转。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -481,8 +481,8 @@ const collection = [
       "Build rounded volumes in matte ochre and ivory gouache with chestnut edges, using side light against muted olive. Balance a frontal medium close-up and concentrate fine marks near the focal point. Hold the camera steady as a small motion hesitates, then sets the larger form turning."
     ],
     "finish": [
-      "花瓣沿舞台侧幕下落，留出鼻尖上停蛾的位置。",
-      "Let petals fall in the wings, clear of the moth on the nose."
+      "让两边的细小金箔交替闪动，别压住鼻尖。花瓣沿舞台侧幕下落，留出鼻尖上停蛾的位置。",
+      "Alternate the gold flecks on either side of the portrait. Let petals fall in the wings, clear of the moth on the nose."
     ]
   },
   {
@@ -493,8 +493,8 @@ const collection = [
       133
     ],
     "polishText": [
-      "东方清透三维艺术动画风 · 五色浮莲\n\n逐帧检查 2.92 s → 3.92 s → 5.54 s\n\n核对指尖承托灯座，莲瓣先横移避开脸颊，再从珠坠外侧升起。最后看五盏灯与头饰间的留白，鞋底收稳后褶边还轻摆。\n\n五组足下涟漪逐次错开，亮点呼应各自衣色。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Ethereal Oriental Stylized 3D Animation · Five Floating Lotuses\n\nReview at 2.92 s → 3.92 s → 5.54 s\n\nAlign fingertips under each base. Move the petals clear of each cheek before rising outside the pendants. Check the final crown gaps and allow the hems to sway after the shoes settle.\n\nOffset five sets of ripples, each echoing its costume colour.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "东方清透三维艺术动画风 · 五色浮莲\n\n逐帧检查 2.92 s → 3.92 s → 5.54 s\n\n核对指尖承托灯座，莲瓣先横移避开脸颊，再从珠坠外侧升起。最后看五盏灯与头饰间的留白，鞋底收稳后褶边还轻摆。\n\n从舞台正上方打下扇形柔光，五张脸的明暗保持一致。五组足下涟漪逐次错开，亮点呼应各自衣色。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Ethereal Oriental Stylized 3D Animation · Five Floating Lotuses\n\nReview at 2.92 s → 3.92 s → 5.54 s\n\nAlign fingertips under each base. Move the petals clear of each cheek before rising outside the pendants. Check the final crown gaps and allow the hems to sway after the shoes settle.\n\nFan the lights down from above and balance the five faces. Offset five sets of ripples, each echoing its costume colour.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "东方清透三维艺术动画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用半透薄纱和亮缎塑造轻盈的三维层次，雾蓝、藕紫与青玉色之间以细金边接住天光。正面广角以浅弧分布主体，留出清晰倒影，镜头沿中轴缓推。动作由内向外错拍传递，重心停稳后让薄层轻晃。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -535,8 +535,8 @@ const collection = [
       "Layer translucent gauze and lustrous satin in mist blue, lilac and jade, catching skylight along fine gilt edges. Arrange forms in a shallow arc with room for reflections and push slowly down the center of a frontal wide shot. Stagger the action across the frame and let thin layers drift after the weight settles."
     ],
     "finish": [
-      "五组足下涟漪逐次错开，亮点呼应各自衣色。",
-      "Offset five sets of ripples, each echoing its costume colour."
+      "从舞台正上方打下扇形柔光，五张脸的明暗保持一致。五组足下涟漪逐次错开，亮点呼应各自衣色。",
+      "Fan the lights down from above and balance the five faces. Offset five sets of ripples, each echoing its costume colour."
     ]
   },
   {
@@ -547,8 +547,8 @@ const collection = [
       105
     ],
     "polishText": [
-      "手工剪纸拼贴动画风 · 折船上的月亮\n\n逐帧检查 1.88 s → 2.96 s → 4.38 s\n\n检查出水、弧顶和入水。鱼身与分条倒影在同一水缝交接，水滴从各自落点散开，耳根和尾根固定在纸偶上。\n\n翻身后落水的碎滴沿不同弧线下沉。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Handcrafted Paper Cutout & Collage Animation · Moon on a Folded Boat\n\nReview at 1.88 s → 2.96 s → 4.38 s\n\nCompare breach, apex and entry. Join the fish to its segmented reflection at one slit. Spread drops from each crossing and keep the ear and tail pivots attached.\n\nStagger the arcs of the droplets after the paper fish turns.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "手工剪纸拼贴动画风 · 折船上的月亮\n\n逐帧检查 1.88 s → 2.96 s → 4.38 s\n\n检查出水、弧顶和入水。鱼身与分条倒影在同一水缝交接，水滴从各自落点散开，耳根和尾根固定在纸偶上。\n\n让月光倒影随水面断开，留出折船的外轮廓。翻身后落水的碎滴沿不同弧线下沉。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Handcrafted Paper Cutout & Collage Animation · Moon on a Folded Boat\n\nReview at 1.88 s → 2.96 s → 4.38 s\n\nCompare breach, apex and entry. Join the fish to its segmented reflection at one slit. Spread drops from each crossing and keep the ear and tail pivots attached.\n\nBreak moonlight into short reflections clear of the folded hull. Stagger the arcs of the droplets after the paper fish turns.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "手工剪纸拼贴动画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n把蜂蜜黄、赭红与奶油色纤维纸层叠在深蓝底上，每道切边露出浅纸芯，投影统一偏向右下。固定正面小剧场机位，以前景夹住两角，按每秒十二个姿势转动独立纸片，用逐层遮挡表现深度。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -589,8 +589,8 @@ const collection = [
       "Stack honey, russet and cream fiber papers on navy. Leave pale cores along the cuts and offset shadows down and right. Lock a frontal theater view between two foreground corners, pivoting separate pieces at twelve poses per second and revealing depth through overlaps."
     ],
     "finish": [
-      "翻身后落水的碎滴沿不同弧线下沉。",
-      "Stagger the arcs of the droplets after the paper fish turns."
+      "让月光倒影随水面断开，留出折船的外轮廓。翻身后落水的碎滴沿不同弧线下沉。",
+      "Break moonlight into short reflections clear of the folded hull. Stagger the arcs of the droplets after the paper fish turns."
     ]
   },
   {
@@ -601,8 +601,8 @@ const collection = [
       68
     ],
     "polishText": [
-      "欧洲民间雕塑绘画风 · 渡灯人\n\n逐帧检查 1.79 s → 2.29 s → 2.83 s\n\n看桨柄在双手之间转动。桨尖入水时只露出水面以上的部分，回桨水滴沿船尾落下。观察舷钉随船身一起倾斜。\n\n雨点触水才生细圈，保留桨叶与水线间的遮挡。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "European Folk Sculpture Painting · The Lantern Ferry\n\nReview at 1.79 s → 2.29 s → 2.83 s\n\nCheck the shaft turning between the hands. Hide the blade below the waterline and let drops fall astern during recovery. The brass nails must roll with the hull.\n\nOpen small rain rings at contact and preserve the oar’s waterline.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "欧洲民间雕塑绘画风 · 渡灯人\n\n逐帧检查 1.79 s → 2.29 s → 2.83 s\n\n看桨柄在双手之间转动。桨尖入水时只露出水面以上的部分，回桨水滴沿船尾落下。观察舷钉随船身一起倾斜。\n\n在船头右边留一窄带碎金，避免画到船板上。雨点触水才生细圈，保留桨叶与水线间的遮挡。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "European Folk Sculpture Painting · The Lantern Ferry\n\nReview at 1.79 s → 2.29 s → 2.83 s\n\nCheck the shaft turning between the hands. Hide the blade below the waterline and let drops fall astern during recovery. The brass nails must roll with the hull.\n\nKeep the narrow path of reflected gold to the right of the bow. Open small rain rings at contact and preserve the oar’s waterline.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "欧洲民间雕塑绘画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n侧视长构图，把深蓝暮色铺成剪纸色块，用赭红、琥珀和细铜线刻出局部织纹。让大形缓慢摇摆，悬挂的小件各有滞后，倒影按横纹拆开。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -643,8 +643,8 @@ const collection = [
       "Use a wide side view and cut-paper blocks of dusk blue. Etch short runs of ochre, amber and copper pattern. Rock the large form slowly, offset the swing of smaller suspended parts and break reflections into horizontal strokes."
     ],
     "finish": [
-      "雨点触水才生细圈，保留桨叶与水线间的遮挡。",
-      "Open small rain rings at contact and preserve the oar’s waterline."
+      "在船头右边留一窄带碎金，避免画到船板上。雨点触水才生细圈，保留桨叶与水线间的遮挡。",
+      "Keep the narrow path of reflected gold to the right of the bow. Open small rain rings at contact and preserve the oar’s waterline."
     ]
   },
   {
@@ -655,8 +655,8 @@ const collection = [
       107
     ],
     "polishText": [
-      "复古手绘赛璐璐动画风 · 少了一颗草莓\n\n逐帧检查 2.42 s → 3.79 s → 4.46 s\n\n对照伸爪、奶油断开和腾空。先把果子夹在两爪之间，再拉起奶油尖。屈腿时脚跟仍踩住木台，离地后让影子收窄。\n\n草莓离开后落下碎屑，留出奶油尖。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Vintage Hand-drawn Cel Animation · One Strawberry Short\n\nReview at 2.42 s → 3.79 s → 4.46 s\n\nCompare the reach, breaking cream and leap. Secure the berry between the paws before stretching the cream. Keep the heels on the counter through the crouch and narrow the shadow in flight.\n\nScatter crumbs after the lift and keep the cream peak visible.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "复古手绘赛璐璐动画风 · 少了一颗草莓\n\n逐帧检查 2.42 s → 3.79 s → 4.46 s\n\n对照伸爪、奶油断开和腾空。先把果子夹在两爪之间，再拉起奶油尖。屈腿时脚跟仍踩住木台，离地后让影子收窄。\n\n暖光从橱窗后方落向柜台，给草莓留出色彩对比。草莓离开后落下碎屑，留出奶油尖。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Vintage Hand-drawn Cel Animation · One Strawberry Short\n\nReview at 2.42 s → 3.79 s → 4.46 s\n\nCompare the reach, breaking cream and leap. Secure the berry between the paws before stretching the cream. Keep the heels on the counter through the crouch and narrow the shadow in flight.\n\nGuide window light onto the counter and keep the berry distinct. Scatter crumbs after the lift and keep the cream peak visible.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "复古手绘赛璐璐动画风 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以暖棕墨线和单层硬阴影画手绘赛璐璐，蜂蜜黄与赤陶色里留一点鲜红。平视宽画面将近景分成两组，后景笔触松散、对比低。固定机位，动作先蓄力再快速放开，让柔软的边角晚半拍停下。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -697,8 +697,8 @@ const collection = [
       "Use warm brown ink and one hard shadow on hand-painted cels, with a scarlet accent among honey and terracotta. Divide the foreground into two groups in a wide eye-level view, keeping the painted distance loose and low in contrast. Lock the camera, compress before release and let flexible edges settle half a beat late."
     ],
     "finish": [
-      "草莓离开后落下碎屑，留出奶油尖。",
-      "Scatter crumbs after the lift and keep the cream peak visible."
+      "暖光从橱窗后方落向柜台，给草莓留出色彩对比。草莓离开后落下碎屑，留出奶油尖。",
+      "Guide window light onto the counter and keep the berry distinct. Scatter crumbs after the lift and keep the cream peak visible."
     ]
   },
   {
@@ -709,8 +709,8 @@ const collection = [
       99
     ],
     "polishText": [
-      "孔版撞色动画 · 并浪\n\n逐帧检查 1.92 s → 3.04 s → 4.12 s\n\n核对破浪与入水的两次飞沫。腾空时留出手与鲸尾之间的空隙，鞋底沿板弧切线摆放，最后一拍尾鳍完全入水。\n\n用尖头套色短笔切出浪面高光，留出鲸腹。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Risograph Color Animation · Riding in Tandem\n\nReview at 1.92 s → 3.04 s → 4.12 s\n\nTime separate sprays to breach and reentry. Preserve space between fingers and flukes in midair. Set soles tangent to the deck and submerge the entire tail by the last beat.\n\nCut the wave highlights into tapered print strokes beneath the whale.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "孔版撞色动画 · 并浪\n\n逐帧检查 1.92 s → 3.04 s → 4.12 s\n\n核对破浪与入水的两次飞沫。腾空时留出手与鲸尾之间的空隙，鞋底沿板弧切线摆放，最后一拍尾鳍完全入水。\n\n让橘黄色短线顺着色块边缘起伏。用尖头套色短笔切出浪面高光，留出鲸腹。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Risograph Color Animation · Riding in Tandem\n\nReview at 1.92 s → 3.04 s → 4.12 s\n\nTime separate sprays to breach and reentry. Preserve space between fingers and flukes in midair. Set soles tangent to the deck and submerge the entire tail by the last beat.\n\nMove short amber strokes along the printed waves. Cut the wave highlights into tapered print strokes beneath the whale.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "孔版撞色动画 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n在奶油纸上用钴蓝、荧光粉和橙色三版孔印，以蓝粉叠色压出紫影，局部保留错版细边和疏密网点。低角度横移，把近处斜线和远处大圆置于平光下，前后两组动作错开半拍，让纸白从交错的轮廓间闪过。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -751,8 +751,8 @@ const collection = [
       "Print cobalt, fluorescent pink and orange on cream stock, overlapping blue and pink into violet. Retain a fine registration slip and graded dots under flat light. Track low past foreground diagonals and a distant disc, staggering two actions by half a beat to flash paper white between them."
     ],
     "finish": [
-      "用尖头套色短笔切出浪面高光，留出鲸腹。",
-      "Cut the wave highlights into tapered print strokes beneath the whale."
+      "让橘黄色短线顺着色块边缘起伏。用尖头套色短笔切出浪面高光，留出鲸腹。",
+      "Move short amber strokes along the printed waves. Cut the wave highlights into tapered print strokes beneath the whale."
     ]
   },
   {
@@ -763,8 +763,8 @@ const collection = [
       110
     ],
     "polishText": [
-      "欧式手绘电影 · 穿过杏色山城\n\n逐帧检查 1.96 s → 3.62 s → 4.58 s\n\n比较入窗、招手和收手。把上臂接在肩上，前臂绕肘摆动，留出驾驶员与屋顶的间隙。检查行李牌是否始终从提手处转动。\n\n让两道车窗反光依次横移，别从眼睛上划过。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "European Painterly Animation · Apricot Valley Express\n\nReview at 1.96 s → 3.62 s → 4.58 s\n\nCompare entry, wave and release. Keep the upper arm at the shoulder and swing the forearm from the elbow above the skyline. Check the luggage tag pivots at the handle.\n\nPass two window reflections across the view, clear of the eyes.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "欧式手绘电影 · 穿过杏色山城\n\n逐帧检查 1.96 s → 3.62 s → 4.58 s\n\n比较入窗、招手和收手。把上臂接在肩上，前臂绕肘摆动，留出驾驶员与屋顶的间隙。检查行李牌是否始终从提手处转动。\n\n让夕阳的扇形光束与车窗反光错开，别扫到眼睛。让两道车窗反光依次横移，别从眼睛上划过。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "European Painterly Animation · Apricot Valley Express\n\nReview at 1.96 s → 3.62 s → 4.58 s\n\nCompare entry, wave and release. Keep the upper arm at the shoulder and swing the forearm from the elbow above the skyline. Check the luggage tag pivots at the handle.\n\nOffset the sunset fan from the glass reflection and clear the eyes. Pass two window reflections across the view, clear of the eyes.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "欧式手绘电影 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用细褐线收住水粉色面，朱红与焦糖色受暖侧光，远处逐层退成浅杏色。近景压在画面一侧，借纵深开口引向另一侧。镜头贴近前景，远中近三层以不同速度横移，小幅摆动比主体动作稍迟。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -805,8 +805,8 @@ const collection = [
       "Finish painted gouache shapes with tapered umber strokes. Warm side light catches vermilion and caramel as the distance fades to pale apricot. Weight one side of the frame and open a view into depth on the other. Stay close to the foreground, separating three lateral speeds and delaying small swinging details."
     ],
     "finish": [
-      "让两道车窗反光依次横移，别从眼睛上划过。",
-      "Pass two window reflections across the view, clear of the eyes."
+      "让夕阳的扇形光束与车窗反光错开，别扫到眼睛。让两道车窗反光依次横移，别从眼睛上划过。",
+      "Offset the sunset fan from the glass reflection and clear the eyes. Pass two window reflections across the view, clear of the eyes."
     ]
   },
   {
@@ -817,8 +817,8 @@ const collection = [
       128
     ],
     "polishText": [
-      "欧式手绘电影 · 星仪里的鱼\n\n逐帧检查 1.79 s → 3.75 s → 5.33 s\n\n检查显形、转弯和远去。沿轨迹切线转鱼头，背鳍在最窄处换面，尾丝稍后跟上。逐环核对星体与铜轨是否保持相同倾角。\n\n流星划过远处夜空，尾端要比鱼尾暗。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "European Painterly Animation · The Fish in the Orrery\n\nReview at 1.79 s → 3.75 s → 5.33 s\n\nCheck emergence, bank and departure. Align the head with the path tangent, turn the dorsal fin edge-on and delay the tail filaments. Check each planet shares the tilt of its brass track.\n\nSend meteors across the distant sky, dimmer than the fish tail.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "欧式手绘电影 · 星仪里的鱼\n\n逐帧检查 1.79 s → 3.75 s → 5.33 s\n\n检查显形、转弯和远去。沿轨迹切线转鱼头，背鳍在最窄处换面，尾丝稍后跟上。逐环核对星体与铜轨是否保持相同倾角。\n\n冷月光从星仪上方斜落，衬出金鱼的暖色。流星划过远处夜空，尾端要比鱼尾暗。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "European Painterly Animation · The Fish in the Orrery\n\nReview at 1.79 s → 3.75 s → 5.33 s\n\nCheck emergence, bank and departure. Align the head with the path tangent, turn the dorsal fin edge-on and delay the tail filaments. Check each planet shares the tilt of its brass track.\n\nAngle cool light down over the orrery to set off the warm fish. Send meteors across the distant sky, dimmer than the fish tail.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "欧式手绘电影 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用水粉铺开靛蓝与月蓝，深褐细线收边，近处用琥珀色反光和一线浅金分开前后层次。宽景一侧压暗，另一侧留出明亮弧线的空间。镜头缓推，远景横移，弧线上各部分依次转向，最细的末端最后跟上。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -859,8 +859,8 @@ const collection = [
       "Lay moon blue over indigo in gouache with fine umber edges. Separate the nearer planes with amber bounce light and a hairline of pale gold. Weight one side of a wide frame in shadow and leave room for a luminous arc on the other. Push in as the distance drifts laterally and let motion travel around the curve to the finest tips."
     ],
     "finish": [
-      "流星划过远处夜空，尾端要比鱼尾暗。",
-      "Send meteors across the distant sky, dimmer than the fish tail."
+      "冷月光从星仪上方斜落，衬出金鱼的暖色。流星划过远处夜空，尾端要比鱼尾暗。",
+      "Angle cool light down over the orrery to set off the warm fish. Send meteors across the distant sky, dimmer than the fish tail."
     ]
   },
   {
@@ -871,8 +871,8 @@ const collection = [
       130
     ],
     "polishText": [
-      "东方几何史诗 · 云桥早渡\n\n逐帧检查 1.67 s → 3.71 s → 5.42 s\n\n核对鸟群离水、越栏、过塔三刻。伞下脚步跟桥面弧度，帆缝随布面受风，檐灯下方的碎金随灯摆动但水纹保持水平。\n\n远鸟贴着雾层移动，碎光留在船两侧。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Geometric Eastern Epic · First Crossing at Cloud Bridge\n\nReview at 1.67 s → 3.71 s → 5.42 s\n\nCompare takeoff, parapet and roofs. Fit strides to the arch, carry the seams with the billowing cloth and keep the gold slivers horizontal as they follow the swinging lights.\n\nKeep distant birds near the mist and glints to either side of the boat.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "东方几何史诗 · 云桥早渡\n\n逐帧检查 1.67 s → 3.71 s → 5.42 s\n\n核对鸟群离水、越栏、过塔三刻。伞下脚步跟桥面弧度，帆缝随布面受风，檐灯下方的碎金随灯摆动但水纹保持水平。\n\n用断续的浅金色倒影区分远山和近水。远鸟贴着雾层移动，碎光留在船两侧。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Geometric Eastern Epic · First Crossing at Cloud Bridge\n\nReview at 1.67 s → 3.71 s → 5.42 s\n\nCompare takeoff, parapet and roofs. Fit strides to the arch, carry the seams with the billowing cloth and keep the gold slivers horizontal as they follow the swinging lights.\n\nSeparate the shore and water with broken gold reflections. Keep distant birds near the mist and glints to either side of the boat.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "东方几何史诗 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用硬边折面叠出黛青到雾紫的空气透视，晨光只在向光边点杏色，近处保留朱红。宽银幕横移，以暗角近景衬出明亮中景，让远处的小动作慢于近处横穿画面的主动作。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -913,8 +913,8 @@ const collection = [
       "Layer hard facets from blue-green to misty lilac. Tip sunward edges in apricot dawn light and reserve scarlet for the near plane. Pan wide past dark framing shapes into a luminous middle distance, moving small actions in depth more slowly than the main crossing."
     ],
     "finish": [
-      "远鸟贴着雾层移动，碎光留在船两侧。",
-      "Keep distant birds near the mist and glints to either side of the boat."
+      "用断续的浅金色倒影区分远山和近水。远鸟贴着雾层移动，碎光留在船两侧。",
+      "Separate the shore and water with broken gold reflections. Keep distant birds near the mist and glints to either side of the boat."
     ]
   },
   {
@@ -925,8 +925,8 @@ const collection = [
       113
     ],
     "polishText": [
-      "都市浪漫3D · 桥上两点火\n\n逐帧检查 1.79 s → 2.92 s → 4.71 s\n\n沿两支棒尖检查靠近、重合和分开。追一颗火星到熄灭，前一颗消失时它仍须沿原弧线下坠。分手后核对耳坠与吊舱的垂向。\n\n两点相触后才散出金屑，余烬下弯。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Stylized Romantic 3D · Two Sparks on the Bridge\n\nReview at 1.79 s → 2.92 s → 4.71 s\n\nTrack the tips together and apart. Follow one spark until it dies and check its arc stays continuous when a neighboring spark goes out. Inspect the hanging angle of the earring and cabins.\n\nWait for contact before releasing gold sparks that arc downward.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "都市浪漫3D · 桥上两点火\n\n逐帧检查 1.79 s → 2.92 s → 4.71 s\n\n沿两支棒尖检查靠近、重合和分开。追一颗火星到熄灭，前一颗消失时它仍须沿原弧线下坠。分手后核对耳坠与吊舱的垂向。\n\n让摩天轮边缘依次亮起，靠近人物发梢时收住光。两点相触后才散出金屑，余烬下弯。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Stylized Romantic 3D · Two Sparks on the Bridge\n\nReview at 1.79 s → 2.92 s → 4.71 s\n\nTrack the tips together and apart. Follow one spark until it dies and check its arc stays continuous when a neighboring spark goes out. Inspect the hanging angle of the earring and cabins.\n\nChase the wheel lights around the rim, clear of the hair. Wait for contact before releasing gold sparks that arc downward.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "都市浪漫3D · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用圆润的三维造型和细暖边光，在蓝紫暮色里点少量珊瑚红与琥珀金。横幅近景以两侧轮廓围出中央负空间，远处灯影压低对比，缓推向动作交点。把亮度峰值留给相遇的一刻，余动顺重力错开衰减。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -967,8 +967,8 @@ const collection = [
       "Round the sculpted forms with warm edge light and small coral and amber accents against violet dusk. Frame an intimate widescreen view around a central gap, soften distant lights and push toward the point of contact. Reserve peak brightness for that instant and stagger the fading follow-through under gravity."
     ],
     "finish": [
-      "两点相触后才散出金屑，余烬下弯。",
-      "Wait for contact before releasing gold sparks that arc downward."
+      "让摩天轮边缘依次亮起，靠近人物发梢时收住光。两点相触后才散出金屑，余烬下弯。",
+      "Chase the wheel lights around the rim, clear of the hair. Wait for contact before releasing gold sparks that arc downward."
     ]
   },
   {
@@ -979,8 +979,8 @@ const collection = [
       101
     ],
     "polishText": [
-      "哥特瓷偶动画 · 渡鸦的钥匙\n\n逐帧检查 1.71 s → 3.54 s → 4.21 s\n\n检查喙尖遮住铜环上弧。抬头时看翼片绕轴展开，爪尖始终扣住箱沿。最后只让齿尖闪亮一次。\n\n让窗上雨珠拖出细痕，沿窗格淡出。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Gothic Porcelain Animation · The Raven’s Key\n\nReview at 1.71 s → 3.54 s → 4.21 s\n\nCheck that the beak overlaps the top of the bow. Watch the feathers open around the pivot while the claws grip the rim. Allow just one flash at the teeth.\n\nTaper rain streaks at the edges of the window pane.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "哥特瓷偶动画 · 渡鸦的钥匙\n\n逐帧检查 1.71 s → 3.54 s → 4.21 s\n\n检查喙尖遮住铜环上弧。抬头时看翼片绕轴展开，爪尖始终扣住箱沿。最后只让齿尖闪亮一次。\n\n在钥匙后方安排一束淡蓝窗光，别盖住钥匙齿。让窗上雨珠拖出细痕，沿窗格淡出。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Gothic Porcelain Animation · The Raven’s Key\n\nReview at 1.71 s → 3.54 s → 4.21 s\n\nCheck that the beak overlaps the top of the bow. Watch the feathers open around the pivot while the claws grip the rim. Allow just one flash at the teeth.\n\nLeave a cool beam behind the key without losing the teeth. Taper rain streaks at the edges of the window pane.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "哥特瓷偶动画 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用象牙釉、深色绒面和旧黄铜区分光泽，酒红与午夜蓝相邻，冷轮廓光对照小片暖反光。以尖拱框住偏心近景，镜头缓慢前移。让硬质部件绕固定轴展开，悬垂处逐摆减幅，最后留一记窄高光。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1021,8 +1021,8 @@ const collection = [
       "Contrast ivory glaze, dark velvet and aged brass in wine red and midnight blue with cool rims and small warm reflections. Creep into an off-center close-up framed by pointed arches. Hinge rigid details around fixed pivots, damp each swing and finish on a narrow glint."
     ],
     "finish": [
-      "让窗上雨珠拖出细痕，沿窗格淡出。",
-      "Taper rain streaks at the edges of the window pane."
+      "在钥匙后方安排一束淡蓝窗光，别盖住钥匙齿。让窗上雨珠拖出细痕，沿窗格淡出。",
+      "Leave a cool beam behind the key without losing the teeth. Taper rain streaks at the edges of the window pane."
     ]
   },
   {
@@ -1033,8 +1033,8 @@ const collection = [
       109
     ],
     "polishText": [
-      "超现实艺术拼贴 · 远帆入梦\n\n逐帧检查 2.17 s → 3.12 s → 4.54 s\n\n检查纸云从日轮前滑过，薄帆轻鼓时绳端仍系在桅顶。纸浪随船头升降，圆形撕口挡住驶出的整条船。\n\n下沿海面反光与开窗中的纸浪分成两个速度。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Surreal Photomontage · The Sea Inside the Sun\n\nReview at 2.17 s → 3.12 s → 4.54 s\n\nTrack the paper clouds across the sun. Keep the stays at the masthead as the sails fill. The foam rides the bow, and the torn opening masks the whole vessel on exit.\n\nMove glints on the lower sea independently of the cut-paper waves.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "超现实艺术拼贴 · 远帆入梦\n\n逐帧检查 2.17 s → 3.12 s → 4.54 s\n\n检查纸云从日轮前滑过，薄帆轻鼓时绳端仍系在桅顶。纸浪随船头升降，圆形撕口挡住驶出的整条船。\n\n让短促的暖色反光留在圆窗里的海面。下沿海面反光与开窗中的纸浪分成两个速度。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Surreal Photomontage · The Sea Inside the Sun\n\nReview at 2.17 s → 3.12 s → 4.54 s\n\nTrack the paper clouds across the sun. Keep the stays at the masthead as the sails fill. The foam rides the bow, and the torn opening masks the whole vessel on exit.\n\nConfine the short warm glints to the sea inside the circle. Move glints on the lower sea independently of the cut-paper waves.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "超现实艺术拼贴 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以靛蓝旧纸为底，左右压住静态摄影剪片，中间留出不规则开窗。用朱红和浅金色分出纸层，毛边只投一线短影。让窗内景物错速横移，保持剪口稳定。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1075,8 +1075,8 @@ const collection = [
       "Anchor photographic cutouts on indigo stock at the edges of an irregular central opening. Separate vermilion and gold paper with a narrow shadow along the torn fibres. Move inner layers at different speeds behind a stable mask."
     ],
     "finish": [
-      "下沿海面反光与开窗中的纸浪分成两个速度。",
-      "Move glints on the lower sea independently of the cut-paper waves."
+      "让短促的暖色反光留在圆窗里的海面。下沿海面反光与开窗中的纸浪分成两个速度。",
+      "Confine the short warm glints to the sea inside the circle. Move glints on the lower sea independently of the cut-paper waves."
     ]
   },
   {
@@ -1087,8 +1087,8 @@ const collection = [
       113
     ],
     "polishText": [
-      "金箔岩彩装饰画 · 一跃成金\n\n逐帧检查 1.54 s → 2.96 s → 4.71 s\n\n核对破水、弧顶和落水。鱼身保持原大，鱼头顺抛物线切线转动。将红色碎影留在水线以下，水花从接触处向两边打开，最后裁去尾尖。\n\n金色水点沿下落弧线缩小，水面碎光随后收住。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Gilded Mineral-pigment Illustration · A Leap in Gold\n\nReview at 1.54 s → 2.96 s → 4.71 s\n\nCheck emergence, apex and entry. Keep a full-size body with the head on the parabolic tangent. Confine red strokes below the waterline. Open the splash from the contact and clip the tail tips last.\n\nShrink gold droplets on the descent and let the surface glints subside.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "金箔岩彩装饰画 · 一跃成金\n\n逐帧检查 1.54 s → 2.96 s → 4.71 s\n\n核对破水、弧顶和落水。鱼身保持原大，鱼头顺抛物线切线转动。将红色碎影留在水线以下，水花从接触处向两边打开，最后裁去尾尖。\n\n两侧金箔缓慢明灭，中央鱼身轮廓保持清晰。金色水点沿下落弧线缩小，水面碎光随后收住。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Gilded Mineral-pigment Illustration · A Leap in Gold\n\nReview at 1.54 s → 2.96 s → 4.71 s\n\nCheck emergence, apex and entry. Keep a full-size body with the head on the parabolic tangent. Confine red strokes below the waterline. Open the splash from the contact and clip the tail tips last.\n\nLet gold leaf shimmer at the sides while the fish stays distinct. Shrink gold droplets on the descent and let the surface glints subside.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "金箔岩彩装饰画 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用不透明岩彩叠青绿和群青，以赭金碎箔托底，细金线只挑亮受光边。宽幅构图以放射状大弧统领，横向短笔稳定下方。镜头轻推，动作沿弧线由快到慢再加速，亮点依次滑过转折面。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1129,8 +1129,8 @@ const collection = [
       "Layer opaque jade and ultramarine mineral pigments over broken ochre gilding. Pick out only the lit edges in hairline gold. Organize a wide frame around a radiating arc with short horizontal strokes at the base. Push in gently as movement slows at the crest, accelerates away and sends highlights across successive planes."
     ],
     "finish": [
-      "金色水点沿下落弧线缩小，水面碎光随后收住。",
-      "Shrink gold droplets on the descent and let the surface glints subside."
+      "两侧金箔缓慢明灭，中央鱼身轮廓保持清晰。金色水点沿下落弧线缩小，水面碎光随后收住。",
+      "Let gold leaf shimmer at the sides while the fish stays distinct. Shrink gold droplets on the descent and let the surface glints subside."
     ]
   },
   {
@@ -1141,8 +1141,8 @@ const collection = [
       122
     ],
     "polishText": [
-      "情绪潮玩3D · 耳机里的晴天\n\n逐帧检查 1.79 s → 3.83 s → 5.08 s\n\n从斜雨到放晴，检查云顶弧光与耳机线。踩拍时脚跟不动，鞋尖阴影随抬脚变淡，耳罩短线同步伸长。\n\n云朵放晴时让斜雨变淡，再依次亮起日光。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Moody Designer Toy 3D · Sunshine in Stereo\n\nReview at 1.79 s → 3.83 s → 5.08 s\n\nTrack the cloud highlight and cable through the change in weather. At each beat keep the heel still, fade the toe shadow as it lifts and extend the short bars in sync.\n\nFade angled rain into a staggered ring of sun glints.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "情绪潮玩3D · 耳机里的晴天\n\n逐帧检查 1.79 s → 3.83 s → 5.08 s\n\n从斜雨到放晴，检查云顶弧光与耳机线。踩拍时脚跟不动，鞋尖阴影随抬脚变淡，耳罩短线同步伸长。\n\n雨云散开后才放亮右上角的日光。云朵放晴时让斜雨变淡，再依次亮起日光。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Moody Designer Toy 3D · Sunshine in Stereo\n\nReview at 1.79 s → 3.83 s → 5.08 s\n\nTrack the cloud highlight and cable through the change in weather. At each beat keep the heel still, fade the toe shadow as it lifts and extend the short bars in sync.\n\nBring up the sunlight only after the cloud clears. Fade angled rain into a staggered ring of sun glints.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "情绪潮玩3D · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用哑光搪胶塑出大圆面和小倒角，乌梅紫、蜂蜜黄置于蓝到蜜桃色的渐变中，右上方柔光留宽亮边。横幅全景稍偏一侧，保留顶部留白，让远景慢移。大形只轻倾，局部用几次同拍的转动和明暗变化回应。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1183,8 +1183,8 @@ const collection = [
       "Model broad curves and small bevels in matte vinyl, with plum and honey against a blue-to-peach gradient and broad highlights from upper right. Offset the silhouette in a wide view with headroom and a drifting background. Tilt the large mass gently and synchronize small rotations with brief changes of brightness."
     ],
     "finish": [
-      "云朵放晴时让斜雨变淡，再依次亮起日光。",
-      "Fade angled rain into a staggered ring of sun glints."
+      "雨云散开后才放亮右上角的日光。云朵放晴时让斜雨变淡，再依次亮起日光。",
+      "Bring up the sunlight only after the cloud clears. Fade angled rain into a staggered ring of sun glints."
     ]
   },
   {
@@ -1195,8 +1195,8 @@ const collection = [
       142
     ],
     "polishText": [
-      "凯尔特神话动画 · 鹿角开花时\n\n逐帧检查 3.08 s → 4.83 s → 5.92 s\n\n看鼻前停留、第一枚花苞接光和五朵花绽开。光路避开眼睛，亮芯对准花心，叶先展，花稍后回弹定形。\n\n花瓣随上升气流打旋，别压住鹿眼。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Celtic Folklore Animation · When Antlers Bloom\n\nReview at 3.08 s → 4.83 s → 5.92 s\n\nInspect the hover, first bud and full crown. Arc clear of the eye, align the light with the flower center and let each leaf open before the petals settle with a slight recoil.\n\nTurn petals in a rising current, clear of the stag’s eye.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "凯尔特神话动画 · 鹿角开花时\n\n逐帧检查 3.08 s → 4.83 s → 5.92 s\n\n看鼻前停留、第一枚花苞接光和五朵花绽开。光路避开眼睛，亮芯对准花心，叶先展，花稍后回弹定形。\n\n借月色显出林间浮尘，保持鹿角细线可读。花瓣随上升气流打旋，别压住鹿眼。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Celtic Folklore Animation · When Antlers Bloom\n\nReview at 3.08 s → 4.83 s → 5.92 s\n\nInspect the hover, first bud and full crown. Arc clear of the eye, align the light with the flower center and let each leaf open before the petals settle with a slight recoil.\n\nReveal dust in moonlight without softening the antlers. Turn petals in a rising current, clear of the stag’s eye.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "凯尔特神话动画 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以孔雀绿和象牙白铺成平面暮色，仿古抄本的金线在轮廓内回旋，石榴红只作点睛。近景偏置，另一侧留出一块柔亮的圆形衬底，缓推时让微光沿弧线行进，纹饰逐处舒展。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1237,8 +1237,8 @@ const collection = [
       "Set flat peacock greens and ivory in twilight. Coil manuscript gold lines within the silhouettes and use garnet in pinpoints. Offset the close view against a pale disc, pushing in gently as a glint travels in an arc and ornament opens in sequence."
     ],
     "finish": [
-      "花瓣随上升气流打旋，别压住鹿眼。",
-      "Turn petals in a rising current, clear of the stag’s eye."
+      "借月色显出林间浮尘，保持鹿角细线可读。花瓣随上升气流打旋，别压住鹿眼。",
+      "Reveal dust in moonlight without softening the antlers. Turn petals in a rising current, clear of the stag’s eye."
     ]
   },
   {
@@ -1249,8 +1249,8 @@ const collection = [
       113
     ],
     "polishText": [
-      "复古几何水粉 · 海岸线上的浓缩咖啡\n\n逐帧检查 2.29 s → 3.33 s → 4.71 s\n\n核对抬杯、贴唇、落杯。绕唇点倾杯，指腹与花枝跟随杯身。油脂亮纹保持近水平，蒸汽从杯口渐起，避免一整缕突然闪现。\n\n窗外海鸟慢于玻璃反光，杯沿与嘴唇始终可读。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Retro Graphic Gouache · Coastal Espresso\n\nReview at 2.29 s → 3.33 s → 4.71 s\n\nCompare lift, sip and return. Pivot around the lip, carrying fingers and sprig with the cup. Keep the crema glint nearly level and grow steam gradually from the rim.\n\nMove distant gulls more slowly than window glints. Keep rim contact visible.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "复古几何水粉 · 海岸线上的浓缩咖啡\n\n逐帧检查 2.29 s → 3.33 s → 4.71 s\n\n核对抬杯、贴唇、落杯。绕唇点倾杯，指腹与花枝跟随杯身。油脂亮纹保持近水平，蒸汽从杯口渐起，避免一整缕突然闪现。\n\n让斜阳穿过窗格，照到杯边时减弱。窗外海鸟慢于玻璃反光，杯沿与嘴唇始终可读。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Retro Graphic Gouache · Coastal Espresso\n\nReview at 2.29 s → 3.33 s → 4.71 s\n\nCompare lift, sip and return. Pivot around the lip, carrying fingers and sprig with the cup. Keep the crema glint nearly level and grow steam gradually from the rim.\n\nAngle the sunset through the window and soften it near the cup. Move distant gulls more slowly than window glints. Keep rim contact visible.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "复古几何水粉 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n仿旧旅行画报，以不透明水粉平铺青绿、朱红和米白，斜切的硬阴影接一小块暖赭反光，让干刷留在大色面。固定半近景，把动作放在画幅一侧，后景分速横移，主物停住后轻小配件再摆一下。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1291,8 +1291,8 @@ const collection = [
       "Use opaque teal, scarlet and ivory gouache with the dry brushwork of a vintage travel poster. Cut shadows on a diagonal and return warm ochre light at the edges. Hold a medium close view off center, moving distant layers at different speeds while small details settle after the main gesture."
     ],
     "finish": [
-      "窗外海鸟慢于玻璃反光，杯沿与嘴唇始终可读。",
-      "Move distant gulls more slowly than window glints. Keep rim contact visible."
+      "让斜阳穿过窗格，照到杯边时减弱。窗外海鸟慢于玻璃反光，杯沿与嘴唇始终可读。",
+      "Angle the sunset through the window and soften it near the cup. Move distant gulls more slowly than window glints. Keep rim contact visible."
     ]
   },
   {
@@ -1303,8 +1303,8 @@ const collection = [
       110
     ],
     "polishText": [
-      "微缩雕塑偶电影 · 第三声发条\n\n逐帧检查 1.67 s → 3.46 s → 4.58 s\n\n第三次按下时检查指腹、按钮和第三盏灯。开盖时先露鸟冠，盒底保持完整。过峰回落时趾尖、铜托和簧顶应同步。\n\n鸟儿弹出后，三枚音符依次从盒盖方向升起。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Tactile Sculpted Puppet Cinema · On the Third Turn\n\nReview at 1.67 s → 3.46 s → 4.58 s\n\nMatch the fingertip, button and third light on the last press. Reveal the crest first with nothing protruding underneath. Follow toes, perch and top coil through the peak and return.\n\nAfter the bird emerges, raise three notes in sequence by the lid.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "微缩雕塑偶电影 · 第三声发条\n\n逐帧检查 1.67 s → 3.46 s → 4.58 s\n\n第三次按下时检查指腹、按钮和第三盏灯。开盖时先露鸟冠，盒底保持完整。过峰回落时趾尖、铜托和簧顶应同步。\n\n让烛火缓缓照亮盒角金边，避免遮住小鸟。鸟儿弹出后，三枚音符依次从盒盖方向升起。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Tactile Sculpted Puppet Cinema · On the Third Turn\n\nReview at 1.67 s → 3.46 s → 4.58 s\n\nMatch the fingertip, button and third light on the last press. Reveal the crest first with nothing protruding underneath. Follow toes, perch and top coil through the peak and return.\n\nBounce candlelight off the brass edge, clear of the bird. After the bird emerges, raise three notes in sequence by the lid.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "微缩雕塑偶电影 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以微缩雕塑偶的比例刻出呢绒、珐琅和漆面，用石榴红衬青绿，暖侧光照出细金边。平视近景围绕一个清楚的接触点缓推。短促重复的动作逐次累积，再释放成大幅运动，末端随阻尼逐渐回稳。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1345,8 +1345,8 @@ const collection = [
       "Sculpt wool, enamel and lacquer at miniature scale, setting teal against garnet with warm side light on gilt edges. Push into an eye-level close-up around a clear contact point. Build tension through short repeated movements and release it in one broad motion with a damped return."
     ],
     "finish": [
-      "鸟儿弹出后，三枚音符依次从盒盖方向升起。",
-      "After the bird emerges, raise three notes in sequence by the lid."
+      "让烛火缓缓照亮盒角金边，避免遮住小鸟。鸟儿弹出后，三枚音符依次从盒盖方向升起。",
+      "Bounce candlelight off the brass edge, clear of the bird. After the bird emerges, raise three notes in sequence by the lid."
     ]
   },
   {
@@ -1357,8 +1357,8 @@ const collection = [
       100
     ],
     "polishText": [
-      "东方雅致手绘 · 春汛一帆\n\n逐帧检查 2.50 s → 3.33 s → 4.17 s\n\n逐根看弧形帆骨，两侧帆布共用同一条边。舱篷随船起伏，桨尖压出水纹，松树倒影留在岸边。\n\n花瓣顺风过江，远鸟与水纹错开速度。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Elegant Eastern Brushwork · A Sail in Spring\n\nReview at 2.50 s → 3.33 s → 4.17 s\n\nInspect each curved spar. Panels meet on one edge. Keep the canopy with the hull, the ripples at the oar tip and the pine reflections along the shore.\n\nDrift petals downwind, separating the pace of birds and ripples.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "东方雅致手绘 · 春汛一帆\n\n逐帧检查 2.50 s → 3.33 s → 4.17 s\n\n逐根看弧形帆骨，两侧帆布共用同一条边。舱篷随船起伏，桨尖压出水纹，松树倒影留在岸边。\n\n在朱日下方安排短笔水光，别连成整片。花瓣顺风过江，远鸟与水纹错开速度。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Elegant Eastern Brushwork · A Sail in Spring\n\nReview at 2.50 s → 3.33 s → 4.17 s\n\nInspect each curved spar. Panels meet on one edge. Keep the canopy with the hull, the ripples at the oar tip and the pine reflections along the shore.\n\nBreak the red sun reflection into separate brushstrokes. Drift petals downwind, separating the pace of birds and ripples.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "东方雅致手绘 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n取长卷一段横向展开，浅石绿逐层皴染，米白留空，以少量朱砂引导视线。近景用干笔，中景用有弹性的连续弧线，远景淡入纸色。让主体横越画面，固定两端，只让中段受力弯曲。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1399,8 +1399,8 @@ const collection = [
       "Compose a slice of a long scroll. Build pale mineral greens in washes over ivory and lead the eye with small vermilion accents. Use dry strokes up front and springy arcs in the middle distance, fading into paper at depth. Track across the composition while flexing a span between anchored ends."
     ],
     "finish": [
-      "花瓣顺风过江，远鸟与水纹错开速度。",
-      "Drift petals downwind, separating the pace of birds and ripples."
+      "在朱日下方安排短笔水光，别连成整片。花瓣顺风过江，远鸟与水纹错开速度。",
+      "Break the red sun reflection into separate brushstrokes. Drift petals downwind, separating the pace of birds and ripples."
     ]
   },
   {
@@ -1411,8 +1411,8 @@ const collection = [
       119
     ],
     "polishText": [
-      "波斯细密画动画 · 花园归隼\n\n逐帧检查 3.17 s → 3.71 s → 4.96 s\n\n看展尾、扣爪和收翼。爪影贴住护手，腕部承重后再让两条红穗荡开，回弹时爪尖不能滑脱，羽尖与上框留缝。\n\n让碎花沿庭院地毯上方飘过，避开隼爪。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Persian Miniature Animation · Return to the Garden\n\nReview at 3.17 s → 3.71 s → 4.96 s\n\nCheck fan, grip and fold. Pin the toe shadow to leather. Let the wrist take the weight before the tassels swing. Hold the grip through recovery and leave room above the primaries.\n\nFloat petals low across the carpet below the talons.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "波斯细密画动画 · 花园归隼\n\n逐帧检查 3.17 s → 3.71 s → 4.96 s\n\n看展尾、扣爪和收翼。爪影贴住护手，腕部承重后再让两条红穗荡开，回弹时爪尖不能滑脱，羽尖与上框留缝。\n\n让喷泉水珠沿抛物线回落到池中。让碎花沿庭院地毯上方飘过，避开隼爪。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Persian Miniature Animation · Return to the Garden\n\nReview at 3.17 s → 3.71 s → 4.96 s\n\nCheck fan, grip and fold. Pin the toe shadow to leather. Let the wrist take the weight before the tassels swing. Hold the grip through recovery and leave room above the primaries.\n\nReturn each fountain droplet to the basin on a curved path. Float petals low across the carpet below the talons.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "波斯细密画动画 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用群青、绿松石和茜红矿物色铺陈细密画，金线划清轮廓，在均匀光线下保留每层微纹。高视点横构图，繁密边框内让出一条横向通道，缓推中由大到小依次收住动作。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1453,8 +1453,8 @@ const collection = [
       "Lay ultramarine, turquoise and madder mineral colors in miniature detail. Fine gold contours and even light keep every patterned plane legible. Frame a clear horizontal passage from an elevated viewpoint and ease in while gestures settle in order from large to small."
     ],
     "finish": [
-      "让碎花沿庭院地毯上方飘过，避开隼爪。",
-      "Float petals low across the carpet below the talons."
+      "让喷泉水珠沿抛物线回落到池中。让碎花沿庭院地毯上方飘过，避开隼爪。",
+      "Return each fountain droplet to the basin on a curved path. Float petals low across the carpet below the talons."
     ]
   },
   {
@@ -1465,8 +1465,8 @@ const collection = [
       122
     ],
     "polishText": [
-      "东方复古赛璐璐 · 团扇掩春灯\n\n逐帧检查 1.21 s → 2.96 s → 5.08 s\n\n对照转腕、掩唇和落扇。拇指、扇柄与绢面共用腕部支点，最高处露出眼睫。下降时让袖褶和红珠比腕部稍晚换向。\n\n花瓣从灯下经过，扇面前保持干净。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Classical Eastern Cel Animation · Spring Lanterns\n\nReview at 1.21 s → 2.96 s → 5.08 s\n\nCompare wrist turn, covered lips and release. Rotate thumb, handle and silk about the wrist and keep the lashes clear at the peak. Delay the reversals of the folds and bead until after the wrist turns.\n\nCarry petals through lantern light, leaving the fan unobstructed.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "东方复古赛璐璐 · 团扇掩春灯\n\n逐帧检查 1.21 s → 2.96 s → 5.08 s\n\n对照转腕、掩唇和落扇。拇指、扇柄与绢面共用腕部支点，最高处露出眼睫。下降时让袖褶和红珠比腕部稍晚换向。\n\n将夕照压在扇面右边，水光在亭台前收住。花瓣从灯下经过，扇面前保持干净。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Classical Eastern Cel Animation · Spring Lanterns\n\nReview at 1.21 s → 2.96 s → 5.08 s\n\nCompare wrist turn, covered lips and release. Rotate thumb, handle and silk about the wrist and keep the lashes clear at the peak. Delay the reversals of the folds and bead until after the wrist turns.\n\nKeep the sunset right of the fan and clear of the pavilion. Carry petals through lantern light, leaving the fan unobstructed.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "东方复古赛璐璐 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以细墨线围住杏黄与珊瑚红的平涂色块，远景由紫灰渐变到暖橙，逆光只擦亮薄边。宽画面里用圆弧套景，一侧留出纵向动线。稳住镜头，绕一点缓缓旋转，柔软部分稍晚换向并逐渐静止。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1507,8 +1507,8 @@ const collection = [
       "Enclose flat apricot and coral cels in fine ink, grading the distance from smoky violet to warm orange. Let backlight touch only the thinnest edges. Nest curved frames in a wide view, leaving a vertical lane on one side. Hold steady through a slow pivot, delaying the reversal of softer details as they settle."
     ],
     "finish": [
-      "花瓣从灯下经过，扇面前保持干净。",
-      "Carry petals through lantern light, leaving the fan unobstructed."
+      "将夕照压在扇面右边，水光在亭台前收住。花瓣从灯下经过，扇面前保持干净。",
+      "Keep the sunset right of the fan and clear of the pavilion. Carry petals through lantern light, leaving the fan unobstructed."
     ]
   },
   {
@@ -1519,8 +1519,8 @@ const collection = [
       113
     ],
     "polishText": [
-      "东方青蓝工笔幻想 · 披月归汀\n\n逐帧检查 2.50 s → 3.50 s → 4.71 s\n\n看玉扣下两颗青玉错拍摇动。跟一朵绣花，波峰从右向左依次通过，纱层叠起仍能透出水纹。河灯下的反光随灯移动。\n\n水面高光随月影散开，反光不越过披帛。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Blue Silk Gongbi Fantasy · A Sleeve of Moonlight\n\nReview at 2.50 s → 3.50 s → 4.71 s\n\nWatch the two jade drops swing out of phase. Follow a stitched flower as the crest passes from right to left. Keep water visible through overlapping gauze and reflections directly below the lights.\n\nBreak moonlight into water glints clear of the silk.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "东方青蓝工笔幻想 · 披月归汀\n\n逐帧检查 2.50 s → 3.50 s → 4.71 s\n\n看玉扣下两颗青玉错拍摇动。跟一朵绣花，波峰从右向左依次通过，纱层叠起仍能透出水纹。河灯下的反光随灯移动。\n\n让微弱的月光穿过左侧薄雾，与近处纱带分层。水面高光随月影散开，反光不越过披帛。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Blue Silk Gongbi Fantasy · A Sleeve of Moonlight\n\nReview at 2.50 s → 3.50 s → 4.71 s\n\nWatch the two jade drops swing out of phase. Follow a stitched flower as the crest passes from right to left. Keep water visible through overlapping gauze and reflections directly below the lights.\n\nSeparate the moonlit haze on the left from the near silk. Break moonlight into water glints clear of the silk.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "东方青蓝工笔幻想 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以绢本青灰作底，用细墨线和半透明罩染刻画主体，远景仅点少量暖金。把视觉重心放在右侧，给左侧流动留白。用单向行波带动细纹，所有刺绣随表面弯折。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1561,8 +1561,8 @@ const collection = [
       "Work in blue-grey washes on silk, with fine ink contours, translucent glazes and sparse gold light in the distance. Weight the right side and leave room for motion on the left. Carry fine patterns on a travelling wave, bending every stitch with its surface."
     ],
     "finish": [
-      "水面高光随月影散开，反光不越过披帛。",
-      "Break moonlight into water glints clear of the silk."
+      "让微弱的月光穿过左侧薄雾，与近处纱带分层。水面高光随月影散开，反光不越过披帛。",
+      "Separate the moonlit haze on the left from the near silk. Break moonlight into water glints clear of the silk."
     ]
   },
   {
@@ -1573,8 +1573,8 @@ const collection = [
       108
     ],
     "polishText": [
-      "逆光绘本奇幻 · 树梢的回礼\n\n逐帧检查 2.33 s → 3.38 s → 4.50 s\n\n固定脚趾看重心向左移，右翅应该展开得更远。检查每片带斑飞羽错开又叠回，双眼闭合后重新追随蝶。\n\n让树叶从小旅人一侧掠过，角鸮的眼睛保持清晰。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Backlit Storybook Fantasy · A Bow from the Canopy\n\nReview at 2.33 s → 3.38 s → 4.50 s\n\nKeep the toes planted through the leftward weight shift. The right wing opens farther. Check individual barred feathers separating and nesting again, and both eyes returning to the butterfly after the blink.\n\nDrift leaves past the traveller and protect the owl’s eyes.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "逆光绘本奇幻 · 树梢的回礼\n\n逐帧检查 2.33 s → 3.38 s → 4.50 s\n\n固定脚趾看重心向左移，右翅应该展开得更远。检查每片带斑飞羽错开又叠回，双眼闭合后重新追随蝶。\n\n让树梢的光沿左侧斜落，萤光留在小旅人身边。让树叶从小旅人一侧掠过，角鸮的眼睛保持清晰。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Backlit Storybook Fantasy · A Bow from the Canopy\n\nReview at 2.33 s → 3.38 s → 4.50 s\n\nKeep the toes planted through the leftward weight shift. The right wing opens farther. Check individual barred feathers separating and nesting again, and both eyes returning to the butterfly after the blink.\n\nShafts enter from the left, with fireflies beside the traveler. Drift leaves past the traveller and protect the owl’s eyes.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "逆光绘本奇幻 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以青绿色厚涂环境衬出蜂蜜金色主体，逆光沿边缘散开，近看是成组的扇形短笔。用大小悬殊的轮廓建立尺度，先移动重心，再让两侧细节不对称地展开、收拢。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1615,8 +1615,8 @@ const collection = [
       "Set a honey-gold focal shape against a turquoise painterly field. Break backlight into fans of short strokes at the edges. Contrast large and tiny silhouettes for scale, then shift the weight before opening and closing details asymmetrically."
     ],
     "finish": [
-      "让树叶从小旅人一侧掠过，角鸮的眼睛保持清晰。",
-      "Drift leaves past the traveller and protect the owl’s eyes."
+      "让树梢的光沿左侧斜落，萤光留在小旅人身边。让树叶从小旅人一侧掠过，角鸮的眼睛保持清晰。",
+      "Shafts enter from the left, with fireflies beside the traveler. Drift leaves past the traveller and protect the owl’s eyes."
     ]
   },
   {
@@ -1627,8 +1627,8 @@ const collection = [
       94
     ],
     "polishText": [
-      "高彩植物童话水粉 · 一爪夏天\n\n逐帧检查 2.25 s → 3.04 s → 3.92 s\n\n在停靠帧看蝶足与爪尖相接。头歪向一侧时双眼仍对着金蝶。蝶飞离时耳尖先颤，爪子再放下，尾纹始终随曲线。\n\n让翻转的嫩叶经过左侧坡面，别抢走停蝶焦点。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Botanical Gouache Tale · A Pawful of Summer\n\nReview at 2.25 s → 3.04 s → 3.92 s\n\nCheck the butterfly’s feet at the paw tip. Keep both pupils on it as the head tilts. Twitch the ears at takeoff, then lower the paw. Wrap each stripe around the changing tail curve.\n\nTurn leaves over the left slope, clear of the butterfly landing.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "高彩植物童话水粉 · 一爪夏天\n\n逐帧检查 2.25 s → 3.04 s → 3.92 s\n\n在停靠帧看蝶足与爪尖相接。头歪向一侧时双眼仍对着金蝶。蝶飞离时耳尖先颤，爪子再放下，尾纹始终随曲线。\n\n阳光穿过树冠，草坡上的亮点比蝴蝶暗。让翻转的嫩叶经过左侧坡面，别抢走停蝶焦点。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Botanical Gouache Tale · A Pawful of Summer\n\nReview at 2.25 s → 3.04 s → 3.92 s\n\nCheck the butterfly’s feet at the paw tip. Keep both pupils on it as the head tilts. Twitch the ears at takeoff, then lower the paw. Wrap each stripe around the changing tail curve.\n\nKeep the hillside glints softer than the butterfly under the canopy. Turn leaves over the left slope, clear of the butterfly landing.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "高彩植物童话水粉 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n低角度仰看钴蓝与奶油白的大色块，暖橘色只留在焦点，近景用不透明小笔触密铺。把动作安排在干净的天空轮廓内，先跟随、短暂停住，再依次松开，让末端细节带一点回摆。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1669,8 +1669,8 @@ const collection = [
       "Look up from a low angle into broad cobalt and cream shapes. Reserve warm orange for the focal point and pack opaque stipples into the foreground. Stage movement against clear sky, tracking into a brief hold before a staggered release and a small overshoot at the tip."
     ],
     "finish": [
-      "让翻转的嫩叶经过左侧坡面，别抢走停蝶焦点。",
-      "Turn leaves over the left slope, clear of the butterfly landing."
+      "阳光穿过树冠，草坡上的亮点比蝴蝶暗。让翻转的嫩叶经过左侧坡面，别抢走停蝶焦点。",
+      "Keep the hillside glints softer than the butterfly under the canopy. Turn leaves over the left slope, clear of the butterfly landing."
     ]
   },
   {
@@ -1681,8 +1681,8 @@ const collection = [
       121
     ],
     "polishText": [
-      "欧美复古赛璐璐 · 金圈里的高音\n\n逐帧检查 2.50 s → 3.79 s → 5.04 s\n\n检查吸气、长音和收音。下唇与下颌同步，齿缘裁在唇缝内。收音后让耳圈余摆逐次缩小，扫光逐条掠过格栅。\n\n把音符放在话筒外侧，沿金圈错开高光。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Mid-Century Western Cel Animation · A High Note in Gold\n\nReview at 2.50 s → 3.79 s → 5.04 s\n\nCompare breath, sustain and release. Move lower lip and jaw together and clip the teeth to the mouth opening. Dampen the hoop swing after release and stagger the glint across the ribs.\n\nKeep notes outside the microphone and chase highlights around the gold ring.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "欧美复古赛璐璐 · 金圈里的高音\n\n逐帧检查 2.50 s → 3.79 s → 5.04 s\n\n检查吸气、长音和收音。下唇与下颌同步，齿缘裁在唇缝内。收音后让耳圈余摆逐次缩小，扫光逐条掠过格栅。\n\n右侧舞台光束缓慢摆动，话筒与脸保持清楚。把音符放在话筒外侧，沿金圈错开高光。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Mid-Century Western Cel Animation · A High Note in Gold\n\nReview at 2.50 s → 3.79 s → 5.04 s\n\nCompare breath, sustain and release. Move lower lip and jaw together and clip the teeth to the mouth opening. Dampen the hoop swing after release and stagger the glint across the ribs.\n\nSwing a soft stage light to the right of the face and microphone. Keep notes outside the microphone and chase highlights around the gold ring.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "欧美复古赛璐璐 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n用复古赛璐璐的硬边色面搭配蜜桃、琥珀与灰蓝，深酒红收边，金属高光窄而亮。近景斜向对置，后方圆弧衬出干净轮廓。镜头轻推，以短促节拍引入一次较长的停留，余摆逐拍减弱。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1723,8 +1723,8 @@ const collection = [
       "Block vintage cels in peach, amber and slate blue with wine-dark edges and narrow metallic glints. Set foreground shapes in diagonal counterpoint against clean arcs. Ease the camera closer, following short rhythmic accents with a sustained hold and a swing that diminishes each beat."
     ],
     "finish": [
-      "把音符放在话筒外侧，沿金圈错开高光。",
-      "Keep notes outside the microphone and chase highlights around the gold ring."
+      "右侧舞台光束缓慢摆动，话筒与脸保持清楚。把音符放在话筒外侧，沿金圈错开高光。",
+      "Swing a soft stage light to the right of the face and microphone. Keep notes outside the microphone and chase highlights around the gold ring."
     ]
   },
   {
@@ -1735,8 +1735,8 @@ const collection = [
       129
     ],
     "polishText": [
-      "高精材质童话3D · 星冠与白鼬\n\n逐帧检查 1.17 s → 2.92 s → 5.38 s\n\n对照抬鼻、翻爪和回落。双耳错拍，眼睛与掌垫间留空，支撑爪不滑。沿小星的旧位置检查光尾与冠心明暗。\n\n让星冠周围的亮点逐个明灭，眼神光保持稳定。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
-      "Material-Rich Stylized 3D · The Diadem and the Ermine\n\nReview at 1.17 s → 2.92 s → 5.38 s\n\nCompare the sniff, paw turn and return. Offset the ears, leave air between eyes and pads and plant the other paw. Check the trail against earlier star positions and the change in the jewel.\n\nSequence the crown glints while holding the eye lights steady.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+      "高精材质童话3D · 星冠与白鼬\n\n逐帧检查 1.17 s → 2.92 s → 5.38 s\n\n对照抬鼻、翻爪和回落。双耳错拍，眼睛与掌垫间留空，支撑爪不滑。沿小星的旧位置检查光尾与冠心明暗。\n\n让右上星光朝下扩散，保留星冠和白鼬的轮廓。让星冠周围的亮点逐个明灭，眼神光保持稳定。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Material-Rich Stylized 3D · The Diadem and the Ermine\n\nReview at 1.17 s → 2.92 s → 5.38 s\n\nCompare the sniff, paw turn and return. Offset the ears, leave air between eyes and pads and plant the other paw. Check the trail against earlier star positions and the change in the jewel.\n\nSpread starlight down from the right, clear of the crown and ermine. Sequence the crown glints while holding the eye lights steady.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
     ],
     "recipeText": [
       "高精材质童话3D · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n以精细三维材质区分短绒、细金丝和宝石切面，让玫瑰紫暮光托住琥珀高光，柔边与锐边交替。近景用同心弧线收拢视线，向一侧留出运动空间。先让微小细节预动，主形沿弧线转移重心，悬饰稍晚收势。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
@@ -1777,8 +1777,8 @@ const collection = [
       "Separate fine fur, gold filaments and faceted surfaces in a detailed sculpted finish, alternating soft and sharp edges under amber highlights in rose-violet dusk. Frame a close-up with concentric arcs and open space to one side. Lead with a small anticipatory movement, shift the main weight along a curve and let suspended details settle last."
     ],
     "finish": [
-      "让星冠周围的亮点逐个明灭，眼神光保持稳定。",
-      "Sequence the crown glints while holding the eye lights steady."
+      "让右上星光朝下扩散，保留星冠和白鼬的轮廓。让星冠周围的亮点逐个明灭，眼神光保持稳定。",
+      "Spread starlight down from the right, clear of the crown and ermine. Sequence the crown glints while holding the eye lights steady."
     ]
   }
 ];

@@ -27,7 +27,9 @@ a{color:#ffca7a;text-decoration:none}footer{margin:16px 0;font-size:14px}#error{
 <button id="play"></button><button id="minus">−1f</button><button id="plus">+1f</button><button id="speed">0.5×</button>
 <input type="range" id="seek" min="0" value="0" step="1"><output id="clock"></output>
 </section>
-<aside><div id="cues"></div><p id="notes"></p><div id="error" role="alert"></div></aside>
+<aside><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<button id="loop" aria-pressed="false"></button><div id="cues"></div></div>
+<p id="notes"></p><div id="error" role="alert"></div></aside>
 <footer><small id="index"></small><a id="open"></a></footer>
 </main>
 <script>
@@ -41,9 +43,24 @@ function sync(force){
   if(!paired || b.readyState<1)return;
   if(force || Math.abs(b.currentTime-v.currentTime)>.07)b.currentTime=v.currentTime;
 }
-let animation;
+let animation, interval=null, focus;
+function resetLoop(){
+  interval=null;
+  $('loop').setAttribute('aria-pressed',false);
+}
+$('loop').onclick=()=>{
+  if(interval){resetLoop();return}
+  const center=focus/film.fps;
+  interval=[Math.max(0,center-1.12),Math.min(v.duration-.1,center+1.06)];
+  $('loop').setAttribute('aria-pressed',true);
+  v.currentTime=interval[0];sync(true);
+  if(v.paused)toggle();
+};
 function tick(){
   cancelAnimationFrame(animation);
+  if(interval&&!v.paused&&!v.seeking&&v.currentTime>=interval[1]){
+    v.currentTime=interval[0];sync(true);
+  }
   const f=Math.min(+seek.max,Math.round(v.currentTime*film.fps));
   if(+seek.value!==f||v.paused){
     for(const button of $('cues').children)button.setAttribute('aria-current',Number(button.value)===f);
@@ -55,7 +72,9 @@ function tick(){
 }
 function jump(frame){
   v.pause();
+  resetLoop();
   pending=Math.max(0,Math.min(frame,+seek.max));
+  focus=pending;
   if(v.readyState){
     v.currentTime=pending/film.fps;
     sync(true);tick();
@@ -69,9 +88,13 @@ function toggle(){
 function show(frame=0){
   v.pause();b.pause();
   film=films[i];pending=frame;
+  resetLoop();focus=frame||film.detail;
+  $('loop').disabled=true;
   if(!film[lang])lang=film.zh?'zh':'en';
   document.documentElement.lang=lang;
   const j=Number(lang==='en'), [url,other]=film[lang];
+  $('loop').textContent=tr('循环看细节','Loop detail');
+  $('loop').title=tr('循环播放所选时间点前后约一秒','Repeat about one second on each side of the selected cue');
   for(const l of ['zh','en']){
     $(l).setAttribute('aria-pressed',lang===l);$(l).disabled=!film[l];
   }
@@ -105,7 +128,11 @@ function show(frame=0){
   if(/^https?:$/.test(location.protocol))history.replaceState(null,'','?id='+film.key+'&lang='+lang);
   tick();
 }
-v.onloadedmetadata=()=>{seek.max=Math.round(v.duration*film.fps)-1;if(pending)jump(pending);else tick()};
+v.onloadedmetadata=()=>{
+  seek.max=Math.round(v.duration*film.fps)-1;
+  $('loop').disabled=false;
+  if(pending)jump(pending);else tick();
+};
 b.onloadedmetadata=()=>sync(true);
 v.onplaying=()=>{if(paired){sync(true);b.play().catch(()=>{})}tick()};
 v.onpause=()=>{b.pause();sync(true);tick()};

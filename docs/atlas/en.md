@@ -20,7 +20,7 @@ Review at 1.83 s → 3.25 s → 4.54 s
 
 Check the soles against both pedals. Keep the knot pinned as the two tails and separate locks trail. Leave the eye clear at full wingspan and turn the gaze into the departure.
 
-Sweep leaves back at wheel height and keep the pedals visible.
+Catch the sunlight on each wheel rim in turn. Sweep leaves back at wheel height and keep the pedals visible.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -55,7 +55,7 @@ Review at 1.75 s → 2.58 s → 4.79 s
 
 Match the teeth across the crack. Let the lower rim hide the belly until takeoff exposes the feet. Deepen the cap shadow as it meets the sill.
 
-Move snow on twos and fade flakes near the window sill.
+Step the window light in time with the felt figures. Move snow on twos and fade flakes near the window sill.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -90,7 +90,7 @@ Review at 2.21 s → 2.96 s → 3.58 s
 
 Check for a clean toasted edge at mid-turn. Read the cook’s answering gesture after the smile appears. At the catch, seat the cake on its shadow inside the front lip and follow through at the wrist.
 
-Kick up crumbs after the catch. Lift steam from behind the pan.
+Pulse an amber reflection around the inside of the hotplate. Kick up crumbs after the catch. Lift steam from behind the pan.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -125,7 +125,7 @@ Review at 1.29 s → 2.29 s → 3.17 s
 
 Trace the spout from its source into thinning mist. Follow a throat pleat through the roll. Let the tail stock turn after the shoulders and the fluke tips last.
 
-Pin the beam to the beacon and stagger glints on the sea.
+Let morning rays rake across the whale without losing its outline. Pin the beam to the beacon and stagger glints on the sea.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -160,7 +160,7 @@ Review at 4.29 s → 4.79 s → 5.21 s
 
 Pin the antenna roots while the wings close. Follow the dots down a tail. Its tip must turn after its base. The width of the gold reflection tracks the wingspan.
 
-Stagger the expanding rings under the reflection.
+At 4.8 s catch the opening wings with canopy light and low fireflies. Stagger the expanding rings under the reflection.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -195,7 +195,7 @@ Review at 1.50 s → 3.46 s → 4.96 s
 
 Check the planted hooves on the incline. Track the midpoint through the nod, clip the reflected light to the eyelid and let the ear return before the spark rises.
 
-Hold falling leaves low and leave open space around both profiles.
+Keep windblown gold on the left, clear of the shared gaze. Hold falling leaves low and leave open space around both profiles.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -230,7 +230,7 @@ Review at 1.83 s → 2.88 s → 4.21 s
 
 Compare hover, sip and lift. Pin the bill behind the near anthers and pivot the body around that contact. Let the nectar travel with the bill while the dew rebounds with the petals.
 
-Confine drifting petals to the flowers and protect the beak contact.
+Peak the upper-right light as the beak meets the bloom. Confine drifting petals to the flowers and protect the beak contact.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -265,7 +265,7 @@ Review at 2.08 s → 3.00 s → 4.12 s
 
 Check that the antler trail retains earlier heights through takeoff. Plant each hoof separately as it lands. Leave each ring at its contact point until the drops fall back.
 
-Fade the meteor between the treetops as the stag leaps.
+Light the haze under the aurora as the deer leaps. Fade the meteor between the treetops as the stag leaps.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -300,7 +300,7 @@ Review at 1.75 s → 3.17 s → 4.88 s
 
 Compare approach, tilt and departure. Couple the feet and nose to the neck pivot, with independent hinges for the wings and antennae. Lift the feet and fade the contact shadow on takeoff.
 
-Let petals fall in the wings, clear of the moth on the nose.
+Alternate the gold flecks on either side of the portrait. Let petals fall in the wings, clear of the moth on the nose.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -335,7 +335,7 @@ Review at 2.92 s → 3.92 s → 5.54 s
 
 Align fingertips under each base. Move the petals clear of each cheek before rising outside the pendants. Check the final crown gaps and allow the hems to sway after the shoes settle.
 
-Offset five sets of ripples, each echoing its costume colour.
+Fan the lights down from above and balance the five faces. Offset five sets of ripples, each echoing its costume colour.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -370,7 +370,7 @@ Review at 1.88 s → 2.96 s → 4.38 s
 
 Compare breach, apex and entry. Join the fish to its segmented reflection at one slit. Spread drops from each crossing and keep the ear and tail pivots attached.
 
-Stagger the arcs of the droplets after the paper fish turns.
+Break moonlight into short reflections clear of the folded hull. Stagger the arcs of the droplets after the paper fish turns.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -405,7 +405,7 @@ Review at 1.79 s → 2.29 s → 2.83 s
 
 Check the shaft turning between the hands. Hide the blade below the waterline and let drops fall astern during recovery. The brass nails must roll with the hull.
 
-Open small rain rings at contact and preserve the oar’s waterline.
+Keep the narrow path of reflected gold to the right of the bow. Open small rain rings at contact and preserve the oar’s waterline.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -440,7 +440,7 @@ Review at 2.42 s → 3.79 s → 4.46 s
 
 Compare the reach, breaking cream and leap. Secure the berry between the paws before stretching the cream. Keep the heels on the counter through the crouch and narrow the shadow in flight.
 
-Scatter crumbs after the lift and keep the cream peak visible.
+Guide window light onto the counter and keep the berry distinct. Scatter crumbs after the lift and keep the cream peak visible.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -475,7 +475,7 @@ Review at 1.92 s → 3.04 s → 4.12 s
 
 Time separate sprays to breach and reentry. Preserve space between fingers and flukes in midair. Set soles tangent to the deck and submerge the entire tail by the last beat.
 
-Cut the wave highlights into tapered print strokes beneath the whale.
+Move short amber strokes along the printed waves. Cut the wave highlights into tapered print strokes beneath the whale.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -510,7 +510,7 @@ Review at 1.96 s → 3.62 s → 4.58 s
 
 Compare entry, wave and release. Keep the upper arm at the shoulder and swing the forearm from the elbow above the skyline. Check the luggage tag pivots at the handle.
 
-Pass two window reflections across the view, clear of the eyes.
+Offset the sunset fan from the glass reflection and clear the eyes. Pass two window reflections across the view, clear of the eyes.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -545,7 +545,7 @@ Review at 1.79 s → 3.75 s → 5.33 s
 
 Check emergence, bank and departure. Align the head with the path tangent, turn the dorsal fin edge-on and delay the tail filaments. Check each planet shares the tilt of its brass track.
 
-Send meteors across the distant sky, dimmer than the fish tail.
+Angle cool light down over the orrery to set off the warm fish. Send meteors across the distant sky, dimmer than the fish tail.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -580,7 +580,7 @@ Review at 1.67 s → 3.71 s → 5.42 s
 
 Compare takeoff, parapet and roofs. Fit strides to the arch, carry the seams with the billowing cloth and keep the gold slivers horizontal as they follow the swinging lights.
 
-Keep distant birds near the mist and glints to either side of the boat.
+Separate the shore and water with broken gold reflections. Keep distant birds near the mist and glints to either side of the boat.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -615,7 +615,7 @@ Review at 1.79 s → 2.92 s → 4.71 s
 
 Track the tips together and apart. Follow one spark until it dies and check its arc stays continuous when a neighboring spark goes out. Inspect the hanging angle of the earring and cabins.
 
-Wait for contact before releasing gold sparks that arc downward.
+Chase the wheel lights around the rim, clear of the hair. Wait for contact before releasing gold sparks that arc downward.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -650,7 +650,7 @@ Review at 1.71 s → 3.54 s → 4.21 s
 
 Check that the beak overlaps the top of the bow. Watch the feathers open around the pivot while the claws grip the rim. Allow just one flash at the teeth.
 
-Taper rain streaks at the edges of the window pane.
+Leave a cool beam behind the key without losing the teeth. Taper rain streaks at the edges of the window pane.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -685,7 +685,7 @@ Review at 2.17 s → 3.12 s → 4.54 s
 
 Track the paper clouds across the sun. Keep the stays at the masthead as the sails fill. The foam rides the bow, and the torn opening masks the whole vessel on exit.
 
-Move glints on the lower sea independently of the cut-paper waves.
+Confine the short warm glints to the sea inside the circle. Move glints on the lower sea independently of the cut-paper waves.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -720,7 +720,7 @@ Review at 1.54 s → 2.96 s → 4.71 s
 
 Check emergence, apex and entry. Keep a full-size body with the head on the parabolic tangent. Confine red strokes below the waterline. Open the splash from the contact and clip the tail tips last.
 
-Shrink gold droplets on the descent and let the surface glints subside.
+Let gold leaf shimmer at the sides while the fish stays distinct. Shrink gold droplets on the descent and let the surface glints subside.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -755,7 +755,7 @@ Review at 1.79 s → 3.83 s → 5.08 s
 
 Track the cloud highlight and cable through the change in weather. At each beat keep the heel still, fade the toe shadow as it lifts and extend the short bars in sync.
 
-Fade angled rain into a staggered ring of sun glints.
+Bring up the sunlight only after the cloud clears. Fade angled rain into a staggered ring of sun glints.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -790,7 +790,7 @@ Review at 3.08 s → 4.83 s → 5.92 s
 
 Inspect the hover, first bud and full crown. Arc clear of the eye, align the light with the flower center and let each leaf open before the petals settle with a slight recoil.
 
-Turn petals in a rising current, clear of the stag’s eye.
+Reveal dust in moonlight without softening the antlers. Turn petals in a rising current, clear of the stag’s eye.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -825,7 +825,7 @@ Review at 2.29 s → 3.33 s → 4.71 s
 
 Compare lift, sip and return. Pivot around the lip, carrying fingers and sprig with the cup. Keep the crema glint nearly level and grow steam gradually from the rim.
 
-Move distant gulls more slowly than window glints. Keep rim contact visible.
+Angle the sunset through the window and soften it near the cup. Move distant gulls more slowly than window glints. Keep rim contact visible.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -860,7 +860,7 @@ Review at 1.67 s → 3.46 s → 4.58 s
 
 Match the fingertip, button and third light on the last press. Reveal the crest first with nothing protruding underneath. Follow toes, perch and top coil through the peak and return.
 
-After the bird emerges, raise three notes in sequence by the lid.
+Bounce candlelight off the brass edge, clear of the bird. After the bird emerges, raise three notes in sequence by the lid.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -895,7 +895,7 @@ Review at 2.50 s → 3.33 s → 4.17 s
 
 Inspect each curved spar. Panels meet on one edge. Keep the canopy with the hull, the ripples at the oar tip and the pine reflections along the shore.
 
-Drift petals downwind, separating the pace of birds and ripples.
+Break the red sun reflection into separate brushstrokes. Drift petals downwind, separating the pace of birds and ripples.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -930,7 +930,7 @@ Review at 3.17 s → 3.71 s → 4.96 s
 
 Check fan, grip and fold. Pin the toe shadow to leather. Let the wrist take the weight before the tassels swing. Hold the grip through recovery and leave room above the primaries.
 
-Float petals low across the carpet below the talons.
+Return each fountain droplet to the basin on a curved path. Float petals low across the carpet below the talons.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -965,7 +965,7 @@ Review at 1.21 s → 2.96 s → 5.08 s
 
 Compare wrist turn, covered lips and release. Rotate thumb, handle and silk about the wrist and keep the lashes clear at the peak. Delay the reversals of the folds and bead until after the wrist turns.
 
-Carry petals through lantern light, leaving the fan unobstructed.
+Keep the sunset right of the fan and clear of the pavilion. Carry petals through lantern light, leaving the fan unobstructed.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -1000,7 +1000,7 @@ Review at 2.50 s → 3.50 s → 4.71 s
 
 Watch the two jade drops swing out of phase. Follow a stitched flower as the crest passes from right to left. Keep water visible through overlapping gauze and reflections directly below the lights.
 
-Break moonlight into water glints clear of the silk.
+Separate the moonlit haze on the left from the near silk. Break moonlight into water glints clear of the silk.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -1035,7 +1035,7 @@ Review at 2.33 s → 3.38 s → 4.50 s
 
 Keep the toes planted through the leftward weight shift. The right wing opens farther. Check individual barred feathers separating and nesting again, and both eyes returning to the butterfly after the blink.
 
-Drift leaves past the traveller and protect the owl’s eyes.
+Shafts enter from the left, with fireflies beside the traveler. Drift leaves past the traveller and protect the owl’s eyes.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -1070,7 +1070,7 @@ Review at 2.25 s → 3.04 s → 3.92 s
 
 Check the butterfly’s feet at the paw tip. Keep both pupils on it as the head tilts. Twitch the ears at takeoff, then lower the paw. Wrap each stripe around the changing tail curve.
 
-Turn leaves over the left slope, clear of the butterfly landing.
+Keep the hillside glints softer than the butterfly under the canopy. Turn leaves over the left slope, clear of the butterfly landing.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -1105,7 +1105,7 @@ Review at 2.50 s → 3.79 s → 5.04 s
 
 Compare breath, sustain and release. Move lower lip and jaw together and clip the teeth to the mouth opening. Dampen the hoop swing after release and stagger the glint across the ribs.
 
-Keep notes outside the microphone and chase highlights around the gold ring.
+Swing a soft stage light to the right of the face and microphone. Keep notes outside the microphone and chase highlights around the gold ring.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 
@@ -1140,7 +1140,7 @@ Review at 1.17 s → 2.92 s → 5.38 s
 
 Compare the sniff, paw turn and return. Offset the ears, leave air between eyes and pads and plant the other paw. Check the trail against earlier star positions and the change in the jewel.
 
-Sequence the crown glints while holding the eye lights steady.
+Spread starlight down from the right, clear of the crown and ermine. Sequence the crown glints while holding the eye lights steady.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.
 

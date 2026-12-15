@@ -30,14 +30,8 @@ def recipe(key):
     raise ValueError(f'Unknown film ID {key}')
 
 
-def render(key,source,out,audio=None,replace=False):
-    width,height,rate,seconds,limit=recipe(key)
-    from cut_light import effect
-    audio=audio or source
-    if out.resolve() in (source.resolve(),audio.resolve()) or out.suffix.lower()!='.mp4':
-        raise ValueError('Choose a separate MP4 output')
-    if out.exists() and not replace:
-        raise FileExistsError(out)
+def check_master(key, source):
+    width, height, rate, seconds, _ = recipe(key)
     stream=ff.read_frames(str(source))
     try:
         meta=next(stream)
@@ -47,6 +41,17 @@ def render(key,source,out,audio=None,replace=False):
     if (w*height!=h*width or rate!=meta['fps'] or abs(meta['duration']-seconds)>.055
             or not meta.get('audio_codec')):
         raise ValueError(f'Check source ID, aspect, frame rate, sound or duration for {key}')
+
+
+def render(key,source,out,audio=None,replace=False):
+    width,height,rate,seconds,limit=recipe(key)
+    from cut_light import effect
+    audio=audio or source
+    if out.resolve() in (source.resolve(),audio.resolve()) or out.suffix.lower()!='.mp4':
+        raise ValueError('Choose a separate MP4 output')
+    if out.exists() and not replace:
+        raise FileExistsError(out)
+    check_master(key, source)
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as temp:
         video=Path(temp)/'cut.mp4'

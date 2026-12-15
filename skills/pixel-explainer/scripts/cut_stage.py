@@ -16,6 +16,8 @@ def flight(c,n,t):
     c.scale(z,z)
     light=['ffe5a0','6fffd4','ffb142','fff4a9','503122','fff2ce','73f9ff','fbb349','ffe393'][n-31]
     mx,my,r=world.moon(n)
+    from cut_orbit import orbit
+    orbit(c, n, t, (mx,my,r), light, story.END)
     # A grazing arc travels around the destination after each launch.
     for i,(begin,end) in enumerate(zip(story.TAKE,story.END)):
         dt=t-begin
@@ -66,6 +68,24 @@ def flight(c,n,t):
 def optics(c,key,t):
     if key=='moon':
         c.scale(2/3,2/3)
+        if t < 2.18:
+            # Fragment the crescent's reflection into horizontal ripples in the lake.
+            for i in range(12):
+                phase = (t*.83+i*.47)%1
+                x = 69+sin(2*t+i*2.57)*(4+i*.97)
+                y = 270+i*1.84+phase
+                width = 1.3+sin(pi*phase)*(2.2+i*.33)
+                ink(c,'ffd575',(round(x-width),round(y)),(round(x+width),round(y)),
+                    a=.88*sin(pi*phase)*smooth((2.18-t)/.2),w=1.2)
+        elif 2.37 < t < 4.36:
+            # The sun's rays arrive in parallel. Stop each highlight at its arrowhead.
+            for i, limit in enumerate((99,74,67,74,99)):
+                f = (t*1.2-i*.095)%1
+                x = 43+(limit-43)*f
+                y = 133+i*24.5
+                a = sin(pi*f)*smooth((4.36-t)*6)*smooth((t-2.37)*6)
+                glow(c,'ffb839',x,y,10,a*.72)
+                ink(c,'fffdda',(x-6,y),(x,y),a=a,w=2.2)
         if t<4.5:
             # A moving pixel star above the terrestrial horizon.
             p=(t-.35)/1.43
@@ -103,6 +123,13 @@ def optics(c,key,t):
             else:
                 oval(c,'fffad2',u,y,15,8,.88,4)
                 oval(c,color,u,y,15,8,.85,2)
+                # Register the measured endpoint on the table, independently of lamp height.
+                for i in range(2):
+                    pulse = (t*.85+i*.5)%1
+                    oval(c,'017d82',u,y,17+18*pulse,9+9*pulse,
+                         a=.85*sin(pi*pulse)*(1-pulse),w=2.5)
+                for sign in (-1,1):
+                    ink(c,'0e6970',(u+sign*21,y-7),(u+sign*30,y),(u+sign*21,y+7),w=2.5)
             for j in range(2):
                 f=(t*.94+j*.5)%1
                 if d<0 and t<3:

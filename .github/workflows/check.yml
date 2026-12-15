@@ -37,7 +37,11 @@ jobs:
           python build/pixel-explainer/scripts/atlas.py render 217 --width 640 --lang zh --out build/wide
           python build/pixel-explainer/scripts/atlas.py review 217 --lang zh --films build/wide --before docs/atlas --out build/comparison --pairs
           test -s build/comparison/pairs/zh/217.mp4
-          python build/pixel-explainer/scripts/finish_cut.py 217 build/wide/zh/217.mp4 --out build/finished/atlas/zh/217.mp4
+          python build/pixel-explainer/scripts/finish_set.py build/wide 217 --lang zh --out build/finished --before docs --plan
+          test ! -e build/finished
+          python build/pixel-explainer/scripts/finish_set.py build/wide 217 --lang zh --out build/finished --before docs
+          python build/pixel-explainer/scripts/finish_set.py build/wide 217 --lang zh --out build/finished --before docs --resume | grep "Verified, skipping"
+          test -s build/finished/screening.html
           python build/pixel-explainer/scripts/screening.py build/finished --before docs --out build/pair.html
           python tools/check_finishing.py build/pixel-explainer
           python build/pixel-explainer/scripts/screening.py docs --out docs/screening.html

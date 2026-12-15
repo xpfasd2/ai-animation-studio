@@ -21,9 +21,13 @@ def detail_time(key, folder, times):
     if folder == "fantasy":
         return 0.8
     if folder == "night":
-        return 34.9
+        return 3.57
     if (key.isdigit() and not folder) or key == "reel":
-        return 24.8
+        return 6.22
+    if key == "moon":
+        return 3.21
+    if key == "shadow":
+        return 7.18
     return ACCENTS.get(key, times[1])
 
 
@@ -50,11 +54,11 @@ def entries():
                 title = [item["zh"], item["en"]]
                 times = list(item["focus"])
                 if folder == "night":
-                    times += [31.5, 34.9]
+                    times += [1.8, 31.5, 34.9]
                 elif not folder and key.isdigit():
-                    times += [24.8, 28.5]
+                    times += [21.7, 24.8, 28.5]
                 elif folder == "fantasy":
-                    times = [0.8, *times, 4.2]
+                    times = [0.8, 2.57, *times, 4.2]
             fps = 30 if folder in ("fantasy", "night") else 24
             detail = round(detail_time(key, folder, times)*fps)
             yield dict(key=key, title=title, fps=fps, folder=folder, notes=brief.CUT_NOTES[key],

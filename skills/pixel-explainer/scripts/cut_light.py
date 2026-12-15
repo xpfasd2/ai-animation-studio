@@ -53,6 +53,9 @@ def drop(c,n,x,y,r,stretch,a):
 
 
 def dew(c,n,t):
+    if 4.48 < t < 7.35 or 21.4 < t < 22:
+        from cut_water import surface
+        return surface(c, n, t)
     x,y,angle,w,lx,ly,rx,ry,r=STUDIES[n]
     if t<3.5 or t>=27:
         p=t/3.5 if t<3.5 else (t-27)/3

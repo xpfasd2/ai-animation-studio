@@ -21,6 +21,9 @@ Answer in the user's language. Resolve commands below from this skill directory.
 
 ## Finish and review a complete collection
 
+- **Batch polishing / 整批精修.** Run `python scripts/finish_set.py masters 09 37 51 217 --out revised --before previous --plan` first. Replace the IDs with `all` only for a complete 97-title master set. Resolve missing languages before rendering. Omit `--plan` to create the films and `revised/screening.html`. Use `--resume` after an interruption. A changed master, renderer or edited output needs a fresh destination. See [batch finishing and projection](references/finishing.md) for input layout, tracking and audio verification.
+- **Check the cause of each visible change.** At 6.2 s watch two drops join on the cold can. At 2.57 s follow the telescope rim. If the camera or lens moves, rebuild the projected positions before rendering. For orbiting objects, check both sides of the silhouette. Use **Loop detail** to inspect the approach and follow-through at half speed.
+
 - For a request covering **all films**, count published paths per language, including both reels and both bonus films. The complete showcase has 97 titles and 194 MP4s. Keep the original edits, languages and audio unless the brief changes them.
 - For the bundled scenes, follow [shot finishing](references/finishing.md). Start from clean masters. Use `python scripts/finish_cut.py 51 masters/fantasy/zh/51.mp4 --out revised/fantasy/zh/51.mp4` once per matching master. This adds timed effects in screen space. For changes in acting, geometry, camera or narrative, revise the renderer first.
 - For a combined portrait and landscape review, run `python scripts/screening.py revised --before previous --out review.html`. Omit `--before` for one set. Compare the marked frames, then watch at normal speed. Check audio, frame count, bilingual coverage and layout separately. The page lists only existing movies.

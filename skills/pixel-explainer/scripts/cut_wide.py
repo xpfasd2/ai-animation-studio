@@ -123,6 +123,8 @@ def rng_width(i):
 
 
 def landscape(c,key,t):
+    from cut_air import surface
+    surface(c,key,t)
     n=int(key[:3])
     if n in (101,106,107,109,209,212,213,214,216,217):
         blooms(c,n,t)
