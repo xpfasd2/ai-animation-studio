@@ -1780,5 +1780,59 @@ const collection = [
       "让右上星光朝下扩散，保留星冠和白鼬的轮廓。让星冠周围的亮点逐个明灭，眼神光保持稳定。",
       "Spread starlight down from the right, clear of the crown and ermine. Sequence the crown glints while holding the eye lights steady."
     ]
+  },
+  {
+    "id": "220",
+    "frames": [
+      30,
+      102,
+      134
+    ],
+    "polishText": [
+      "复古纸本套色线描 · 一封会飞的信\n\n逐帧检查 1.25 s → 4.25 s → 5.58 s\n\n先查出槽口时信封下缘的遮挡，再看飞行方向能否在两次切镜后保持一致。接信前掌心先迎上，落下时有一次小幅回弹。围巾跟随风向，不能带动领结漂移。\n\n4.6 秒检查掌心落点，信封底边贴住手掌。4.92 秒后只保留一颗红心，让它带动视线向上。纸张颗粒固定，墨线每两帧轻微变化。\n\n保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。",
+      "Midcentury Ink & Overprint · By Airmail\n\nReview at 1.25 s → 4.25 s → 5.58 s\n\nCheck the occluded lower edge at the slot and preserve the direction of flight across both cuts. Raise the palm before the catch, then allow one small rebound. The scarf tails follow the wind while the knot stays pinned.\n\nAt 4.6 s align the lower edge with the palm. After 4.92 s keep a single red heart and follow it with the eyes. Lock paper grain and let only the ink edges change on twos.\n\nKeep the six-second cut, character design, title and music. Compare both editions at these frames."
+    ],
+    "recipeText": [
+      "复古纸本套色线描 · [新主题与动作]\n\n16:9 · 6 s · 24 fps\n暖米色纸纹固定不动，用不规则黑色细线勾出夸张的侧脸和环境，短排线画暗部。大面积留白中只套印珊瑚红、芥末黄和青绿色块，让颜色略微偏出轮廓。每两帧换一张线稿。由一个小动作引出跟拍，再切到表情反应，末尾用一小块颜色完成视觉笑点。\n\n0–2 秒  交代主体轮廓和运动方向。\n2–4 秒  聚焦一次关键变化，让周围环境作出看得见的回应。\n4–6 秒  让次要动作逐渐停稳，最后半秒留给结果。\n\n保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。",
+      "Midcentury Ink & Overprint · [new subject and action]\n\n16:9 · 6 s · 24 fps\nHold warm paper grain still. Draw exaggerated profiles and scenery in irregular black ink with short hatched shadows. Leave broad areas of bare paper. Overprint coral, ochre and teal slightly out of register. Change drawings on twos. Cut from a small initiating gesture to a lateral tracking shot and then a reaction. Save a tiny change of color for the visual punchline.\n\n0–2 s  Establish the silhouette and the direction of movement.\n2–4 s  Show one decisive change and its visible effect on the surroundings.\n4–6 s  Let the secondary motion settle. Hold the result for the last half-second.\n\nKeep the subject, scale and light direction consistent. Check the motion at full speed and the contact points at half speed."
+    ],
+    "slot": [
+      "[新主题与动作]",
+      "[new subject and action]"
+    ],
+    "aliases": "复古 手绘 钢笔 炭笔 套色 纸纹 欧式 线描 双色版画 midcentury pen and ink hand drawn print paper grain",
+    "title": [
+      "一封会飞的信",
+      "By Airmail"
+    ],
+    "style": [
+      "复古纸本套色线描",
+      "Midcentury Ink & Overprint"
+    ],
+    "art": [
+      "横屏 16:9。暖米色纤维纸，干炭笔画出略弯的街道和手写般的细黑线，阴影只用疏密变化的短排线。芥末黄、珊瑚红、青绿像三块手工套印的印版，边缘毛糙、局部偏离墨线，叠印处加深。街角有挂钟、条纹雨篷和红邮筒。白信封有一枚红心封印，左右伸出折纸翅膀。窗边的收信人梳黑色卷发髻，戴圆眼镜与黄贝雷帽，尖鼻、粉红脸颊，青绿圆点外套配红围巾。",
+      "Wide 16:9. Draw a crooked street with dry charcoal and thin, uneven pen lines on warm fibrous paper. Shade with short hatch marks. Offset rough blocks of mustard, coral and teal from the ink contours, deepening overlaps like three hand-printed plates. A clock and striped awning overlook a red postbox. A white envelope carries a heart seal and two folded paper wings. At the window, give the recipient a curly black bun, round glasses, pointed nose, rose cheeks, a yellow beret, a teal dotted coat and a red scarf."
+    ],
+    "action": [
+      "0–1.75 秒，邮筒随两声轻响左右晃，信从槽口探出，纸翼打开，长椅上的小鸟跳一步。1.75–3.5 秒，切到近景跟拍，纸翼折痕略晚于翼根，屋顶、晾衣绳和叶片逐层后退。3.5–6 秒，收信人抬手接住信，手腕微沉，纸翼收拢。红心脱离封口升起，她的目光跟上，嘴角扬起。用轻柔钢琴、纸响和一声小铃配合，无对白。",
+      "0–1.75 s. Two clicks shake the box. The envelope peeks out, spreads its wings and startles a bird on the bench. 1.75–3.5 s. Cut in and track the letter past a clothesline and receding roofs. Let the paper folds lag the wing roots. 3.5–6 s. The reader offers her palm. Her wrist dips at contact and the wings close. The seal lifts off. Her gaze rises with the heart and she smiles. Use soft piano, paper rustle and a quiet bell. No dialogue."
+    ],
+    "avoid": [
+      "避免塑料高光、电脑渐变、写实景深和整幅画面抖动。保持纸纹固定，别让封印穿过手指或同时出现两颗心。",
+      "Avoid glossy materials, smooth digital gradients, photographic blur and whole-frame shake. Keep the paper fixed. No fingers through the seal or duplicate hearts."
+    ],
+    "focus": [
+      1.25,
+      4.25,
+      5.58
+    ],
+    "recipe": [
+      "暖米色纸纹固定不动，用不规则黑色细线勾出夸张的侧脸和环境，短排线画暗部。大面积留白中只套印珊瑚红、芥末黄和青绿色块，让颜色略微偏出轮廓。每两帧换一张线稿。由一个小动作引出跟拍，再切到表情反应，末尾用一小块颜色完成视觉笑点。",
+      "Hold warm paper grain still. Draw exaggerated profiles and scenery in irregular black ink with short hatched shadows. Leave broad areas of bare paper. Overprint coral, ochre and teal slightly out of register. Change drawings on twos. Cut from a small initiating gesture to a lateral tracking shot and then a reaction. Save a tiny change of color for the visual punchline."
+    ],
+    "finish": [
+      "4.6 秒检查掌心落点，信封底边贴住手掌。4.92 秒后只保留一颗红心，让它带动视线向上。纸张颗粒固定，墨线每两帧轻微变化。",
+      "At 4.6 s align the lower edge with the palm. After 4.92 s keep a single red heart and follow it with the eyes. Lock paper grain and let only the ink edges change on twos."
+    ]
   }
 ];

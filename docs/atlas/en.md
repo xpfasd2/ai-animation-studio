@@ -1,4 +1,4 @@
-# Moving Pictures · 32 styles and 33 original scenes
+# Moving Pictures · 33 styles and 34 original scenes
 
 [▶ Watch the films](index.html)
 
@@ -1150,6 +1150,41 @@ Material-Rich Stylized 3D · [new subject and action]
 
 16:9 · 6 s · 24 fps
 Separate fine fur, gold filaments and faceted surfaces in a detailed sculpted finish, alternating soft and sharp edges under amber highlights in rose-violet dusk. Frame a close-up with concentric arcs and open space to one side. Lead with a small anticipatory movement, shift the main weight along a curve and let suspended details settle last.
+
+0–2 s  Establish the silhouette and the direction of movement.
+2–4 s  Show one decisive change and its visible effect on the surroundings.
+4–6 s  Let the secondary motion settle. Hold the result for the last half-second.
+
+Keep the subject, scale and light direction consistent. Check the motion at full speed and the contact points at half speed.
+
+## 220 · [By Airmail](en/220.mp4)
+
+Midcentury Ink & Overprint · By Airmail
+
+Wide 16:9. Draw a crooked street with dry charcoal and thin, uneven pen lines on warm fibrous paper. Shade with short hatch marks. Offset rough blocks of mustard, coral and teal from the ink contours, deepening overlaps like three hand-printed plates. A clock and striped awning overlook a red postbox. A white envelope carries a heart seal and two folded paper wings. At the window, give the recipient a curly black bun, round glasses, pointed nose, rose cheeks, a yellow beret, a teal dotted coat and a red scarf.
+
+6 seconds, 24 fps. 0–1.75 s. Two clicks shake the box. The envelope peeks out, spreads its wings and startles a bird on the bench. 1.75–3.5 s. Cut in and track the letter past a clothesline and receding roofs. Let the paper folds lag the wing roots. 3.5–6 s. The reader offers her palm. Her wrist dips at contact and the wings close. The seal lifts off. Her gaze rises with the heart and she smiles. Use soft piano, paper rustle and a quiet bell. No dialogue.
+
+Avoid glossy materials, smooth digital gradients, photographic blur and whole-frame shake. Keep the paper fixed. No fingers through the seal or duplicate hearts.
+
+### Polish the shot
+
+Midcentury Ink & Overprint · By Airmail
+
+Review at 1.25 s → 4.25 s → 5.58 s
+
+Check the occluded lower edge at the slot and preserve the direction of flight across both cuts. Raise the palm before the catch, then allow one small rebound. The scarf tails follow the wind while the knot stays pinned.
+
+At 4.6 s align the lower edge with the palm. After 4.92 s keep a single red heart and follow it with the eyes. Lock paper grain and let only the ink edges change on twos.
+
+Keep the six-second cut, character design, title and music. Compare both editions at these frames.
+
+### New topic
+
+Midcentury Ink & Overprint · [new subject and action]
+
+16:9 · 6 s · 24 fps
+Hold warm paper grain still. Draw exaggerated profiles and scenery in irregular black ink with short hatched shadows. Leave broad areas of bare paper. Overprint coral, ochre and teal slightly out of register. Change drawings on twos. Cut from a small initiating gesture to a lateral tracking shot and then a reaction. Save a tiny change of color for the visual punchline.
 
 0–2 s  Establish the silhouette and the direction of movement.
 2–4 s  Show one decisive change and its visible effect on the surroundings.

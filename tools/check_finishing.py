@@ -27,9 +27,9 @@ def sample(shot, shift):
 
 
 films = list(entries())
-assert len({f["key"] for f in films}) == len(films) == 97
+assert len({f["key"] for f in films}) == len(films) == 98
 for film in films:
     mark = sample(film, 0)
     assert np.count_nonzero(mark) > 10, film["key"]
     assert not np.array_equal(mark, sample(film, -3)), film["key"]
-print("Verified 97 timed finishing layers with bilingual notes.")
+print("Verified 98 timed finishing layers with bilingual notes.")

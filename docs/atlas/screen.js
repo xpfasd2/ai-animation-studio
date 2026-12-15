@@ -7,7 +7,7 @@ const labels = {
   example:['例：纸飞机掠过雨后的操场','A paper plane glides over a wet playground'],
   tip:['切换影片可对比画风。输入只更新提示词。','Switch films to compare styles. Only the prompt changes.'],
   polish:['精修','Polish'],slow:['半速循环','Loop ½×'],point:['定位到','Seek to'],
-  subtitle:['32 种画风 · 33 部短片 · 每部 6 秒','32 styles · 33 short films · 6 seconds each'],
+  subtitle:['33 种画风 · 34 部短片 · 每部 6 秒','33 styles · 34 short films · 6 seconds each'],
   art:['画面','Keyframe'], motion:['动作','Motion'], prompt:['完整提示词','Full prompt'],
   prev:['上一部','Previous film'],next:['下一部','Next film'], playAll:['连播','Play all'],
   copy:['复制提示词','Copy prompt'], reset:['重置','Reset'], done:['已复制','Copied'],

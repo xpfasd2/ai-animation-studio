@@ -1,6 +1,18 @@
 # Moving Pictures · 流动画册
 
-The [bilingual gallery](https://xpfasd2.github.io/ai-animation-studio/atlas/) and the standalone skill use matching scene IDs. Volume 1 contains 101–113. Volume 2 contains 201–219 and **202b**, a second scene for 202. The 32 styles follow the taxonomy of [Frame Atlas](https://lhlgithub.github.io/frame-atlas/). Each of the 33 scripts approaches it with a new story.
+The [bilingual gallery](https://xpfasd2.github.io/ai-animation-studio/atlas/) and the standalone skill use matching scene IDs. Volume 1 contains 101–113. Volume 2 contains 201–220 and **202b**, a second scene for 202. The first 32 styles follow the taxonomy of [Frame Atlas](https://lhlgithub.github.io/frame-atlas/). The two takes on 202 and the new ink short bring the collection to 34 films in 33 styles.
+
+## 220 · By Airmail / 一封会飞的信
+
+In [the drawing and score](../assets/atlas/airmail.py), keep the paper fixed and redraw ink on twos. Use the first cut to establish a small object, track it past faster foreground details and cut to a reaction. Anchor the wrist at contact and keep the seal singular when it lifts away. The optional finishing pass adds three short ink trails. The localized opening uses a printed title in the page margin.
+
+在暖色纸上用黑色短排线刻画明暗，珊瑚红、芥末黄和青绿略微套印错位。每两帧更新线稿。让纸翼末端稍晚跟上翼根，4.6 秒信封落掌，随后让目光跟随红心移动。保留 24 fps 的音乐与拟音时间线。
+
+```sh
+python scripts/atlas.py prompt 220 --part recipe --lang both
+python scripts/atlas.py render 220 --lang both --out letters
+python scripts/finish_set.py letters 220 --out delivery
+```
 
 ## Find a look
 

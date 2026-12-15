@@ -16,6 +16,6 @@ The [MIT license](LICENSE) covers the contributors’ original code, documentati
 
 ## Moving Pictures · 流动画册
 
-The style names and numbering refer to [画风志 Frame Atlas](https://lhlgithub.github.io/frame-atlas/). This independent collection has original drawings, scene programs, instrumental scores and bilingual prompts. The five PNG backgrounds for 104, 105, 206, 215 and 216 were generated for this project with OpenAI image generation. The source site's images, code and prompt text are not bundled. The 3D-inspired studies in this collection use 2D shading, layered geometry and material textures.
+The first 33 studies use style names and numbering from [画风志 Frame Atlas](https://lhlgithub.github.io/frame-atlas/). Scene 220 is an original extension in ink and overprint, drawn and scored in code. This independent collection has original drawings, scene programs, instrumental scores and bilingual prompts. The five PNG backgrounds for 104, 105, 206, 215 and 216 were generated for this project with OpenAI image generation. The source site's images, code and prompt text are not bundled. The 3D-inspired studies in this collection use 2D shading, layered geometry and material textures.
 
 沿用画风志的风格分类与编号，独立创作镜头、图形、配乐和中英文提示词。上述五支的背景使用 AI 生成，动画主体通过代码绘制。立体风格使用二维光影、纹理与分层构图模拟。

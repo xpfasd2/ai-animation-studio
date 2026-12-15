@@ -94,6 +94,9 @@ def score(key, target):
     """Compose a short two-channel cue with a distinct mode and contour per film."""
     import numpy as np
     import wave
+    if key == "220":
+        from airmail import music
+        return music(target)
     code = int(key[:3]) + 60 * key.endswith("b")
     rng = np.random.default_rng(code)
     rate = 48000
@@ -137,6 +140,9 @@ def score(key, target):
 
 
 def lettering(key, title, lang, width):
+    if key == "220":
+        from airmail import stamp
+        return stamp(title,lang,width)
     import skia as s
     from font_paths import font_path
     f = s.Font(s.Typeface.MakeFromFile(font_path("msyhbd.ttc" if lang=="zh" else "georgiab.ttf")), 30)
@@ -319,7 +325,8 @@ ALIASES = {
     "216":"绘本 儿童 插画 森林 picture book children's illustration",
     "217":"水粉画 绘本 手绘 动物 插画 gouache storybook illustration",
     "218":"美式 动漫 手绘 赛璐珞 cartoon retro cel",
-    "219":"三维 童话 动物 3D fairy tale materials"
+    "219":"三维 童话 动物 3D fairy tale materials",
+    "220":"复古 手绘 钢笔 炭笔 套色 纸纹 欧式 线描 双色版画 midcentury pen and ink hand drawn print paper grain"
 }
 
 

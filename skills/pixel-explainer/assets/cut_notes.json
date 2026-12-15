@@ -1,4 +1,8 @@
 {
+  "220": [
+    "4.6 秒检查掌心落点，信封底边贴住手掌。4.92 秒后只保留一颗红心，让它带动视线向上。纸张颗粒固定，墨线每两帧轻微变化。",
+    "At 4.6 s align the lower edge with the palm. After 4.92 s keep a single red heart and follow it with the eyes. Lock paper grain and let only the ink edges change on twos."
+  ],
   "00": [
     "冷罐中心约为 (105, 137)。6.2 秒两滴水汇合，轻轻回弹再往下滑，左侧常温罐保持干燥。在 144×256 构图上，左右镜片中心约为 (41, 124) 和 (103, 124)。24.8 秒让窄光先过左镜，右侧晚半拍。小滴留在镜框内，回到罐身时水痕顺重力下行。",
     "Center the chilled can near (105, 137). At 6.2 s let two beads join, settle and slide. Keep the room-temperature can dry. On a 144×256 layout, centre the lenses near (41, 124) and (103, 124). At 24.8 s let a narrow reflection cross the left lens first. Keep droplets inside both rims and follow gravity on the return to the can."

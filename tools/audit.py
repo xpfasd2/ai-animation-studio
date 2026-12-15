@@ -93,7 +93,7 @@ def check_showcase():
         need(text == readmes.readme(lang), f"Run tools/readmes.py to update {name}")
         gallery, marker, _ = text.partition('<a id="start"></a>')
         cards = re.findall(r"<td\b[^>]*>(.*?)</td>", gallery, re.S)
-        need(marker and len(cards)==len(films)+len(landscapes.IDS), f"{name}: expected 97 cards before #start")
+        need(marker and len(cards)==len(films)+len(landscapes.IDS), f"{name}: expected 98 cards before #start")
         first = len(dict(showcase.SECTIONS)["fantasy"])
         end = first + len(landscapes.IDS)
         need(first == 20 and gallery.index('id="fantasy"') < gallery.index('id="atlas"'), name)
@@ -110,7 +110,7 @@ def check_showcase():
             links = [unescape(url) for url in re.findall(r'<a href="([^"]+)"', card)]
             need(len(links) == 3 and links[0] == player and set(links[1:]) == direct, f"{name}: links for {key}")
             need(f'src="docs/watch/previews/{key}.webp"' in card, f"{name}: cover for {key}")
-    print("OK: 97 animated covers, 97 player links and 194 MP4 links per README")
+    print("OK: 98 animated covers, 98 player links and 196 MP4 links per README")
 
 
 def check_prompts():

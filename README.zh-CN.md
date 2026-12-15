@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**　|　[幻境列车 · 魔幻 3D](#fantasy) · [流动画册](#atlas) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
 
-**[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)** · **[▶ 流动画册 33 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)** · **[97 部逐帧看细节](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=zh)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
+**[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)** · **[▶ 流动画册 34 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)** · **[98 部逐帧看细节](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=zh)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
 
 <a id="fantasy"></a>
 
@@ -47,7 +47,7 @@
 
 <a id="atlas"></a>
 
-### 流动画册 · 32 种画风，33 部横屏短片
+### 流动画册 · 33 种画风，34 部横屏短片
 
 <table>
 <tr>
@@ -104,6 +104,9 @@
 <td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&amp;lang=zh"><img src="docs/atlas/217.webp" alt="一爪夏天" width="288"><br><strong>一爪夏天</strong></a><br><sub>217 · 高彩植物童话水粉<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/217.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/217.mp4">EN</a></sub></td>
 <td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=218&amp;lang=zh"><img src="docs/atlas/218.webp" alt="金圈里的高音" width="288"><br><strong>金圈里的高音</strong></a><br><sub>218 · 欧美复古赛璐璐<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/218.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/218.mp4">EN</a></sub></td>
 <td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=219&amp;lang=zh"><img src="docs/atlas/219.webp" alt="星冠与白鼬" width="288"><br><strong>星冠与白鼬</strong></a><br><sub>219 · 高精材质童话3D<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/219.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/219.mp4">EN</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220&amp;lang=zh"><img src="docs/atlas/220.webp" alt="一封会飞的信" width="288"><br><strong>一封会飞的信</strong></a><br><sub>220 · 复古纸本套色线描<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/220.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/220.mp4">EN</a></sub></td>
 </tr>
 </table>
 
@@ -208,11 +211,11 @@
 
 ## 从看动画到制作动画
 
-用 Codex Skill **Pixel Explainer**、Python 和 Three.js 制作动画。四个系列共 **92 种画风**，中英文版连同混剪和番外共 **194 支视频**。
+用 Codex Skill **Pixel Explainer**、Python 和 Three.js 制作动画。四个系列共 **93 种画风**，中英文版连同混剪和番外共 **196 支视频**。
 
 ### 流动画册 · 六秒横屏小故事
 
-参照[画风志](https://lhlgithub.github.io/frame-atlas/)的风格目录设计了 33 个原创镜头。编号 202 有两支，一支从列车上看山城，另一支看星仪里飞出金鱼。每支都有中英文片名和原创器乐配乐。立体材质由二维绘制和光影模拟，五支使用 AI 生成的原创底景配合程序动画。[中文提示词](docs/atlas/zh.md) · [英文提示词](docs/atlas/en.md) · [离线放映](docs/atlas/index.html) · [渲染指南](skills/pixel-explainer/references/atlas.md)
+参照[画风志](https://lhlgithub.github.io/frame-atlas/)的风格目录设计了 33 个原创镜头。编号 202 有两支，一支从列车上看山城，另一支看星仪里飞出金鱼。新增的[第 220 号《一封会飞的信》](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220&lang=zh)用复古套色线描，让一封信长出纸翼，飞过街角的屋顶。每支都有中英文片名和原创器乐配乐。立体材质由二维绘制和光影模拟，五支使用 AI 生成的原创底景配合程序动画。[中文提示词](docs/atlas/zh.md) · [英文提示词](docs/atlas/en.md) · [离线放映](docs/atlas/index.html) · [渲染指南](skills/pixel-explainer/references/atlas.md)
 
 安装好下方依赖后，在 Skill 目录运行 `python scripts/atlas.py render 104 202b --out wide --lang both` 即可生成两部双语样片。
 

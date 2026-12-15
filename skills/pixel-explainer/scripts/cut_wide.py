@@ -122,7 +122,32 @@ def rng_width(i):
     return 5+2.3*(i%7)
 
 
+def paper_wake(c,t):
+    # Draw on twos, following the same two trajectories as the folded paper.
+    t = int(t*12+.0001)/12
+    if 1.75<=t<3.5:
+        q = (t-1.75)/1.75
+        x = 327+310*q+233*smooth((q-.66)/.34)
+        y = 228-32*sin(tau*q)+12*sin(15*t)
+        x -= 335
+    elif 3.5<=t<4.62:
+        q = smooth((t-3.49)/1.12)
+        rise = smooth((t-3.62)/.93)
+        x = -141*(1-q)+(433-36*rise)*q-146
+        y = 418-95*rise-59-162*(1-q)-83*sin(pi*q)
+    else:
+        return
+    for i in range(3):
+        dx = 18*sin(t*13+i)+9*i
+        v = y+14*i-6
+        ink(c,'352920',(x-66-dx,v+9),(x-28-dx,v-3,x-6-dx,v),
+            w=1.4+i*.35, a=.82*(1-smooth((t-4.37)/.25)))
+        ink(c,'b35338',(x-77-dx,v+12),(x-73-dx,v+11),w=2.1,a=.78)
+
+
 def landscape(c,key,t):
+    if key=='220':
+        return paper_wake(c,t)
     from cut_air import surface
     surface(c,key,t)
     n=int(key[:3])

@@ -17,7 +17,7 @@ import atlas
 SITE = ROOT/"docs/atlas"
 INDEX = ROOT/"atlas-checks.json"
 SCENES = atlas.catalog()
-IDS = sorted([str(n) for n in (*range(101,114),*range(201,220))]+["202b"])
+IDS = sorted([str(n) for n in (*range(101,114),*range(201,221))]+["202b"])
 LANG = ("zh","en")
 
 
@@ -27,12 +27,12 @@ def require(ok, message):
 
 
 def documents():
-    require(list(SCENES)==IDS, "Expected 33 scenes including 202b")
+    require(list(SCENES)==IDS, "Expected 34 scenes including 202b")
     for j in (0,1):
-        require(len({v["style"][j] for v in SCENES.values()})==32, "Expected 32 styles")
+        require(len({v["style"][j] for v in SCENES.values()})==len(IDS)-1, "Expected one shared style for 202 and 202b")
         require(SCENES["202"]["style"]==SCENES["202b"]["style"], "Check the second scene")
         for field in ("art","action","title","polish","recipe"):
-            require(len({v[field][j] for v in SCENES.values()})==33, f"Repeated {field}")
+            require(len({v[field][j] for v in SCENES.values()})==len(IDS), f"Repeated {field}")
     # Use the exact CLI template for the gallery, including the translated placeholder.
     rows = []
     for k,o in SCENES.items():
@@ -49,7 +49,7 @@ def documents():
                          **{f:v for f,v in o.items() if f not in ("module","polish")}))
     yield "collection.js", "const collection = "+json.dumps(rows,ensure_ascii=False,indent=2)+";\n"
     for j,lang in enumerate(LANG):
-        title = ("流动画册 · 32 种画风与 33 个原创镜头","Moving Pictures · 32 styles and 33 original scenes")[j]
+        title = ("流动画册 · 33 种画风与 34 个原创镜头","Moving Pictures · 33 styles and 34 original scenes")[j]
         lines = ["# "+title, "", "[▶ "+("播放短片","Watch the films")[j]+"](index.html)", ""]
         for key,item in SCENES.items():
             name = item["title"][j]
@@ -75,7 +75,7 @@ def publish(job):
         name=f"{lang}/{key}.mp4"
         master, public = masters/name,SITE/name
         if master.resolve()!=public.resolve():
-            if master.stat().st_size <= 2_150_000:
+            if master.stat().st_size <= (5_500_000 if key=="220" else 2_150_000):
                 shutil.copyfile(master,public)
             else:
                 # Keep the full-quality master locally. Bound the public site's
@@ -120,7 +120,7 @@ def verify():
         require((SITE/name).is_file(),name)
     entries=json.loads(INDEX.read_text("utf8"))
     expected={lg+"/"+k+".mp4" for k in IDS for lg in LANG}
-    require(len(entries)==len({v["sha256"] for v in entries})==66, "Expected 66 unique films")
+    require(len(entries)==len({v["sha256"] for v in entries})==len(expected), "Expected unique bilingual films")
     require({row["file"] for row in entries}==expected,"Bilingual pairs")
     require({p.relative_to(SITE).as_posix() for p in SITE.rglob("*.mp4")}==expected,"Unexpected films")
     for row in entries:
@@ -133,7 +133,7 @@ def verify():
         with Image.open(SITE/f"{k}.jpg") as im:
             require(im.size==(768,432), k)
             im.verify()
-    print("OK: 32 styles, 33 original scenes, 66 films and bilingual prompt packs")
+    print("OK: 33 styles, 34 original scenes, 68 films and bilingual prompt packs")
 
 
 if __name__=="__main__":

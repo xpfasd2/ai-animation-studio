@@ -1,0 +1,37 @@
+{
+  "220": {
+    "title": [
+      "一封会飞的信",
+      "By Airmail"
+    ],
+    "style": [
+      "复古纸本套色线描",
+      "Midcentury Ink & Overprint"
+    ],
+    "art": [
+      "横屏 16:9。暖米色纤维纸，干炭笔画出略弯的街道和手写般的细黑线，阴影只用疏密变化的短排线。芥末黄、珊瑚红、青绿像三块手工套印的印版，边缘毛糙、局部偏离墨线，叠印处加深。街角有挂钟、条纹雨篷和红邮筒。白信封有一枚红心封印，左右伸出折纸翅膀。窗边的收信人梳黑色卷发髻，戴圆眼镜与黄贝雷帽，尖鼻、粉红脸颊，青绿圆点外套配红围巾。",
+      "Wide 16:9. Draw a crooked street with dry charcoal and thin, uneven pen lines on warm fibrous paper. Shade with short hatch marks. Offset rough blocks of mustard, coral and teal from the ink contours, deepening overlaps like three hand-printed plates. A clock and striped awning overlook a red postbox. A white envelope carries a heart seal and two folded paper wings. At the window, give the recipient a curly black bun, round glasses, pointed nose, rose cheeks, a yellow beret, a teal dotted coat and a red scarf."
+    ],
+    "action": [
+      "0–1.75 秒，邮筒随两声轻响左右晃，信从槽口探出，纸翼打开，长椅上的小鸟跳一步。1.75–3.5 秒，切到近景跟拍，纸翼折痕略晚于翼根，屋顶、晾衣绳和叶片逐层后退。3.5–6 秒，收信人抬手接住信，手腕微沉，纸翼收拢。红心脱离封口升起，她的目光跟上，嘴角扬起。用轻柔钢琴、纸响和一声小铃配合，无对白。",
+      "0–1.75 s. Two clicks shake the box. The envelope peeks out, spreads its wings and startles a bird on the bench. 1.75–3.5 s. Cut in and track the letter past a clothesline and receding roofs. Let the paper folds lag the wing roots. 3.5–6 s. The reader offers her palm. Her wrist dips at contact and the wings close. The seal lifts off. Her gaze rises with the heart and she smiles. Use soft piano, paper rustle and a quiet bell. No dialogue."
+    ],
+    "avoid": [
+      "避免塑料高光、电脑渐变、写实景深和整幅画面抖动。保持纸纹固定，别让封印穿过手指或同时出现两颗心。",
+      "Avoid glossy materials, smooth digital gradients, photographic blur and whole-frame shake. Keep the paper fixed. No fingers through the seal or duplicate hearts."
+    ],
+    "focus": [
+      1.25,
+      4.25,
+      5.58
+    ],
+    "polish": [
+      "先查出槽口时信封下缘的遮挡，再看飞行方向能否在两次切镜后保持一致。接信前掌心先迎上，落下时有一次小幅回弹。围巾跟随风向，不能带动领结漂移。",
+      "Check the occluded lower edge at the slot and preserve the direction of flight across both cuts. Raise the palm before the catch, then allow one small rebound. The scarf tails follow the wind while the knot stays pinned."
+    ],
+    "recipe": [
+      "暖米色纸纹固定不动，用不规则黑色细线勾出夸张的侧脸和环境，短排线画暗部。大面积留白中只套印珊瑚红、芥末黄和青绿色块，让颜色略微偏出轮廓。每两帧换一张线稿。由一个小动作引出跟拍，再切到表情反应，末尾用一小块颜色完成视觉笑点。",
+      "Hold warm paper grain still. Draw exaggerated profiles and scenery in irregular black ink with short hatched shadows. Leave broad areas of bare paper. Overprint coral, ochre and teal slightly out of register. Change drawings on twos. Cut from a small initiating gesture to a lateral tracking shot and then a reaction. Save a tiny change of color for the visual punchline."
+    ]
+  }
+}
