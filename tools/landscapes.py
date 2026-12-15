@@ -17,7 +17,7 @@ import atlas
 SITE = ROOT/"docs/atlas"
 INDEX = ROOT/"atlas-checks.json"
 SCENES = atlas.catalog()
-IDS = sorted([str(n) for n in (*range(101,114),*range(201,221))]+["202b"])
+IDS = sorted([str(n) for n in (*range(101,114),*range(201,221))]+["202b","220b"])
 LANG = ("zh","en")
 
 
@@ -27,10 +27,11 @@ def require(ok, message):
 
 
 def documents():
-    require(list(SCENES)==IDS, "Expected 34 scenes including 202b")
+    require(list(SCENES)==IDS, "Expected 35 scenes including 202b and 220b")
     for j in (0,1):
-        require(len({v["style"][j] for v in SCENES.values()})==len(IDS)-1, "Expected one shared style for 202 and 202b")
-        require(SCENES["202"]["style"]==SCENES["202b"]["style"], "Check the second scene")
+        require(len({v["style"][j] for v in SCENES.values()})==len(IDS)-2, "Expected two styles with paired cuts")
+        for source in ("202","220"):
+            require(SCENES[source]["style"]==SCENES[source+"b"]["style"], "Check paired style "+source)
         for field in ("art","action","title","polish","recipe"):
             require(len({v[field][j] for v in SCENES.values()})==len(IDS), f"Repeated {field}")
     # Use the exact CLI template for the gallery, including the translated placeholder.
@@ -49,7 +50,7 @@ def documents():
                          **{f:v for f,v in o.items() if f not in ("module","polish")}))
     yield "collection.js", "const collection = "+json.dumps(rows,ensure_ascii=False,indent=2)+";\n"
     for j,lang in enumerate(LANG):
-        title = ("流动画册 · 33 种画风与 34 个原创镜头","Moving Pictures · 33 styles and 34 original scenes")[j]
+        title = ("流动画册 · 33 种画风与 35 个原创镜头","Moving Pictures · 33 styles and 35 original scenes")[j]
         lines = ["# "+title, "", "[▶ "+("播放短片","Watch the films")[j]+"](index.html)", ""]
         for key,item in SCENES.items():
             name = item["title"][j]
@@ -75,7 +76,7 @@ def publish(job):
         name=f"{lang}/{key}.mp4"
         master, public = masters/name,SITE/name
         if master.resolve()!=public.resolve():
-            if master.stat().st_size <= (5_500_000 if key=="220" else 2_150_000):
+            if master.stat().st_size <= (5_500_000 if key in ("220","220b") else 2_150_000):
                 shutil.copyfile(master,public)
             else:
                 # Keep the full-quality master locally. Bound the public site's
@@ -133,7 +134,7 @@ def verify():
         with Image.open(SITE/f"{k}.jpg") as im:
             require(im.size==(768,432), k)
             im.verify()
-    print("OK: 33 styles, 34 original scenes, 68 films and bilingual prompt packs")
+    print("OK: 33 styles, 35 original scenes, 70 films and bilingual prompt packs")
 
 
 if __name__=="__main__":

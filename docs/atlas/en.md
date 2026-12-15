@@ -1,4 +1,4 @@
-# Moving Pictures · 33 styles and 34 original scenes
+# Moving Pictures · 33 styles and 35 original scenes
 
 [▶ Watch the films](index.html)
 
@@ -1185,6 +1185,41 @@ Midcentury Ink & Overprint · [new subject and action]
 
 16:9 · 6 s · 24 fps
 Hold warm paper grain still. Draw exaggerated profiles and scenery in irregular black ink with short hatched shadows. Leave broad areas of bare paper. Overprint coral, ochre and teal slightly out of register. Change drawings on twos. Cut from a small initiating gesture to a lateral tracking shot and then a reaction. Save a tiny change of color for the visual punchline.
+
+0–2 s  Establish the silhouette and the direction of movement.
+2–4 s  Show one decisive change and its visible effect on the surroundings.
+4–6 s  Let the secondary motion settle. Hold the result for the last half-second.
+
+Keep the subject, scale and light direction consistent. Check the motion at full speed and the contact points at half speed.
+
+## 220b · [By Airmail · Quiet Cut](en/220b.mp4)
+
+Midcentury Ink & Overprint · By Airmail · Quiet Cut
+
+Wide 16:9. Let warm fibrous paper stand for sky, stationery, skin and clothing. Vary the pressure of the black pen. Set the box low on the left over one porous teal square. Perch a tiny black bird on a high wire at right. Reduce the crossing to an envelope, a roofline and a chimney. Clear the set for a right-weighted profile with a pointed nose, wire glasses, looped bun and unpainted beret. Keep the space between the eyes and the upturned palm clear.
+
+6 seconds, 24 fps. 0–1.75 s. The box trembles. Paper wings unfold at the slot and a bird hops on its wire. 1.75–3.5 s. Cut to ink alone. Track the envelope over a roof with the wingtips lagging the folds. 3.5–4.83 s. Cut to a bare field and a waiting palm. At 4.5 s the reader catches the letter, yields at the wrist and blinks. Wait a beat. Print coral into the hollow seal and lift it to eye level. Her glance rises before she smiles. Hold the expression over sparse piano and paper sounds.
+
+Avoid painted garments, blush, full-page patterns, halos, decorative sparks or constant camera moves. Reserve color for the opening teal and closing coral. Never show both together.
+
+### Polish the shot
+
+Midcentury Ink & Overprint · By Airmail · Quiet Cut
+
+Review at 2.25 s → 5.25 s → 5.83 s
+
+At thumbnail size, follow the flight across the blank page. The middle shot must contain no teal. Step through the catch and wrist rebound. Let the hollow seal rest before printing it red. Leave no second heart behind.
+
+Catch at 4.5 s. Carry the cuff hatching through the wrist rebound. Withhold coral until 4.83 s. At 5.25 s keep a clean area of paper between the rising heart and the gaze.
+
+Keep the six-second cut, character design, title and music. Compare both editions at these frames.
+
+### New topic
+
+Midcentury Ink & Overprint · [new subject and action]
+
+16:9 · 6 s · 24 fps
+Hold the paper still and draw on twos. Start with three ink thumbnails for cause, change and reaction. Place the subject off center and reserve uninterrupted space ahead of its motion. Use one offset pale print to establish the place, omit colored ink entirely in the middle, then tint only the detail that carries the emotion. Wait a beat after the action settles before adding the final color. Leave figures and props paper-colored.
 
 0–2 s  Establish the silhouette and the direction of movement.
 2–4 s  Show one decisive change and its visible effect on the surroundings.

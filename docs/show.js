@@ -1,11 +1,11 @@
 'use strict';
 const copy = {
   en: {
-    atlas: 'Moving Pictures · 34',
+    atlas: 'Moving Pictures · 35',
     fantasy: 'Fantasy 3D · 20',
     moonbound: 'Moonbound · 9',
     studio: 'Prompt Studio',
-    screening: 'Frame review · 98 films',
+    screening: 'Frame review · 99 films',
     filmPrompt: 'Prompt ↗',
     more: 'More experiments',
     moon: 'A banana in the sky?',
@@ -46,11 +46,11 @@ const copy = {
     reelName: 'Showreel'
   },
   zh: {
-    atlas: '流动画册 · 34 部',
+    atlas: '流动画册 · 35 部',
     fantasy: '魔幻 3D · 20 部',
     moonbound: '奔月计划 · 9 部',
     studio: '提示词工坊',
-    screening: '逐帧放映厅 · 98 部',
+    screening: '逐帧放映厅 · 99 部',
     filmPrompt: '提示词 ↗',
     more: '换个问题试试',
     moon: '月亮怎么像香蕉？',

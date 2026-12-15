@@ -1,0 +1,37 @@
+{
+  "220b": {
+    "title": [
+      "一封会飞的信 · 留白版",
+      "By Airmail · Quiet Cut"
+    ],
+    "style": [
+      "复古纸本套色线描",
+      "Midcentury Ink & Overprint"
+    ],
+    "art": [
+      "横屏 16:9。浅米纸有细纤维，纸色同时作为天空、信纸、肤色和衣料。用轻重不匀的黑墨线画轮廓。开场邮筒压在左下方，背后只印一方边缘漏白的青绿。右上方电线上停一只小黑鸟。中景只留信、一道屋脊和烟囱。近景撤去所有布景，收信人靠右，尖鼻、细圆眼镜、线圈发髻和贝雷帽用墨线勾出。给她的视线和掌心之间留一块干净的纸。",
+      "Wide 16:9. Let warm fibrous paper stand for sky, stationery, skin and clothing. Vary the pressure of the black pen. Set the box low on the left over one porous teal square. Perch a tiny black bird on a high wire at right. Reduce the crossing to an envelope, a roofline and a chimney. Clear the set for a right-weighted profile with a pointed nose, wire glasses, looped bun and unpainted beret. Keep the space between the eyes and the upturned palm clear."
+    ],
+    "action": [
+      "0–1.75 秒，邮筒轻颤，信从槽口探出，展开纸翼。电线上的鸟歪头轻跳。1.75–3.5 秒，切到纯墨线，跟着信越过屋脊，让纸翼末梢晚于翼根翻折。3.5–4.83 秒，切到留白近景，掌心迎上，4.5 秒信落下，手腕微沉，她眨一下眼。停一拍，封口的空心轮廓印上珊瑚红，轻轻升至眼前。目光先抬，笑意后到。留住最后的表情，只配疏落琴音和纸响。",
+      "0–1.75 s. The box trembles. Paper wings unfold at the slot and a bird hops on its wire. 1.75–3.5 s. Cut to ink alone. Track the envelope over a roof with the wingtips lagging the folds. 3.5–4.83 s. Cut to a bare field and a waiting palm. At 4.5 s the reader catches the letter, yields at the wrist and blinks. Wait a beat. Print coral into the hollow seal and lift it to eye level. Her glance rises before she smiles. Hold the expression over sparse piano and paper sounds."
+    ],
+    "avoid": [
+      "不用彩色衣帽、腮红、满版纹样、光晕、装饰星芒或连续运镜。只有开场的青绿与结尾的红心可以用彩墨，二者不同时出现。",
+      "Avoid painted garments, blush, full-page patterns, halos, decorative sparks or constant camera moves. Reserve color for the opening teal and closing coral. Never show both together."
+    ],
+    "focus": [
+      2.25,
+      5.25,
+      5.83
+    ],
+    "polish": [
+      "缩小画面，看视线能否沿飞行方向穿过空白。中景不能露出青绿色。逐帧核对落掌的遮挡和手腕回弹。收信后先让空心封印停住，再见红色，红心离开时原处不留副本。",
+      "At thumbnail size, follow the flight across the blank page. The middle shot must contain no teal. Step through the catch and wrist rebound. Let the hollow seal rest before printing it red. Leave no second heart behind."
+    ],
+    "recipe": [
+      "固定暖色纸纹，每两帧换一张墨线稿。先画三张黑白小稿，分别只保留起因、变化、反应。让主体偏向一侧，朝运动方向留出大片连贯的空白。开场只用一块偏位的淡色印迹标明地点，中段全部撤色，结尾仅给承载情绪的一个小物件上色。动作落定后停一拍再上色。纸面兼作人物和道具底色。",
+      "Hold the paper still and draw on twos. Start with three ink thumbnails for cause, change and reaction. Place the subject off center and reserve uninterrupted space ahead of its motion. Use one offset pale print to establish the place, omit colored ink entirely in the middle, then tint only the detail that carries the emotion. Wait a beat after the action settles before adding the final color. Leave figures and props paper-colored."
+    ]
+  }
+}

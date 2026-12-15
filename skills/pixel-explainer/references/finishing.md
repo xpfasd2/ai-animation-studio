@@ -9,7 +9,7 @@ Use the built-in film ID only when the source matches the original layout, camer
 | ID | Path under a collection root | Timing | Inspect |
 | --- | --- | --- | --- |
 | 40–59 | fantasy/zh/51.mp4 | 5 s, 30 fps | Headlamps at 0.8 s, lens reflection at 2.57 s and distant train at 4.2 s |
-| 101–113, 201–220, 202b | atlas/zh/217.mp4 | 6 s, 24 fps | Three scene-specific frames and the settling motion |
+| 101–113, 201–220, 202b, 220b | atlas/zh/217.mp4 | 6 s, 24 fps | Three scene-specific frames and the settling motion |
 | 31–39, night-reel | night/zh/31.mp4, night/zh/reel.mp4 | 36 s, 30 fps | Orbit at 1.8 s, first pulse at 3.57 s and clear landing at 34.9 s |
 | 00–30, reel | zh/00.mp4, zh/reel.mp4 | 30 s, 24 fps | Cold can at 6.2 s, merged bead at 21.7 s and lenses at 24.8 s |
 | moon, shadow | zh/moon.mp4, zh/shadow.mp4 | 9 or 10 s, 24 fps | Orbital highlight or moving light tip |

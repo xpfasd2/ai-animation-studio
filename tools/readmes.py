@@ -16,7 +16,7 @@ else:
 def widescreen(lang):
     zh = lang == "zh"
     url = PUBLIC+"atlas/"
-    name = "流动画册 · 33 种画风，34 部横屏短片" if zh else "Moving Pictures · 33 styles, 34 widescreen shorts"
+    name = "流动画册 · 33 种画风，35 部横屏短片" if zh else "Moving Pictures · 33 styles, 35 widescreen shorts"
     items = ['<a id="atlas"></a>', '', f'### {name}', '', '<table>']
     for i,(key,row) in enumerate(SCENES.items()):
         if i % 3 == 0:
@@ -96,7 +96,7 @@ EN = """# AI Animation Studio
 
 **English** · [简体中文](README.zh-CN.md)　|　[Fantasy Express](#fantasy) · [Moving Pictures](#atlas) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
 
-**[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)** · **[▶ 34 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)** · **[Review all 98 films frame by frame](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=en)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
+**[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)** · **[▶ 35 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)** · **[Review all 99 films frame by frame](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=en)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
 
 @GALLERY@
 
@@ -104,11 +104,11 @@ EN = """# AI Animation Studio
 
 ## Make your own animation
 
-The **Pixel Explainer** skill creates animations with Python and Three.js. Explore **93 styles** in **196 videos** across the English and Chinese editions, including bonus films and reels.
+The **Pixel Explainer** skill creates animations with Python and Three.js. Explore **93 styles** in **198 videos** across the English and Chinese editions, including bonus films and reels.
 
 ### Moving Pictures · Six seconds in widescreen
 
-The [Frame Atlas](https://lhlgithub.github.io/frame-atlas/) style index inspired 33 original scenes, including two takes on 202. In the new [220 · By Airmail](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220&lang=en), a letter grows paper wings and flies across ink-drawn rooftops. Each film opens with a localized title over an original instrumental cue. The drawings and shaded 2D puppets interpret the materials, including the 3D looks. Five films combine AI-generated backgrounds with animated geometry. [English prompts](docs/atlas/en.md) · [Chinese prompts](docs/atlas/zh.md) · [Offline player](docs/atlas/index.html) · [Render guide](skills/pixel-explainer/references/atlas.md)
+The [Frame Atlas](https://lhlgithub.github.io/frame-atlas/) style index inspired 33 original scenes, including two takes on 202. In the new [220 · By Airmail](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220&lang=en), a letter grows paper wings and flies across ink-drawn rooftops. Compare its [220b · Quiet Cut](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220b&lang=en). Only the block behind the postbox and the seal at the end carry color. Each film opens with a localized title over an original instrumental cue. The drawings and shaded 2D puppets interpret the materials, including the 3D looks. Five films combine AI-generated backgrounds with animated geometry. [English prompts](docs/atlas/en.md) · [Chinese prompts](docs/atlas/zh.md) · [Offline player](docs/atlas/index.html) · [Render guide](skills/pixel-explainer/references/atlas.md)
 
 After installing the skill dependencies, run `python scripts/atlas.py render 104 202b --out wide --lang both` from the skill directory.
 
@@ -213,7 +213,7 @@ ZH = """# AI 动画生成工作室
 
 [English](README.md) · **简体中文**　|　[幻境列车 · 魔幻 3D](#fantasy) · [流动画册](#atlas) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
 
-**[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)** · **[▶ 流动画册 34 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)** · **[98 部逐帧看细节](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=zh)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
+**[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)** · **[▶ 流动画册 35 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)** · **[99 部逐帧看细节](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=zh)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
 
 @GALLERY@
 
@@ -221,11 +221,11 @@ ZH = """# AI 动画生成工作室
 
 ## 从看动画到制作动画
 
-用 Codex Skill **Pixel Explainer**、Python 和 Three.js 制作动画。四个系列共 **93 种画风**，中英文版连同混剪和番外共 **196 支视频**。
+用 Codex Skill **Pixel Explainer**、Python 和 Three.js 制作动画。四个系列共 **93 种画风**，中英文版连同混剪和番外共 **198 支视频**。
 
 ### 流动画册 · 六秒横屏小故事
 
-参照[画风志](https://lhlgithub.github.io/frame-atlas/)的风格目录设计了 33 个原创镜头。编号 202 有两支，一支从列车上看山城，另一支看星仪里飞出金鱼。新增的[第 220 号《一封会飞的信》](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220&lang=zh)用复古套色线描，让一封信长出纸翼，飞过街角的屋顶。每支都有中英文片名和原创器乐配乐。立体材质由二维绘制和光影模拟，五支使用 AI 生成的原创底景配合程序动画。[中文提示词](docs/atlas/zh.md) · [英文提示词](docs/atlas/en.md) · [离线放映](docs/atlas/index.html) · [渲染指南](skills/pixel-explainer/references/atlas.md)
+参照[画风志](https://lhlgithub.github.io/frame-atlas/)的风格目录设计了 33 个原创镜头。编号 202 有两支，一支从列车上看山城，另一支看星仪里飞出金鱼。新增的[第 220 号《一封会飞的信》](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220&lang=zh)用复古套色线描，让一封信长出纸翼，飞过街角的屋顶。对照看 [220b 留白版](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220b&lang=zh)，只有开场邮筒后的青绿和片尾的红心用了彩墨。每支都有中英文片名和原创器乐配乐。立体材质由二维绘制和光影模拟，五支使用 AI 生成的原创底景配合程序动画。[中文提示词](docs/atlas/zh.md) · [英文提示词](docs/atlas/en.md) · [离线放映](docs/atlas/index.html) · [渲染指南](skills/pixel-explainer/references/atlas.md)
 
 安装好下方依赖后，在 Skill 目录运行 `python scripts/atlas.py render 104 202b --out wide --lang both` 即可生成两部双语样片。
 

@@ -97,6 +97,9 @@ def score(key, target):
     if key == "220":
         from airmail import music
         return music(target)
+    if key == "220b":
+        from quiet_mail import music
+        return music(target)
     code = int(key[:3]) + 60 * key.endswith("b")
     rng = np.random.default_rng(code)
     rate = 48000
@@ -143,6 +146,9 @@ def lettering(key, title, lang, width):
     if key == "220":
         from airmail import stamp
         return stamp(title,lang,width)
+    if key == "220b":
+        from quiet_mail import stamp
+        return stamp(title,lang,width)
     import skia as s
     from font_paths import font_path
     f = s.Font(s.Typeface.MakeFromFile(font_path("msyhbd.ttc" if lang=="zh" else "georgiab.ttf")), 30)
@@ -177,6 +183,8 @@ def signature(key, item, width, lang):
     import numpy
     files = [Path(__file__), HOME/(item["module"]+".py"),
              Path(font_path("georgia.ttf")), Path(font_path("msyhbd.ttc" if lang=="zh" else "georgiab.ttf"))]
+    if key == "220b":
+        files.append(HOME/"airmail.py")
     plate = HOME/f"{key}.png"
     if plate.exists():
         files.append(plate)
@@ -326,6 +334,7 @@ ALIASES = {
     "217":"水粉画 绘本 手绘 动物 插画 gouache storybook illustration",
     "218":"美式 动漫 手绘 赛璐珞 cartoon retro cel",
     "219":"三维 童话 动物 3D fairy tale materials",
+    "220b":"留白 极简 黑白 手绘 套色 纸本 线描 节制 安静 midcentury minimal negative space quiet ink",
     "220":"复古 手绘 钢笔 炭笔 套色 纸纹 欧式 线描 双色版画 midcentury pen and ink hand drawn print paper grain"
 }
 

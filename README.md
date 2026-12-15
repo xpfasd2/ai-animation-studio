@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)　|　[Fantasy Express](#fantasy) · [Moving Pictures](#atlas) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
 
-**[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)** · **[▶ 34 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)** · **[Review all 98 films frame by frame](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=en)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
+**[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)** · **[▶ 35 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)** · **[Review all 99 films frame by frame](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=en)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
 
 <a id="fantasy"></a>
 
@@ -47,7 +47,7 @@
 
 <a id="atlas"></a>
 
-### Moving Pictures · 33 styles, 34 widescreen shorts
+### Moving Pictures · 33 styles, 35 widescreen shorts
 
 <table>
 <tr>
@@ -107,6 +107,7 @@
 </tr>
 <tr>
 <td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220&amp;lang=en"><img src="docs/atlas/220.webp" alt="By Airmail" width="288"><br><strong>By Airmail</strong></a><br><sub>220 · Midcentury Ink &amp; Overprint<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/220.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/220.mp4">EN</a></sub></td>
+<td width="33%" align="center" valign="top"><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220b&amp;lang=en"><img src="docs/atlas/220b.webp" alt="By Airmail · Quiet Cut" width="288"><br><strong>By Airmail · Quiet Cut</strong></a><br><sub>220b · Midcentury Ink &amp; Overprint<br><a href="https://xpfasd2.github.io/ai-animation-studio/atlas/zh/220b.mp4">中文</a> · <a href="https://xpfasd2.github.io/ai-animation-studio/atlas/en/220b.mp4">EN</a></sub></td>
 </tr>
 </table>
 
@@ -211,11 +212,11 @@
 
 ## Make your own animation
 
-The **Pixel Explainer** skill creates animations with Python and Three.js. Explore **93 styles** in **196 videos** across the English and Chinese editions, including bonus films and reels.
+The **Pixel Explainer** skill creates animations with Python and Three.js. Explore **93 styles** in **198 videos** across the English and Chinese editions, including bonus films and reels.
 
 ### Moving Pictures · Six seconds in widescreen
 
-The [Frame Atlas](https://lhlgithub.github.io/frame-atlas/) style index inspired 33 original scenes, including two takes on 202. In the new [220 · By Airmail](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220&lang=en), a letter grows paper wings and flies across ink-drawn rooftops. Each film opens with a localized title over an original instrumental cue. The drawings and shaded 2D puppets interpret the materials, including the 3D looks. Five films combine AI-generated backgrounds with animated geometry. [English prompts](docs/atlas/en.md) · [Chinese prompts](docs/atlas/zh.md) · [Offline player](docs/atlas/index.html) · [Render guide](skills/pixel-explainer/references/atlas.md)
+The [Frame Atlas](https://lhlgithub.github.io/frame-atlas/) style index inspired 33 original scenes, including two takes on 202. In the new [220 · By Airmail](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220&lang=en), a letter grows paper wings and flies across ink-drawn rooftops. Compare its [220b · Quiet Cut](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=220b&lang=en). Only the block behind the postbox and the seal at the end carry color. Each film opens with a localized title over an original instrumental cue. The drawings and shaded 2D puppets interpret the materials, including the 3D looks. Five films combine AI-generated backgrounds with animated geometry. [English prompts](docs/atlas/en.md) · [Chinese prompts](docs/atlas/zh.md) · [Offline player](docs/atlas/index.html) · [Render guide](skills/pixel-explainer/references/atlas.md)
 
 After installing the skill dependencies, run `python scripts/atlas.py render 104 202b --out wide --lang both` from the skill directory.
 

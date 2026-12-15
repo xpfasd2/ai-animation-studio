@@ -1,6 +1,6 @@
 # Moving Pictures · 流动画册
 
-The [bilingual gallery](https://xpfasd2.github.io/ai-animation-studio/atlas/) and the standalone skill use matching scene IDs. Volume 1 contains 101–113. Volume 2 contains 201–220 and **202b**, a second scene for 202. The first 32 styles follow the taxonomy of [Frame Atlas](https://lhlgithub.github.io/frame-atlas/). The two takes on 202 and the new ink short bring the collection to 34 films in 33 styles.
+The [bilingual gallery](https://xpfasd2.github.io/ai-animation-studio/atlas/) and the standalone skill use matching scene IDs. Volume 1 contains 101–113. Volume 2 contains 201–220 plus **202b** and **220b**. The first 32 styles follow the taxonomy of [Frame Atlas](https://lhlgithub.github.io/frame-atlas/). Styles 202 and 220 have two films each, bringing the collection to 35 films in 33 styles.
 
 ## 220 · By Airmail / 一封会飞的信
 
@@ -12,6 +12,18 @@ In [the drawing and score](../assets/atlas/airmail.py), keep the paper fixed and
 python scripts/atlas.py prompt 220 --part recipe --lang both
 python scripts/atlas.py render 220 --lang both --out letters
 python scripts/finish_set.py letters 220 --out delivery
+```
+
+## 220b · Quiet Cut / 一封会飞的信 · 留白版
+
+[Quiet Cut](../assets/atlas/quiet_mail.py) redraws the same delivery with negative space. Sketch the action in ink first. Cover the color with a finger and check that the letter, hand and gaze still carry the scene. Give the first shot a single teal impression. Keep the middle shot in ink. Wait eight frames after the catch before printing the seal in coral. Keep that red off the clothes and cheeks.
+
+把留白放在视线和动作前方。先画黑白小稿，缩小检查信、手和眼神的关系。第一镜只给邮筒背后印一块青绿。飞行镜头撤掉所有彩墨。第 108 帧落掌，第 116 帧红心才着色，衣帽和脸颊都保留纸色。换题材时，把最后一次上色留给最能说明情绪变化的细节。
+
+```sh
+python scripts/atlas.py prompt 220b --part polish --lang both
+python scripts/atlas.py render 220 220b --lang both --out versions
+python scripts/finish_set.py versions 220 220b --out finished
 ```
 
 ## Find a look
@@ -95,4 +107,4 @@ Each module exposes `draw(canvas, key, seconds)` in 960 × 540 logical coordinat
 
 批量渲染可加 `--resume`。只跳过输入和三份输出都通过校验的语言版本。修改过的导出文件可能被覆盖，另存个人改稿。
 
-第一辑用 `vol1`，第二辑用 `vol2`。202 与 202b 分别展示山城列车和夜间星仪。`proof` 输出三帧动作对照，`render` 输出横屏短片和同名提示词。`--lang both` 同时导出中英文，在片头显示不同语言的片名。默认 720p，配乐无旁白。`--part art` 只看画面提示，`--part action` 只看分时动作提示。替换主题时同步改绘制逻辑与动作节拍，避免只改片名。
+第一辑用 `vol1`，第二辑用 `vol2`。202 与 202b 分别展示山城列车和夜间星仪。220 和 220b 是同一封信的套色版与留白版。`proof` 输出三帧动作对照，`render` 输出横屏短片和同名提示词。`--lang both` 同时导出中英文，在片头显示不同语言的片名。默认 720p，配乐无旁白。`--part art` 只看画面提示，`--part action` 只看分时动作提示。替换主题时同步改绘制逻辑与动作节拍，避免只改片名。

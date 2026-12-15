@@ -25,7 +25,7 @@ def recipe(key):
             return 720,1280,30,36,2480
         if n<60:
             return 720,1280,30,5,4200
-    if key == '220':
+    if key in ('220','220b'):
         # Preserve the small dry-ink gaps and uncoated paper texture.
         return 1280,720,24,6,6500
     if key in [str(i) for i in (*range(101,114),*range(201,220))]+['202b']:
@@ -59,7 +59,7 @@ def render(key,source,out,audio=None,replace=False):
     with tempfile.TemporaryDirectory(dir=out.parent) as temp:
         video=Path(temp)/'cut.mp4'
         # Set luma detail only after resizing. No temporal filtering on held poses.
-        sharp=.08 if key=='220' else .14 if key in ('00','24') else .29 if width>height else .25
+        sharp=.08 if key in ('220','220b') else .14 if key in ('00','24') else .29 if width>height else .25
         graph=(f'[0:v]scale={width}:{height}:flags=lanczos,setsar=1,format=yuv420p,'
                f'unsharp=5:5:{sharp}:3:3:0,eq=contrast=1.014:saturation=1.026[base];'
                '[base][1:v]overlay=format=yuv420:shortest=1[out]')

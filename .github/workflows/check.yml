@@ -29,8 +29,8 @@ jobs:
       - name: Render both languages from the standalone ZIP
         run: |
           python -m zipfile -e docs/pixel-explainer.zip build
-          python build/pixel-explainer/scripts/atlas.py proof 101 105 202b 219 220 --out build/frames
-          python build/pixel-explainer/scripts/atlas.py prompt 220 --part recipe --lang both
+          python build/pixel-explainer/scripts/atlas.py proof 101 105 202b 219 220 220b --out build/frames
+          python build/pixel-explainer/scripts/atlas.py prompt 220 220b --part recipe --lang both
           python build/pixel-explainer/scripts/atlas.py prompt 202b --lang en
           python build/pixel-explainer/scripts/atlas.py prompt 217 --lang zh --part polish
           python build/pixel-explainer/scripts/atlas.py list --search 水墨 --lang zh | grep '212 '

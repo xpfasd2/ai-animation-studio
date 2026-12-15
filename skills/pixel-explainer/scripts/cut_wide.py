@@ -146,6 +146,18 @@ def paper_wake(c,t):
 
 
 def landscape(c,key,t):
+    if key=='220b':
+        if t>=3.5:
+            t = int(t*12+.0001)/12
+            lift = smooth((t-3.58)/.87)
+            rise = smooth((t-4.83)/.71)
+            dt = max(t-4.5,0)
+            x = 439-37*lift-6*rise
+            y = 468-112*lift+19*sin(21*dt)*exp(-8*dt)-15*rise
+            for i in range(5):
+                u,v = x+8+4*i,y+33-i*2.6
+                ink(c,'302621',(u,v),(u+2,v+4.8),w=1.4,a=.9)
+        return
     if key=='220':
         return paper_wake(c,t)
     from cut_air import surface
