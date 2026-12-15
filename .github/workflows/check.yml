@@ -37,6 +37,10 @@ jobs:
           python build/pixel-explainer/scripts/atlas.py render 217 --width 640 --lang zh --out build/wide
           python build/pixel-explainer/scripts/atlas.py review 217 --lang zh --films build/wide --before docs/atlas --out build/comparison --pairs
           test -s build/comparison/pairs/zh/217.mp4
+          python build/pixel-explainer/scripts/finish_cut.py 217 build/wide/zh/217.mp4 --out build/finished/atlas/zh/217.mp4
+          python build/pixel-explainer/scripts/screening.py build/finished --before docs --out build/pair.html
+          python build/pixel-explainer/scripts/screening.py docs --out docs/screening.html
+          git diff --exit-code -- docs/screening.html
           python build/pixel-explainer/scripts/atlas.py review 104 211 217 --films docs/atlas --out build/atlas-review
           test -s build/atlas-review/index.html
           python build/pixel-explainer/scripts/brief.py 54 --lang en --topic "The journey of a seed"

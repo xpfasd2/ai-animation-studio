@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
+CUT_NOTES = json.loads((ASSETS / "cut_notes.json").read_text("utf8"))
 HOME = ASSETS / "atlas"
 FPS, SECONDS = 24, 6
 sys.path[:0] = [str(HOME), str(ASSETS / "stylebook")]
@@ -31,7 +32,7 @@ def catalog():
                 pair = obj[field]
                 if len(pair) != 2 or not all(isinstance(t, str) and t.strip() for t in pair):
                     raise ValueError(f"Expected Chinese and English for {key}/{field}")
-            items[key] = dict(obj, module=path.stem)
+            items[key] = dict(obj, module=path.stem, finish=CUT_NOTES[key])
     return dict(sorted(items.items()))
 
 
@@ -75,6 +76,7 @@ def prompt(item, lang, part="full"):
         markers = " → ".join(f"{n/FPS:.2f} s" for n in frame_ids(item))
         lines.append(("Review at " if j else "逐帧检查 ") + markers)
         lines.append(item["polish"][j])
+        lines.append(item["finish"][j])
         lines.append("Keep the six-second cut, character design, title and music. Compare both editions at these frames."
                      if j else "保留六秒时长、角色造型、片名和配乐。在上述时间点逐帧对照两种语言的版本。")
         return "\n\n".join(lines)

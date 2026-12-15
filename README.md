@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)　|　[Fantasy Express](#fantasy) · [Moving Pictures](#atlas) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
 
-**[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)** · **[▶ 33 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
+**[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)** · **[▶ 33 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)** · **[Review all 97 films frame by frame](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=en)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
 
 <a id="fantasy"></a>
 

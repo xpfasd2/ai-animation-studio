@@ -8,6 +8,7 @@ from pathlib import Path
 SOURCE = Path(__file__).resolve().parents[1] / "assets/directions.json"
 DIRECTIONS = json.loads(SOURCE.read_text(encoding="utf8"))
 INDEX = {item["id"]: item for item in DIRECTIONS}
+CUT_NOTES = json.loads((SOURCE.parent / "cut_notes.json").read_text("utf8"))
 
 
 def fantasy_prompt(item, lang, topic):
@@ -294,6 +295,7 @@ def prompt(key, lang, topic=None, mode="create"):
         direction = look + (" " if not zh else "") + match
     else:
         direction = item["polish_" + lang] + "\n\n" + timing(key, lang, topic)
+        direction += "\n\n" + CUT_NOTES[key][int(lang == "en")]
     if topic:
         check = (
             "沿原片的切点或动作转折核对运动方向、遮挡和声画同步。有人物时检查视线。保留原片已有的语言和版本。"

@@ -5,12 +5,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12740646,
+    "bytes": 12201982,
     "rms_db": [
       -15.29,
       -15.2
     ],
-    "sha256": "4c32eaf366a14f468848b0c79a2c2b3474e8ca2b2f8a7bf71951c4d3fd8866fb"
+    "sha256": "7c71af9655753108141aac812ccdf7b12ffb9fc666a3e845afb4e31ed2456130"
   },
   {
     "file": "en/32.mp4",
@@ -18,12 +18,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12833081,
+    "bytes": 12270056,
     "rms_db": [
       -15.23,
       -15.17
     ],
-    "sha256": "99b30faee4b63e8049f48cde72e93b3b2dc73c6823a7546c813b64e8fbe05b66"
+    "sha256": "63e6b994aed34b762a575a1bafc3e1e2339ff34197895be0754ec72e47b59ba5"
   },
   {
     "file": "en/33.mp4",
@@ -31,12 +31,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12813162,
+    "bytes": 12238625,
     "rms_db": [
       -15.31,
       -15.26
     ],
-    "sha256": "257b9a3474ecd00a208d71d03ff8c242b67a8b2496736da9546ca30224582e02"
+    "sha256": "f87823092a5bd4740bc84c8a8463457d5df71af61ced9a9994f72ed28fde8dfd"
   },
   {
     "file": "en/34.mp4",
@@ -44,12 +44,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12772687,
+    "bytes": 12201206,
     "rms_db": [
       -15.22,
       -15.27
     ],
-    "sha256": "a8d29ce75daea1a6b9a058225e2f26599161312f1a4bbaca6a9adc9ad0b3ba2a"
+    "sha256": "c4faf20603e4cf61f35e6576a2edf5fae229fbceb30f5cebee8069290c57ae1a"
   },
   {
     "file": "en/35.mp4",
@@ -57,12 +57,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12865556,
+    "bytes": 12277281,
     "rms_db": [
       -15.27,
       -15.24
     ],
-    "sha256": "78356cdbd505e59bd7fb39b23ca64e00ba9e47bcfbe92c6c319a154e43f0f426"
+    "sha256": "548df699f7da5c1e383369d4b37ddfc3aebb2088599bdea6d6bd134bb4469239"
   },
   {
     "file": "en/36.mp4",
@@ -70,12 +70,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12801901,
+    "bytes": 12228470,
     "rms_db": [
       -15.38,
       -15.26
     ],
-    "sha256": "8f87e06d4311fa5306045bf746d837f3a498776a754de3e4f4c481bcd8ad271b"
+    "sha256": "d3a52c337dba8e5f182d522eedb6ae2464764d4075fb71b7902be0b3736a6559"
   },
   {
     "file": "en/37.mp4",
@@ -83,12 +83,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12818317,
+    "bytes": 12262447,
     "rms_db": [
       -15.26,
       -15.26
     ],
-    "sha256": "e2dfa74ae2f58af7129b7d4e43705e5675b083e8b628560fea8bc770c11013d1"
+    "sha256": "ad3bc46dc7cd88b6355dc7ed06077aa5922ae8046bee04d984f00f83b2346e90"
   },
   {
     "file": "en/38.mp4",
@@ -96,12 +96,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12818672,
+    "bytes": 12262589,
     "rms_db": [
       -15.3,
       -15.16
     ],
-    "sha256": "9735901a9cfb6886d67f88f14e6cba8c9609dcd749fbb47543e8e22d30708f35"
+    "sha256": "c2a64a4e0c6e5b86459e62d22406a8807c1066b34401053962a61d676bbc4b00"
   },
   {
     "file": "en/39.mp4",
@@ -109,12 +109,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12825873,
+    "bytes": 12275648,
     "rms_db": [
       -15.22,
       -15.18
     ],
-    "sha256": "687ec70ec89889107aa726855948ccdde2861b12dbd359aa83fe6e2df53f5aac"
+    "sha256": "a49603d51d2f74f5c495c5165ef3a5215267b022d8d4eb72a994c1eda7a44cbb"
   },
   {
     "file": "en/reel.mp4",
@@ -122,12 +122,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12827894,
+    "bytes": 12255464,
     "rms_db": [
       -15.29,
       -15.2
     ],
-    "sha256": "037038148d25c5f14ee662a4964543d8693f4b4e1f44fe04312ebc9c3fc499a5"
+    "sha256": "873ce3137b83c9902ab83348fffc5a46976c7e78895ef5fc5b22bbddc009ac24"
   },
   {
     "file": "zh/31.mp4",
@@ -135,12 +135,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12742247,
+    "bytes": 12202102,
     "rms_db": [
       -15.29,
       -15.2
     ],
-    "sha256": "cd78a71e06c20c3bb46161ef417946c13845fc80047db632d9b50f6604f71d5e"
+    "sha256": "f986dc836ae268565edc8963642f0ce23fb875a9d16f445f0a599a05590ed4aa"
   },
   {
     "file": "zh/32.mp4",
@@ -148,12 +148,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12831862,
+    "bytes": 12268944,
     "rms_db": [
       -15.23,
       -15.17
     ],
-    "sha256": "d83afd53b70ccd942d5b402327da33094c94d22358f15b8f3b5cb673af8be7d8"
+    "sha256": "e231caa15da3b65e7eb22884932cde0746010a52dab84c6eb1bc7a784c8ac895"
   },
   {
     "file": "zh/33.mp4",
@@ -161,12 +161,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12813578,
+    "bytes": 12242299,
     "rms_db": [
       -15.31,
       -15.26
     ],
-    "sha256": "3cea481a013bd91f007eec7b63eac52519a7b4466aa41751967347a908df571e"
+    "sha256": "cc0d9802b62147e4a3b1314f2fecfe4ae980340d2156fcbd3d28b3f409531ce5"
   },
   {
     "file": "zh/34.mp4",
@@ -174,12 +174,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12773000,
+    "bytes": 12194338,
     "rms_db": [
       -15.22,
       -15.27
     ],
-    "sha256": "845fb3057bac1d8b1ffd698c2a7b50940f60d0b6c82a11e01a94d21c7f174465"
+    "sha256": "e74b53bce384b3a07a46b59f5f67f1e3aa193345e264eb6bf6026e6ee27487d4"
   },
   {
     "file": "zh/35.mp4",
@@ -187,12 +187,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12843801,
+    "bytes": 12290726,
     "rms_db": [
       -15.27,
       -15.24
     ],
-    "sha256": "217bd0d59743da41f67b26110579737265688c8d64b75e01d86aac196a9af0be"
+    "sha256": "74820468e24e40353873e8d743ec8c850f9fd6178d62296aebb87bef76998d73"
   },
   {
     "file": "zh/36.mp4",
@@ -200,12 +200,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12802083,
+    "bytes": 12223809,
     "rms_db": [
       -15.38,
       -15.26
     ],
-    "sha256": "d260d702ae89c683a06037f377a1b7d6c8dfd7fe984d99cb2fb7c055daa72dab"
+    "sha256": "e5d36c821ea1ad7f62c008a8edd690fe980b7117122706393cdbb1a66708fb8f"
   },
   {
     "file": "zh/37.mp4",
@@ -213,12 +213,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12836575,
+    "bytes": 12266260,
     "rms_db": [
       -15.26,
       -15.26
     ],
-    "sha256": "fbee887b898d6a752b4783ddf61299856aba549660262cc76ccb12f10c45b414"
+    "sha256": "348bb34da56d2a40e2e00c3bf056a13f5dc10720ba3986cee837a4834401dbba"
   },
   {
     "file": "zh/38.mp4",
@@ -226,12 +226,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12818430,
+    "bytes": 12260729,
     "rms_db": [
       -15.3,
       -15.16
     ],
-    "sha256": "68e2f733e72eb59edca32fe18619950684a08b5149d0d8b503eb544a014f6713"
+    "sha256": "704fb1094401de7d3b853ff04c6711094c6716a084d9e4388bd82d1055925047"
   },
   {
     "file": "zh/39.mp4",
@@ -239,12 +239,12 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12827019,
+    "bytes": 12264312,
     "rms_db": [
       -15.22,
       -15.18
     ],
-    "sha256": "df8587e1d9fec24702824f6a06d41bc8610c8ccd658babdb84f93753c12110b1"
+    "sha256": "bf7c381efc2855026d3cb3e9323237e212b3476d656301b9046dae6b179df5a4"
   },
   {
     "file": "zh/reel.mp4",
@@ -252,11 +252,11 @@
     "frames": 1080,
     "seconds": 36,
     "fps": 30,
-    "bytes": 12829383,
+    "bytes": 12261075,
     "rms_db": [
       -15.29,
       -15.2
     ],
-    "sha256": "6ce3c2e8de30f8d6041a9fc0b49759d4558cc7802731bee11aea715f97b6684b"
+    "sha256": "5c22a4d2f80a3f5d82a96c68680f802da4e7e13c573f84f34f0569ba522d6048"
   }
 ]

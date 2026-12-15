@@ -5,6 +5,7 @@ const copy = {
     fantasy: 'Fantasy 3D · 20',
     moonbound: 'Moonbound · 9',
     studio: 'Prompt Studio',
+    screening: 'Frame review · 97 films',
     filmPrompt: 'Prompt ↗',
     more: 'More experiments',
     moon: 'A banana in the sky?',
@@ -49,6 +50,7 @@ const copy = {
     fantasy: '魔幻 3D · 20 部',
     moonbound: '奔月计划 · 9 部',
     studio: '提示词工坊',
+    screening: '逐帧放映厅 · 97 部',
     filmPrompt: '提示词 ↗',
     more: '换个问题试试',
     moon: '月亮怎么像香蕉？',
@@ -119,6 +121,7 @@ function render() {
   if ($('#fantasy')) $('#fantasy').href = 'fantasy/index.html?lang=' + lang;
   if ($('#moonbound')) $('#moonbound').href = 'night/index.html?lang=' + lang;
   $('#prompts').href = promptUrl();
+  $('#screening').href = 'screening.html?lang=' + lang;
   document.title = 'AI Animation Studio · ' + t('can') + ' ' + t('worlds');
   all('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   all('[data-lang]').forEach(el => el.setAttribute('aria-pressed', el.dataset.lang === lang));

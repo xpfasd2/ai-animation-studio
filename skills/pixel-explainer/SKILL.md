@@ -19,6 +19,12 @@ Answer in the user's language. Resolve commands below from this skill directory.
 - **Polish an existing animation.** Inspect the original and keep a baseline. Read the [shot checklist](references/field-guide.md). Identify the least legible action, then check the lead-in, contact and recovery. Anchor hands, feet, joints and shadows in scene coordinates. Preserve duration, languages, sound and unrelated shots unless the request changes them. Re-render affected variants and inspect both cuts at normal speed and on matched frames. With only a flattened movie, distinguish edits to the supplied pixels from reconstruction of the source scene.
 - **Localize.** Preserve scene IDs and timing. Translate labels, titles, artwork containing text, dialogue, numbers and captions. See the [English](assets/soda/en.json) and [Chinese](assets/soda/plan.json) plans. Confirm that changing language keeps the same action in view.
 
+## Finish and review a complete collection
+
+- For a request covering **all films**, count published paths per language, including both reels and both bonus films. The complete showcase has 97 titles and 194 MP4s. Keep the original edits, languages and audio unless the brief changes them.
+- For the bundled scenes, follow [shot finishing](references/finishing.md). Start from clean masters. Use `python scripts/finish_cut.py 51 masters/fantasy/zh/51.mp4 --out revised/fantasy/zh/51.mp4` once per matching master. This adds timed effects in screen space. For changes in acting, geometry, camera or narrative, revise the renderer first.
+- For a combined portrait and landscape review, run `python scripts/screening.py revised --before previous --out review.html`. Omit `--before` for one set. Compare the marked frames, then watch at normal speed. Check audio, frame count, bilingual coverage and layout separately. The page lists only existing movies.
+
 ## Preview, render and compare
 
 Use the same Python 3.12 environment throughout. Before a large render, run `python scripts/films.py doctor 22 31-32 moon` with the requested IDs. It checks only the selected renderers and makes no installations. Install `scripts/requirements.txt` for the illustrated sets. For fantasy, install `assets/fantasy/requirements.txt` and use Edge or `python -m playwright install chromium`. On Ubuntu the illustrated renderer uses libgl1 and libegl1. Install a local CJK font such as Noto Sans CJK SC for Chinese.

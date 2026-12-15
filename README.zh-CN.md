@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**　|　[幻境列车 · 魔幻 3D](#fantasy) · [流动画册](#atlas) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
 
-**[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)** · **[▶ 流动画册 33 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
+**[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)** · **[▶ 流动画册 33 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)** · **[97 部逐帧看细节](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=zh)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
 
 <a id="fantasy"></a>
 

@@ -96,7 +96,7 @@ EN = """# AI Animation Studio
 
 **English** · [简体中文](README.zh-CN.md)　|　[Fantasy Express](#fantasy) · [Moving Pictures](#atlas) · [Moonbound](#moonbound) · [Science](#gallery) · [Bonus](#bonus) · [Get started](#start)
 
-**[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)** · **[▶ 33 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
+**[▶ 64 vertical films](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=en&auto=1)** · **[▶ 33 widescreen films and prompts](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=en&auto=1)** · **[Review all 97 films frame by frame](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=en)**　Select a cover to watch. Open **EN** or **中文** for the MP4.
 
 @GALLERY@
 
@@ -213,7 +213,7 @@ ZH = """# AI 动画生成工作室
 
 [English](README.md) · **简体中文**　|　[幻境列车 · 魔幻 3D](#fantasy) · [流动画册](#atlas) · [奔月](#moonbound) · [科普](#gallery) · [番外](#bonus) · [快速上手](#start)
 
-**[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)** · **[▶ 流动画册 33 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
+**[▶ 竖屏 64 部连播](https://xpfasd2.github.io/ai-animation-studio/watch/?id=40&lang=zh&auto=1)** · **[▶ 流动画册 33 部连播与提示词](https://xpfasd2.github.io/ai-animation-studio/atlas/?lang=zh&auto=1)** · **[97 部逐帧看细节](https://xpfasd2.github.io/ai-animation-studio/screening.html?lang=zh)**　点封面看完整视频，点 **中文** 或 **EN** 直接打开 MP4。
 
 @GALLERY@
 

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Animation Studio · Screening room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111315;color:#fcf8ec;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:20px 4vw}header,nav,section,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between}header{border-bottom:1px solid #38393b;padding-bottom:14px}
+strong{font-size:13px;letter-spacing:.16em;color:#ffc16b}button,select{background:#24272c;border:1px solid #414449;color:inherit;font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;cursor:pointer}
+select{flex:1;min-width:0;font-size:16px}button:hover,select:hover{border-color:#ffd698}button[aria-pressed=true],#play{background:#ffca7a;color:#221807;border-color:#ffca7a}
+nav{margin:16px 0}article{display:flex;justify-content:center;gap:12px}figure{margin:0;min-width:0;flex:1;position:relative}
+video{display:block;width:100%;max-height:57vh;aspect-ratio:9/16;object-fit:contain;background:#08090a;border-radius:10px;cursor:pointer}
+.wide video{aspect-ratio:16/9}figcaption{text-align:center;font-size:14px;color:#ffce83;margin:0 0 6px}
+section{margin:12px 0}input{flex:1;min-width:70px;accent-color:#ffc16b;cursor:pointer}
+output,small{font:14px ui-monospace,monospace;color:#c6ccd1}aside{padding:14px 18px;background:#1d2024;border-radius:12px}p{margin:10px 0 0;color:#ece8dc}aside button{font-variant-numeric:tabular-nums;background:#30343b;padding:6px 10px}
+a{color:#ffca7a;text-decoration:none}footer{margin:16px 0;font-size:14px}#error{color:#ff9980}
+@media(max-width:640px){main{padding:12px}article{gap:5px}strong{font-size:11px}button{padding:8px 10px}aside{padding:12px}input{order:-1;flex-basis:100%}output{margin-left:auto;font-size:12px}section{gap:6px}p{font-size:14px}}
+</style>
+<main>
+<header><strong>AI ANIMATION STUDIO</strong><div><button id="zh">中文</button> <button id="en">EN</button></div></header>
+<nav><button id="prev">←</button><select id="pick"></select><button id="next">→</button></nav>
+<article id="stage">
+<figure id="pair"><figcaption id="old"></figcaption><video muted playsinline preload="auto" id="left"></video></figure>
+<figure><figcaption id="current"></figcaption><video playsinline preload="auto" id="right"></video></figure>
+</article>
+<section>
+<button id="play"></button><button id="minus">−1f</button><button id="plus">+1f</button><button id="speed">0.5×</button>
+<input type="range" id="seek" min="0" value="0" step="1"><output id="clock"></output>
+</section>
+<aside><div id="cues"></div><p id="notes"></p><div id="error" role="alert"></div></aside>
+<footer><small id="index"></small><a id="open"></a></footer>
+</main>
+<script>
+const films=__FILMS__;
+const $=id=>document.getElementById(id), v=$('right'), b=$('left'), pick=$('pick'), seek=$('seek');
+const params=new URLSearchParams(location.search);
+let i=Math.max(0,films.findIndex(x=>x.key===params.get('id'))), lang=params.get('lang')==='en'?'en':'zh';
+let film, paired, slow=false, pending=0;
+const tr=(zh,en)=>lang==='zh'?zh:en;
+function sync(force){
+  if(!paired || b.readyState<1)return;
+  if(force || Math.abs(b.currentTime-v.currentTime)>.07)b.currentTime=v.currentTime;
+}
+let animation;
+function tick(){
+  cancelAnimationFrame(animation);
+  const f=Math.min(+seek.max,Math.round(v.currentTime*film.fps));
+  seek.value=f;
+  $('clock').textContent=(f/film.fps).toFixed(2)+' s · '+f+'f';
+  $('play').textContent=v.paused?tr('播放','Play'):tr('暂停','Pause');
+  if(!v.paused){sync(false);animation=requestAnimationFrame(tick)}
+}
+function jump(frame){
+  v.pause();
+  pending=Math.max(0,Math.min(frame,+seek.max));
+  if(v.readyState){
+    v.currentTime=pending/film.fps;
+    sync(true);tick();
+  }
+}
+function toggle(){
+  if(!v.paused){v.pause();return}
+  if(v.ended || +seek.value>=+seek.max)jump(0);
+  v.play().catch(e=>{if(e.name!=='AbortError')$('error').textContent=e.message});
+}
+function show(frame=0){
+  v.pause();b.pause();
+  film=films[i];pending=frame;
+  if(!film[lang])lang=film.zh?'zh':'en';
+  document.documentElement.lang=lang;
+  const j=Number(lang==='en'), [url,other]=film[lang];
+  for(const l of ['zh','en']){
+    $(l).setAttribute('aria-pressed',lang===l);$(l).disabled=!film[l];
+  }
+  pick.replaceChildren(...films.map(x=>new Option(x.key+'  ·  '+x.title[j])));
+  pick.selectedIndex=i;
+  paired=!!other;$('pair').hidden=!paired;
+  $('stage').className=film.folder==='atlas'?'wide':'';
+  $('old').textContent=tr('上一版','Previous');
+  $('current').textContent=paired?tr('精修版','Revised'):'';
+  $('current').hidden=!paired;
+  $('error').textContent='';
+  $('notes').textContent=film.notes[j];
+  $('index').textContent=(i+1)+' / '+films.length+'   ·   '+film.fps+' fps';
+  $('open').href=url;$('open').textContent=tr('打开视频 ↗','Open MP4 ↗');
+  for(const [id,zh,en] of [['prev','上一部','Previous film'],['next','下一部','Next film'],['pick','选片','Film'],['seek','定位帧','Seek frame'],['plus','下一帧','Next frame'],['minus','上一帧','Previous frame']]){
+    $(id).setAttribute('aria-label',tr(zh,en));$(id).title=tr(zh,en);
+  }
+  $('cues').replaceChildren(...film.frames.map(f=>{
+    const btn=document.createElement('button');btn.textContent=(f/film.fps).toFixed(2)+' s';
+    btn.onclick=()=>jump(f);return btn;
+  }));
+  seek.max=9999;seek.value=0;
+  if(paired)b.src=other;
+  v.src=url;
+  for(const video of [v,b])video.defaultPlaybackRate=video.playbackRate=slow?.5:1;
+  if(/^https?:$/.test(location.protocol))history.replaceState(null,'','?id='+film.key+'&lang='+lang);
+  tick();
+}
+v.onloadedmetadata=()=>{seek.max=Math.round(v.duration*film.fps)-1;if(pending)jump(pending);else tick()};
+b.onloadedmetadata=()=>sync(true);
+v.onplaying=()=>{if(paired){sync(true);b.play().catch(()=>{})}tick()};
+v.onpause=()=>{b.pause();sync(true);tick()};
+v.onwaiting=()=>b.pause();
+for(const m of [v,b]){
+  m.onclick=toggle;
+  m.onerror=()=>{$('error').textContent=tr('无法读取视频，请检查文件路径。','Cannot load movie. Check its path.')};
+}
+$('play').onclick=toggle;
+$('speed').onclick=()=>{
+  slow=!slow;v.playbackRate=b.playbackRate=slow?.5:1;
+  $('speed').setAttribute('aria-pressed',slow);
+};
+$('minus').onclick=()=>jump(+seek.value-1);
+$('plus').onclick=()=>jump(+seek.value+1);
+seek.oninput=()=>jump(+seek.value);
+pick.onchange=()=>{i=pick.selectedIndex;show()};
+$('next').onclick=()=>{i=(i+1)%films.length;show()};
+$('prev').onclick=()=>{i=(i+films.length-1)%films.length;show()};
+for(const l of ['zh','en'])$(l).onclick=()=>{lang=l;show(+seek.value)};
+show();
+</script></html>
