@@ -1,7 +1,7 @@
 Backlit Storybook Fantasy · A Bow from the Canopy
 
-Landscape 16:9. Sunlight sifts into a deep turquoise forest. A tiny caped explorer sits on a log at left, palm lifted to a golden butterfly. A giant amber owl with paired catchlights leans in at right. Paint its ear tufts in backlit clusters of strokes. Let a brook sparkle below. Wrap the talons around bark and line amber irises with fine radial strokes.
+Landscape 16:9. Sunlight sifts into a deep turquoise forest. A tiny caped explorer sits on a log at left, palm lifted to a golden butterfly. A giant amber owl with paired catchlights leans in at right. Paint its ear tufts in backlit clusters of strokes. Let a brook sparkle below. Wrap the talons around bark and line amber irises with fine radial strokes. Overlap scalloped breast feathers and bar the flight feathers in ochre.
 
-6 seconds, 24 fps. 0–2s lift the butterfly from the palm while the owl tilts its head. 2–4s anchor the talons on the log while the owl bows after the butterfly, blinks and reopens its eyes. 4–6s tuck the wings closer, keeping the gaze on the butterfly.
+6 seconds, 24 fps. 0–2s the butterfly rises from the palm and the owl tilts its head. 2–4s bow on planted toes, spreading the wings unevenly for balance as the owl blinks. 4–6s fold the wings in layers while following the butterfly.
 
-Avoid blown highlights, drifting pupils or changing the scale of the explorer against the log.
+Avoid floating talons, rigid wing flips or losing sight of the butterfly after a blink.

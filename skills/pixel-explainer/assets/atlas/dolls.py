@@ -316,8 +316,10 @@ def background(key):
                 for j in range(3):
                     curve(x,j*8,x+162,165+j*9,x+322,j*8,'edb96b',3)
             for x in range(415,960,76):
-                line(x,0,x,r.randint(112,190),'d7984f')
-                star(x,152+37*sin(x),r.uniform(10,22),'ebb766',.35,5)
+                y=112+36*sin(x)
+                line(x,0,x,y,'d7984f')
+                ball(x,y-15,3,4,'dfbe7d')
+                star(x,y,r.uniform(10,18),grad(x-7,y-11,x+7,y+15,'c28851','ffe6a6','a96831'),.35,5)
             for i in range(12):
                 box(0,510-i*9,960,9,vgrad(510-i*9,9,'a96734','623114','2a101a'))
             box(0,411,960,83,vgrad(411,83,'8e4d32','bb7548','7b402e'))
@@ -332,13 +334,26 @@ def background(key):
 
 def bird(t,x,y,size,f,flap=0,wool=True):
     with at(x,y,0,-size,size):
+        tuck=rise(t,3.6,4.1) if wool else 0
+        if wool:
+            with at(-7,-16,flap+33):
+                for j in range(3):
+                    rope(-17,0,-71+7*j,-13+11*j,17,'93302c')
         for k in [-1,1]:
-            rope(k*14,28,k*22,64,7,'a55429')
-            rope(k*22,63,k*22+19,63,7,'be722c')
+            toe=k*22-19*tuck
+            rope(k*14,28,toe,63-6*tuck,7,'a55429')
+            rope(toe,63-6*tuck,toe+19,63-7*tuck,7,'be722c')
+            curve(toe+8,62-6*tuck,toe+17,57-7*tuck,toe+22,65-6*tuck,'ffbf67',2.6)
         with at(-42,14,12*sin(5*t)):
             rope(-45,-27,0,6,16,f);rope(-42,-3,0,7,14,f)
         ball(0,6,58,50,f,.88 if wool else 0)
         ball(25,14,32,35,'ffd99a',.67 if wool else 0)
+        if wool:
+            chain('M7 41 Q35 66 54 27','fff1d6',2.6)
+        else:
+            oval(25,14,32,35,'fee683',1.5)
+            star(26,27,12,'af672b',.16,6)
+            ball(26,27,6,6,'45a396')
         ball(20,-35,45,42,f,.9 if wool else 0)
         with at(58,-31):
             chirp=max(0,sin(8*t))**2
@@ -350,6 +365,10 @@ def bird(t,x,y,size,f,flap=0,wool=True):
         curve(2,-70,35,-89,57,-54,'fff4b6',1.6,.68)
         glow(-31,14,59,41,'36172b',.72)
         with at(-5,-6,flap):
+            for j in range(3):
+                with at(-14,j*6,-8+j*8):
+                    ball(-42,1,41-j*5,12,mix(f,'581e2b' if wool else '11365b',.42),.84 if wool else 0)
+                    curve(-79+j*5,1,-62,-13,-28,-6,'ffa87d' if wool else 'f7da8b',1.8)
             ball(-34,7,44,21,mix(f,'2d2345',.31),.8 if wool else 0)
             for j in range(4):
                 curve(-61+14*j,0,-57+14*j,19,-46+14*j,5,'ffdb98',2)
@@ -360,6 +379,8 @@ def bird(t,x,y,size,f,flap=0,wool=True):
                 oval(-34,7,44,21,'f7c672',2.3)
                 curve(-65,-5,-36,-18,-12,-8,'d9ffee',3,.78)
                 ball(-7,7,8,8,'c6893d')
+                ball(-7,7,4,4,'95e1d0')
+                curve(-57,14,-50,19,-33,19,'78f2e8',2.5,.72)
         if wool:
             fibers(0,6,58,50,96,8);fibers(20,-35,45,42,80,7)
             for j in range(3):
@@ -374,9 +395,12 @@ def felt(t):
     C.drawImage(background('102'),0,0)
     t=int(t*12)/12
     r=random.Random(6)
+    C.save()
+    C.clipRect(sk.Rect.MakeXYWH(35,0,890,461))
     for k in range(110):
         x,y=r.uniform(0,950),r.uniform(0,580)
         oval(x+12*cos(t*2+x),(y+t*(27+k))%580-20,2+k%4,2+k%4,'fff8e2',o=.72)
+    C.restore()
 
     breath=sin(t*3)
     leap=rise(t,1.83,2.91);fly=rise(t,3.48,4.86)
@@ -409,6 +433,21 @@ def felt(t):
         if a>.2:ball(42,57,9,11*a,'6d2e29')
         ball(-96,46,24,24,'f5b525',.78)
         fibers(-96,46,25,25)
+        # A sewn-on rosette, with thread crossing the centre button.
+        with at(-107,-43,-7+5*breath):
+            for n in range(6):
+                with at(0,0,60*n):
+                    ball(0,-17,10,17,'ffda77',1)
+                    curve(-2,-13,1,-21,0,-27,'fff1b6',2.5)
+            ball(0,0,13,13,'277879',.35)
+            for sign in [-1,1]:line(-5,5*sign,5,-5*sign,'ffeaba',2.5)
+    with at(203,342,14+4*breath):
+        rope(0,0,0,81,44,'d98924')
+        for j in range(8):
+            curve(-19,12+j*9,0,18+j*9,19,12+j*9,'ffe088',3)
+        for j in range(7):
+            x=-17+j*6
+            rope(x,86,x+3*sin(t*3+j*.35),106+5*cos(j*3),5,'f3b73f')
     for y in [310+2*breath,343+2*breath]:
         with at(293,y,-6):
             ball(0,0,151,34,'ebaa31',1)
@@ -428,9 +467,11 @@ def felt(t):
     if leap:
         bx=566+19*leap+114*fly
         by=395-77*leap-139*fly-48*a-27*sin(pi*fly)+6*sin(t*5)*fly
+        by+=12*exp(-((t-3.5)/.16)**2)+5*sin(t*14+.6)*fly
+        flap=13*sin(t*9)*leap+(65*sin(t*14)-9)*rise(t,3.42,3.87)
         with at(0,0):
             C.clipRect(sk.Rect.MakeXYWH(0,0,960,390))
-            bird(t,bx,by,.49+.47*leap,'c9352e',(-8+61*sin(14*t))*fly)
+            bird(t,bx,by,.49+.47*leap,'c9352e',flap)
     with at(566,356,rock):
         shape=edge+' Q54 66 0 66 Q-55 66-57 0Z'
         P(shape,rad(36,0,97,'fffdeb','e3ccac','897168'))
@@ -441,7 +482,7 @@ def felt(t):
     rebound=sin(pi*rise(t,3.2,3.62))
     capX=566+186*(1-(1-u)**2.5)+21*rise(t,3.2,3.64)
     capY=356+110*u-730*u*(1-u)-17*rebound
-    glow(capX,465,96,14,'3b1d29',.62*u)
+    glow(capX,465,96,14,'3b1d29',.76*rise(capY,337,466))
     with at(capX,capY,rock+360*rise(u,.02,1)+12*rebound):
         top=edge+' C54-111-56-114-57 0Z'
         if not leap:
@@ -451,6 +492,7 @@ def felt(t):
             for j in range(6):oval(-34+12*j,12+6*sin(j*5),3,4,'bb9078')
         else:
             P(top,rad(26,-61,90,'fffbe6','faedd7','dfc5ac','70525a'))
+            with at(0,-3):P(edge,'fffce9',3)
         if leap:P(top,grain(1),o=.62)
         P(edge,'95725a',2.6,rise(t,1.22,1.77))
         for x,y in [(-24,-20),(3,-59),(11,-27),(-33,-39),(37,-42)]:
@@ -460,6 +502,8 @@ def felt(t):
         for i in range(13):
             with at(459+i*17,383+30*sin(i*pi/12)+j*15,21-i*4+(-1)**j*23):
                 ball(0,0,16,10,'ca8841',1)
+                curve(-11,0,-4,-8,12,-1,'ffcf88',1.7,.63)
+                curve(-10,4,-3,-3,9,4,'652c19',1.3,.45)
     with at(342,467,-5-breath):
         ball(0,0,135,62,'146468',1)
         chain('M-121-10 Q-110 56 106 22','ffda8c',3)
@@ -507,8 +551,10 @@ def clay(t):
         oval(49,68,27,11+17*jump,'3f171d')
         oval(50,73+14*jump,13,5,'ed7b66')
         for side in (-1,1):
-            with at(57,32,0,side,1):
+            with at(57,32,side*6*sin(t*8)*jump,side,1):
                 P('M-8 1 Q9-13 33-3 Q72 16 78-26 Q99 26 54 27 Q20 34-8 1',vgrad(-22,54,'855340','452726','160f18'))
+                for j in range(3):
+                    curve(17,5*j,68,25+6*j,77,-9+8*j,'db9d62',1.7,.47)
         with at(80,9,14):
             P('M-27-21 Q9-38 113-1 Q133 9 104 18 Q-13 45-27 16Z',vgrad(-27,61,'f6bc6f','f07b37','b44425','68271d'))
             line(13,-14,69,-7,'ffcb85',4)
@@ -523,6 +569,11 @@ def clay(t):
         ball(x,356,13,13,'985125')
         for dx in [-4,4]:oval(x+dx,356,2,2,'422531')
     pocket='M172 455 Q217 463 268 451 L263 513 Q223 542 180 516Z'
+    with at(231,465,15):
+        rope(0,0,0,-72,13,'a95f39')
+        ball(0,-78,16,22,'c0723b')
+        oval(0,-78,10,15,'84411a')
+        curve(0,-62,13,-68,8,-84,'ffcf77',1.8)
     P(pocket,grad(166,471,258,480,'9f521e','f7bb4a','d88029'))
     chain(pocket,'ffe593',2.5)
     for j in range(4):
@@ -532,13 +583,14 @@ def clay(t):
         rope(-24,0,142,32,45,'da8854')
         rope(-31,-3,50,13,72,'cc472e')
         rope(42,-15,29,42,31,'ffdeb4')
-        with at(160,32,-24*jump):
+        with at(146,32,-24*jump+13*sin(t*13)*rise(t,2.47,2.78)*(1-rise(t,3.24,3.5))):
             for i in range(4):
                 rope(-1,11*i-17,46+15*sin(i),-41+i*22,15,'e08a55')
             ball(0,0,36,28,'df8650')
             rope(-9,-12,10,-45,17,'eb9558')
     # One transform for handle, rivets, grip and rim, with recoil at each catch.
     tilt=8*exp(-((t-.89)/.27)**2)-6*exp(-((t-1.2)/.15)**2)
+    tilt-=5*exp(-((t-4.0)/.12)**2)
     for start in [3.5,5.34]:
         v=max(0,t-start)
         tilt+=8*sin(13*v)*exp(-5*v)
@@ -554,6 +606,8 @@ def clay(t):
         ball(0,1,156,33,'50312b');oval(0,-11,151,24,'281a1c')
         oval(0,-11,149,24,'d5ad84',4)
         glow(0,-8,134,29,'040516',1-jump)
+        oval(0,-10,116,17,'bd7652',1.4,.67)
+        glow(30*jump,-6,122-47*jump,18,'000007',.98-.69*jump)
         for x in [-132,-118]:ball(x,-8,4,4,'ad917c')
         curve(-107,19,0,43,116,17,'ce8362',3,.68)
     # Foreshorten the pancake around its horizontal axis, exposing the reverse.
@@ -565,15 +619,25 @@ def clay(t):
         ball(0,-4,103,10+30*abs(turn),'ed9838')
         with at(0,-5,0,1,abs(turn)+.06):
             ball(0,0,102,37,'f6bd5c')
+            oval(0,0,96,33,'ae5128',3,.67)
+            curve(-74,-17,-39,-39,34,-28,'fff29d',2,.77)
             for i in range(23):
                 x=sin(i*17)*84
                 oval(x,cos(i*11)*(22-.09*abs(x)),2+i%5,2+i%3,'a25022',o=.57)
             if (first and turn<0) or (not first and turn>0):
                 for x in [-26,26]:
-                    ball(x,-5,10,13,'3c2525')
-                    oval(x+2,-10,3,3,'ffedcb')
+                    wink=blink(t,3.08) if x<0 else 1
+                    ball(x,-5,10,13*wink,'3c2525')
+                    oval(x+2,-5-5*wink,3,3*wink,'ffedcb')
+                    curve(x-8,-4,x,-11,x+8,-4,'532523',3,1-wink)
                     glow(x*1.65,8,15,9,'f65234',.86)
                 curve(-12,6,0,19,12,6,'6e301d',4)
+                # A folded pat of butter on the reverse catches up with the turn.
+                with at(48,-25-4*sin(t*14)*jump,8*sin(t*9)):
+                    oval(0,5,24,9,'b15b21',o=.72)
+                    box(-19,-13,38,19,'dd8f23',5)
+                    box(-19,-17,38,17,vgrad(-17,16,'fffbd0','ffde62'),5)
+                    line(-12,-13,7,-13,'fffdec',3)
                 for side in [-1,1]:
                     with at(81*side,2,0,side,1):
                         wave=sin(14*t)*24 if side<0 else 0
@@ -581,6 +645,12 @@ def clay(t):
                         with at(30,-14,16+wave):
                             rope(0,0,5,-26,9,'df8b3f')
                             ball(5,-28,10,11,'efa845')
+                            for j in (-1,0,1):
+                                rope(5+j*6,-33,5+j*10,-39-5*(j==0),6,'ffbc56')
+    with at(627,surface,tilt):
+        P('M-151-10 C-151 22 151 22 151-10 L151-4 C124 45-120 45-151-4Z',vgrad(10,25,'784131','312129','754531'))
+        P('M-151-10 C-151 22 151 22 151-10','ffd8ac',3)
+        curve(-107,19,0,43,116,17,'ce8362',3,.68)
     for i in range(16):
         q=(u+i*.016)%1
         oval(627+sin(i*18)*161*q,357-(87+40*cos(i*7))*4*q*(1-q),2,3,'fff1c3',o=jump)
@@ -613,9 +683,21 @@ def gothic(t):
     swing=22*sin(5.6*ring)*exp(-.91*ring)
     gleam=exp(-((t-4.22)/.21)**2)
     r=random.Random(694)
+    C.save()
+    for left,right in ((350,497),(512,837),(852,887)):
+        with at(left,0):
+            C.clipRect(sk.Rect.MakeWH(right-left,376))
+            for j in range(5):
+                x=(right-left)*(.1+j*.2)
+                y=(j*124+67*t+sin(3*t+j)*6)%395
+                line(x,y-37,x-2,y,'bae8ff',1,.43)
+                oval(x-2,y,2.4,5,'4a7195')
+                curve(x-3,y-2,x-6,y+6,x,y+3,'e5ffff',1.3)
+    C.restore()
     for k in range(230):
         x=r.uniform(350,887)
         y=(r.random()*365+t*r.uniform(8,45))%365
+        if 496<x<514 or 836<x<854:continue
         line(x,y,x-1,y+r.uniform(2,19),'d9faff',.8,.42)
         oval(x-1,y+4,1.1,2,'d3f5ff',o=.6)
     for x in [86,153]:
@@ -649,8 +731,13 @@ def gothic(t):
     for i in range(3):
         curve(211,329+i*18,342,445+i*31,392,346+i*17,vgrad(322,109,'391321','963a33','4a1726','2b131e'),39)
     ball(355,416,23,24,'c38942');star(355,416,17,'452023',0,8)
+    ball(355,416,9,9,'af2539');oval(359,412,3,2,'ffe1a6')
+    for j in range(2):
+        curve(213,376,239,491-29*j,355,416,'e6ba75',1.9)
+        ball(213,376,9,9,'bf7b35')
     # An automaton raven carries a brass key
     glow(723,466,159,17,'150e1a',.94)
+    rope(528,472,967,472,15,'99623c')
     for x in [678,733]:
         rope(x+4,413,x,462,12,'845e4d')
         for j in range(3):
@@ -659,11 +746,17 @@ def gothic(t):
     with at(691,309,-7-2*sin(t*2),-1,1):
         P('M-19 3 Q-95 12-208 126 Q-216 138-185 138 L-49 114Z',silk(-214,190,'28314b'))
         ball(-29,32,101,107,'1e293e')
-        for i in range(6):
-            with at(-33,0,-15-i*7):
-                ball(-54+i*4,9*i-5,76-i*5,15,'303750')
-                curve(-122+i*9,9*i-6,-68+i*4,9*i-25,-22,9*i-8,'acd4fe',1.8,.42)
-                curve(-115+i*9,9*i-5,-65,9*i-11,-20,9*i,'bfcff8',1,.41)
+        spread=sin(pi*lift)+.18*sin(8*ring)*exp(-ring)
+        with at(-52,13,31*spread):
+            for i in range(6):
+                with at(0,0,7-i*(11+2*spread)):
+                    blade='M8-4 Q-34-35-133 0 Q-111 22-40 18 Q-2 16 8-4Z'
+                    P(blade,vgrad(-14,34,'6998aa','374662','1b2139','101728'))
+                    P(blade,'8cc7e3',1.2,.66)
+                    curve(-123,0,-55,9,1,-2,'c2eaff',1.5,.7)
+                    for j in range(4):
+                        x=-111+j*13
+                        line(x,2,x+14,9+j,'9ec8da',1,.52)
         ball(-52,13,18,18,'ba7f44');ball(-52,13,13,13,'182538')
         star(-52,13,12,'efc37c',lift,8)
         for j in range(5):
@@ -680,6 +773,8 @@ def gothic(t):
                 for n in (-1,1):
                     oval(n*12,14,7,10,'e09f5c',3)
                 oval(0,14,13,17,'e9ae60',5)
+                curve(-11,6,-5,-5,6,0,'fff4b5',2.2)
+                ball(0,17,6,6,'378691')
                 rope(0,30,0,99,10,'d18a43')
                 for j in [77,93]:rope(0,j,17,j,7,'ce9042')
                 glow(0,62,75,101,'ffbe52',lift*.58)
@@ -688,6 +783,9 @@ def gothic(t):
                 line(3,46,3,62,'fff3cf',1.5)
                 glow(15,78,57,57,'ffe482',gleam)
                 star(15,78,26*gleam,'fff3bd',t*.7)
+            # The tip occludes the upper arc of the moving key bow.
+            P('M64 6 Q111 4 128 30 Q116 18 84 18Z',vgrad(6,22,'6b7a91','243148','0d172b'))
+            curve(78,9,110,10,125,26,'d1e6fb',1.3)
     box(519,472,464,83,silk(519,448,'3d221f'),13)
     for x in (555,904):
         box(x-15,478,30,63,silk(x-15,30,'ab6a42'),4)
@@ -695,7 +793,6 @@ def gothic(t):
     box(670,479,69,62,silk(670,69,'bb803e'),12)
     ball(705,499,9,9,'241323')
     P('M703 502 L697 519 L712 519 L707 502Z','27131d')
-    rope(528,472,967,472,15,'99623c')
     box(0,0,960,540,grain(0),o=.27)
     glow(876,25,400,490,'8cbfff',.18)
     glow(45,278,310,290,'ffaa57',.15)
@@ -705,7 +802,7 @@ def theatre(t):
     C.drawImage(background('211'),0,0)
     t=int(t*14)/14
     turns=sum(rise(t,b,b+.3) for b in [.26,.86,1.46])
-    press=sin(pi*turns)**2
+    press=min(1,1.34*sin(pi*turns)**2)
     k=rise(t,1.76,2.63)
     out=rise(t,2.42,3.28)
     dt=max(0,t-3.28)
@@ -727,15 +824,21 @@ def theatre(t):
     P('M133 359 Q180 340 246 423 Q283 347 320 351 L279 486 L238 444 L191 483Z',silk(149,171,'29616a'))
     chain('M133 359 L191 483 L238 444 L279 486 L320 351','deac51',2)
     for i in range(3):ball(246,448+i*32,10,10,'cc8b37')
-    with at(358+9*press-19*k,407,-10+16*k):
+    # At full depression the index pad ends at the button's near edge.
+    with at(344+16*press-19*k,409,-10+16*k):
         rope(-21,-28,117,19,68,'174451')
         rope(98,-8,90,42,21,'e2a045')
         ball(132,21,44,28,'eba172')
         for j in range(3):rope(149,12+j*10,181-j*10,10+j*13,13,'f2ae83')
         rope(123,10,147,-8,19,'ebb080')
         curve(101,1,98,23,93,37,'ffe2a6',2)
+        oval(177,8,5,3,'ffcea7',o=.84)
+        for j in range(3):line(84-j,-10+j*17,81-j,1+j*17,'ffdb92',2)
+        ball(81,20,7,7,'c39559')
+        ball(81,20,4,4,'57b5ae')
     # Spring-driven brass songbird
     glow(670,466,204,31,'190b15',.94)
+    box(555,313,205,16,'341627',7)
     with at(761,323,k*107):
         box(-210,-30,212,40,silk(-210,215,'a42b35'),8)
         box(-210,-5,212,10,silk(-210,215,'d49d53'),2)
@@ -743,18 +846,34 @@ def theatre(t):
         for j in range(5):star(-170+j*34,-17,6,'ffdb84',.2,5)
     # The platform under the toes travels with the top coil.
     if out>.001:
+        C.save()
+        C.clipRect(sk.Rect.MakeXYWH(0,0,960,324))
         y=439-236*out-30*bounce
         base=y+62
         if base<329:
-            for i in range(8):
-                yy=base+(329-base)*i/8
-                oval(658,yy,23,7,'774026',6)
-                oval(658,yy,23,7,'f5b850',3.7)
-                curve(643,yy+5,658,yy+9,673,yy+5,'fff3aa',1.6)
+            # Trace a single wire and alternate the front and rear of each turn.
+            pitch=(326-base)/6
+            for i in reversed(range(6)):
+                yy=base+i*pitch
+                curve(634,yy,658,yy-13,682,yy+.5*pitch,'6f3820',6)
+                curve(634,yy,658,yy-13,682,yy+.5*pitch,'c78338',3.8)
+                curve(682,yy+.5*pitch,658,yy+pitch+13,634,yy+pitch,'733822',6)
+                curve(682,yy+.5*pitch,658,yy+pitch+13,634,yy+pitch,'f9c359',4)
+                curve(670,yy+.83*pitch+5,661,yy+.91*pitch+7,650,yy+pitch+5,'fff6bb',1.6)
             rope(611,base,695,base,9,'d8903f')
+            rope(627,base+5,681,base+5,6,'cb8c40')
+            for side in (-1,1):ball(653+44*side,base,6,6,'f8cc76')
         bird(t,657,y,.94,'23969b',sin(21*t)*50*exp(-max(0,t-3.75)*1.8),False)
         glow(655,249,140,191,'ffd579',out*.23)
+        C.restore()
     box(553,320,211,136,silk(553,211,'a92b37'),9)
+    for side in (-1,1):
+        with at(658,385,0,side,1):
+            for sign in (-1,1):
+                with at(0,0,0,1,sign):
+                    P('M35 47 Q67 47 79 33 C101 9 68 3 74 20 Q77 28 81 21','ffda8e',2.1)
+                    P('M47 45 Q60 24 65 28 Q64 43 47 45Z','da9152')
+                    ball(80,21,4,5,'4ba9aa')
     for y in [325,446]:
         rope(551,y,765,y,14,'c6914a')
     for x in (562,753):
@@ -770,7 +889,12 @@ def theatre(t):
         star(0,0,32,'ffcd65',.12,8)
         ball(0,-25,6,6,'f1f2cf')
     for j in range(3):
-        ball(643+15*j,436,5,5,'ffdb6a' if turns>j+.88 else '5a1b26')
+        lit=turns>j+.5
+        ball(640+18*j,437,7,7,'b68139')
+        ball(640+18*j,437,5,5,'ffdb6a' if lit else '5a1b26')
+        if lit:
+            glow(640+18*j,437,18,17,'ffba36',.65)
+            oval(641+18*j,435,2,2,'fffde0')
     ball(658,385,10,10,'d68435')
     for i in (-1,1):
         for j in range(4):
@@ -795,10 +919,10 @@ def astral(t):
         return 711+95*u-22*sin(pi*u),345-240*u+12*sin(q*3)
     drift=rise(t,1.64,5.1)
     ga=.5+.43*drift
-    sniff=rise(t,1.26,3.67)
+    sniff=rise(t,1.02,3.17)
     reach=rise(t,1.64,2.69)-rise(t,2.97,4.1)
     # The evening star keeper's halo and coils
-    with at(453,244+4*sin(t*2),4-10*drift,1.3):
+    with at(453,247+4*sin(t*2),4-10*drift,1.24):
         for i in range(4):
             oval(-37,-18,214+i*7,214+i*7,'ffe195',w=2 if i%3 else 4,o=.83)
         for j in range(29):
@@ -812,10 +936,11 @@ def astral(t):
         for j in range(6):
             curl(-105+33*j,-77-44*sin(j*.53),29,'88447f',36*j)
         glow(86,36-69*drift,79,95,'ffcf73',.28+.17*reach)
-        with at(-78,53,4*sin(4*t)+9*sin(6*t)*reach):
+        with at(-78,53,4*sin(4*t)+9*sin(6*(t-.15))*reach):
             line(0,0,0,30,'fff1a0',1.6)
             star(0,34,18,'ffe192',.15)
             ball(0,34,5,6,'d06a81')
+            ball(0,54,4,7,'fff1bd')
         # Fan crown
         with at(-18,-119,0):
             for j in range(7):
@@ -826,7 +951,12 @@ def astral(t):
                     ball(0,-62,5,5,'fff4bc')
             ball(0,-8,32,31,'d99735')
             ball(0,-8,24,23,'6d2789')
-            star(0,-8,20,'ffe290',.2)
+            for i in range(10):
+                with at(0,-8,i*36):
+                    P('M0 0 L-7-21 L7-21Z',grad(-5,0,6,-19,'501753',mix('70205d','ffadde',.45+.42*cos(i*1.25-4*drift))))
+                    ball(0,-27,3,3,'ffe194')
+            star(0,-8,17,'ffe290',.2)
+            curve(-19,-16,-9,-33,9,-27,'ffeadf',2)
     P('M50 556 Q121 411 333 393 Q425 374 549 435 Q628 469 704 555Z',grad(184,411,612,549,'331946','84519a','4a2a70','30183f'))
     for i in range(27):
         x=161+(i*117)%461;y=456+(i*31)%87
@@ -837,26 +967,41 @@ def astral(t):
         with at(345+i*15,403+10*sin(i*.4)+i*2,-42+i*4):
             ball(0,0,13,29,'ffe6bc')
     ball(501,466,37,39,'d79d45');ball(501,466,28,30,'922982')
+    for j in range(2):
+        curve(532,466+10*j,611,523+14*j,634,505+21*j,'ffcf81',2)
+        ball(634,505+21*j,5,5,'e9ba64')
+    for j in range(14):
+        a=j*TAU/14
+        ball(501+33*sin(a),466+35*cos(a),4,4,'ffe79e')
     # White winter ermine over her left shoulder
     star(501,466,21,'e889a5',t*.22,6)
     star(504,457,11,'fff4b8',-.12)
-    with at(246+8*sniff,374+3*sin(t*3)-16*reach,-7-13*sniff):
-        ball(-54,63,121,84,'f5dfca',.21)
+    # The ermine leans out of its haunches. The shoulders and planted paw stay fixed.
+    glow(221,469,168,89,'2d1037',.9)
+    ball(189,441,113,78,'f5dfca',.32)
+    fibers(189,441,113,78,135,9)
+    ball(251,432,75,61,'ffebd0',.32)
+    with at(246+8*sniff+13*reach,374+3*sin(t*3)-16*reach,-7-13*sniff):
         for x in [-76,53]:
-            ball(x,-45,35,33,'f7d9be',.32)
-            ball(x,-45,23,22,'e5a396')
+            twitch=sin(24*t)*exp(-((t-(1.75 if x<0 else 1.61))/.26)**2)
+            with at(x*.86,-29,twitch*21):
+                ball(.14*x,-16,35,33,'f7d9be',.32)
+                ball(.14*x,-16,23,22,'e5a396')
+                curve(.14*x-16,-16,.14*x-5,-45,.14*x+16,-25,'fff2ca',2.5)
         ball(0,0,97,76,'ffebcb',.38)
         for x in [-20,59]:
             k=blink(t,1.46,4.78)
             ball(x,-8,22,25*k,'d18d33')
-            oval(x+7,-9-4*sniff,11,18*k,'301528')
-            oval(x+10,-16-4*sniff,5,5*k,'fff9e8')
-            star(x+13,-8-4*sniff,4*k,'ffe495',t)
+            oval(x+7,-8-(1+4*sniff)*k,11,18*k,'301528')
+            oval(x+10,-8-(8+4*sniff)*k,5,5*k,'fff9e8')
+            star(x+13,-8-4*sniff*k,4*k,'ffe495',t)
+            curve(x-20,-8,x,-4,x+20,-8,'784335',3,1-k)
             glow(x,22,33,18,'f5948b',.42)
         for a in (-1,1):
             ball(21+14*a,25,24,19,'fff5db')
         curve(18,30,27,39,32,23,'ac514c',2)
         ball(31,14,13,9,'a45250')
+        oval(35,10,4,2,'ffd9bb')
         curve(28,27,38,29,45,27,'7d463e',2)
         for side in [-1,1]:
             for j in range(4):curve(29+side*16,j*6+22,22+side*66,17+j*8,side*111,j*15+10,'fff3d1',1.2,.9)
@@ -867,13 +1012,19 @@ def astral(t):
         glow(x,473,70,38,'2b102f',.92-.72*h)
         with at(x,455,-3*h):
             if h:
-                rope(-8,-11,96*h,-79*h,42,'efd4b7')
-                fibers(43*h,-44*h,28*h,31*h,22,6)
-            with at(96*h,-79*h,49*h):
+                # Use two tapered segments with the elbow below the wrist.
+                arm=sk.Path().moveTo(-19,-22).quadTo(24*h,25*h,97*h,-61*h).lineTo(79*h,-94*h).quadTo(24*h,-28*h,-29,-48).close()
+                P(arm,grad(21,-49,51,0,'fff0d2','edcba8','987262'),o=rise(h,0,.24))
+                P(arm,grain(1),o=.22*rise(h,0,.24))
+                fibers(43*h,-34*h,28*h,24*h,22,6)
+            with at(90*h,-76*h,145*h):
                 ball(0,-4,36,29,'f9dec3')
+                oval(0,-11,14,11,'d6877d',o=h)
+                oval(2,-13,10,6,'ffb8a7',o=h)
                 for i in [-1,0,1]:
                     ball(i*19,3,15,19+5*(i==0),'ffeecc',.28)
-                    oval(i*19,9,6,8,'eca698',o=h*.8)
+                    oval(i*19,9,7,8,'ec9886',o=h)
+                    oval(i*19+1,6,4,3,'ffd5bc',o=h)
     x,y=orbit(t)
     for j in range(12):
         tx,ty=orbit(t-j*.045)
@@ -917,7 +1068,7 @@ def toy(t):
     glow(484,495,380,73,'483260',.64)
     glow(418,489,186,25,'31263e',.78)
     tap=0
-    for beat in [3.26,3.86,4.46,5.06]:
+    for beat in [3.26,3.86,4.46,5.06,5.66]:
         tap+=exp(-((t-beat)/.15)**2)
     glow(717,124,298,252,'ffdb9d',.39*wake)
     ball(423,390,145,122,'323151')
@@ -930,17 +1081,24 @@ def toy(t):
     for i in [1,-1]:
         x=457+i*52
         heel=x+69
-        glow(heel+36,494,91,17,'482b44',.74)
+        glow(heel,494,49,15,'482b44',.74)
+        glow(heel+65,494,64,13,'482b44',.73-.51*(tap if i==1 else 0))
         rope(x-15,458,x+38,373,62,'e69271')
         rope(x+38,373,heel,453,60,'e59b76')
         rope(heel-10,421,heel,455,60,'f9dbc4')
-        with at(heel-23,484,-10*tap if i==1 else 2):
-            ball(33,-24,58,37,'27233c')
-            ball(74,-18,33,24,'ffd695')
-            rope(-15,0,99,0,20,'f8d1a4')
-            line(-18,1,101,1,'be795f',2)
-            for j in range(3):rope(18+j*13,-54+j*3,29+j*13,-34+j*3,6,'ffe8cd')
-            star(1,-26,13,'ffc872',.2,5)
+        # Plant the heel at the end of the welt, not in the centre of the shoe.
+        with at(heel-38,484,-12*tap if i==1 else 0):
+            ball(47,-24,58,37,'27233c')
+            ball(89,-18,33,24,'ffd695')
+            curve(72,-34,98,-45,112,-25,'fff9ca',3.4)
+            P('M1-46 Q35-38 42-12 L3-6Z',vgrad(-46,41,'6c5271','372c4f'))
+            for j in range(3):
+                rope(33+j*13,-54+j*3,44+j*13,-34+j*3,6,'ffe8cd')
+                ball(44+j*13,-34+j*3,3,3,'f6b147')
+            rope(0,0,114,0,20,'f8d1a4')
+            line(-3,1,116,1,'be795f',2)
+            for j in range(10):line(5+j*11,4,7+j*11,9,'bc715b',2,.75)
+            star(16,-26,13,'ffc872',.2,5)
     rope(307,375,336,435,81,'393350')
     rope(336,435,462,386,76,'32304b')
     ball(468,387,33,30,'ed9973')
@@ -950,8 +1108,14 @@ def toy(t):
         rope(0,-28,0,28,26,'37334f')
         for i in range(-3,4):
             line(i*3,-25,i*3,25,'89788b',1,.7)
-    star(350,428,22,'ffca72',.22,5)
-    with at(420,181-3*wake+5*sin(t*2)+4*tap,7-15*wake+2*tap):
+    with at(351,427,-18):
+        ball(0,0,28,26,'252340')
+        oval(0,0,24,22,'b7a1b0',1.4)
+        star(0,0,20,'ffca72',.22,5)
+    with at(420,192-3*wake+5*sin(t*2)+4*tap,7-15*wake+2*tap):
+        wire=sk.Path().moveTo(-163,66).cubicTo(-181,159,-65,230,-50,145)
+        P(wire,'201d34',8)
+        P(wire,'fab855',4)
         ball(-22,-1,190,135,'201e37')
         for i in range(9):
             with at(-153+i*37,18,-13+3*i):ball(-38,35,35,72,'282139')
@@ -979,6 +1143,9 @@ def toy(t):
             curve(42,-117,-27+j*5,-196,-97+j*9,-115,'4c3547',1.6,.59)
         P('M-185 33 Q-207-168-3-154 Q178-157 188 33','e5a45e',21)
         P('M-185 33 Q-207-168-3-154 Q178-157 188 33','ffe7ab',7)
+        for j in range(4):
+            with at(-176+j*6,-48-10*j,22):
+                rope(-8,0,8,0,4,'9e5e44')
         with at(-163,28,-8):
             ball(0,0,51,69,'edaa48')
             ball(-10,0,39,49,'ffce7e')
@@ -987,6 +1154,11 @@ def toy(t):
             for j in range(13):
                 a=j*TAU/13
                 oval(-10+42*cos(a),54*sin(a),1.8,2.2,'87523c')
+                if tap:
+                    oval(-10+42*cos(a),54*sin(a),2.5,3,'fffde1',o=tap**(1+j*.17))
+            for j in range(5):
+                h=(3+14*tap)*(.5+.4*cos((j-2)*1.8))
+                line(-24+j*7,30-h,-24+j*7,30,'94522f',3)
             glow(-10,0,61,65,'ffcc47',.64*tap)
         ball(181,30,24,54,'f5b950')
         glow(176,24,117,143,'ffc464',.41*wake)
@@ -1000,17 +1172,24 @@ def toy(t):
                 with at(0,0,i*40+t*13):rope(0,-55,0,-72,8,'ffc14e')
             ball(0,0,46,46,'ffc943')
             curve(-6,-38,21,-46,36,-19,'fff2ac',3,.82)
-        for x,y,w in [(-41,0,38),(0,-23,47),(50,2,32),(0,14,37)]:
-            ball(x,y,w,w*.85,mix('9395b9','fff7e1',wake))
+        cloud='M-51 31 C-93 19-87-31-47-36 C-31-82 33-82 44-33 C91-36 100 26 59 32 Q8 51-51 31Z'
+        P(cloud,rad(14,-42,94,mix('c8bace','fffeea',wake),mix('888cb8','ffecce',wake),mix('46476d','ba8f99',wake)))
+        P(cloud,'fff1d8',1.8,.36+.5*wake)
+        P('M-46-19 C-41-63 18-86 40-31 Q20-45 1-33 Q-21-24-46-19','fffce8',o=.25+.43*wake)
+        curve(-70,-13,-62,-28,-46,-28,'fff4df',3,.87)
         for x in [-19,19]:
-            oval(x,4,5,7,'42304d')
-            oval(x+1,1,1.8,2,'fff2ed')
+            k=blink(t,2.33,4.46)
+            oval(x,4,5,7*k,'42304d')
+            oval(x+1,4-3*k,1.8,2*k,'fff2ed')
+            curve(x-6,4,x,8,x+6,4,'42304d',2,1-k)
             glow(x*1.58,15,15,10,'ff9389',.7*wake)
         curve(-9,19,0,8+wake*22,9,19,'5d3845',3)
         if wake<.97:
             for i in range(7):
-                yy=53+(t*145+i*18)%128
-                line(-50+i*16,yy,-56+i*16,yy+16,'79d5ff',5,1-wake)
+                yy=42+(t*145+i*18)%128
+                with at(-44+i*16-yy*.13,yy,17,1-wake):
+                    P('M0-7 Q-11 9 0 10 Q10 10 0-7',vgrad(-5,16,'b6f5ff','5dafe7','478fc9'))
+                    oval(1,4,1.5,3,'e5fcff')
     for i in range(17):
         x=61*i
         y=565+13*sin(i*1.29+t*.4)
@@ -1066,12 +1245,21 @@ def festival(t):
                 line(0,0,0,-91,'fde4ab',1.1,.79)
                 glow(0,-91,16,16,'ffb654',.95)
                 oval(0,-91,4,4,'ffe8b0')
+                with at(0,-91,-22.5*i-4*t+4*sin(1.5*t+i)):
+                    line(-7,6,0,-1,'524064',1.4)
+                    line(7,6,0,-1,'524064',1.4)
+                    box(-8,5,16,13,'733d56',4)
+                    box(-6,7,12,6,'ffdf83',2)
+                    line(0,6,0,14,'83403b',1)
         oval(0,0,91,91,'ffc881',2)
         oval(0,0,84,84,'ffd887',1)
+        oval(0,0,31,31,'fedfaa',2)
     for x in (425,473,520):
         line(474,157,x,299,'2e2854',4)
+    ball(474,157,11,11,'b5795c')
+    star(474,157,8,'fff3b3',t*.22,6)
     cheer=rise(t,2.58,3.63)
-    flash=exp(-((t-2.76)/.36)**2)
+    flash=exp(-((t-2.76)/.36)**2)*rise(t,2.57,2.73)
     part=rise(t,3.08,5.35)
     for k in range(13):
         y=344+k*6
@@ -1085,6 +1273,10 @@ def festival(t):
         P('M-68 119 L50 121 L89 321Z',grad(-40,102,83,231,'ab6953','fff0ce','e9aa80'))
         P('M-123 148 L-90 86 L84 321 L-67 183 L-48 157Z',silk(-120,190,'47668a'))
         chain('M-117 146 L-93 94 L79 317','f0b774',2)
+        P('M-74 106 L-20 116 L-33 143Z',grad(-73,106,-20,139,'5f729e','b4d0dc'))
+        P('M-21 115 L21 117 L34 148Z',silk(-18,53,'6689a1'))
+        ball(-63,175,12,12,'b47947')
+        star(-63,175,10,'fff4b7',.3,6)
         for j in range(2):ball(28+j*35,275+j*42,9,9,'c69661')
         # Long narrow face, sculpted brow and cheek
         P('M-97-31 Q-99-108 6-115 Q93-108 94-54 L96-23 Q87-14 118 19 Q125 32 95 32 Q91 92 58 102 Q-44 92-75 24Z',rad(83,-12,177,'ffd2a3','e99676','b75646','5b2631'))
@@ -1115,40 +1307,54 @@ def festival(t):
         P('M-192 358 Q-185 177-120 133 Q-78 91 22 112 Q100 147 116 370Z',silk(-182,294,'e6aa76'))
         for j in range(3):
             curve(-113,94+25*j,-41,196+24*j,56,105+20*j,vgrad(75,149,'6e1429','f4543b','bc2929','651026'),46)
-        with at(-81,137,8*sin(t*4)):
+        for j in range(3):
+            curve(-105,106+22*j,-42,196+22*j,50,119+19*j,'ffb274',1.6,.77)
+        with at(-81,137,6*sin(t*4)+9*part):
             P('M0-27 Q-142 63-313-75 L-289 15 Q-134 112 10 24Z',vgrad(-45,101,'e4492d','9a1e21','df3529','702126'))
             chain('M-11-2 Q-121 51-308-59','ffa36b',2)
             P('M-23 19 Q-142 80-286-4','ff8c52',2,.75)
             for j in range(10):line(-303+j*2,-47+8*j,-334+j*2,-60+7*j,'ffc188',4)
         for j in range(3):ball(32,234+j*37,10,10,'6d4530')
         ball(-75,52,12,17,'e8bb62')
+        with at(-76,62,12+16*sin(t*4-.4)):
+            line(0,0,0,24,'ffdb87',2.1)
+            ball(0,25,7,11,'b74431')
+            oval(2,19,2,3,'fff9dd')
     # Two sparklers meet
+    def tip(side,sec):
+        gap=1-rise(sec,.45,2.57)
+        apart=rise(sec,3.08,5.35)
+        return 480+side*(102*gap+46*apart),323+40*gap+23*apart
     for side in [-1,1]:
-        x=480+side*(102*(1-near)+46*part);y=323+40*(1-near)+23*part
+        x,y=tip(side,t)
         with at(x,y,-side*28):
             rope(0,119,0,3,5,'7b5844')
             ball(0,119,25,34,'e4906c')
             for i in range(4):rope(-14,95+i*12,13,97+i*12,14,'f2a47e')
             rope(13*side,123,-6*side,100,16,'f7b58c')
-            rope(-18,145,18,145,15,'ffdab0')
             rope(0,161,0,296,64,'394e74' if side<0 else 'e5a277')
+            rope(-22,143,22,143,15,'ffdab0')
+            rope(-25,156,25,156,7,'976249' if side>0 else '202f51')
+            ball(18*side,173,5,5,'c5833f')
         glow(x,y,82+51*cheer,82+51*cheer,'ffb642',.88)
         r=random.Random(side+89)
         for j in range(24):
-            u=(t*r.uniform(1.4,3)+j*.231)%1
+            speed=r.uniform(1.4,3)
+            u=(t*speed+j*.231)%1
+            ox,oy=tip(side,t-u/speed)
             a=j*2.39996
             w=(34+66*cheer)*u
-            line(x+w*cos(a),y+w*sin(a)+18*u*u,x+w*.7*cos(a),y+w*.7*sin(a)+8*u*u,'fff1b8',2.5,1-u)
+            line(ox+w*cos(a),oy+w*sin(a)+18*u*u,ox+w*.7*cos(a),oy+w*.7*sin(a)+8*u*u,'fff1b8',2.5,1-u)
         star(x,y,19,'fffde8',t,7)
     # The initial burst belongs to the contact point even as the rods draw apart.
     if 2.56<t<4.08:
         r=random.Random(220)
         for j in range(54):
-            q=(t-2.56-r.uniform(0,.09))/r.uniform(.68,1.41)
-            if not 0<q<1:continue
+            q=(t-2.57-r.uniform(0,.09))/r.uniform(.68,1.41)
             a=j*2.4
             vx=r.uniform(96,179)*cos(a)
             vy=r.uniform(110,226)*sin(a)-68
+            if not 0<q<1:continue
             def mote(u):return 480+vx*u,323+vy*u+181*u*u
             x,y=mote(q)
             line(*mote(max(0,q-.12)),x,y,'ffcb74',2.4,1-q)
@@ -1161,25 +1367,33 @@ def festival(t):
 
 def lotus(x,y,s,c,t):
     with at(x,y,0,s):
-        glow(0,0,87,70,'fff6bc',.85)
+        glow(0,-10,84,72,'fff6bc',.73)
+        for i in (-1,1):
+            with at(0,-3,i*(30+41*t)):
+                P('M0 0 Q-22-19 0-46 Q15-14 0 0',vgrad(-46,46,c,'fff3b4','d78b52'))
         for i in range(7):
             with at(0,0,(i-3)*(13+9*t)):
                 petal='M0 0 Q-19-13 0-45 Q19-13 0 0'
-                P(petal,grad(-8,-39,7,-9,c,'fffef5','fff7ce',c))
-                P(petal,'dd9852',1,.75)
+                P(petal,grad(-8,-39,7,-9,mix(c,'ad534a',.22),'fffef5','fff7ce',c))
+                P(petal,'b77943',1.4,.85)
                 curve(0,-4,2,-19,0,-41,'fffbdf',1.4)
+                ball(0,-45,2.8,3,'f8cf77')
+        for i in [-1,0,1]:
+            with at(0,-2,46*i):
+                P('M0 0 Q-17-6 0-26 Q17-6 0 0',vgrad(-26,26,'fff8cd',c,'c0875e'))
+                curve(0,-2,4,-11,0,-22,'ffffdf',2)
         ball(0,0,11,6,'cda86b')
-        star(0,-19,17,'ffffdc',.25)
+        star(0,-22,14,'ffffdc',.25)
 
 def dancer(t,j,x,y,s,f,hair):
     wave=t*3+j*1.22
     lift=rise(t,.68+j*.23,2.61+j*.17)
     send=rise(t,2.66+j*.13,4.89+j*.15)
-    foot=sin(wave)*(.76-.68*send)
+    foot=sin(wave)*.76*(1-rise(t,4.51,5.81))
     with at(x,y,0,s):
         for d in [-1,1]:
             step=21*max(0,d*foot)
-            footX=d*(18+5*foot)
+            footX=d*(18+5*max(0,d*foot))
             glow(footX,0,30,6,'414164',.54-.02*step)
             rope(13*d,-80,footX,-11-step,21,'f6ece0')
             with at(footX,-8-step,d*step*.58):
@@ -1200,6 +1414,13 @@ def dancer(t,j,x,y,s,f,hair):
                     c='fbf8f6' if idx==0 else (f if idx%2 else b)
                     p=sk.Path().moveTo(-13,0).quadTo(-12,131,-31,depth).quadTo(4,depth-9,32,depth).quadTo(24,124,12,0).close()
                     P(p,silk(-31,63,c));P(p,'fffef9',1,.72)
+                    curve(-29,depth-10,1,depth-19,30,depth-10,'d9a261',2)
+                    curve(-29,depth-15,1,depth-24,30,depth-15,'fff4cb',1.5)
+                    with at(0,depth-28,0,.85):
+                        for m in (-1,0,1):
+                            with at(0,0,42*m):
+                                P('M0 0 Q-9-10 0-26 Q9-10 0 0Z',grad(0,-28,0,0,'fff9e5','ddac63'),o=.84)
+                        ball(0,1,4,5,'fddc92')
             ball(0,69,54,57,f)
             P('M-52 38 L-9 23 L43 49 L29 113 L-28 113Z',silk(-54,93,f))
             P('M-27 23 L-9 13 L38 97 L15 103Z',silk(-27,61,b))
@@ -1221,9 +1442,10 @@ def dancer(t,j,x,y,s,f,hair):
             ball(0,-2,26,33,'f8d3bc')
             P('M-31-7 Q-34-46-5-44 Q35-43 30-2 Q6-8 1-27 Q-3-13-31-7Z',rad(12,-38,52,b,hair,mix(hair,'271930',.51)))
             for k in [-1,1]:
-                with at(11*k,-1,0,k,1):
+                with at(11*k,-1,0,k,blink(t,1+j*.15,4+j*.13)):
                     oval(0,0,6,2.8,'fff5ed')
-                    oval(-1,0,3,3.6*blink(t,1+j*.15,4+j*.13),'382943')
+                    oval(-1,-1.4*send,3,3.6,'382943')
+                    oval(-.6,-1.4*send-1,1.1,1.1,'fffce3')
                     curve(-6,1,0,-3,7,-2,'45304a',1.6)
                     glow(2,6,9,6,'ec816a',.44)
             curve(-5,14,0,16,5,14,'be715f',1.7)
@@ -1231,6 +1453,11 @@ def dancer(t,j,x,y,s,f,hair):
                 P('M-69-18 Q-45-41 0-60 Q48-43 69-18Z',silk(-69,138,f))
                 oval(0,-18,69,5,'ffeac3',2)
                 for m in range(-4,5):line(0,-58,m*14,-19,'ffefcc',1,.61)
+                for side in (-1,1):
+                    with at(56*side,-16,5*sin(wave-.7)):
+                        line(0,0,0,36,'e3ba79',1.5)
+                        ball(0,20,3,3,'fffeda')
+                        ball(0,39,4,9,f)
             elif j==2:
                 for m in range(7):
                     with at(0,-28,(m-3)*20):
@@ -1244,6 +1471,7 @@ def dancer(t,j,x,y,s,f,hair):
                     P('M-4 51 Q30 107 91 161 Q44 180-5 153Z',silk(-5,95,f),o=.75)
                     chain('M0 133 Q47 177 91 161','fff4ce',1.7)
                     for m in range(4):star(19+m*11,129+8*m,6,'fff8e0',m,5)
+                    P('M6 38 Q45 102 78 157 Q28 117 6 38',grad(15,31,25,163,'00ffffff','e4fff6cd','4cffffff'))
             # Double gold piping and a jade clasp follow the cuff.
             for k in [-1,1]:
                 with at(k*36,48,k*(19+17*lift+5*sin(wave)),k,1):
@@ -1264,14 +1492,14 @@ def dancer(t,j,x,y,s,f,hair):
             # Stay outside each face and hat, then travel in above the crown.
             side=-1 if j<2 else 1
             def trail(u):
-                extent=101 if j in (0,3) else 79
-                return side*extent*(rise(u,0,.32)-rise(u,.84,1)),base-151*u
+                extent=112 if j in (0,3) else 85
+                return side*extent*(rise(u,0,.23)-rise(u,.86,1)),base-154*u
             arc,level=trail(send)
             for q in range(5):
                 u=max(0,send-.025*q)
                 if 0<u<1:
                     star(*trail(u),5-q*.78,'fff6c3',t)
-            lotus(arc,level,.66+.13*lift,f,lift)
+            lotus(arc,level,.65+.14*lift,f,lift)
             glow(arc,level,58,84,'fffbdc',.16+.14*send)
 
 def spirits(t):
@@ -1281,8 +1509,25 @@ def spirits(t):
     glow(496,202,367,388,'fffcf1',.9)
     oval(482,194,161,161,'fff9df',o=.33)
     oval(482,194,169,169,'fffdea',2,.69)
+    # Cloud-scroll balustrades recede behind the white stone dais.
+    for side in (-1,1):
+        with at(482,194,0,side,1):
+            P('M167 11 Q337-1 492-126 L492 192 L0 192Z',vgrad(-68,248,'76fffdf1','0afffffb'))
+            for d in [0,7]:
+                curve(167,11+d,337,-1+d,492,-126+d,'fffbe9',2,.67)
+            for i in range(6):
+                u=.13+.16*i
+                x=167+340*u-15*u*u
+                y=11-24*u-113*u*u
+                line(x,y,x,y+27,'fef1c2',1.5)
+                star(x,y+31,7,'fff9db')
+                glow(x,y+31,30,45,'fffae1',.47)
+    for radius in (353,433,460):
+        oval(482,455,radius,radius*.142,'fff9e6',2,.63)
     cast=[(130,447,.84,'647c9a','272d45'),(303,460,.81,'80b4ac','363446'),(480,472,.91,'a5badf','bdcfe3'),(660,458,.85,'ce8276','332c3b'),(838,444,.83,'9789b7','4d425a')]
-    for x,y,s,f,h in cast:glow(x,y,126,13,'666985',.43)
+    for x,y,s,f,h in cast:
+        glow(x,y,126,13,'666985',.43)
+        oval(x,y,80,16,'fffadc',1.7,.85)
     # Mirror the actual dancers onto polished stone.
     back=C
     sheet=sk.Surface(960,495);C=sheet.getCanvas()
@@ -1298,7 +1543,7 @@ def spirits(t):
     C.drawImage(im,0,0,sk.SamplingOptions(sk.FilterMode.kLinear))
     for i in range(5):
         line(0,484+i*11,960,484+i*11,'f4fcff',.9,.66)
-    glowdust(t,77,34,'fff9d7')
+    glowdust(t,39,34,'fff9d7')
     glow(898,44,470,433,'fff9f2',.3)
 
 _FILMS={'102':felt,'103':clay,'110':spirits,'204':festival,'205':gothic,'208':toy,'211':theatre,'219':astral}

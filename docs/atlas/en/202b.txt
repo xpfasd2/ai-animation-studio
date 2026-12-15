@@ -1,7 +1,7 @@
 European Painterly Animation · The Fish in the Orrery
 
-Landscape 16:9. A nocturnal observatory carriage. On the left, an astronomer wears a star-embroidered indigo hood, a dark braid and a turquoise clasp. Interlocking brass ellipses form an orrery beneath the window on the right. A little luminous goldfish floats before the glass, silhouetted against blue-gray snow ridges, conifers, spires and a crescent. Separate the planes with amber lamplight inside and moon blue outside. Pick out the near arcs in pale gold. Draw two sheer streamers on the tail and brush a small patch of amber across her cheek.
+Landscape 16:9. On the left of a night carriage an astronomer wears an indigo hood embroidered with stars, gold beads in a dark braid and a turquoise clasp. Graduate the outer rim of the brass orrery on the right and burnish the near arcs in pale gold. Two sheer filaments trail a luminous goldfish’s fan tail. Reflect amber on the cheek against moon-blue peaks, firs and spires.
 
-6 seconds, 24 fps. 0–2 s, planets orbit as the spindle lights up and a goldfish appears. 2–4 s, it swims up and left, banking near the astronomer as her eyes rise. Flecks of light linger along its path. 4–6 s, it turns up and right past the crescent. Its wake fades while the planets keep circling.
+6 seconds, 24 fps. 0–2 s, the inner rings tilt as the planets orbit. A goldfish emerges from the bright spindle. 2–4 s, it swims up and left. Near the astronomer it folds the dorsal fin and banks. The filaments follow as her gaze lifts. 4–6 s, it heads right past the crescent. Its wake fades in order while the brass rings keep moving.
 
-Avoid a fish appearing off the spindle, a dorsal fin snapping through the turn, sparks across the face or planets leaving their tracks.
+Avoid a flip at the turn, rigidly synchronized filaments, planets leaving their tracks or sparks across the face.

@@ -110,7 +110,9 @@ The [Frame Atlas](https://lhlgithub.github.io/frame-atlas/) style index inspired
 
 After installing the skill dependencies, run `python scripts/atlas.py render 104 202b --out wide --lang both` from the skill directory.
 
-Open [Polish for A Pawful of Summer](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&lang=en&mode=polish) to inspect three specific frames or loop the reach at half speed. Each clip has a bilingual revision prompt. Run `python scripts/atlas.py review 104 202b --films wide --out boards` to check the encoded films. Add `--before older` to compare two cuts.
+[Try a new topic](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=212&lang=en&mode=recipe). Enter a subject once, then switch films to compare how each style handles it. Edit the three beats and save the prompt. The preview plays the original short. Search the skill with `python scripts/atlas.py list --search "ink wash"` or write a brief with `python scripts/atlas.py prompt 212 --lang en --topic "A paper plane crosses a valley"`.
+
+Open [Polish for A Pawful of Summer](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&lang=en&mode=polish) to inspect three specific frames or loop the reach at half speed. Each clip has a bilingual revision prompt. Run `python scripts/atlas.py review 104 202b --films wide --out boards` to check the encoded films. Add `--before older --pairs` to play both cuts side by side.
 
 [Download the skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [Prompt editor](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en) · [MIT license](LICENSE)
 
@@ -225,7 +227,9 @@ ZH = """# AI 动画生成工作室
 
 安装好下方依赖后，在 Skill 目录运行 `python scripts/atlas.py render 104 202b --out wide --lang both` 即可生成两部双语样片。
 
-打开[《一爪夏天》的精修页](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&lang=zh&mode=polish)，点时间定位到抬爪、停蝶和收爪，也能半速循环。每部均配双语精修提示词。运行 `python scripts/atlas.py review 104 202b --films wide --out boards` 从成片抽帧。加上 `--before older` 可对照旧版。
+试试[换主题](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=212&lang=zh&mode=recipe)。输入「纸飞机穿过山谷」，切换影片就能比较同一题材的不同画法。分镜可编辑、下载，视频仍播放原片。用 `python scripts/atlas.py list --search 水墨` 搜画风，或用 `python scripts/atlas.py prompt 212 --lang zh --topic "纸飞机穿过山谷"` 生成提示词。
+
+打开[《一爪夏天》的精修页](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&lang=zh&mode=polish)，点时间定位到抬爪、停蝶和收爪，也能半速循环。每部均配双语精修提示词。运行 `python scripts/atlas.py review 104 202b --films wide --out boards` 从成片抽帧。加上 `--before older --pairs` 可导出六秒新旧同屏视频。
 
 [下载 Skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [提示词编辑器](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=zh) · [MIT 许可](LICENSE)
 

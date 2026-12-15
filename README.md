@@ -216,7 +216,9 @@ The [Frame Atlas](https://lhlgithub.github.io/frame-atlas/) style index inspired
 
 After installing the skill dependencies, run `python scripts/atlas.py render 104 202b --out wide --lang both` from the skill directory.
 
-Open [Polish for A Pawful of Summer](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&lang=en&mode=polish) to inspect three specific frames or loop the reach at half speed. Each clip has a bilingual revision prompt. Run `python scripts/atlas.py review 104 202b --films wide --out boards` to check the encoded films. Add `--before older` to compare two cuts.
+[Try a new topic](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=212&lang=en&mode=recipe). Enter a subject once, then switch films to compare how each style handles it. Edit the three beats and save the prompt. The preview plays the original short. Search the skill with `python scripts/atlas.py list --search "ink wash"` or write a brief with `python scripts/atlas.py prompt 212 --lang en --topic "A paper plane crosses a valley"`.
+
+Open [Polish for A Pawful of Summer](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=217&lang=en&mode=polish) to inspect three specific frames or loop the reach at half speed. Each clip has a bilingual revision prompt. Run `python scripts/atlas.py review 104 202b --films wide --out boards` to check the encoded films. Add `--before older --pairs` to play both cuts side by side.
 
 [Download the skill](https://raw.githubusercontent.com/xpfasd2/ai-animation-studio/main/docs/pixel-explainer.zip) · [Prompt editor](https://xpfasd2.github.io/ai-animation-studio/prompts/?lang=en) · [MIT license](LICENSE)
 

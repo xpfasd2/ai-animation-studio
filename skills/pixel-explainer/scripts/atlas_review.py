@@ -8,6 +8,7 @@ import json
 import logging
 import subprocess
 import sys
+import tempfile
 
 from PIL import Image, ImageChops, ImageStat
 import imageio_ffmpeg as ff
@@ -44,8 +45,28 @@ def decoded(movie, ids):
     return [frames[i] for i in ids], hashlib.sha256(pcm).hexdigest()
 
 
+def paired_movie(previous, current, target):
+    """Combine by frame number. Use one audio track to avoid phasing."""
+    layout = ("[0:v]setpts=N/(24*TB),scale=640:360,setsar=1,pad=656:360:0:0:0x1d1c19[left];"
+              "[1:v]setpts=N/(24*TB),scale=640:360,setsar=1[right];"
+              "[left][right]hstack=inputs=2:shortest=1[pair]")
+    target.parent.mkdir(exist_ok=True,parents=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as folder:
+        temp = Path(folder)/"paired.mp4"
+        cmd = [ff.get_ffmpeg_exe(), "-v","error","-nostdin","-xerror",
+               "-threads","1","-i",str(previous),"-threads","1","-i",str(current),
+               "-filter_complex_threads","1","-filter_complex",layout,
+               "-map","[pair]","-map","1:a:0","-c:v","libx264","-crf","19",
+               "-threads","2","-preset","veryfast","-pix_fmt","yuv420p",
+               "-c:a","aac","-b:a","144k","-movflags","+faststart",str(temp)]
+        subprocess.run(cmd,check=True)
+        if ff.count_frames_and_secs(str(temp))[0] != FPS*SECONDS:
+            raise ValueError(f"Incomplete paired movie for {current}")
+        temp.replace(target)
+
+
 def inspect(job):
-    key, item, lang, films, before, out = job
+    key, item, lang, films, before, out, pairs = job
     path = Path(lang)/f"{key}.mp4"
     ids = frame_ids(item)
     now, sound = decoded(films/path, ids)
@@ -59,6 +80,13 @@ def inspect(job):
             round(sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3, 4)
             for a,b in zip(old,now)
         ]
+        if pairs:
+            paired_movie(before/path, films/path, out/"pairs"/path)
+            report["pair"] = (Path("pairs")/path).as_posix()
+            poster = Image.new("RGB",(972,270),"#1d1c19")
+            poster.paste(old[1],(0,0))
+            poster.paste(now[1],(492,0))
+            poster.save((out/"pairs"/path).with_suffix(".jpg"),quality=90)
     sheet = Image.new("RGB",(1440,270*len(rows)))
     for y,frames in enumerate(rows):
         for x,image in enumerate(frames):
@@ -69,10 +97,14 @@ def inspect(job):
     return report
 
 
-def review(items, languages, films, before, out, jobs):
+def review(items, languages, films, before, out, jobs, pairs=False):
+    if pairs and not before:
+        raise ValueError("Choose the preceding cut with --before to generate pairs.")
+    if pairs and (out/"pairs").resolve() in (films.resolve(), before.resolve()):
+        raise ValueError("Use a review folder whose pairs directory is separate from the source films.")
     if before and before.resolve()==films.resolve():
         raise ValueError("Choose two different render folders or omit --before.")
-    work = [(key,item,lang,films,before,out) for key,item in items.items() for lang in languages]
+    work = [(key,item,lang,films,before,out,pairs) for key,item in items.items() for lang in languages]
     for key,_,lang,*_ in work:
         for folder in (films,before):
             if folder and not (folder/lang/f"{key}.mp4").is_file():
@@ -111,6 +143,12 @@ def review(items, languages, films, before, out, jobs):
                 section{padding:24px 0; border-top:1px solid #d6d1c9}img{width:100%;display:block}
                 b{float:right}nav{margin:20px 0}.times{display:flex;justify-content:space-around;background:#232120;color:white}
                 pre{font:inherit;white-space:pre-wrap;max-width:62em}
+                video{display:block;width:100%;aspect-ratio:18/5;background:#1d1c19}
+                .sides{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:1em}
+                .sides span+span{color:#ad4124}
+                button{font:inherit;cursor:pointer;background:none;border:1px solid #b9ad99;border-radius:7px;padding:.15em .8em}
+                button[aria-pressed=true]{background:#25211e;color:white}
+                .play{display:flex;align-items:center;gap:1em;flex-wrap:wrap;margin-top:8px}
                 </style><body id="top">""",
                 f'<b>{other if len(languages)==2 else ""}</b><h1>{title}</h1><p>{note}</p><nav>{links}</nav>']
         for r in checks:
@@ -124,10 +162,33 @@ def review(items, languages, films, before, out, jobs):
             page.append(f'<section id="{k}"><b><a href="#top">↑</a></b><h2>{caption}</h2>')
             page.append(f'<p>{escape(item["polish"][j])}</p><div class="times">{times}</div>')
             page.append(f'<a href="{photo}"><img src="{photo}" loading="lazy" alt="{caption}"></a>')
+            if "pair" in r:
+                left, right, slow, get = (
+                    ("左 · 上一版","右 · 精修版","半速循环","下载对比视频"),
+                    ("Left · Previous","Right · Revised","Loop at ½×","Download pair"))[j]
+                movie = escape(r["pair"])
+                page.append(f'<div class="sides"><span>{left}</span><span>{right}</span></div>')
+                poster = escape(Path(r["pair"]).with_suffix(".jpg").as_posix())
+                page.append(f'<video controls playsinline preload="none" poster="{poster}" src="{movie}" aria-label="{caption}"></video>')
+                page.append(f'<div class="play"><button type="button" aria-pressed="false">{slow}</button>'
+                            f'<a href="{movie}" download>{get}</a></div>')
             if before and not r["same_audio"]:
                 page.append(("<p>两版音轨有差异，请试听。</p>","<p>Audio changed. Check by ear.</p>")[j])
             details = ("精修提示词","Polish prompt")[j]
             page.append(f'<details><summary>{details}</summary><pre>{escape(prompt(item,lang,"polish"))}</pre></details></section>')
+        if pairs:
+            page.append("""<script>
+            for (const button of document.querySelectorAll('.play button')) {
+              const v = button.parentElement.previousElementSibling;
+              v.onplay = () => document.querySelectorAll('video').forEach(x => { if(x!==v) x.pause() });
+              button.onclick = () => {
+                v.loop = !v.loop;
+                v.playbackRate = v.loop ? 0.5 : 1;
+                button.setAttribute('aria-pressed',String(v.loop));
+                if(v.paused) v.play().catch(()=>{});
+              };
+            }
+            </script>""")
         page.append("</body></html>")
         doc = "\n".join(page)
         (out/f"{lang}.html").write_text(doc,"utf8")

@@ -14,6 +14,19 @@ python scripts/atlas.py prompt 219 --part action --lang zh
 python scripts/atlas.py prompt 217 --part polish --lang zh
 ```
 
+## Use the same look for a new subject
+
+Search both languages by ID, medium, common name or visible action. Choose `--part recipe` for a template with a subject slot. A topic fills that slot without importing the sample cast or plot. Supply three concrete actions to replace the default timing. For a bilingual project, run once per language and translate the subject and beats while keeping contact and release at the same moments.
+
+```sh
+python scripts/atlas.py list --search "ink wash"
+python scripts/atlas.py prompt 212 215 --part recipe --lang en
+python scripts/atlas.py prompt 212 --lang en --topic "A paper plane crosses a valley" --beats "Skim pine boughs" "Catch a gust and shake loose needles" "Clear the ridge and dwindle"
+python scripts/atlas.py prompt 212 --lang zh --topic "纸飞机穿过山谷" --beats "贴着松梢滑行" "借风爬升，惊动松针" "绕过山脊，身影渐小"
+```
+
+[Try a new topic in the gallery](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=212&lang=en&mode=recipe). Enter a subject once, switch films to compare treatments, edit the beats and download TXT. Topics and edits live in the open page, separately for each language. They stay out of the shared URL. The preview and built-in render command still play the original story.
+
 ## Render locally
 
 Install `scripts/requirements.txt` with Python 3.12. Use a CJK typeface for Chinese titles. On Linux install Noto Sans CJK, libgl1 and libegl1. Run a proof first. Its three stills show the action without typography. Inspect the MP4 for the actual title, rhythm and audio.
@@ -39,6 +52,16 @@ The previous folder must have the same ID and language paths, such as `original/
 
 `--resume` applies to renders. The local `.atlas-cache` stores fingerprints of the scene and common source, prompt, width, fonts and renderer versions, together with checksums of all three output files. Missing receipts, changed inputs or modified outputs trigger a fresh render for that language. Keep personal prompt edits outside generated folders.
 
+### Check the motion between the three frames
+
+Add `--pairs` to compare two six-second edits in a single synchronized MP4. The previous cut plays on the left, the revision on the right. Each side is scaled to 640 × 360. The audio comes from the revision. Listen to both originals separately if their audio hashes differ.
+
+```sh
+python scripts/atlas.py review 217 --films revised --before original --pairs --out review --lang zh
+```
+
+Open the player below the board. Use the half-speed loop to catch a drifting contact or a one-frame jump. Return to normal speed to assess weight and rhythm. To share offline, keep `pairs/` and the language folders next to the HTML pages.
+
 ## Direct a new story
 
 For a new subject, separate the visual ingredients from the scene-specific nouns. Reuse the medium, composition, depth, lighting and timing. Rewrite the action in three beats with a visible cause and consequence. Rebuild the moving objects in a working copy of the scene. A prompt edit alone changes no geometry.
@@ -48,9 +71,13 @@ For a new subject, separate the visual ingredients from the scene-specific nouns
 - **Sculpted looks** in [dolls.py](../assets/atlas/dolls.py) simulate felt, clay, porcelain and other tactile materials with layered shading. Preserve the intentional held poses in stop motion. For an actual editable 3D pipeline see [Fantasy Express](fantasy.md).
 - **Nature** in [wilds.py](../assets/atlas/wilds.py) includes articulated wildlife, cloth and water. Five scenes use locally bundled, AI-generated environment paintings or photographic plates. Keep the actors in scene coordinates and check that fins, eyes, wings and paws follow the action.
 
-Each module exposes `draw(canvas, key, seconds)` in 960 × 540 logical coordinates. Its matching JSON stores Chinese and English pairs for title, style, art, action, avoid and polish. Set `focus` to three increasing times in seconds before, during and after the key event, on different frames. Choose a middle frame after the localized opening fades at 1.96 s. The public gallery uses that image for both languages.
+Each module exposes `draw(canvas, key, seconds)` in 960 × 540 logical coordinates. Its matching JSON stores Chinese and English pairs for title, style, art, action, avoid, polish and recipe. Write the recipe using only composition, light, medium and transferable motion. Keep old prop names and plot beats out of it. Set `focus` to three increasing times in seconds before, during and after the key event, on different frames. Choose a middle frame after the localized opening fades at 1.96 s. The public gallery uses that image for both languages.
 
 ## 中文速查
+
+用 `python scripts/atlas.py list --search 水墨` 搜技法或动作。用 `--part recipe` 提取可换题材的画风说明。用上方 `--topic` 和 `--beats` 指定新主题、起势、变化与结果。可把 212 换成 `212 215` 比较同一故事的两种画法。双语版分别填入相应语言的动作，片名、主体、道具和节奏要对应。[网页换主题](https://xpfasd2.github.io/ai-animation-studio/atlas/?id=212&lang=zh&mode=recipe)会同步更新可编辑提示词。刷新前请下载需要保留的 TXT。
+
+在 `review` 命令已有 `--before` 时加 `--pairs`，可逐片生成六秒同屏对照。左侧旧版，右侧新版，配新版音轨。先半速看接触点，再原速检查节奏。只需静态对照时省略 `--pairs`。
 
 精修时用 `--part polish` 读取该片的三个时间点和验收要求。用 `proof` 看源码绘制的无字动作图，用 `review` 从真实成片抽帧。命令中的 `--films revised` 指向新版影片目录，`--before original` 指向旧版目录。只看当前版本时省略后者。打开生成的 `review/index.html`，上排旧版，下排新版。画面差值仅供定位，仍需检查接触动作与音画节奏。
 

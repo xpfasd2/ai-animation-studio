@@ -31,10 +31,22 @@ def documents():
     for j in (0,1):
         require(len({v["style"][j] for v in SCENES.values()})==32, "Expected 32 styles")
         require(SCENES["202"]["style"]==SCENES["202b"]["style"], "Check the second scene")
-        for field in ("art","action","title","polish"):
+        for field in ("art","action","title","polish","recipe"):
             require(len({v[field][j] for v in SCENES.values()})==33, f"Repeated {field}")
-    rows = [dict(id=k, frames=atlas.frame_ids(o), polishText=[atlas.prompt(o,lg,"polish") for lg in LANG],
-                 **{f:v for f,v in o.items() if f not in ("module","polish")}) for k,o in SCENES.items()]
+    # Use the exact CLI template for the gallery, including the translated placeholder.
+    rows = []
+    for k,o in SCENES.items():
+        for field in ("style","title","art","action","avoid","polish","recipe"):
+            require("\ufffd" not in "".join(o[field]) and "?" not in o[field][0],
+                    f"Check bilingual encoding for {k}/{field}")
+        templates = [atlas.prompt(o, lg, "recipe") for lg in LANG]
+        for j in (0, 1):
+            require(templates[j].count(atlas.SUBJECT[j]) == 1 and o["title"][j] not in templates[j],
+                    f"Check transfer template {k}/{LANG[j]}")
+        rows.append(dict(id=k, frames=atlas.frame_ids(o),
+                         polishText=[atlas.prompt(o,lg,"polish") for lg in LANG],
+                         recipeText=templates, slot=atlas.SUBJECT, aliases=atlas.ALIASES[k],
+                         **{f:v for f,v in o.items() if f not in ("module","polish")}))
     yield "collection.js", "const collection = "+json.dumps(rows,ensure_ascii=False,indent=2)+";\n"
     for j,lang in enumerate(LANG):
         title = ("流动画册 · 32 种画风与 33 个原创镜头","Moving Pictures · 32 styles and 33 original scenes")[j]
@@ -43,7 +55,9 @@ def documents():
             name = item["title"][j]
             label = ("逐镜精修","Polish the shot")[j]
             lines += [f'## {key} · [{name}]({lang}/{key}.mp4)',"",atlas.prompt(item,lang),"",
-                      f"### {label}", "", atlas.prompt(item,lang,"polish"),""]
+                      f"### {label}", "", atlas.prompt(item,lang,"polish"),"",
+                      "### "+("换主题","New topic")[j], "", atlas.prompt(item,lang,"recipe"),""]
+            yield f"recipe/{lang}/{key}.txt", atlas.prompt(item,lang,"recipe")+"\n"
             yield f"{lang}/{key}.txt", atlas.prompt(item,lang)+"\n"
             yield f"polish/{lang}/{key}.txt", atlas.prompt(item,lang,"polish")+"\n"
         yield f"{lang}.md","\n".join(lines)

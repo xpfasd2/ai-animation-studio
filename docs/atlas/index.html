@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf8f2">
   <title>流动画册 · Moving Pictures | AI Animation Studio</title>
   <link rel="icon" href="../mark.svg">
-  <link rel="stylesheet" href="screen.css?v=2">
-  <script defer src="collection.js?v=2"></script>
-  <script defer src="screen.js?v=2"></script>
+  <link rel="stylesheet" href="screen.css?v=3">
+  <script defer src="collection.js?v=3"></script>
+  <script defer src="screen.js?v=3"></script>
 </head>
 <body>
 <header>
@@ -33,6 +33,12 @@
       <h2 id="film"></h2>
       <div id="tabs">
         <button data-mode="full" data-i="prompt"></button><button data-mode="art" data-i="art"></button><button data-mode="action" data-i="motion"></button><button data-mode="polish" data-i="polish"></button>
+        <button data-mode="recipe" data-i="recipe"></button>
+      </div>
+      <div id="transfer" hidden>
+        <label for="topic" data-i="subject"></label>
+        <input id="topic" type="text" autocomplete="off" maxlength="240">
+        <small data-i="tip"></small>
       </div>
       <div id="marks" hidden>
         <button data-point="0"></button><button data-point="1"></button><button data-point="2"></button>

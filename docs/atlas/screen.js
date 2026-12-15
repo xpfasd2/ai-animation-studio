@@ -3,13 +3,16 @@ const $ = s => document.querySelector(s);
 const each = (s,fn) => document.querySelectorAll(s).forEach(fn);
 const labels = {
   heading:['流动画册','Moving Pictures'], jump:['选片','Browse'],
+  recipe:['换主题','New topic'], subject:['新主题与动作','New subject and action'],
+  example:['例：纸飞机掠过雨后的操场','A paper plane glides over a wet playground'],
+  tip:['切换影片可对比画风。输入只更新提示词。','Switch films to compare styles. Only the prompt changes.'],
   polish:['精修','Polish'],slow:['半速循环','Loop ½×'],point:['定位到','Seek to'],
   subtitle:['32 种画风 · 33 部短片 · 每部 6 秒','32 styles · 33 short films · 6 seconds each'],
   art:['画面','Keyframe'], motion:['动作','Motion'], prompt:['完整提示词','Full prompt'],
   prev:['上一部','Previous film'],next:['下一部','Next film'], playAll:['连播','Play all'],
   copy:['复制提示词','Copy prompt'], reset:['重置','Reset'], done:['已复制','Copied'],
   select:['已选中，请复制','Selected for copying'],all:['全部','All'],
-  first:['第一辑','Vol. 1'],second:['第二辑','Vol. 2'], query:['搜片名、画风或编号','Title, style or number'],
+  first:['第一辑','Vol. 1'],second:['第二辑','Vol. 2'], query:['搜编号、画风、材质或动作','ID, style, material or motion'],
   empty:['没有匹配的作品，试试其他关键词。','No matches. Try another search.'],
   bundle:['全部提示词','Prompt books'],credit:['画风索引参考','Style index inspired by'],
   edit:['可编辑提示词','Editable prompt']
@@ -17,10 +20,12 @@ const labels = {
 const params=new URLSearchParams(location.search);
 let lang=params.get('lang')==='en'?'en':'zh';
 let film=collection.find(o=>o.id===params.get('id'))||collection[0];
-let mode=params.get('mode')==='polish'?'polish':'full',filter='',visible=collection;
+const initialMode=params.get('mode');
+let mode=['art','action','polish','recipe'].includes(initialMode)?initialMode:'full',filter='',visible=collection;
 const j=()=>lang==='en'?1:0, tr=k=>labels[k][j()];
 const player=$('video'), drafts=new Map();
-const draftKey=()=>film.id+'-'+lang+'-'+mode;
+const subjects={zh:'',en:''};
+const draftKey=()=>[film.id,lang,mode,mode==='recipe'?subjects[lang].trim():''].join('-');
 let timer, frameRequest, loopShot=false, downloadURL;
 function stopShot(){
   loopShot=false;
@@ -66,6 +71,10 @@ function updateDownload(){
   link.href=downloadURL;
 }
 function promptText(){
+  if(mode==='recipe'){
+    const slot=film.slot[j()];
+    return film.recipeText[j()].replace(slot,()=>subjects[lang].trim()||slot);
+  }
   if(mode==='polish') return film.polishText[j()];
   const art=film.art[j()];
   const ratio=art.includes('16:9')?'':j()?'Landscape 16:9. ':'16:9 横构图。';
@@ -81,6 +90,7 @@ function updateText(){
   $('#text').value=drafts.get(draftKey())??promptText();
   $('#text').scrollTop=0;
   $('#marks').hidden=mode!=='polish';
+  $('#transfer').hidden=mode!=='recipe';
   each('[data-point]',b=>{
     b.textContent=shotTime(Number(b.dataset.point)).toFixed(2)+'s';
     b.setAttribute('aria-label',tr('point')+' '+b.textContent);
@@ -93,7 +103,7 @@ function locationBar(){
   const url=new URL(location.href);
   url.searchParams.set('id',film.id);
   url.searchParams.set('lang',lang);
-  if(mode==='polish') url.searchParams.set('mode','polish'); else url.searchParams.delete('mode');
+  if(mode==='full') url.searchParams.delete('mode'); else url.searchParams.set('mode',mode);
   if($('#cycle').checked) url.searchParams.set('auto','1'); else url.searchParams.delete('auto');
   url.hash='';
   history.replaceState(null,'',url);
@@ -125,7 +135,7 @@ function advance(direction,scroll=false){
 function cards(){
   const query=$('#query').value.trim().toLowerCase();
   visible=collection.filter(row=>row.id.startsWith(filter)&&
-    [row.id,...row.title,...row.style].join(' ').toLowerCase().includes(query));
+    [row.id,row.aliases,...row.title,...row.style,...row.art,...row.action,...row.recipe].join(' ').toLowerCase().includes(query));
   each('[data-v]',b=>b.setAttribute('aria-pressed',b.dataset.v===filter));
   $('#counter').textContent=visible.length+' / '+collection.length;
   $('#empty').hidden=!!visible.length;
@@ -153,6 +163,8 @@ function translate(){
   each('[data-i]',el=>{el.textContent=tr(el.dataset.i);});
   each('[data-lang]',b=>b.setAttribute('aria-pressed',lang===b.dataset.lang));
   for(const k of ['prev','next']) $('#'+k).setAttribute('aria-label',tr(k));
+  $('#topic').placeholder=tr('example');
+  $('#topic').value=subjects[lang];
   $('#query').placeholder=tr('query');
   $('#query').setAttribute('aria-label',tr('query'));
   $('#text').setAttribute('aria-label',tr('edit'));
@@ -171,6 +183,7 @@ each('[data-mode]',b=>b.onclick=()=>{
   mode=b.dataset.mode;updateText();locationBar();
   if(mode==='polish') jump(1);
 });
+$('#topic').oninput=e=>{subjects[lang]=e.target.value;updateText();};
 $('#query').oninput=cards;
 $('#prev').onclick=()=>advance(-1);
 $('#next').onclick=()=>advance(1);

@@ -118,10 +118,19 @@ def whale(c,t):
         (-168,70+fin,-147,115+fin,-195,130+fin),(-162,137+fin,-125,112+fin,-70,48))
     c.restore()
     start(c,210,y,17*sin(q-1.2))
-    ink(c,grad(0,-62,0,56,'aebcc8','36495a','162434','616f7a'),(-15,-6),
-        (10,-29,59,-34,84,-83),(79,-39,62,-21,33,-1),(49,13),
-        (39,34,35,56,29,80),(20,66,7,26,-15,6))
-    ink(c,'f7efdc',(4,-7),(42,-29,75,-39,83,-78),a=.55,w=1)
+    # The aft edge flexes about the notch, later than the peduncle.
+    bias=12*sin(q-2.54)
+    fluke=ink(c,grad(0,-79,0,78,'d2dcd8','6c828d','35495a','172637','4e6271','a1adae'),(-23,-6),
+        (10,-14,64,-36,89+bias,-81),(89+bias,-41,56,-16,31,-1),
+        (46,17,38,48,26-bias,80),(26,39,-13,13,-21,6))
+    c.save()
+    c.clipPath(fluke,doAntiAlias=True)
+    for i in range(10):
+        f=i/10
+        ink(c,'b2c1ca',(-14+39*f,1),(64+f*22,-36+21*f,89+bias,-81),a=.23,w=1.5)
+        ink(c,'8b969f',(-14+39*f,1),(26*f+11,24,26-bias,80),a=.22,w=1.4)
+    c.restore()
+    ink(c,'fffcf0',(-13,-8),(10,-14,64,-36,89+bias,-81),a=.83,w=1.5)
     c.restore()
     spine=.48*y
     ink(c,dark,(50,spine+5),(83,spine-28,85,spine-42,103,spine-52),
@@ -143,6 +152,16 @@ def whale(c,t):
         (-208,-2,-172,7,-127,9),(-71,18,-95,29,5,38),(44,40,73,37,142,83+y),(116,154),(-240,93))
     for i in range(19):
         ink(c,'243647',(-246+i*5,-5+i*.88),(-196+i*4,54-i*2,-127+i*5,77-i*2,24+i*5,66-i*1.5),w=1.2,a=.55)
+    for i in range(14):
+        ink(c,'f8ebcf',(-244+i*5,-5+i*.88),(-194+i*4,54-i*2,-125+i*5,77-i*2,26+i*5,66-i*1.5),w=1.25,a=.52)
+    # Moving sun pools run along the shoulder as it rolls toward the light.
+    for i in range(5):
+        u=-171+61*i+12*sin(q+i)
+        v=-46+6*cos(i*2+t)+.18*i*i
+        glow(c,'b8ebff',u,v,45,.22+.12*cos(i+q))
+        for j in range(6):
+            p=u+j*6
+            ink(c,'d2fbff',(p,v-16+sin(p*.16+q)*7),(p+8,v+8,p+18,v+12+6*sin(q+j*.55)),a=.12,w=2.7)
     ink(c,'131b23',(-245,-5),(-197,7,-157,-2,-108,15),w=3)
     ink(c,'e1d9c9',(-245,-7),(-203,4,-175,-8,-119,11),w=1,a=.76)
     r=Random(196)
@@ -159,6 +178,9 @@ def whale(c,t):
         oval(c,'b3b5aa',u-1,v-1,1+a,.65+a)
     for i,k in enumerate(['233442','92897a','13202e','f4edd7']):
         oval(c,k,-111-i*.65,10-.3*i,9-i*2.6,5-i*1.4)
+    ink(c,'dfd5c4',(-125,12),(-109,22,-93,11),w=1.25,a=.66)
+    blink=exp(-((t-2.42)/.096)**2)
+    ink(c,'1f3340',(-122,6),(-112,4+13*blink,-101,7),w=4+4*blink)
     start(c,-66,20,fin*.76-27*lift)
     ink(c,grad(20,0,56,87,'485c68','1b2c3a','576773','eeebda'),(-12,2),
         (-5,-16,32,-3,46,13),(77,40,95,89,159,111),
@@ -169,6 +191,15 @@ def whale(c,t):
         oval(c,'dfdfd9',27+i*8,61+i*4.76,4,1.5,.48)
     ink(c,'dce9e4',(-8,2),(34,-7,59,31,83,57),w=1.3,a=.62)
     c.restore()
+    # Translucent vapour has a soft leading edge and drifts away before
+    # the heavier droplets return.
+    for i in range(56):
+        age=t-1.04-1.05*((i*.618)%1)
+        if 0<age<1.44:
+            f=age/1.44
+            u=-95+f*(32*sin(4*i)+64*f)
+            v=-68-(123+35*cos(i))*f*(1.4-f)
+            glow(c,'f9ffff',u,v,6+47*f,.145*sin(pi*f))
     # Sample each particle's entire trajectory even while dormant. Otherwise
     # each new droplet shifts the random stream and the whole plume flickers.
     for i in range(490):
@@ -264,12 +295,28 @@ def moth(c,t):
                 oval(c,cream,163+21*cos(q),-33+18*sin(q),1.4,a=.86)
             ink(c,'fdffc5',(153,-35),(159,-48,171,-41),w=1.8,a=.93)
             c.restore()
+        # Silk streamers follow the hindwing with increasing phase delay.
+        def ribbon(f,n):
+            roll=sin(t*4-3.1*f)
+            return 11+81*f+24*sin(pi*f)+f*37*roll+n*11*f,14+f*(190+12*sin(3*t-2*f))-n*f*4
+        ink(c,'fab85c',*[ribbon(i/40,0) for i in range(41)],
+            *[ribbon(i/40,3) for i in range(40,-1,-1)],a=.16)
         for i in range(5):
-            w=95+i*6
-            ink(c,'ffcf78',(11,14),(91,99,8+i*11,159,w+36*sin(t*4+i*.28),204-i*4),
-                a=.68,w=3-.45*i)
-        ink(c,'ffeec1',(2,-21),(12,-92,66,-47,80,-104),w=1.8)
-        glow(c,cream,80,-104,11)
+            ink(c,'ffcf78',*[ribbon(j/40,i) for j in range(41)],a=.79,w=3-.45*i)
+        for j in range(12):
+            oval(c,'fff2a3',*ribbon(.19+j*.068,2),2,2.6,.8)
+        c.restore()
+        # Antennae are attached to the head, separately from the folding wings.
+        start(c,d*4,-23,d*(4*sin(6*t+d)-3),d,1)
+        def feeler(f):
+            return 70*f+4*sin(f*6),-95*f+10*sin(8*f)
+        ink(c,'ffedb9',*[feeler(i/48) for i in range(49)],w=1.85)
+        for i in range(15):
+            f=.16+i*.054
+            u,v=feeler(f)
+            ink(c,'ffeaba',(u,v),(u-9*sin(pi*f),v-5,u-8*sin(pi*f),v-13*sin(pi*f)),w=1.1,a=.92)
+        glow(c,cream,*feeler(1),11)
+        oval(c,'fff5e6',*feeler(1),2,3)
         c.restore()
     for i in range(10,-1,-1):
         oval(c,'ab5814',0,i*9-24,12-i*.7,12)
@@ -279,9 +326,8 @@ def moth(c,t):
     for d in (-1,1):
         oval(c,'8d4e25',d*9,-26,5,7)
         oval(c,'ffec9e',d*9-1,-29,2,2)
-        for idx in range(7):
-            s1=(idx+1)/8
-            ink(c,'ffe4a3',(d*(2+55*s1),-29-45*s1),(d*68*s1,-39-44*s1),w=1,a=.57)
+        for idx in range(10):
+            ink(c,'fff1a5',(d*8,-18+idx*2),(d*(22-idx*.6),-19+idx*3),w=1.3)
     c.restore()
     r=Random(8)
     for i in range(115):
@@ -334,13 +380,29 @@ def archipelago(c,t):
         rr=r.uniform(141,147)
         return rr*cos(v),rr*sin(v)
     hole=s.Path().addPoly([edge(i) for i in range(220)],True)
+    start(c,5,6)
+    c.drawPath(hole,paint('150f24',.76))
+    c.restore()
     c.drawPath(hole,paint('f7e4bf'))
+    for i in range(87):
+        a=i*tau/87
+        ink(c,'fff0be',(139*cos(a),139*sin(a)),((145+4*cos(i))*cos(a+.013),(145+4*cos(i))*sin(a+.013)),w=.94)
     c.save()
     c.clipPath(s.Path().addCircle(0,0,138),doAntiAlias=True)
     c.drawPaint(paint(grad(0,-132,0,71,'9d1822','ef4e2b','fd9943','f6c656')))
     for i in range(1250):
         oval(c,'fff3b6',r.uniform(-140,140),r.uniform(-140,140),r.random()*3,.7,r.random()*.41)
+    # A deckled sun and two sliding strips of marbled cloud paper.
+    oval(c,'90231a',2,-22,66,a=.43)
     oval(c,'fff0ba',0,-26,65)
+    for i in range(22):
+        oval(c,'f29a4d',0,-87+i*5.6,18+42*sin(i*pi/22),.54,a=.24)
+    for i in (-1,1):
+        start(c,98*i+24*sin(.7*t+i),-65+23*i,0,i,1)
+        ink(c,'97332c',(-59,2),(-17,-12),(-2,-10),(32,-19),(83,1),a=.46)
+        ink(c,'ffe9a6',(-62,0),(-12,-16),(4,-14),(22,-25),(83,-4))
+        ink(c,'fab355',(-62,0),(-12,-16),(4,-14),(83,-4))
+        c.restore()
     for i in range(8):
         v=29+i*17
         h=lambda j: v+5*sin(j*.14+i+t)+r.random()*5
@@ -356,8 +418,11 @@ def archipelago(c,t):
     ink(c,'ffdf94',(-67,-6),(68,-6),w=3)
     ink(c,'5b3726',(-8,2),(-8,-104),w=3)
     for i,(dx,co) in enumerate([(-59,'eccb99'),(67,'fffbea')]):
-        ink(c,co,(-7,-97),(dx,-18),(-7,-10))
-        ink(c,'966c4f',(-7,-97),(.7*dx,-20),(-7,-10),a=.25)
+        breath=4*sin(t*3.3+i)
+        ink(c,co,(-7,-97),(dx*.67,-49+breath,dx,-18),(-7,-10))
+        ink(c,'966c4f',(-7,-97),(.7*dx,-20+breath),(-7,-10),a=.25)
+        ink(c,'fff9d8',(-7,-97),(.46*dx,-16),(.33*dx,-16),a=.82)
+        ink(c,'ceb27f',(-7,-97),(dx*.67,-49+breath,dx,-18),w=1.3)
     for i in range(7):
         oval(c,'f8c770',-34+11*i,2,1.7)
     ink(c,'73382a',(-65,-6),(-8,-98),(66,-6),a=.86,w=.85)
@@ -368,6 +433,15 @@ def archipelago(c,t):
     ink(c,'d12621',(-9,-104),(-28,-109,-41,-94,-54,-105+4*sin(6*t)),
         (-47,-89,-26,-100,-9,-92))
     c.restore()
+    # Curl pale paper against the bow at its moving waterline.
+    for n in range(2):
+        start(c,u+39,37+6*sin(t*2)+6*n,0,1,.77)
+        pts=[]
+        for j in range(53):
+            f=j/52
+            pts.append((27-j*3,7*f-(1-f)*(3+9*sin(j*.4+4*t+n)**4)-3*cos(j*3)))
+        ink(c,cream if n==0 else '8dc7bd',*pts,(-122,9),(-13,10),(24,2),a=.95)
+        c.restore()
     c.restore()
     c.restore()
     # The flock takes flight from the paper flowers and leaves past the column.
@@ -423,6 +497,18 @@ def veils(c,t):
     setpiece(c,'215')
     glints(c,87,269,535,113,t,160,'ffd1a3')
     glow(c,'ffc47f',155,78,91,.18)
+    # Lanterns reflected in broken brush marks in the blue distance.
+    for i in range(5):
+        x=187+94*i+4*t
+        y=244+14*sin(i*2)+1.8*sin(t*3+i)
+        start(c,x,y,0,.84+.28*cos(i))
+        glow(c,'ffb548',0,-6,26,.47)
+        ink(c,'702d28',(-13,-3),(13,-3),(7,1),(-7,1))
+        ink(c,'f7a159',(-7,-3),(0,-20,7,-3))
+        oval(c,'fff6b2',0,-6,2.3,5)
+        for j in range(9):
+            oval(c,'ffbe75',4*sin(j*4+t*4),4+3*j,7-4*sin(j*3+t*4),1.05,.62-.054*j)
+        c.restore()
     for i in range(3):
         u=(t-1.09*i)/6
         # Rise in front of the moon and then recede, keeping the gaze clear.
@@ -433,11 +519,22 @@ def veils(c,t):
             a=i/100
             u=718-798*a
             y=426+76*a-68*sin(4*a-t*1.2)*a-112*sin(pi*a)
-            flutter=sin(14*a+2*t+j*.73)
+            flutter=sin(14*a-2*t+j*.73)
             spread=smooth(a*9)
-            return (u,y+(17*j-12)*spread+flutter*(54*a+8)*smooth(a*6)+v*spread*(38+20*cos(12*a+2*t)))
-        e=ink(c,'ebf7ff',*[stream(i) for i in range(101)],*[stream(i,1) for i in reversed(range(101))],a=.19)
+            return (u,y+(17*j-12)*spread+flutter*(54*a+8)*smooth(a*6)+v*spread*(38+20*cos(12*a-2*t)))
+        e=ink(c,['e1ecff','add9da','fff3db'][j],*[stream(i) for i in range(101)],
+              *[stream(i,1) for i in reversed(range(101))],a=.17)
         c.drawPath(e,paint('fceee1',.7,1))
+        for n in range(4):
+            v=.29+n*.13
+            ink(c,'fff4df',*[stream(i,v) for i in range(101)],w=2,a=.21)
+        # Satin glints travel along the weft, clipped to the ribbon.
+        c.save()
+        c.clipPath(e,doAntiAlias=True)
+        for i in range(3):
+            u,v=stream(((18*t+35*i+j*4)%104))
+            glow(c,'ffebc0',u,v,55,.3)
+        c.restore()
         for line in (.08,.89,.94):
             ink(c,cream,*[stream(i,line) for i in range(101)],w=.7,a=.6)
         for i in range(2,96,3):
@@ -454,9 +551,20 @@ def veils(c,t):
                     ink(c,'ffebc7',*shape,w=.84,a=.93)
                 oval(c,'ffeac0',*stream(i,.54),1.6)
     for d in range(8):
-        oval(c,cream,717+6*cos(tau*d/8),426+6*sin(tau*d/8),2.5)
-    oval(c,'b68131',717,426,5)
-    oval(c,'4d9092',717,426,3)
+        oval(c,cream,717+9*cos(tau*d/8),426+9*sin(tau*d/8),3.6)
+    oval(c,'b68131',717,426,8)
+    oval(c,'397179',717,426,6)
+    oval(c,'96c6b4',716,424,3)
+    oval(c,cream,714,423,1.5)
+    for j in (-1,1):
+        start(c,717+j*3,435,12*sin(t*2+j*.41)+j*9)
+        h=25+6*j
+        ink(c,'c99b55',(0,0),(0,h),w=1.4)
+        for i in range(4):
+            oval(c,'fff0cd',0,h*i/4,2)
+        oval(c,'5ca7a5',0,h,3.6,6)
+        oval(c,'ffeabc',-1,h-2,1.34)
+        c.restore()
     # Warm glints on hanging pearls.
     for u,v in [(783,211),(858,267),(809,72)]:
         glow(c,'ffd98b',u,v,10,.35+.33*sin(3*t+v))
@@ -496,24 +604,41 @@ def owl(c,t):
         c.restore()
     c.translate(-8*bow,3*bow+2*sin(2*t))
     oval(c,grad(-169,0,145,0,'ffe994','ffefd1','df9a4a','74402a'),0,-14,150,126)
+    # Overlap scalloped coverts from belly to chin. Offset each row
+    # relative to its neighbour so shafts disappear under the row above.
     for j in range(6):
-        for i in range(-6,7):
-            x=i*18+9*(j%2)
-            y=83-21*j-.0026*x*x
-            ink(c,'fff7cf',(x-14,y-17),(x-10,y+4,x,y+13),(x+12,y+6,x+14,y-16),a=.72)
-            ink(c,'c37526',(x-4,y-5),(x,y+6),(x+4,y-5),a=.41)
-            ink(c,'edac55',(x,y+6),(x,y-11),a=.65,w=.9)
+        for i in range(-4,5):
+            x=i*24+12*(j%2)
+            y=78-20*j-.0026*x*x
+            ink(c,'bc6534',(x-16,y-16),(x-12,y+15,x,y+22),(x+13,y+17,x+17,y-16),a=.68)
+            ink(c,grad(x,y-11,x,y+20,'edac52','ffe6a0','fff8ce'),
+                (x-16,y-16),(x-12,y+12,x,y+20),(x+13,y+14,x+17,y-16))
+            ink(c,'bf6825',(x-7,y-2),(x,y+10),(x+7,y-2),(x,y+2),a=.62)
+            ink(c,'fffbcd',(x,y+18),(x,y-7),w=1.2)
     for side in [-1,1]:
-        start(c,side*101,-54,side*(-6-11*bow+4*sin(t*2)),side,1)
-        # Tapered overlapping primaries, with barbs and shafts.
-        for i in range(10,-1,-1):
-            x=9*i-7
-            y=144-9*i+10*sin(i*.39)
-            ink(c,grad(x,0,x+18,y,'733417','a74d19','e5912a','ffd67c'),(0,0),
-                (x+21,22,x+17,y-13,x+5,y+13),(x-11,y+1,x*.41,48,0,0))
-            ink(c,'fff9be',(0,0),(.83*x,41,x+6,y+3),w=1.6,a=.67)
-            for g in range(3):
-                ink(c,'923f24',(x-6,y-23+g*8),(x+4,y-13+g*8,x+12,y-27+g*8),w=2,a=.6)
+        # Counterbalance on the far side when the head tips left.
+        spread=smooth((t-1.61)/1.36)-smooth((t-3.32)/1.61)
+        start(c,side*98,-59,side*(-8-23*spread+4*sin(t*2)),side,1)
+        for i in range(9,-1,-1):
+            fan=i/9
+            start(c,3,5,-(38+spread*(13+6*side))*fan+6+2.5*sin(4*t-.29*i))
+            h=146-18*fan-43*fan**3
+            vane=ink(c,grad(-13,0,17,h,'673324','993f18','e88126','ffd775'),
+                     (0,0),(37,41,18,h-7,4,h+12),(-12,h+2,-22,58,0,0))
+            c.drawPath(vane,paint('8c481c',.65,1.3))
+            for j in range(2):
+                v=h-20-22*j
+                ink(c,'94381b',(-9,v),(4,v+15,17,v+3),w=6,a=.68)
+                ink(c,cream,(-8,v+5),(4,v+19,15,v+8),w=2,a=.85)
+            ink(c,'ffe691',(0,0),(0,h*.71,4,h+5),w=1.45,a=.76)
+            c.restore()
+        for j in (1,0):
+            for i in range(5):
+                start(c,0,0,6-10*i)
+                h=45+27*j-3*i
+                ink(c,grad(0,0,0,h,'844620','bc541a','f5ab40'),(-5,0),(-26,h-8,1,h+12),(17,h+7,12,h-18,6,0))
+                ink(c,'fff3af',(-8,h-8),(-4,h+4,3,h+5),(9,h,10,h-8),w=2)
+                c.restore()
         c.restore()
     start(c,-29-58*bow,-130+50*bow,7*sin(t*1.44)-19*bow)
     for side in [-1,1]:
@@ -526,10 +651,19 @@ def owl(c,t):
                 (157-i,-118+i*2,8,-57+i*2),a=.91)
         c.restore()
     oval(c,grad(-171,-60,178,95,'fff8cd','e3903b','a9551f'),0,-2,164,122)
-    for i in range(250):
-        a=r.random()*tau
-        u=147+r.random()*13
-        ink(c,'fff0ad',(u*cos(a),.73*u*sin(a)),((u+17)*cos(a-.034),(u+14)*.76*sin(a-.034)),w=r.uniform(.8,3))
+    for i in range(156):
+        a=i*tau/156
+        u=158+r.random()*9
+        ink(c,'ffe79c' if i%3 else 'f4b34c',
+            (151*cos(a),111*sin(a)),(161*cos(a-.052),120*sin(a-.052),(u+5)*cos(a-.031),(u+4)*.74*sin(a-.031)),
+            (159*cos(a),115*sin(a),148*cos(a+.027),109*sin(a+.027)),a=.8)
+    for i in range(-3,4):
+        x=23*i
+        y=-100+abs(i)*2
+        ink(c,'99441c',(x-10,y),(x+3,y+32-abs(i)*5),(x+9,y),(x,y+7),a=.65)
+    for side in (-1,1):
+        ink(c,'873514',(0,-23),(15*side,-86,91*side,-92,132*side,-54),
+            (85*side,-64,51*side,-43,0,-23),a=.77)
     for d in [-1,1]:
         start(c,d*61,8,d*6,d,1)
         oval(c,grad(-42,-59,15,107,'fff4cb','ffdf95','fdf3d7'),0,0,77,85)
@@ -546,7 +680,9 @@ def owl(c,t):
         for g in range(38):
             a=g*tau/38
             ink(c,'ffe27b',(cx+29*cos(a),cy+29*sin(a)),(-4+46*cos(a),2+46*sin(a)),w=1.15,a=.64)
-        oval(c,'281620',cx,cy,30+2*bow)
+        oval(c,grad(0,-29,0,28,'190f1a','32122b','5f2920'),cx,cy,30+2*bow)
+        ink(c,'fff0af',(-34,20),(-14,52,19,42,31,21),w=3.4,a=.61)
+        oval(c,'c1e6ff',cx-4*d,cy-13,21,9,.13)
         oval(c,'ffffff',cx-12*d,cy-12,9)
         oval(c,cream,cx+13*d,cy+12,4)
         c.restore()
@@ -560,12 +696,16 @@ def owl(c,t):
     c.restore()
     u=smooth((t-.57)/2)
     x,y=253+39*u+16*sin(3*t)*u,292-50*u+16*sin(4*t)*u
-    glow(c,'ffb100',x,y,89,.84)
+    glow(c,'ffb100',x,y,89,.64)
     glow(c,cream,x,y,44,.85)
     for d in (-1,1):
         start(c,x,y,-19,d*(.71+.29*sin(13*t)),1)
         ink(c,'fffcde',(0,0),(12,-35,37,-36,25,-9),(21,-2,15,0,10,0),(31,15,3,25,0,0))
+        ink(c,'ffdd79',(0,0),(11,-21,26,-30,19,-11),(12,-1,7,0,7,0),(19,11,5,18,0,0))
+        ink(c,'fffde8',(3,-3),(15,-7,21,-21),w=1.3)
+        ink(c,'8b521d',(0,-6),(1,-15,8,-18),w=1)
         c.restore()
+    oval(c,'bd6c14',x,y,2,7)
 
 
 def draw(c,key,t):
@@ -658,24 +798,32 @@ def show(c,key):
     c.drawImageRect(landscape(key),s.Rect.MakeWH(960,540),s.SamplingOptions(s.FilterMode.kLinear))
 
 
+def bound(t):
+    leap=sin(pi*max(0,min(1,(t-2.16)/1.68)))**2
+    up=17*(1-cos(tau*t))*(1-leap)+87*leap
+    return leap,up
+
+
 def stag(c,t,leap):
-    # The two forefeet strike just before the haunches. During stance
-    # the toe travels backwards at exactly the speed of the body.
+    # Solve the height back from the surface during stance. The lifted
+    # body otherwise carries the foot a few pixels off the water.
+    _,up=bound(t)
     def leg(front,side):
         u=42*front+4*side
         phase=(t+.08*front+.033*side+.5)%1-.5
         swing=sin(tau*phase)
-        folded=smooth((abs(phase)-.1)/.26)
-        dx=-129*phase*(1-folded)+(45*swing-25*front*cos(tau*phase))*folded
-        dx+=leap*(front*43-dx*.65+side*11)
-        y=84-19*folded-6*front*swing*folded-leap*(17+side*7)
-        knee=u+dx*.44+front*(4+9*folded)
-        ankle=u+dx*.83-front*(2+6*folded)
+        folded=smooth((abs(phase)-.084)/.19)
+        dx=-114/.88*phase*(1-folded)+(43*swing-26*front*cos(tau*phase))*folded
+        dx+=leap*(front*48-dx*.83+side*12)
+        y=(86.5+up/.88)*(1-folded)*(1-leap)+(66-8*front*swing)*(folded+leap*(1-folded))-leap*(22+side*8)
+        knee=u+dx*.39+front*(5+10*folded)*(1-leap)
+        joint_y=32-14*leap
+        ankle=u+dx*.82-front*(2+9*folded)*(1-leap)
         px=u+dx
         tint='81cfdd' if side<0 else 'e9fff9'
-        ink(c,tint,(u-15,-5),(u-18,11,knee-5,30),(knee-4,34),
+        ink(c,tint,(u-15,-5),(u-18,11,knee-5,joint_y-2),(knee-4,joint_y+2),
             (ankle-3,y-12),(px-3,y-3),(px+3,y-3),(ankle+3,y-14),
-            (knee+5,32),(u+15,11,u+14,-5))
+            (knee+5,joint_y),(u+15,11,u+14,-5))
         ink(c,'bfe3e8' if side>0 else '649ab9',(px-4,y-6),(px+3,y-6),
             (px+9,y+1),(px-4,y+1))
     for h in (-1,1):
@@ -685,7 +833,17 @@ def stag(c,t,leap):
         (85,-100,99,-88,107,-87),(111,-83,126,-81,123,-75),
         (115,-68,99,-68,90,-69),(73,-49,81,14,50,17),
         (18,25,1,5,-36,13),(-52,27,-65,14,-64,1))
-    ink(c,'effffd',(-53,-17),(-72,-11,-80,-25,-84,-38),(-68,-29,-61,-33,-53,-17))
+    start(c,-54,-16,-13*sin(tau*t-.45)+16*leap)
+    ink(c,'effffd',(1,-1),(-18,5,-26,-9,-30,-22),(-14,-13,-7,-17,1,-1))
+    ink(c,'66c1c6',(0,0),(-21,-3,-28,-19),(-16,-7,1,-4,0,0))
+    c.restore()
+    # Soft shoulder and chest planes, with tufts along the brisket.
+    for i in range(6):
+        p=68-2*i
+        q=-38+8*i
+        ink(c,'ceffef',(p-9,q-3),(p+9,q-8,p+6,q+8),(p+1,q+4,p-12,q+6))
+    ink(c,'9cd7e1',(-46,6),(-15,-1,2,17,27,17),(-4,15,-14,2,-46,6))
+    ink(c,'fcfff6',(80,-88),(78,-108,88,-115),(91,-91,80,-88))
     ink(c,'bbebeb',(39,-18),(67,-34,66,-70,82,-75),(68,-56,66,-29,39,-18))
     for i in range(14):
         oval(c,'a0dfe1',-49+5*i,-9-2*cos(i*.86)+3*(i%2),1.6,.96,.84)
@@ -731,13 +889,26 @@ def aurora(c,t):
             y=472+32*sin(j)+.18*x
             k=['9e5bea','217dd2','238daf'][j%3]
             glow(c,k,x,y,32,.45)
-            ink(c,'162550',(x,y),(x-5,y+56),w=5)
-            oval(c,k,x,y,14,7)
-            oval(c,'7df2ff',x-4,y-3,7,2)
+            ink(c,'193960',(x,y),(x+5,y+16,x-5,y+56),w=5)
+            ink(c,'5de8f5',(x,y),(x+2,y+7,x+1,y+20),w=2,a=.66)
+            start(c,x,y,14*sin(j*4),.8+.25*cos(j))
+            oval(c,'92edee',0,0,15,5)
+            ink(c,grad(0,-14,0,4,k,'6452ab'),(-16,1),(-12,-18,8,-19,16,1),(4,4,-12,3,-16,1))
+            for m in range(3):
+                oval(c,'c2fbff',6*m-6,-4-5*sin(m*2),1.8,1.3,.86)
+            c.restore()
         c.restore()
     x=134+114*t
-    leap=sin(pi*max(0,min(1,(t-2.16)/1.68)))**2
-    y=344-17*(1-cos(tau*t))*(1-leap)-87*leap
+    leap,up=bound(t)
+    y=344-up
+    # Light shed from the running antlers retains the height it had at release.
+    for j in range(3):
+        for i in range(40):
+            age=i*.018
+            u=t-age
+            p=x-114*age-12*j
+            v=344-bound(u)[1]-121-14*j+age*(12*sin(6*u+j)+49)
+            oval(c,'a5ffe7',p,v,(1-age)*1.85,a=(.6+leap*.27)*(1-age/.72))
     glints(c,x-93,431,137,28,t,67)
     # Project the same animated animal below the line of contact.
     c.save()
@@ -762,17 +933,19 @@ def aurora(c,t):
         glow(c,'90fffb',u,260+r.uniform(0,260)+11*sin(t+i),6+sin(i+t)*4,.68)
     for beat in (0,1,2,4,5,6):
         for front in (-1,1):
-            dt=t-beat+.08*front+.05
-            if not 0<dt<.62:
-                continue
-            px=134+114*(beat-.08*front)+37*front
-            oval(c,'b1faed',px,421,dt*106,dt*19,.65-dt,1.5)
-            for i in range(31):
-                f=dt/(.26+.25*(i%9)/8)
-                if f<1:
-                    u=px+sin(i*4)*dt*116
-                    v=420-(25+97*(i%7)/7)*f*(1-f)
-                    oval(c,'bbffff',u,v,1.9*(1-f),2.1,1-f)
+            for side in (-1,1):
+                plant=beat-.08*front-.033*side
+                dt=t-plant+.084
+                if not 0<dt<.62:
+                    continue
+                px=134+114*plant+.88*(42*front+4*side)
+                oval(c,'b1faed',px,421,dt*106,dt*19,.65-dt,1.5)
+                for i in range(16):
+                    f=dt/(.26+.25*(i%9)/8)
+                    if f<1:
+                        u=px+sin(i*4)*dt*116
+                        v=420-(25+97*(i%7)/7)*f*(1-f)
+                        oval(c,'bbffff',u,v,1.9*(1-f),2.1,1-f)
 
 
 def ferry(c,t):
@@ -796,6 +969,13 @@ def ferry(c,t):
     glints(c,lamp-59,447,135,88,t,92,'fec184')
     oval(c,'14232b',x,445,191,10,.69)
     glints(c,684,375,97,47,t,42)
+    for n in range(53):
+        k=(n*.618+t*1.9)%1
+        u=9+941*((n*.347)%1)
+        v=376+(n*37)%163
+        oval(c,'c4dedc',u,v,14*k,3.5*k,a=.53*(1-k),w=1.05)
+        if k<.41:
+            oval(c,'bce0dc',u,v-6*sin(k*7.65),1,2,.6-k)
     start(c,x,428+bob,roll)
     for i in range(2):
         start(c,-140+i*117,-87-i*32,4*sin(t*2+i),.92+i*.09)
@@ -821,6 +1001,19 @@ def ferry(c,t):
             ink(c,'e4c6a2',(-7,-78),(29,-66,48,-87),(49,-41,13,-24),(-8,-53,-7,-78))
             for b in range(11):
                 ink(c,'875a42',(1+b*4,-64),(6+b*3,-51,13+b*2,-37),w=1.12,a=.65)
+        if i:
+            ink(c,'f09c3e',(-31,-64),(-4,-34,21,-49,44,-67),w=2)
+            for j in range(8):
+                u=-26+9*j
+                v=-49-.011*(u-3)**2
+                oval(c,'ffe691',u,v,2.75)
+                oval(c,'884026',u,v+2,1.1)
+            # Brass earring lags a nod, with a garnet at its low point.
+            start(c,-17,-87,8*sin(t*2.5-.45))
+            oval(c,'ffc25a',0,8,6,10,w=2)
+            oval(c,'f58a32',0,21,4,6)
+            oval(c,'ffe99d',-1,19,1.7)
+            c.restore()
         ink(c,'ffc66b',(-35,-24),(-6,5,46,25),w=3)
         for row in range(4):
             ink(c,'ffdb89',(-57+row*2,-63),(-54,-164+row*2,4,-174,39,-124-row*2),w=1.43,a=.65)
@@ -832,15 +1025,29 @@ def ferry(c,t):
         (247,-2,193,16,153,18),(-144,21),(-252,8,-283,-73))
     for i in range(6):
         ink(c,'c98048',(-269+i*7,-55+i*10),(-71,4+i*4,146,-32+i*8,264-5*i,-72+i*10),a=.8,w=1.6)
+    # Copper rail, carved rosettes and clench nails rise with the sheer.
+    ink(c,'f5b559',(-278,-68),(-156,-21,154,-27,275,-90),w=2.35)
+    for i in range(-9,10):
+        u=i*24
+        v=-21-.041*u-.00054*u*u
+        oval(c,'dfa05d',u,v,2)
+        if abs(i)>4:
+            for j in range(6):
+                a=j*pi/3
+                oval(c,'e6aa5c',u+6*cos(a),v+4*sin(a),2,1.2,.85)
     # Lift through the recovery stroke and dip into the power stroke.
     beat=2.76*t
     hand=34*sin(beat)
-    pivot=-56+17*cos(beat)
+    pivot=-59+25*cos(beat)
     for d in (-1,1):
         u,v=52+21*d*sin(hand*pi/180),pivot-21*d*cos(hand*pi/180)
         ink(c,'732c28',(-54,-140),(-46,-48,u,v),w=28)
         ink(c,'b74025',(-51,-140),(-39,-59,u,v),w=21)
         oval(c,'d9955a',u,v,14,12)
+    c.save()
+    shore=37-bob
+    slope=-roll*pi/180
+    c.clipPath(path((-260,-240),(200,-240),(200,shore+200*slope),(-260,shore-260*slope)))
     start(c,52,pivot,hand)
     ink(c,'664435',(0,-61),(0,79),w=10)
     oval(c,grad(-15,0,17,0,'a35e33','daad6f','6d321c'),0,76,16,41)
@@ -850,22 +1057,27 @@ def ferry(c,t):
         for i in range(-1,2):
             ink(c,'ffa564',(-8,v+i*6),(2,v+i*6-3,9,v+i*6),w=5)
     c.restore()
-    # A partially immersed blade, with a wake and beads on the rising edge.
-    px=52-92*sin(hand*pi/180)
-    py=pivot+92*cos(hand*pi/180)
-    water=smooth((py-11)/27)
-    oval(c,'394956',px,36,44,6,.87*water)
+    c.restore()
+    # Intersect the shaft with the surface in the boat's coordinate system.
+    a=hand*pi/180
+    length=(shore+52*slope-pivot)/(cos(a)+slope*sin(a))
+    px=52-length*sin(a)
+    py=shore+px*slope
+    water=smooth((117-length)/17)
+    oval(c,'394956',px,py+4,28,5,.73*water)
     for i in range(5):
         offset=(t*52+i*8)%40
-        oval(c,'ffd087',px-offset,39+offset*.32,12+offset,.9,water*(1-offset/40))
-    for i in range(9):
-        f=(t*2.76/6.283+.02*i-.22)%1
-        if f<.2:
-            oval(c,'e3d1aa',-9-140*f,44-(39+i*4)*sin(5*pi*f),1.45,2,.92-3*f)
+        oval(c,'ffd087',px-offset,py+offset*.32,12+offset,1.35,water*(1-offset/40))
+    for i in range(11):
+        f=(beat/tau-.095-.007*i)%1
+        if f<.14:
+            oval(c,'f4dab1',7-100*f-i*2.1,37-(11+i*2)*sin(pi*f/.14),1.45,2,.92-4*f)
     ink(c,'351d1b',(167,-57),(167,-171),(118,-171),w=7)
     start(c,120,-170,swing)
     ink(c,'392327',(0,0),(0,33),w=3)
-    glow(c,'ff851c',0,62,136,.8)
+    glow(c,'ff851c',0,62,136,.71+.075*sin(9*t))
+    for j in range(4):
+        oval(c,'d98735',0,3+j*5,2.7,4,w=1.45)
     ink(c,'4f2217',(-37,40),(0,15),(37,40),(24,96),(-24,96))
     ink(c,'ffd866',(-28,42),(28,42),(19,89),(-19,89))
     glow(c,'ffffca',0,67,34+4*sin(t*9))
@@ -908,6 +1120,22 @@ def spring(c,t):
             ink(c,'6e4434',(x+9*n,y+39),(x+9*n,y+51),w=1.3)
         ink(c,'5a4539',(x-41,y+53),(x+41,y+53),w=2)
         oval(c,'c99941',x,y-51,3.4)
+        for d in (-1,1):
+            ink(c,'694527',(x+d*39,y-2),(x+d*39,y+13),w=.9)
+            oval(c,'cd5639',x+d*39,y+15,4.5,6.7)
+            oval(c,'ffce88',x+d*39,y+14,1.9,5.1)
+            ink(c,'c45430',(x+d*39,y+20),(x+d*39+3*sin(t*3+i),y+26),w=1)
+    # Fine pine silhouettes break the hard lower edge of the island.
+    for j in range(21):
+        u=386+j*19
+        h=12+33*sin(j*2.1)**2
+        ink(c,'3d5952',(u,366),(u+1,366-h*.8,u-3,365-h),w=2)
+        for i in range(6):
+            v=363-h+i*h/7
+            w=5+2*i
+            ink(c,'335a54' if j%2 else '497265',(u-w-3,v+4),(u-3,v-5,u+w,v+3),(u+3,v+6),a=.89)
+        for i in range(6):
+            oval(c,'366c67',u+3*sin(i*2+t*3),369+i*5,9+i,1.8,.27-i*.037)
     x=166+91*t
     for j in range(32):
         u=x+13+sin(j*4+t*2)*16
@@ -922,16 +1150,37 @@ def spring(c,t):
     ink(c,'493328',(-162,-21),(13,2,159,-33),(129,0,104,4),(-133,8))
     ink(c,'b58354',(-139,-11),(13,6,141,-21),w=3)
     ink(c,'442d22',(25,0),(28,-186),w=3)
+    # Brush-dry wake; longer fibres remain behind as the hull moves on.
+    for i in range(31):
+        f=(t*.78+.618*i)%1
+        u=-119-f*102
+        v=7+f*15+4*sin(i*3)
+        ink(c,'fff6ca',(u,v),(u+26+10*f,v+1),w=1.7,a=.94*(1-f))
+    ink(c,'6c4034',(57,-17),(62,-37,71,-41,99,-37),(108,-35,114,-24,115,-17))
+    for j in range(8):
+        u=58+5*j
+        ink(c,'d9aa63',(u,-15),(u+7,-42,u+17,-34),w=2)
+    ink(c,'b5422b',(114,-22),(130,-24),(129,-10),(115,-8))
+    oval(c,'fff2b1',122,-16,4,6)
     for d in (-1,1):
         length=59 if d==1 else 99
         start(c,26,-20,0,d,.78 if d==1 else 1)
-        for i in range(8):
-            v=-153+i*17
+        def batten(i):
             u=length*(.7+.3*sin(2+i*.51+t)*.27)+23*sin(i*.32)
-            ink(c,'ce6741' if d==1 else 'b44725',(0,v),(u,v+13),(u+3,v+33),(0,v+23),a=.95)
-            ink(c,'74321f',(-2,v),(u+3,v+13),w=1.3)
-            for l in range(5):
-                ink(c,'ffdfaf',(3,v+4+l*4),(u,v+17+l*4),w=.65,a=.45)
+            v=-153+i*17
+            return (0,v),(u*.58,v+3+3*sin(t*2-.4*i)),(u,v+13)
+        for i in range(8):
+            # Adjacent cloth panels share a curved spar.
+            a,b,g=batten(i)
+            p,q,h=batten(i+1)
+            ink(c,grad(0,a[1],0,p[1]+7,'923822','d97646','ae3b24') if d==-1 else 'dd7950',
+                a,(*b,*g),h,(*q,*p),a=.97)
+            ink(c,'74321f',a,(*b,*g),w=1.8)
+            ink(c,'773925',g,h,w=1.6)
+            for l in range(4):
+                f=l*3.5+2
+                ink(c,'ffdfaf',(2,a[1]+f),(b[0],b[1]+f,g[0],g[1]+f),w=.65,a=.53)
+        ink(c,'71351d',p,(*q,*h),w=2)
         c.restore()
     for d in (-1,1):
         ink(c,'73543c',(28,-172),(d*126,-11),a=.95,w=1.32)
@@ -1036,29 +1285,61 @@ def meadow(c,t):
     # A paw follows the butterfly, then settles back into the daisies.
     reach=smooth((t-1.85)/1.1)-smooth((t-3.22)/.74)
     # Paw coordinates also set the insect's landing point.
-    arm=(-12+65*reach)*pi/180
-    toe_x=589+.91*(-68-114*cos(arm))
-    toe_y=333+.91*(-7-114*sin(arm))
-    rest=smooth((t-2.45)/.48)-smooth((t-3.19)/.5)
+    # Slide the shoulder forward without bringing the paw across the eye.
+    arm=(-15+55*reach)*pi/180
+    shoulder=-63-37*reach
+    toe_x=589+.91*(shoulder-116*cos(arm))
+    toe_y=333+.91*(-7-116*sin(arm))
+    rest=smooth((t-2.39)/.53)-smooth((t-3.18)/.36)
     x0=319+60*reach-59*cos(t*1.3)
     y0=128+54*reach+27*sin(t*2.6)
-    x,y=x0+(toe_x-6-x0)*rest,y0+(toe_y-25-y0)*rest
+    x=x0+(toe_x-7-x0)*rest
+    y=y0+(toe_y-29-y0)*rest-32*exp(-((t-3.55)/.23)**2)
     start(c,589,333,0,.91)
     milk='fff9dd'
-    ink(c,milk,(55,76),(201,131,142,-31,216+33*sin(t*2.6),-106),w=27)
-    oval(c,'e99b32',6,24,93,100)
-    oval(c,milk,-14,29,79,99)
+    # Paint bands on the centreline. The tip reverses after the base.
+    def tail(a):
+        v=a*a
+        return (57+154*sin(a*1.52)+v*(32*sin(t*2.6-1.6*a)-12),
+                76+55*sin(a*pi)-v*(186+14*cos(t*2.6-1.3*a)))
+    for k,w in [('c57a38',31),(milk,28)]:
+        ink(c,k,*[tail(i/48) for i in range(49)],w=w)
+    for i in range(5):
+        f=.38+.13*i
+        ink(c,'ed9d3c',tail(f),tail(f+.036),w=28)
+        ink(c,'b96026',tail(f+.01),tail(f+.015),w=27,a=.52)
+    oval(c,'c9772d',6,24,94,100)
+    oval(c,'efa33b',3,24,94,100)
+    for i in range(3):
+        ink(c,'ae5724',(96-3*i,17+19*i),(70,21+18*i,58,14+17*i),(76,36+16*i,96-3*i,17+19*i))
+    oval(c,'f9dfae',-14,29,79,99)
+    oval(c,milk,-21,26,76,91)
+    oval(c,'ecc186',-24,-5,76,43,.45)
+    # A planted foreleg gives weight to the lifted one.
+    ink(c,'edc88d',(-2,25),(10,52,7,94),w=35)
+    ink(c,milk,(-5,25),(4,51,4,95),w=33)
     for side in [-1,1]:
         oval(c,milk,side*59,91,52,26)
         for k in range(2):
             ink(c,'ceb78f',(side*59+k*11,116),(side*59+2+k*11,105),w=1.65)
     ink(c,'e44829',(-59,-23),(-6,13,43,-25),w=14)
-    oval(c,'c58432',-15,-2,10,11)
-    oval(c,'ffd459',-18,-5,7,8)
-    start(c,-31,-83,9-25*reach)
+    start(c,-15,-6,10*sin(4*t)+14*reach)
+    oval(c,'a65822',0,11,14)
+    oval(c,'ffbc39',-1,10,12)
+    ink(c,'a15729',(-12,12),(0,10,12,12),w=2)
+    oval(c,'884526',0,12,3.2)
+    oval(c,cream,-4,5,4,2.4)
+    c.restore()
+    tilt=9-20*reach+1.8*sin(4*t)
+    start(c,-31,-83,tilt)
     for d in [-1,1]:
-        ink(c,milk,(d*31,-50),(d*97,-112),(d*84,-13))
-        ink(c,'f29885',(d*52,-46),(d*88,-92),(d*76,-22))
+        start(c,d*57,-42,d*13*exp(-((t-3.39-.065*d)/.09)**2),d,1)
+        ink(c,milk,(-26,-8),(40,-70),(27,29))
+        ink(c,'f29885',(-5,-4),(31,-50),(19,20))
+        for j in range(4):
+            ink(c,cream,(4+j*4,-3),(15+j*4,-23+j*4),w=2)
+        c.restore()
+    oval(c,'ecbc77',0,2,97,80)
     oval(c,milk,0,0,96,79)
     ink(c,'e89530',(-94,-12),(-91,-75,-15,-91,36,-70),(-12,-49,-6,-9,-94,-12))
     for i in range(3):
@@ -1068,8 +1349,12 @@ def meadow(c,t):
         start(c,-18+d*38,-13,0,1,blink)
         oval(c,'20463e',0,0,18)
         oval(c,'7ba55b',0,2,16)
-        offset=max(-7,min(5,(x-540)*.026))
-        height=max(-5,min(6,(y-239)*.031))
+        # Rotate the line of sight back into head space before offsetting both pupils.
+        theta=tilt*pi/180
+        dx,dy=x-561,y-257
+        a=atan2(dy,dx)-theta
+        offset=6.7*cos(a)
+        height=6*sin(a)
         oval(c,'152b34',offset,height,10.5,12)
         oval(c,'ffffff',offset-4,height-5,4.8)
         oval(c,'ffebad',offset+4,height+4,2)
@@ -1080,7 +1365,7 @@ def meadow(c,t):
         ink(c,'643e32',(-21,19),(-24+7*d,33,-21+d*16,22),w=2.6)
     ink(c,'a15248',(-34,9),(-9,9),(-21,22))
     c.restore()
-    start(c,-68,-7,degrees(arm))
+    start(c,shoulder,-7,degrees(arm))
     ink(c,'f8d799',(0,0),(-49,35,-100,9),w=42)
     ink(c,milk,(0,0),(-49,31,-100,4),w=40)
     oval(c,milk,-105,1,30,26)
@@ -1102,4 +1387,8 @@ def meadow(c,t):
             ink(c,'ffda75',(1,0),(29+9*i,-36+i*6),w=1)
         ink(c,'753425',(0,13),(0,-32,21,-38),w=1.4)
         c.restore()
+    oval(c,'9c5220',x,y,3.6,14)
+    oval(c,'542e20',x,y-12,4.3)
+    for i in (-1,1):
+        ink(c,'783619',(x,y+6),(x+i*6,y+11,x+i*5,y+15),w=1.35)
     c.drawImageRect(slope(1),dest,s.SamplingOptions(s.FilterMode.kLinear))

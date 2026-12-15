@@ -111,6 +111,7 @@ def eye(x,y,d,w,h,iris,gaze,up,lid,liner='30171c',lashes=0):
         end()
         push(0,(1-lid)*7,0,1,lid)
         clip(aperture)
+        # The eyelid moves across the eyeball. Keep the iris fixed in the socket.
         push(0,-7*(1-lid),0,1,1/lid)
         u=10*gaze
         v=-2+up*6
@@ -143,9 +144,13 @@ def lips(x,y,d,w,opening=0,smile=0,col='be3932'):
     h=opening*14
     fill(col,-24,-k,(-13,-k+1,-5,-10,1,-5),(7,-10,12,-1-k,22,-k),(16,4,10,h+8,1,h+8),(-10,h+9,-12,3,-24,-k))
     fill('611e22',-25,-k-1,(-12,2,4,-2,22,-k), (5,h*1.3+2,-10,h*1.3+3,-25,-k-1))
-    if h>6:
-        fill('de695d',-10,h*.74,(0,h*.42,10,h*.78),(2,h+2,-8,h*.99,-10,h*.74))
-    if h>3:fill('fff3d7',-16,0,(1,-1,16,-k*.45),(8,h*.42,-6,h*.45,-16,0))
+    if h>0:
+        opening_path=path(-25,-k-1,(-12,2,4,-2,22,-k),(5,h*1.3+2,-10,h*1.3+3,-25,-k-1)).close()
+        clip(opening_path)
+        fill('de695d',-14,h*.89,(0,h*.42,10,h*.78),(10,h+4),(-10,h+4))
+        teeth=7*ease(h,1,16)
+        fill(a('fff3d7',ease(h,1,4)),-18,-3-k,(17,-k-3),(16,0),(9,teeth,-7,teeth+1,-17,0))
+        end()
     line('ffc99c',1.5,-4,h+5,(0,h+6,3,h+5))
     end()
 
@@ -252,25 +257,37 @@ def bower():
 def hummingbird(t,x,y,sc,d):
     push(x,y,d,sc)
     for i in range(5):
-        push(38,23,14+i*7)
+        push(38,23,13+i*(7+1.9*sin(8*t-.5))+6*sin(8*t))
         fill(grad(0,0,115,0,'113c59','277194','102951'),-20,-14,(12,-16,45,-12,131-8*i,2),(42,16,2,5,-20,-14),s='52909a',w=.7)
         end()
     def wing(side):
         theta=sin(t*31+side*.55)
-        push(14,-10,30+side*24+theta*37,1,.78+.20*cos(t*31+side*.55))
+        push(14,-10,36+side*22+theta*31,1,.78+.20*cos(t*31+side*.55))
         for k in range(10):
             push(0,0,-10+k*5)
             r=176-k*8
             fill(grad(0,0,26,-r,'113f6c','4194a2','ebd88d'),-14,-2,(-5,-83,9,-r+9,24,-r),(14,-r*.69,28,-r*.2,3,9),s='184a64',w=.72)
             line(a(milk,.67),.75,0,0,(13,-r*.7,24,-r))
             end()
+        for j in range(3):
+            for k in range(6-j):
+                push(0,0,k*9-11+j*4)
+                q=-69+13*j+3*k
+                fill(grad(0,q,0,q+35,'88d8b0','217984','184e69'),0,q,(-11,q+11,-3,q+32,6,q+37),(10,q+18,11,q+2,0,q),s=a(sun,.61),w=.85)
+                end()
         end()
     wing(1)
     oval(grad(0,-38,0,48,'208473','75d7a8','fdedba'),1,0,67,38)
     oval(rad(-41,-29,47,'ade989','278976','105567'),-41,-11,34)
+    for j in range(4):
+        for k in range(5):
+            xx=-59+k*7+j*2;yy=-30-j*3+abs(k-2)*2
+            line(a('c5ffe1',.52),1.2,xx,yy,(xx+4,yy-2,xx+5,yy))
     fill('d24651',-69,4,(-42,5,-38,-1,-15,-12),(-16,2,-19,21,-28,31),(-59,30,-66,8,-69,4))
     for i in range(25):
-        oval(a(sun,.6),-58+i%5*7+(i//5)*4,6+i//5*4,2,1)
+        u,v=-56+i%5*6+(i//5)*3,7+i//5*4-i%5
+        flash=.5+.5*sin(8*t+v*.2)
+        fill(grad(u,v,u,v+6,'9d2259','ff8053',a(sun,.4+.6*flash)),u-3,v,(u+3,v-1),(u+3,v+3,u,v+5),(u-3,v+3,u-3,v))
     for i in range(6):
         for j in range(3):
             u=6+i*7+j*3
@@ -342,6 +359,11 @@ def florals(t):
     leaf(7,-61,62,120)
     leaf(6,-94,-66,103)
     blossom(-21,-183,74,31,'fff4d7','fa8b73',7)
+    blossom(-21,-183,44-4*sip,7+4*sip,'fff8dd','ef785c',6)
+    for u,v,r in [(-62,-199,5),(-50,-205,2.5),(11,-151,4.2)]:
+        oval(a('b45450',.46),u+1,v+1,r)
+        oval(rad(u+1,v+2,r*1.7,'fff8df','f29e7e','d98468'),u,v,r)
+        oval('fffef8',u-r*.35,v-r*.46,r*.33)
     end()
     z=bend*pi/180
     fx=598-21*cos(z)+183*sin(z)
@@ -360,9 +382,14 @@ def florals(t):
         xx,yy=fx+17*cos(v),fy+13*sin(v)
         line('dd8236',1.5,fx,fy+5,(xx,yy))
         oval('fff8a0',xx,yy,2.7,s='e18d31',w=.76)
-    if t>3.72:
-        k=ease(t,3.72,4)*(1-ease(t,4.02,4.62))
-        glow('ffa436',bx-148*cos(z)-4*sin(z),by-148*sin(z)+4*cos(z),9,.65*k)
+    if 3.76<t<4.65:
+        k=ease(t,3.76,4.05)*(1-ease(t,4.3,4.65))
+        tipx,tipy=bx-148*cos(z)-4*sin(z),by-148*sin(z)+4*cos(z)
+        push(tipx,tipy,0,k)
+        glow('ffba31',0,4,17,.74)
+        fill(grad(0,0,0,10,'e99223','ffeb72'),0,0,(-12,14,10,14,0,0),s=milk)
+        oval(milk,-1.4,6,1.25)
+        end()
     for i in range(10):
         u=(t*.27+i*.178)%1
         if i in [3,4,5,6]:continue
@@ -409,19 +436,36 @@ def moth(t,x,y,r,angle,rest,spread):
     for side in [-1,1]:
         push(0,0,side*(2+3*sin(3*t)+8*rest),side*((.65+.32*sin(t*22))*(1-rest)+(.47+.44*spread)*rest),1-.32*rest)
         line('5f371a',1.25,2,-4,(12,-13,10,-18,21,-20))
-        fill(grad(0,0,52,40,'edc284','fbefd9','b28948'),1,5,(47,-16,66,22,23,39),(15,42,19,64,33,76),(5,66,1,11,1,5),s='7a5329')
-        fill(grad(5,-11,75,-39,'daae61','ffefd1','fff7ec'),2,1,(26,-43,63,-45,79,-40),(49,-19,62,7,42,13),(21,19,13,7,2,1),s='ae7447')
+        hind=fill(grad(0,0,52,40,'edc284','fbefd9','b28948'),1,5,(47,-16,66,22,23,39),(15,42,19,64,33,76),(5,66,1,11,1,5),s='7a5329')
+        clip(hind)
+        line('b86537',4,44,16,(39,39,1,25,23,66))
+        line(milk,2,44,13,(39,36,3,22,19,57))
+        oval('644023',25,22,6.5,5.7,'e9b551',2)
+        oval('fff2bf',26,22,3.3)
+        end()
+        wing=fill(grad(5,-11,75,-39,'daae61','ffefd1','fff7ec'),2,1,(26,-43,63,-45,79,-40),(49,-19,62,7,42,13),(21,19,13,7,2,1),s='ae7447')
+        clip(wing)
+        line('92432b',6,71,-46,(48,-25,63,-9,38,14))
+        line('e6af50',2,66,-46,(44,-25,59,-9,34,14))
         for j in range(6):
             line('dcac69',.8,1,2,(36,-8,42+j*4,12-j*9))
-        oval('9d602a',40,-16,7)
+        oval('733520',40,-16,8)
         oval('f2bb6b',41,-15,5)
         oval(milk,41,-16,2.8)
         for j in range(6):
             oval('ce853e',23+j*5,-21-j*2,1.35)
+        end()
+        end()
+        # Legs fold independently of the wing stroke and stay planted.
+        push(0,0,0,side,1)
+        for i in range(3):
+            y0=-4+6*i
+            line('64371d',1.55,2,y0,(8+i,y0+1),(10+i*2-6*(1-rest),y0+6))
+        push(0,-9,6*sin(4*t+side))
+        C.translate(0,9)
         line('70432c',1.3,0,-9,(5,-28,20,-34,27,-27))
         oval('e7b04f',27,-27,2)
-        line('734423',1.5,0,2,(7,6),(10,12))
-        end()
+        end();end()
     oval('6d411d',0,2,5,16)
     for j in range(4):line('ca803b',1, -3,4*j,(3,4*j))
     oval('f9cc8c',0,-8,5)
@@ -455,14 +499,23 @@ def harlequin(t):
     end()
     fill(grad(-90,0,40,0,'6c3022','d89067'),-60,44,(-68,144),(65,143),(54,42))
     # Pleated ruff follows the ellipse of the collar.
+    fill('4b181b',-158,105,(-129,84,-75,80,-60,81),(-60,123),(-137,130))
+    fill('4b181b',158,105,(129,84,75,80,60,81),(60,123),(137,130))
     for i in range(42):
         u=pi*i/41
         push(-158*cos(u),104+70*sin(u),-62*cos(u))
         fill(grad(-11,-16,10,8,'866045','eed9b5','fff6de','a58156'),-10,-29,(-5,-36,7,-33,12,-25),(9,25),(11,36,-15,34,-12,21))
         line(milk,1,-9,-24,(-13,16,-18,34,3,29))
         end()
-    pearl(0,214,19)
-    pearl(0,214,12,'ba3028')
+    push(0,218,2*sin(t*3)-3*tip)
+    for i in range(10):
+        v=i*tau/10
+        pearl(21*cos(v),21*sin(v),4.7,'ffe8ae')
+    pearl(0,0,19)
+    pearl(0,0,13,'ba3028')
+    line(gold,1.6,0,23,(0,36))
+    pearl(0,37,6,'9a231b')
+    end()
     push(0,105,tilt)
     C.translate(0,-105)
     hair=('281719','692d1c','b15e33')
@@ -507,9 +560,9 @@ def harlequin(t):
     # The thorax settles on the nose. The upright wing tips clear the eyes.
     z=tilt*pi/180
     x=479+1.17*70*sin(z)-375*(1-arrive)+398*leave
-    yy=y+1.17*(105-70*cos(z))+(153+53*sin(4*t))*(1-arrive)-(202+29*sin(6*t))*leave
+    yy=y+1.17*(105-70*cos(z))+(153+53*sin(4*t))*(1-arrive)-(202+29*sin(6*t))*leave**2+30*sin(pi*leave)
     glow('662719',x+3,yy+8,45,.67*landed,14)
-    moth(t,x,yy,.76+.06*cos(3*t)*(1-landed),(-38+19*sin(t*4))*(1-landed)+tilt*landed,landed,spread)
+    moth(t,x,yy,.85+.06*cos(3*t)*(1-landed),(-38+19*sin(t*4))*(1-landed)+tilt*landed,landed,spread)
     dust(t,25,'f9d688')
 
 
@@ -574,8 +627,9 @@ def chef(t):
     up=ease(t,1.05,1.86)
     grab=ease(t,2.22,2.96)
     steal=ease(t,3.34,3.98)
-    dash=ease(t,4.21,5.43)
-    hop=sin(pi*dash)
+    launch=max(0,min(1,(t-4.21)/1.0))
+    dash=launch*(1.16-.16*launch)
+    hop=4*launch*(1-launch)
     crouch=exp(-((t-4.14)/.17)**2)
     slip=ease(t,3.18,3.55)
     wobble=exp(-((t-3.62)/.45)**2)*sin((t-3.29)*14)
@@ -642,22 +696,28 @@ def chef(t):
     oval('653321',628,504,230,15)
     fill('e2d1a1',597,448,(620,492,553,481,528,498),(515,512,719,518,719,501),(698,485,651,488,650,448),s=ink,w=2.6)
     # The paws lift the fruit clear of the cream, then the mouse crouches and jumps.
-    mx=804-94*grab+47*steal+317*dash+254*(1-ease(t,.61,1.65))
-    my=331-27*up-51*grab-37*steal+21*crouch-105*hop+109*dash
+    mx=814-104*grab+65*steal+317*dash+254*(1-ease(t,.61,1.65))
+    my=331-27*up-51*grab-23*steal+21*crouch-138*hop+62*dash
     bx=625+steal*(mx-685)
-    by=275+steal*(my-249)
+    by=275+steal*(my-251)
     spin=8-17*grab+10*steal-11*hop
     oval(a('4d221c',.56-.38*hop),mx+12,465,63-22*hop,9-4*hop)
     push(mx,my,spin)
     curl_tip=32*sin(t*5)+72*hop
     for col,w in [(ink,7),('c98564',4)]:
         line(col,w,28,91,(168,119,41,-8,147,35+curl_tip),(179,64+curl_tip,187,21+curl_tip))
-    oval('746054',9,82,50,71,ink,2)
-    oval('bda580',-4,89,31,53)
-    for foot in [-1,1]:
-        push(foot*24,137,-27*hop+25*foot*hop)
-        oval('cf8160',0,0,19,9,ink,2)
+    # Hind legs extend as the mouse stands up behind the cake. Unload the
+    # bent knee on takeoff and keep the heel on the counter until then.
+    heel=(449-my)*(1-ease(launch,0,.21))+(128+29*(1-hop))*ease(launch,0,.21)
+    for foot in [1,-1]:
+        dx=foot*24+11+27*hop
+        push(dx,heel-dx*spin*pi/180,(-34+24*foot)*hop-spin)
+        fill('78665a',-24,-89,(-49,-55,-13,-24,-11,1),(9,2),(8,-29,39,-58,21,-96),s=ink,w=2)
+        oval('cf8160',-4,0,20,9,ink,2)
+        line('95492f',1.3,-16,-7,(-13,-4,-13,1))
         end()
+    oval('746054',9,heel*.55,50,heel*.5,ink,2)
+    oval('bda580',-4,heel*.59,31,heel*.38)
     for x in [-28,26]:
         oval('7e6c60',x,-26,28,31,ink,2)
         oval('dc8e7e',x,-27,19,22)
@@ -685,7 +745,9 @@ def chef(t):
         x=473+i*30
         y=348+20*sin(i*pi/10)
         oval('ffebbb',x,y,18,15+i%4*5,'753c26',1.4)
-        oval('f7d69c',x+6,y+1,7,7)
+        h=15+i%4*5
+        fill('efbe7e',x-14,y-1,(x-13,y+h,x+2,y+h,x+13,y+.4*h),(x+4,y+h*.58,x-8,y+.5*h,x-14,y-1))
+        line('fff8df',2.2,x-10,y-3,(x+7,y-10,x+5,y+6,x-1,y+4))
     for i in range(7):
         x=557+23*i
         yy=321-13*sin(i*pi/6)
@@ -694,6 +756,14 @@ def chef(t):
     # A single shallow impression remains when the fruit leaves the icing.
     oval('cb935b',621,298,17,4)
     line('fff4d8',3,605,299,(622,306,638,298))
+    # The last peak of cream stretches, breaks, and recoils into the dent.
+    height=2+min(18,275-by)*(1-ease(steal,.51,.67))
+    fill('fff1c2',612,299,(620,297,620,297-height,621,297-height),(624,297-height,623,297,632,299),s='b8794d')
+    if steal>.52:
+        for j in range(3):
+            k=(t-3.68-.04*j)/.54
+            if 0<k<1:
+                oval('fff6cc',636+24*k*(j-1),279+18*k-102*k*(1-k),3-j*.56,4-j*.8,'a65a33',1)
     if t>.54:
         reach=ease(t,2.16,3.05)
         xx=(mx-34)*(1-reach)+bx*reach
@@ -701,10 +771,12 @@ def chef(t):
         for side in [-1,1]:
             u=xx+15*side
             v=yy+8
-            if side==1:
-                berry(bx,by,9+steal*(12+16*hop))
             for col,w in [(ink,18),('847062',14)]:
-                line(col,w,mx-12+side*13,my+49,(xx+46,yy+42,u,v))
+                line(col,w,mx-12+side*13,my+54,(xx+46+15*side,yy+42,u,v))
+        berry(bx,by,9+steal*(12+16*hop))
+        for side in [-1,1]:
+            u=xx+17*side
+            v=yy+8
             oval('e7a17f',u,v,10,9,ink,1.7)
             for j in [0,1]:line('9b4e34',1,u-7*side,v+j*4-3,(u-side,v+j*4-2))
     else:
@@ -836,14 +908,18 @@ def balloon(x,y,r,d,t):
     for i in (-1,1):
         line('58291d',1.65,9*i,112,(33*i,59))
     # Wicker basket, burner and the pilot waving on the approach.
-    wave=(ease(t,2.64,3.25)-ease(t,4.4,4.94))*sin(11*t)
+    raise_arm=ease(t,2.64,3.25)-ease(t,4.4,4.94)
+    wave=raise_arm*sin(11*t)
     fire=exp(-((t-3.42)/.41)**2)
-    glow('ffcd53',0,91,23,.89*fire)
-    fill('ffeca7',0,102,(-5,98,-3,94-9*fire,0,88-9*fire),(3,96,6,99,0,102))
-    oval('422129',-5,96,5.8)
+    glow('ffcd53',0,89,23,.89*fire)
+    fill('ffeca7',0,94,(-5,91,-3,89-9*fire,0,82-9*fire),(3,88,6,92,0,94))
+    oval('422129',-5,96,6.6)
+    oval('f1a95d',-6,98,4.4,3.4)
+    line('491e1c',2,-12,96,(-4,94,-1,92))
     line('422129',9,-5,104,(-5,113))
-    line('421720',3.9,-1,106,(5,105),(11+7*wave,94))
-    oval('452633',11+7*wave,94,2.4)
+    ex,ey=8+5*raise_arm,108-8*raise_arm
+    line('421720',3.9,-1,106,(ex,ey),(ex+6+6*wave,ey+1-11*raise_arm))
+    oval('452633',ex+6+6*wave,ey+1-11*raise_arm,2.7)
     line('d03a19',3,-10,102,(-2,102))
     fill('673123',-16,111,(-11,131),(12,131),(16,111),s='52251b')
     for k in range(4):line('e9b04e',1,-13,112+4*k,(13,112+4*k))
@@ -857,6 +933,14 @@ def balloon(x,y,r,d,t):
     for i in [-1,1]:
         line('fff8ce',1.3,i*51,-12,(i*53,24,i*24,44,i*13,78))
     box('5f2b26',-15,78,30,8,3)
+    for i in [-1,1]:
+        line('e89a40',1.4,15*i,82,(10*i,110))
+        line('f7ba56',2,10*i,85,(i*8,85))
+    for i in range(-3,4):
+        x=i*18
+        line('a44a22',1.8,x,8,(x+3,13))
+        oval('ffdf83',x+3,13,2.3)
+    glow('ffdc60',0,69,58,.72*fire)
     for i,col in enumerate(['b43521','f49c3d']):
         q=8*sin(4*t+i*2)
         fill(col,14,78,(42,90,42,65+q,83,79+q),(65,80+q),(70,87+q),(35,69+q,45,99,14,83),s='9d4829',w=.85)
@@ -869,11 +953,22 @@ def orrery(t):
     oval(grad(-65,0,65,0,wine,gold,sun,'7e3918'),0,113,88,13,ink,2)
     fill(grad(-39,0,37,0,'683025',gold,sun,'804423'),-58,110,(-12,95,-7,97,-4,51),(5,51),(8,96,14,97,59,110),s=ink,w=2)
     pearl(0,81,10)
+    for y,r in [(105,44),(110,59),(114,68)]:
+        oval(None,0,y,r,4.6,'ffe49b',1.3)
+    # Graduated ecliptic and a revolving meridian move in opposite phases.
+    push(0,0,8*sin(t*1.35))
+    oval(None,0,0,86,83,'783b24',7)
+    oval(None,0,0,87,84,'efb858',2.3)
+    for i in range(60):
+        v=tau*i/60
+        d=7 if i%5==0 else 3
+        line('fff0ad',1.4,86*cos(v),83*sin(v),((86-d)*cos(v),(83-d)*sin(v)))
+    end()
     push(0,0,19)
     line(gold,4,0,-90,(0,77))
     for i in range(4):
         theta=t*(.6+.18*i)+i*1.3
-        push(0,0,9*i-29)
+        push(0,0,9*i-29-11*sin(t*.72+i*.3))
         shader=grad(-71,-32,71,40,'633116',sun,'c38233','f8cd66','8c4828')
         oval(None,0,0,74,73-i*13,shader,5-i*.45)
         if i:pearl(74*cos(theta),(73-i*13)*sin(theta),5+i,'5e9abf' if i%2 else 'dd5b2c')
@@ -881,7 +976,7 @@ def orrery(t):
     pearl(0,0,20)
     for i in range(4):
         theta=t*(.6+.18*i)+i*1.3
-        push(0,0,9*i-29)
+        push(0,0,9*i-29-11*sin(t*.72+i*.3))
         rx,ry=74,73-i*13
         line('f6cc78',1.5,-rx,0,(-rx,.552*ry,-.552*rx,ry,0,ry),(.552*rx,ry,rx,.552*ry,rx,0))
         if i and sin(theta)>0:
@@ -899,7 +994,6 @@ def flyingfish(t):
         u=ease(time,1.25,5.68)
         return 796-281*sin(3.44*u)+11*u,395-311*u-81*sin(u*pi)
     x,y=position(t)
-    x1,y1=position(t+.006)
     k=ease(t,1.14,2.18)*(1-ease(t,5.01,5.74))
     for i in range(36):
         v=t-i*.026
@@ -910,16 +1004,23 @@ def flyingfish(t):
     glow('ffdb71',x,y,108,.61*k)
     if k<=0:return
     # Roll the dorsal fin out of view while crossing the vertical tangent.
-    d=degrees(atan2(y1-y,x1-x))
-    bank=2*ease(t,3.07,3.56)-1
+    u=ease(t,1.25,5.68)
+    d=degrees(atan2(-311-81*pi*cos(u*pi),11-281*3.44*cos(3.44*u)))
+    bank=2*ease(u,.36,.54)-1
     push(x,y,d,k*1.23,k*1.23)
     oval('f6a632',-25,0,10,3.3)
     push(-24,0,27*sin(t*8))
     for i in [-1,1]:
         push(-6,0,i*(14+8*sin(t*8-.8)),1,i)
-        fill(grad(0,0,-64,0,sun,a('f59930',.14)),0,0,(-32,3,-36,24,-73,7),(-41,40,-28,13,0,0),s=a(milk,.67))
+        flutter=12*sin(8*t-1.6+i*.45)
+        fill(grad(0,0,-64,0,sun,a('f59930',.14)),0,0,(-32,3,-36,24,-73,7+flutter),(-41,40,-28,13,0,0),s=a(milk,.67))
+        line('fff8c2',.9,-16,7,(-51,33,-66,8+flutter,-91,14+flutter))
+        oval('fff3a2',-91,14+flutter,1.5)
         end()
     fill(grad(-43,4,2,5,'ef8737',sun),2,0,(-11,0,-19,-26,-48,-28),(-31,-10,-18,2,-42,28),(-17,23,-16,0,2,2),s=milk,w=1.2)
+    for j in [-1,1]:
+        for i in range(4):
+            line(a('fffccc',.78),.7,-6,0,(-22,4*j,-24,(15-i*1.8)*j,-39+i*3,j*(24-i*3.3)))
     end()
     push(0,0,0,1,bank)
     fill('f2a33c',0,-11,(-26,-29,-28,-18,-33,-25),(-29,-16,-25,-8,-21,-4),s=milk)
@@ -946,7 +1047,7 @@ def carriage(t,night):
         end()
     if not night:
         # Slow the passage as the pilot waves, then lift clear of the dome.
-        balloon(1052-93*t+10*sin(t),222-17*t-40*ease(t,2.14,3.63)-14*ease(t,3.62,5.62)+5*sin(t*1.7),.77+.044*t,4*sin(2*t),t)
+        balloon(1052-93*t+10*sin(t),222-17*t-59*ease(t,2.14,3.39)+16*ease(t,3.62,5.62)+5*sin(t*1.7),.77+.044*t,4*sin(2*t),t)
         for j in range(7):
             x=(1110-t*252+131*j)%1330-123
             push(x,429,2,.45+.11*cos(j*4))
@@ -1004,7 +1105,12 @@ def carriage(t,night):
             push(-9,132+23*j,-6)
             r=78-6*j
             fill(grad(-r,0,r,0,'76261b','d44a27','f7973e'),-r,-18,(-49,0,44,-1,r,-18),(r+9,28,39,34,-27,28),(-73,24,-r,18,-r,-18),s='58251b',w=1.8)
-            for i in range(16):line('a9341a',1.35,-r+9+i*(r-10)/8,1,(-r+6+i*(r-10)/8,17))
+            for i in range(16):
+                xx=-r+9+i*(r-10)/8
+                yy=4-8*(xx/r)**2
+                line('a9341a',1.35,xx,yy,(xx-3,yy+16))
+                line(a('ffcf77',.48),1.2,xx+1,yy+2,(xx+3,yy+6,xx,yy+12))
+                line(a('ffda78',.55),1.2,xx+7,yy+2,(xx+4,yy+7,xx+4,yy+12))
             end()
     else:
         line(gold,3.5,-71,130,(-74,176,13,201,67,122))
@@ -1013,7 +1119,7 @@ def carriage(t,night):
     push(-18,97,3-14*lift if night else 4-10*lift)
     C.translate(18,-97)
     face(t,.91-.28*glance,.73-1.58*glance if night else .33-1.12*glance,blink(t,.94,4.79,5.09),1.04 if night else 1.08,'e7a36e' if night else 'ffb479','a64b37','41888b' if night else '918239',.59*sin(lift*pi),smile,not night)
-    glow('ffe6a4',78,27 if night else 8,35,(.37 if night else .26)*sin(pi*lift))
+    glow('ffe6a4',78,27 if night else 8,41,(.46 if night else .26)*sin(pi*lift))
     if not night:
         for k in range(3):
             line('f29c4e',1.2,-109+4*k,-7,(-75,-18,-74+3*k,-52,-35,-71))
@@ -1037,6 +1143,8 @@ def carriage(t,night):
         pearl(7,-98,9,'258c91')
         for i in range(6):
             curl(-108-i*5,63+i*22,34,.49,hair,'3e2232',hlight,(-1)**i)
+            if i%2:
+                pearl(-107-i*5,65+i*22,3.8)
         ribbon(-144,187,-22,.55,t,'883928','f0ad59')
     else:
         push(-33,-97,-13)
@@ -1065,6 +1173,15 @@ def carriage(t,night):
             box('55241c',x,475,43,94,4,ink,3)
             box(gold,x+7,493,28,27,4,'703314',2)
             pearl(x+21,504,8)
+        push(789,454,-26+5*sin(5*t-.65))
+        line('593325',2.3,0,0,(2,32))
+        box('b95e2a',-19,19,38,57,6,'492520',2)
+        box('e9ac5c',-14,24,28,47,5,'724120')
+        oval('632513',0,28,4,s=sun)
+        for j in [-1,1]:
+            line('a24e23',2,0,62,(j*6,39))
+            line('a24e23',1.8,j*6,45,(j*11,42))
+        end()
     end()
     dust(t,18)
 
@@ -1120,11 +1237,17 @@ def iris(x,y,d,s):
 
 def koi(t,x,y,d,r):
     push(x,y,d,r)
-    push(-38,0,24*sin(6*t))
+    # The trailing lobes follow the bank with different delays.
+    push(-38,0,19*sin(6*t)-12*exp(-((t-3.18)/.29)**2))
     fill(grad(-91,0,-39,0,'ef8346','fff2d0','b9371b'),10,0,(-34,-4,-41,-43,-91,-41),(-68,-33,-80,-10,-51,-2),(-73,-1,-72,27,-88,42),(-51,39,-37,9,10,0),s='ad642c')
     for j in range(14):
         v=(j-7)*5.5
         line(a('9b5726',.55),.86,-20,1,(-52,v*.42,-76,v))
+    end()
+    push(6,-17,-3+5*sin(6*t-.6))
+    fill(grad(0,-30,0,4,'ef8652','ffedc5'),38,-8,(18,-39,6,-23,-7,-23),(-2,-11,-26,-8,-28,15),(40,15),s='ab6533')
+    for j in range(8):
+        line('d68536',.9,30-6*j,5,(17-4*j,-19+max(0,j-4)*5))
     end()
     p=fill(grad(0,-35,0,38,'be672e','ffde98','fff6d9','d49554'),-62,0,(-12,-2,33,-75,95,-6),(110,8,29,64,-23,16),(-45,3,-55,6,-62,0),s='ab5626',w=1.2)
     clip(p)
@@ -1143,11 +1266,10 @@ def koi(t,x,y,d,r):
     line('ad5e2c',1.65,58,-16,(51,13,73,18))
     oval('483120',78,-6,5.8,s=sun,w=2)
     oval(milk,79,-8,2)
-    for i in [-1,1]:
-        push(39,i*19,12*sin(t*7),1,i)
-        fill(grad(0,0,-36,41,'e86831','fff9d3'),0,0,(-20,-7,-39,1,-43,29),(-30,20,-9,27,0,0),s='98562a')
-        for j in range(5):line('d59f5b',.7,-4,2,(-11,2+j*2,-39+j*5,23-j*.85))
-        end()
+    push(56,9,12*sin(t*7),1,.98+.28*sin(t*6-.61))
+    fill(grad(0,0,-36,41,'e86831','fff9d3'),0,0,(-20,-7,-39,1,-48,33),(-34,26,-9,27,0,0),s='98562a')
+    for j in range(6):line('d59f5b',.8,-4,2,(-14,2+j*2,-43+j*5,28-j*1.68))
+    end()
     end()
 
 def profile(t,classic,lift):
@@ -1195,7 +1317,8 @@ def profile(t,classic,lift):
     else:
         line('64303c',1.7,-80,-50,(-9,-146,87,-83,99,-35))
         line('632b3e',1.2,-43,-59,(-8,-14,46,4,105,-17))
-    push(17,51,-4*sin(t*3)+5*lift)
+    counter=6-16*lift if classic else 15-24*lift
+    push(17,51,counter-4*sin(t*3))
     pearl(0,0,4)
     line(gold,1.6,0,0,(0,26))
     pearl(0,29,6)
@@ -1205,11 +1328,16 @@ def profile(t,classic,lift):
         pearl(153,-127,7)
         blossom(98,-91,26,4,'f7cb83','b44a30')
     else:
+        push(95,-50,24)
+        fill(grad(0,-28,0,4,'fbdd85','b47127'),-32,0,(-38,-46,36,-44,33,-1),(22,-7,-17,-8,-32,0),s='825328')
+        for j in range(-4,5):
+            line(sun,1.1,j*6,-6,(7*j,-19-(4-abs(j))*2))
+        for j in [-1,0,1]:pearl(j*17,-14+(abs(j)*3),4.6,'3686ac')
+        end()
         blossom(89,-18,27,-6,'fff3c9','d59948')
         blossom(111,-38,19,-2,'f3c888','e6a647')
     # The beads hang under gravity. The silk tips respond after the beads.
     lag=(7*sin(3*t-.6) if classic else 5*sin(2*t-.7))
-    counter=6-16*lift if classic else 15-24*lift
     push(109,-24 if not classic else -91,counter+lag)
     for j in range(11):
         pearl(0,8*j,3 if j%2 else 4,'ecbe59' if classic else '4889aa')
@@ -1237,6 +1365,11 @@ def mineral(t):
     end()
     for i,col in enumerate(['29416f','fff5da','4f5e97','e3b962']):
         line(col,[31,21,8,1.8][i],108,118,(-6,124,-61,252,-89,317))
+    for i in range(19):
+        u=i/21
+        xx=108*(1-u)**3-18*u*(1-u)**2-183*u*u*(1-u)-89*u**3
+        yy=118*(1-u)**3+372*u*(1-u)**2+756*u*u*(1-u)+317*u**3
+        oval('ffe9a3',xx,yy,2.2)
     end()
     for x,y,d,s in [(35,295,11,1.2),(242,391,-13,.88),(903,290,9,1.23),(742,478,12,.79)]:
         iris(x,y,d+2*sin(2*t+x),s)
@@ -1251,6 +1384,12 @@ def mineral(t):
                 oval(None,u,450,167*p,31*p,a('fff8ce',1-p),2.5)
                 oval(None,u,451,161*p,29*p,a('17677c',.56*(1-p)),1.6)
     if .76<t<5.3:
+        # Short broken strokes of reflected red, strictly below the meniscus.
+        for j in range(9):
+            k=max(0,1-abs(y-448)/210)
+            X=x+16*sin(6*t+j*4)
+            Y=455+5*j+sin(5*t+j)
+            line(a('b7512a' if j%3 else 'ffedb7',(.46-.044*j)*k),2.75,X-24,Y,(X+22,Y))
         push()
         C.clipRect(sk.Rect.MakeXYWH(0,0,960,450))
         koi(t,x,y,v,1.10)
@@ -1258,11 +1397,19 @@ def mineral(t):
         if abs(y-450)<158:
             p=1-abs(y-450)/158
             oval(a('e5f6dc',.85*p),x,451,58,6*p)
+    for u,onset in [(164,.86),(395,4.46)]:
+        f=(t-onset)/.74
+        if 0<f<1:
+            for side in [-1,1]:
+                push(u,450,0,side*(.65+.53*f),sin(pi*f))
+                fill(grad(0,0,0,-45,'498f97','afdbbf','fffed8'),5,0,(31,-8,25,-41,59,-53),(42,-29,52,-24,64,-31),(51,-5,79,-11,93,-2),(46,4,17,3,5,0),s='fff3bf',w=1.3)
+                line('fffcd9',1.5,17,-3,(44,-9,33,-27,51,-42))
+                end()
     for u,onset in [(163,.86),(400,4.47)]:
         for i in range(17):
             p=(t-onset-.07*(i%6))/1.08
             if 0<p<1:
-                X=u+160*p*sin(i*4)
+                X=u+(91 if u>300 else 149)*p*sin(i*4)
                 Y=449-602*(p-p*p)*(.4+.6*abs(cos(i)))
                 push(X,Y,24*sin(i*4)*(1-2*p),sin(p*pi)**.42)
                 fill(grad(0,-9,0,5,'88cbbb','fef6cc'),0,-10,(-16,12,14,11,0,-10),s='fff6cf')
@@ -1348,8 +1495,10 @@ def palace(t):
     lift=ease(t,.51,2.61)-ease(t,3.58,5.29)
     look=ease(t,1.9,4.9)
     for i in range(15):
-        x=152+(114*i)%686+23*sin(i+t*1.34)
+        base=152+(114*i)%686
+        x=base+23*sin(i+t*1.34)
         u=(t*.1+i*.27)%1
+        if 577<base<731:continue
         lantern(x,399-472*u,(.19+.27*abs(sin(i)))*ease(u,0,.11),t+i)
     lx=591+22*t+7*sin(t*1.8)
     ly=457-68*t+4*cos(t*2)
@@ -1374,24 +1523,36 @@ def palace(t):
     for i in range(5):blossom(145-i*21,228+9*i,10,22*i,'f8b269','e37538',5)
     end()
     # The wrist follows the fan handle. Folds radiate from the moving cuff.
-    x,y=539-74*lift,502-29*lift
+    x,y=539-74*lift,486-17*lift
+    lag=ease(t,.68,2.78)-ease(t,3.75,5.46)
     fill('f4a65d',294,558,(393,432,x-97,y+39,x-52,y-5),(x+17,y+65),(x+44,y+72,x+36,500,642,593),s=edge,w=1.5)
     fill('f47b65',336,580,(396,487,x-95,y+51,x-40,y-17),(x-16,y+22),(432,537,428,488,425,581),s=edge,w=1.5)
+    line('ffd899',3,x-47,y-8,(x-54,y+17,405-37*lag,517+16*lag,367,562))
+    line('be473c',1.4,x-57,y+9,(x-74,y+42,408-27*lag,501+23*lag,369,565))
     angle=16-27*lift+2*sin(2*t)
     push(x,y,angle)
     fill('ffb18d',-33,28,(-41,3,-20,-28,2,-26),(16,-25,22,13,8,23),(-17,23),s=edge)
     line('ffe79c',3,-34,24,(-29,12))
-    line('772a24',9,0,52,(0,-124))
-    line(gold,3,-1,50,(-1,-123))
+    line('772a24',9,0,31,(0,-124))
+    line(gold,3,-1,30,(-1,-123))
     oval(a('792724',.23),-4,-117,96)
     oval(grad(-95,-119,80,-100,'ffc37e','fff2b8','ffdf98'),0,-123,96,96,edge,4)
     for j in range(-10,11):
         h=sqrt(86*86-(j*8)**2)
         line(a('ae5b2b',.14),.8,j*8,-123-h,(j*8,-123+h))
     oval(None,0,-123,87,87,'de7540',1.7)
+    for i in range(54):
+        v=i*tau/54
+        line('a05a36',1,92*cos(v),-123+92*sin(v),(96*cos(v+.025),-123+96*sin(v+.025)))
     line('794023',3,-52,-57,(-47,-109,17,-81,52,-176))
     line('794023',2,-26,-91,(-42,-119,-33,-169))
     line('794023',1.6,-34,-116,(-60,-132,-54,-156))
+    line('794023',1.7,-33,-115,(39,-163))
+    line('794023',1.8,-3,-105,(11,-99,23,-104,32,-109))
+    line('794023',1.4,32,-140,(21,-159,20,-168))
+    for u,v in [(20,-167),(32,-108),(-53,-150),(-37,-169),(52,-176)]:
+        oval('be3431',u,v,4.5,5.8,'85272c')
+        oval('ffc28a',u-1,v-2,1.6)
     for j in range(7):
         push(-33+j*12,-115-8*j,19*j)
         fill('676b3b',0,0,(-13,-6,-9,-16),(2,-11,0,0))
@@ -1399,11 +1560,13 @@ def palace(t):
     for i,(u,v) in enumerate([(-33,-153),(-23,-123),(22,-101),(27,-144),(43,-158),(9,-119),(-29,-86)]):
         blossom(u,v,[15,11,17][i%3],i*29,'ee725b','b63335',5)
     pearl(0,-27,7)
-    push(0,48,-angle+14*sin(3*t))
-    line(gold,2,0,0,(0,27))
-    pearl(0,13,5,'bd3430')
-    for i in range(-3,4):
-        line('a43529',1.8,0,18,(i*1.6,37))
+    push(0,29,-angle+6*sin(3*t)+190*(lag-lift))
+    line(gold,2,0,0,(0,16))
+    pearl(0,1,5)
+    pearl(0,11,6,'bd3430')
+    for i in range(-4,5):
+        line('b22925' if i%2 else '81242b',1.8,0,15,(i*.77,22,i*1.49+4*sin(4*t-.73),29+cos(i)))
+    line('ffbc55',1.8,-2,18,(3,18))
     end()
     # The fingers and thumb rotate with the handle, never crossing the rim.
     for i in range(4):
@@ -1413,9 +1576,9 @@ def palace(t):
         end()
     fill('ffbd99',-23,-9,(-21,-18,-6,-26,10,-24),(18,-22,10,-16,4,-14),(-5,-10,-6,-3,-13,0),s=edge)
     end()
-    for i in range(14):
+    for i in range(10):
         u=(t*.189+i*.31)%1
-        if i in [10,11,12,13]:continue
+        if i in (5,9):continue
         push(812-i*37+64*sin(u*6+i),u*656-58,369*u+68*i,1,.56*cos(8*u+i))
         fill('ffc1a1',0,16,(-19,-11,-11,-20,0,-10),(12,-21,20,-8,0,16))
         end()
@@ -1468,10 +1631,15 @@ def singer(t):
     for i in range(43):
         oval('281e23',-157+i%9*36+(i//9%2)*16,151+i//9*27,10.5)
     end()
-    line(milk,2,-80,142,(-12,206,44,145,61,139))
+    line(milk,2,-79,140,(-7.5,202,64,140))
     for i in range(20):
         u=i/19
         pearl(-79+143*u,140+31*4*u*(1-u),4.5,'fff6ca')
+    push(-7,171,6*sin(beat*.5-.56)+5*hit)
+    oval(gold,0,9,4,6,ink,.75)
+    fill(grad(-9,0,10,0,'922030','ed4d40','ac1f29'),0,9,(-29,38,28,38,0,9),s='f3b144',w=2.5)
+    line('ffeca2',1.8,-4,21,(-3,18,-1,17))
+    end()
     push(-3,117,3-17*hit+6*sway+6*breath)
     C.translate(3,-117)
     face(t,.81-.54*ease(t,4.5,5.75),.45-hit*.67,blink(t,.96,2.31)*(1-hit),1,skin,shadow,'398693',sing,.71+.42*ease(t,5.35,5.78)-.55*hit,False,True)
@@ -1483,9 +1651,11 @@ def singer(t):
     curl(5,-101,-14,1.62,dark,mid,light)
     curl(-81,-87,13,1.23,dark,mid,light,-1)
     curl(86,-85,-5,1.03,dark,mid,light)
-    push(-82,49,13*sin(beat*.5-.5)+13*hit+10*breath)
+    swing=9*sin(beat*.5-.5)*(1-hit)+18*sin(10*(t-4.45))*exp(-((t-4.78)/.45)**2)
+    push(-82,49,swing+13*hit+10*breath)
     pearl(0,0,11,'fff8e2')
-    oval(None,0,25,13,18,gold,4)
+    oval(None,0,25,13,18,'8b4123',5)
+    oval(None,0,25,13,18,grad(-13,0,13,0,'f5cc65','e78227',milk),3.6)
     spark(-6,17,8)
     end()
     for i in range(3):blossom(-106-i*8,-78+i*21,24-i*2,-14+i*35,'e83949','9b1320')
@@ -1498,18 +1668,29 @@ def singer(t):
     line(shade,13,-66,0,(-66,116,66,116,66,0))
     box(shade,-56,-77,112,146,43,ink,3)
     box('32252c',-46,-65,92,125,39,ink,2)
+    grille=sk.Path.RRect(sk.RRect.MakeRectXY(sk.Rect.MakeXYWH(-45,-64,90,123),36,36))
+    clip(grille)
+    for i in range(-14,14):
+        for s in [-1,1]:
+            line(a('eeb565',.43),.83,i*6,-64,(i*6+60*s,61))
+    end()
     for i in range(10):
         x=47-17*(abs(i-4.5)/4.5)**3
         line(shade,7,-x,-55+i*12,(x,-55+i*12))
     box(shade,-11,-67,21,126,9)
-    for x in [-66,66]:pearl(x,0,12)
+    for x in [-66,66]:
+        pearl(x,0,12)
+        line('603728',2,x-4,-4,(x+4,4))
     pearl(0,11,19)
+    oval('7e3429',0,11,12,s=sun,w=1.3)
+    spark(0,11,10,'ffdf85')
     sweep=ease(t,4.58,5.4)
-    spark(-35+70*sweep,-48,7+11*sin(pi*sweep))
-    for j in range(7):
-        xx=-34+68*j/6
-        power=exp(-((sweep*68-34-xx)/10)**2)*sin(pi*sweep)
-        line(a('fff9cc',.9*power),2,xx-3,-43,(xx+4,-43))
+    spark(-35+70*sweep,-43,4+14*sin(pi*sweep))
+    for j in range(10):
+        xx=-48+96*sweep+2*j-9
+        yy=-56+j*12
+        if abs(xx)<37:
+            line(a('fff9cc',.95*sin(pi*sweep)),2,xx-6,yy,(xx+7,yy))
     end()
     for i in range(6):
         u=(t*.45+i*.324)%1

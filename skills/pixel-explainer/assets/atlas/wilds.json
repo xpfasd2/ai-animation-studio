@@ -9,16 +9,16 @@
       "Surreal Naturalist Cinema"
     ],
     "art": [
-      "海岬的白灯塔下站着黄雨衣守塔人，头顶一条露出腹褶的蓝灰长鲸穿行卷云。远处海蚀柱和鸥群标明尺度。低机位广角，亮部带暖金，海面深绿，摄影底景与手绘巨兽结合。沿流线勾出胸鳍亮边，海岬前景有明暗交叠的草穗。",
-      "Frame a mustard-coated keeper at the foot of a white lighthouse. A vast slate whale with pleated throat swims through cirrus overhead. Gulls and a sea stack establish scale. Low wide angle, honey highlights over a green sea, hand-shaded creature on a natural photographic landscape. Trace a silver line along the pectoral fin and layer windblown grasses against the cape."
+      "海岬的白灯塔下站着黄雨衣守塔人，头顶一条露出腹褶的蓝灰长鲸穿行卷云。远处海蚀柱和鸥群标明尺度。低机位广角，亮部带暖金，海面深绿，摄影底景与手绘巨兽结合。沿流线勾出胸鳍亮边，海岬前景有明暗交叠的草穗。浅蓝反光掠过肩背，尾叶凹口处露出细放射纹。",
+      "Frame a mustard-coated keeper at the foot of a white lighthouse. A vast slate whale with pleated throat swims through cirrus overhead. Gulls and a sea stack establish scale. Low wide angle, honey highlights over a green sea, hand-shaded creature on a natural photographic landscape. Trace a silver line along the pectoral fin and layer windblown grasses against the cape. Pool pale blue light across the back and etch fine striations from the notch of the flukes."
     ],
     "action": [
-      "0–2 秒固定海平线，鲸从右边滑近，胸鳍下压。2–4 秒喷雾朝下风处散开，亮斑沿胸鳍移动，尾叶随后抬起。4–6 秒鲸身升高，双鳍从塔顶上方通过，草穗被风压弯。",
-      "0–2s hold the horizon as the whale glides from the right and dips its fin. 2–4s disperse the plume downwind, carrying light along the fin before the flukes lift. 4–6s rise over the lantern with both fins clear of the roof as grass bows in the wind."
+      "0–2 秒固定海平线，鲸从右边滑近，胸鳍下压。2–4 秒白雾先散，较重的水滴从雾中落下，鲸眼短暂闭合，亮斑沿胸鳍移动，尾叶随后抬起。4–6 秒鲸身升高，双鳍从塔顶上方通过，草穗被风压弯。",
+      "0–2s hold the horizon as the whale glides from the right and dips its fin. 2–4s let mist drift ahead of falling drops as the whale blinks, carrying light along the fin before the flukes lift. 4–6s rise over the lantern with both fins clear of the roof as grass bows in the wind."
     ],
     "avoid": [
-      "避免鱼尾左右摆动、海平线漂移、重度怀旧调色。",
-      "Avoid sideways fish-tail motion, a tilting horizon or heavy vintage tint."
+      "避免尾柄断开、雾团钉在空中、胸鳍扫过塔尖。",
+      "Avoid a detached tail, a stationary plume or a fin cutting through the lantern."
     ],
     "focus": [
       1.28,
@@ -26,8 +26,12 @@
       3.18
     ],
     "polish": [
-      "追一滴水从背部喷起、减速到散落，前后帧不能换位置。检查近鳍亮边随鳍转动，片尾远鳍与塔顶之间仍有天空。",
-      "Follow one droplet up from the back, through deceleration and into the falling spray. Keep the glint attached to the near fin. Leave sky between the far fin and the roof at the end."
+      "看喷气从背部升起，水雾越散越薄。循着一条腹褶看鲸身弯曲，尾柄应比肩背晚转，尾尖再晚一点。",
+      "Trace the spout from its source into thinning mist. Follow a throat pleat through the roll. Let the tail stock turn after the shoulders and the fluke tips last."
+    ],
+    "recipe": [
+      "低机位广角，前景保留细碎的实景纹理，中景用连续明暗塑形，以远处的小尺度参照衬出体量。青灰阴影衔接暖白轮廓，锁定地平线，让运动沿形体从受力处向末端传递。",
+      "Use a low wide lens, fine photographic foreground textures, continuous midtone modelling and a small distant scale cue. Set a warm white rim against slate shadows. Lock the horizon and pass movement along the form from its point of effort."
     ]
   },
   "105": {
@@ -40,16 +44,16 @@
       "Bioluminescent Fantasy"
     ],
     "art": [
-      "黑青色林下浅潭，琥珀色菌盖和湿蕨围出一片暗场。金色长尾蛾悬在水面，四面通透的叶形翅有淡蓝眼斑和细密放射纹，触角末端如两滴灯火。近摄，清晰焦点落在发光的躯干。蓝绿虹彩沿翅脉移动，眼斑外缘缀一圈金色小点。",
-      "At a black teal forest pool, wet fern fronds and amber fungi frame a luminous comet moth. Four leaf-shaped translucent wings have fine radial veins and turquoise eyespots. Two warm points tip the antennae. Macro focus on the gold segmented thorax. Add a thin moving turquoise sheen and a broken ring of gold beads around each eyespot."
+      "黑青色林下浅潭，琥珀色菌盖和湿蕨围出一片暗场。金色长尾蛾悬在水面，四面通透的叶形翅有淡蓝眼斑和细密放射纹，触角末端如两滴灯火。近摄，清晰焦点落在发光的躯干。蓝绿虹彩沿翅脉移动，眼斑外缘缀一圈金色小点。羽状触角自头侧弯出，尾带中央缀一列细光点。",
+      "At a black teal forest pool, wet fern fronds and amber fungi frame a luminous comet moth. Four leaf-shaped translucent wings have fine radial veins and turquoise eyespots. Two warm points tip the antennae. Macro focus on the gold segmented thorax. Add a thin moving turquoise sheen and a broken ring of gold beads around each eyespot. Comb-like antennae arc from the head. A line of pinpricks runs along each tail."
     ],
     "action": [
-      "0–2 秒飞蛾从左向潭面下探，双翅收拢后再张开。2–4 秒爬升，翅面反光随开合滑过眼斑，尾丝慢半拍。4–6 秒低飞时水面倒影变宽，雨滴激起双圈涟漪。",
-      "0–2s dip from the left toward the pool, folding and opening both wing pairs. 2–4s climb as a band of iridescence slips over the eyespots, with filaments trailing. 4–6s dip back, widen the broken reflection and send paired rings from falling drops."
+      "0–2 秒飞蛾从左向潭面下探，双翅收拢后再张开。2–4 秒爬升，翅面反光随开合滑过眼斑，两根触角独立颤动，尾丝从根到梢依次转弯。4–6 秒低飞时水面倒影变宽，雨滴激起双圈涟漪。",
+      "0–2s dip toward the pool as the wings fold and reopen. 2–4s climb through a band of iridescence. The antennae quiver independently as bends run down the tails. 4–6s widen the reflection and split the falling drops into pairs of rings."
     ],
     "avoid": [
-      "避免不透光塑料翼、硬直尾丝、全屏泛光。",
-      "Avoid opaque plastic wings, rigid tails or full-frame bloom."
+      "避免触角跟着翅膀缩短、尾带打结、整片翅面发白。",
+      "Avoid antennae shortening with the wings, tangled tails or blown-out membranes."
     ],
     "focus": [
       4.31,
@@ -57,8 +61,12 @@
       5.19
     ],
     "polish": [
-      "在最宽的展翅姿势对齐翅脉、光带与眼斑。收翅时水面金光随之变窄，不能让反光越过翅缘。",
-      "Align the veins, sheen and eyespots at full spread. Contract the pool highlights on the downstroke. Clip the moving sheen at the membrane edge."
+      "收起翅面时触角根部不动。沿尾带金点从上看到下，末端应晚于根部转向，水中的金色回光随展幅变化。",
+      "Pin the antenna roots while the wings close. Follow the dots down a tail. Its tip must turn after its base. The width of the gold reflection tracks the wingspan."
+    ],
+    "recipe": [
+      "用微距构图，在墨绿暗部留大片负空间，金色细线勾透光薄面，局部带青蓝虹彩。用材质转角控制反光，次级细节稍晚转向，背景散景保持柔和。",
+      "Frame a macro study with generous deep-green negative space, gold filigree over translucent planes and small cyan iridescent accents. Drive highlights by surface rotation, delay secondary motion and keep distant bokeh quiet."
     ]
   },
   "108": {
@@ -71,16 +79,16 @@
       "Hand-Painted Luminous Forest"
     ],
     "art": [
-      "幽蓝的林间水道，巨树剪影拱成画框，远山是一重重靛色松林。白鹿提起前蹄，鹿角在青绿色极光下发亮。前景紫菇、萤火和细碎水光组成三层景深。冷白背毛带浅青斑，碎成细带的鹿影落进水中。",
-      "Frame a cobalt stream with an arch of dark trunks. Indigo pine ridges recede behind a luminous white stag with ivory antlers. Violet mushrooms, drifting fireflies and broken reflections give depth below a jade aurora. Pick out cyan flecks on pale fur and break the mirrored silhouette into strips of water."
+      "幽蓝的林间水道，巨树剪影拱成画框，远山是一重重靛色松林。白鹿提起前蹄，鹿角在青绿色极光下发亮。前景紫菇、萤火和细碎水光组成三层景深。冷白背毛带浅青斑，碎成细带的鹿影落进水中。树下菌盖长有蓝白亮斑，鹿角向后拖出三丝渐淡的冷光。",
+      "Frame a cobalt stream with an arch of dark trunks. Indigo pine ridges recede behind a luminous white stag with ivory antlers. Violet mushrooms, drifting fireflies and broken reflections give depth below a jade aurora. Pick out cyan flecks on pale fur and break the mirrored silhouette into strips of water. Pale dots fleck the mushroom caps. Three cold threads fade behind the antlers."
     ],
     "action": [
-      "0–2 秒鹿从左侧跑进，蹄尖带起水花。2–4 秒白鹿蹬水后腾空，趾尖离开水面，极光扫过枝角。4–6 秒前后蹄错开落下，接触处依次激起细小水珠和扩散的波纹。",
-      "0–2s enter at a gallop from the left, scattering spray. 2–4s push off into a suspended leap as the aurora crosses the antlers. 4–6s stagger forefoot and hindfoot contact, lifting droplets and ripples from each planted point."
+      "0–2 秒鹿从左侧跑进，蹄尖带起水花。2–4 秒白鹿蹬水后腾空，趾尖离开水面，角尖余光在身后勾出上升弧线。4–6 秒前后蹄错开落下，接触处依次激起细小水珠和扩散的波纹。",
+      "0–2s the stag runs in from the left, hooves scattering water. 2–4s spring clear of the surface, antler light tracing the ascent. 4–6s land forefeet first, pressing a separate ring into the water with each step."
     ],
     "avoid": [
-      "避免白昼光、树干遮挡跳跃、鹿足同步摆动。",
-      "Avoid daylight, obscuring the leap with trunks or moving all four legs in sync."
+      "避免腾空时仍冒水花、着地滑步，或前后腿同时伸直。",
+      "Avoid mid-air splashes, sliding footfalls or locking all four knees at once."
     ],
     "focus": [
       2.1,
@@ -88,8 +96,12 @@
       4.14
     ],
     "polish": [
-      "对照起跳前、腾空最高点与着水后。落蹄短暂停在水面同一点，水花从接触点迸开。倒影沿水纹断开并与鹿身同步。",
-      "Compare the push, apex and landing. Briefly plant each toe in world space and start its splash at contact. Break the moving reflection along the ripples."
+      "从蹬地看到腾空，检查角尖余光记录刚才的高度。回到水面时每只蹄尖分别停住，涟漪留在落点，水珠随后落回。",
+      "Check that the antler trail retains earlier heights through takeoff. Plant each hoof separately as it lands. Leave each ring at its contact point until the drops fall back."
+    ],
+    "recipe": [
+      "用深蓝平涂剪影框住亮青色中景，按明度叠出三层纵深。侧面固定镜头，主轮廓用冷白色，先收后放，只让一条运动轨迹留下短暂余光。",
+      "Frame a bright cyan middle distance with flat indigo silhouettes in three distinct values. Hold a side view. Compress and release a cold-white silhouette, giving one path a short luminous afterimage."
     ]
   },
   "112": {
@@ -102,16 +114,16 @@
       "European Folk Sculpture Painting"
     ],
     "art": [
-      "暮蓝河村与暖橙落日之间，长木船载着两位着织纹兜帽的渡客。木雕般的鼻梁和暖赭面颊，朱红衣摆压着细密三角绣纹，船头琥珀灯笼映亮桨柄。侧面横构图，湿冷细雨。斗篷边缘压着双排金线，火舌倒映成断续的铜色水痕。",
-      "Between a slate village and an amber sunset, two hooded figures ride a long wooden ferry. Carved noses and ochre cheeks, rows of triangles woven into vermilion wool. A lantern illuminates the oar. Broadside view in fine slanting rain. Bind each hood in gold thread and reflect the flame in broken copper streaks."
+      "暮蓝河村与暖橙落日之间，长木船载着两位着织纹兜帽的渡客。木雕般的鼻梁和暖赭面颊，朱红衣摆压着细密三角绣纹，船头琥珀灯笼映亮桨柄。侧面横构图，湿冷细雨。斗篷边缘压着双排金线，火舌倒映成断续的铜色水痕。船舷嵌铜花钉，桨手戴金圈耳坠。",
+      "Between a slate village and an amber sunset, two hooded figures ride a long wooden ferry. Carved noses and ochre cheeks, rows of triangles woven into vermilion wool. A lantern illuminates the oar. Broadside view in fine slanting rain. Bind each hood in gold thread and reflect the flame in broken copper streaks. Inset brass rosettes along the rail and hang a gold hoop at the rower’s cheek."
     ],
     "action": [
-      "0–2 秒木船驶入，桨手屈肘。2–4 秒双手握住桨杆下压，桨叶没入水下又提起，腕下滴水。4–6 秒灯火滞后摆动，铜色倒影沿水波拉长，木船越过芦苇。",
-      "0–2s glide in as the rower bends both elbows. 2–4s keep both hands on the shaft as the blade dips and lifts, shedding water. 4–6s lag the lamp behind the rocking boat and stretch its copper reflection past the reeds."
+      "0–2 秒木船驶入，桨手屈肘。2–4 秒双手握住桨杆下压，桨叶没入水下又提起，腕下滴水。4–6 秒灯火滞后摆动，耳坠轻摇，雨点敲出一圈圈碎纹，木船越过芦苇。",
+      "0–2s let the boat enter as the rower bends her elbows. 2–4s dip the blade between two steady grips and shed drops on the return. 4–6s lag the lamp, sway the earring and spread rain rings across the river."
     ],
     "avoid": [
-      "避免灯笼和船同轴旋转、手掌离桨、锐利镜面反射。",
-      "Avoid rigid lamp motion, hands leaving the shaft or mirror-sharp reflections."
+      "避免手指脱桨、水线露出桨尖，或耳坠与提灯同步。",
+      "Avoid loose fingers, showing the submerged blade tip or swinging the hoop and lantern in unison."
     ],
     "focus": [
       1.78,
@@ -119,8 +131,12 @@
       2.83
     ],
     "polish": [
-      "核对桨手指节、桨杆和叶片的位置，入水时压出水线，回桨后水滴落在船后。提灯下的倒影随着灯摆移动。",
-      "Track the grip, shaft and blade together. Break the blade outline at immersion and drop beads behind the stroke. Keep the vertical glimmer under the swinging lantern."
+      "看桨柄在双手之间转动。桨尖入水时只露出水面以上的部分，回桨水滴沿船尾落下。观察舷钉随船身一起倾斜。",
+      "Check the shaft turning between the hands. Hide the blade below the waterline and let drops fall astern during recovery. The brass nails must roll with the hull."
+    ],
+    "recipe": [
+      "侧视长构图，把深蓝暮色铺成剪纸色块，用赭红、琥珀和细铜线刻出局部织纹。让大形缓慢摇摆，悬挂的小件各有滞后，倒影按横纹拆开。",
+      "Use a wide side view and cut-paper blocks of dusk blue. Etch short runs of ochre, amber and copper pattern. Rock the large form slowly, offset the swing of smaller suspended parts and break reflections into horizontal strokes."
     ]
   },
   "206": {
@@ -133,16 +149,16 @@
       "Surreal Photomontage"
     ],
     "art": [
-      "深靛色旧纸，左边闭眼的短发女子侧像压在罂粟花瓣上，右端断柱，下沿撕出海滨照片。留白中升起粗糙圆形金边，圈内的纸帆船穿过橘红落日。保留白纸纤维和剪影错位。小月亮沿内环转，外环嵌细金星。船舷有七扇亮窗。",
-      "A profile with closed eyes rests against giant poppies on distressed indigo paper. A classical column anchors the far right and torn coastal photographs form the shore. A ragged gold aperture contains an ochre paper sail crossing a vermilion sunset. Keep scuffed fibres and sharp silhouettes. Orbit a cut crescent inside a ring of gilded stars. Punch seven pinprick windows along the hull."
+      "深靛色旧纸，左边闭眼的短发女子侧像压在罂粟花瓣上，右端断柱，下沿撕出海滨照片。留白中升起粗糙圆形金边，圈内的纸帆船穿过橘红落日。保留白纸纤维和剪影错位。小月亮沿内环转，外环嵌细金星。船舷有七扇亮窗。太阳用两层错开的色纸贴成，云边有折痕。",
+      "A profile with closed eyes rests against giant poppies on distressed indigo paper. A classical column anchors the far right and torn coastal photographs form the shore. A ragged gold aperture contains an ochre paper sail crossing a vermilion sunset. Keep scuffed fibres and sharp silhouettes. Orbit a cut crescent inside a ring of gilded stars. Punch seven pinprick windows along the hull. Offset two discs to build the sun and crease the edges of paper clouds."
     ],
     "action": [
-      "0–2 秒日轮从海岸线上方抬起展开，帆尖探入。2–4 秒船桅穿过落日，金星和月牙逆向绕行。4–6 秒纸船向右越出撕口，后方泛起碎浪，花瓣顺风掠过画面。",
-      "0–2s raise and open a solar disc above the coast as a sail enters. 2–4s pass the mast across the sun while the gilded stars and crescent counterrotate. 4–6s sail right through the tear, trailing foam under windblown petals."
+      "0–2 秒日轮从海岸线上方抬起展开，帆尖探入。2–4 秒船桅穿过落日，金星和月牙逆向绕行。4–6 秒纸船向右越出撕口，船头卷起双层纸浪，花瓣顺风掠过画面。",
+      "0–2s lift the torn circle as the sail enters. 2–4s cross the sun while folded clouds slip past and the dials counter-rotate. 4–6s curl two paper waves at the bow, then slide behind the torn edge as petals pass."
     ],
     "avoid": [
-      "避免抹平撕边、脸部变形、无关素材堆砌。",
-      "Avoid smoothed paper tears, a morphing face or unrelated clippings."
+      "避免人物轮廓漂移、撕边过于光滑、浪花与船头脱开。",
+      "Avoid portrait drift, polished cut edges or foam slipping off the bow."
     ],
     "focus": [
       2.17,
@@ -150,8 +166,12 @@
       4.54
     ],
     "polish": [
-      "让桅顶、绳索和舷窗跟着船体同向起伏。检查月牙沿圆边转动、浪花留在船尾，红花瓣避开人物轮廓。",
-      "Attach rigging and windows to the rolling hull. Trace the crescent along its circle, keep the wake astern, and let the petals clear the profile."
+      "检查纸云从日轮前滑过，薄帆轻鼓时绳端仍系在桅顶。纸浪随船头升降，圆形撕口挡住驶出的整条船。",
+      "Track the paper clouds across the sun. Keep the stays at the masthead as the sails fill. The foam rides the bow, and the torn opening masks the whole vessel on exit."
+    ],
+    "recipe": [
+      "以靛蓝旧纸为底，左右压住静态摄影剪片，中间留出不规则开窗。用朱红和浅金色分出纸层，毛边只投一线短影。让窗内景物错速横移，保持剪口稳定。",
+      "Anchor photographic cutouts on indigo stock at the edges of an irregular central opening. Separate vermilion and gold paper with a narrow shadow along the torn fibres. Move inner layers at different speeds behind a stable mask."
     ]
   },
   "212": {
@@ -164,16 +184,16 @@
       "Elegant Eastern Brushwork"
     ],
     "art": [
-      "浅青留白与米白晨雾，远山用淡石绿反复皴染，几座层叠亭台从雾中探出。朱帆小舟与左上花枝呼应，白鹤斜渡红日，长桨落入疏淡水纹。飞檐排细瓦，红色小旗翻折，帆影以短笔横扫水面。",
-      "Pale celadon washes on ivory. Layers of dry-stroked malachite mountains and ink-roofed pavilions emerge from haze. A small vermilion battened sail echoes the flowering bough in the corner. Cranes pass the rising red sun above spare ripples. Use fine tiled eaves, a curling pennant and horizontal strokes for the sail reflection."
+      "浅青留白与米白晨雾，远山用淡石绿反复皴染，几座层叠亭台从雾中探出。朱帆小舟与左上花枝呼应，白鹤斜渡红日，长桨落入疏淡水纹。飞檐排细瓦，红色小旗翻折，帆影以短笔横扫水面。岸边松针点墨，檐下悬朱灯，船头露出竹篾舱顶。",
+      "Pale celadon washes on ivory. Layers of dry-stroked malachite mountains and ink-roofed pavilions emerge from haze. A small vermilion battened sail echoes the flowering bough in the corner. Cranes pass the rising red sun above spare ripples. Use fine tiled eaves, a curling pennant and horizontal strokes for the sail reflection. Dot the bank with ink pines. Hang red lamps from the eaves and weave a bamboo canopy over the bow."
     ],
     "action": [
-      "0–2 秒船从花枝下开出，逐节帆骨受风。2–4 秒群鹤掠过红日，船夫屈肘摇桨，水面漾出细圈。4–6 秒朱帆穿过重檐楼阁下方，桅旗与花瓣同向飘动。",
+      "0–2 秒船从花枝下开出，整片朱帆沿相接的帆骨鼓起。2–4 秒群鹤掠过红日，船夫屈肘摇桨，水面漾出细圈。4–6 秒朱帆穿过重檐楼阁下方，桅旗与花瓣同向飘动。",
       "0–2s begin below the bough with wind filling the sail one batten at a time. 2–4s cross the sun with cranes as the boatman bends his arms, sending thin rings from the oar. 4–6s carry the sail below tiled pavilions, with blossom drifting past the pennant."
     ],
     "avoid": [
-      "避免满版重墨、透视压扁、整张画平移。",
-      "Avoid dense black fills, flattened depth or panning an entire still."
+      "避免帆片露缝、远山同色、树影和船影连成一片。",
+      "Avoid open sail seams, mountains of equal tone or merging the reflections of boat and trees."
     ],
     "focus": [
       2.5,
@@ -181,8 +201,12 @@
       4.17
     ],
     "polish": [
-      "固定帆索两端，检查船夫双手与桨柄始终相接，桨尖带动细圈。水中朱色帆影的位置随船变化。",
-      "Pin both ends of the rigging and keep the boatman’s hands on the oar. Let the tip disturb the surface and carry the broken vermilion reflection with the hull."
+      "逐根看弧形帆骨，两侧帆布共用同一条边。舱篷随船起伏，桨尖压出水纹，松树倒影留在岸边。",
+      "Inspect each curved spar. Panels meet on one edge. Keep the canopy with the hull, the ripples at the oar tip and the pine reflections along the shore."
+    ],
+    "recipe": [
+      "取长卷一段横向展开，浅石绿逐层皴染，米白留空，以少量朱砂引导视线。近景用干笔，中景用有弹性的连续弧线，远景淡入纸色。让主体横越画面，固定两端，只让中段受力弯曲。",
+      "Compose a slice of a long scroll. Build pale mineral greens in washes over ivory and lead the eye with small vermilion accents. Use dry strokes up front and springy arcs in the middle distance, fading into paper at depth. Track across the composition while flexing a span between anchored ends."
     ]
   },
   "215": {
@@ -195,16 +219,16 @@
       "Blue Silk Gongbi Fantasy"
     ],
     "art": [
-      "青灰绢本上画月湖，远岸楼阁小窗灯火朦胧。白衣仕女倚右，青玉发钗与珍珠垂饰分明，三层薄纱从袖间伸入左下，能见水纹。丹顶鹤斜列在上方空处，羽尖墨黑。披帛从金边玉扣上展开，纱上细绣白花。",
-      "Paint a still lake on blue-grey silk in fine gongbi linework. Place a robed woman with jade pin and pearl tassels to the right. Layer gauzy silk across the lower left, revealing ripples beneath. Red-crowned cranes cross above tiny windows on the far bank. Gather the silk at a gilt jade clasp and embroider a row of ivory flowers along its folds."
+      "青灰绢本上画月湖，远岸楼阁小窗灯火朦胧。白衣仕女倚右，青玉发钗与珍珠垂饰分明，三层薄纱从袖间伸入左下，能见水纹。丹顶鹤斜列在上方空处，羽尖墨黑。披帛从金边玉扣上展开，纱上细绣白花。扣下坠青玉珠，远处河灯倒映出几笔浅金。",
+      "Paint a still lake on blue-grey silk in fine gongbi linework. Place a robed woman with jade pin and pearl tassels to the right. Layer gauzy silk across the lower left, revealing ripples beneath. Red-crowned cranes cross above tiny windows on the far bank. Gather the silk at a gilt jade clasp and embroider a row of ivory flowers along its folds. Two jade drops hang below the clasp. Distant votive lights reflect in short gold strokes."
     ],
     "action": [
-      "0–2 秒鹤群从柳下依次飞来，丝带起波。2–4 秒飞羽从腕部到羽尖逐次弯曲，绣花沿纱面起伏。4–6 秒白鹤飞向远岸，身形渐小，月影荡开，披帛仍系在袖口。",
+      "0–2 秒鹤群从柳下依次飞来，丝带从玉扣向左起波。2–4 秒飞羽从腕部到羽尖逐次弯曲，绣花沿纱面起伏。4–6 秒白鹤飞向远岸，身形渐小，月影荡开，披帛仍系在袖口。",
       "0–2s stagger the cranes from beneath the willow and lift the silk. 2–4s bend the primaries from wrist to tip as the blossoms ride the silk. 4–6s let the cranes recede toward the far bank and disperse the moon reflection, holding the silk at the cuff."
     ],
     "avoid": [
-      "避免纱变成实色块、远景锐过面容、鹤颈缩短。",
-      "Avoid opaque veils, sharper distance than face, or shortened crane necks."
+      "避免波峰逆流回袖、玉扣漂移、白鹤穿过人物侧脸。",
+      "Avoid crests running back up the sleeve, a drifting clasp or cranes crossing the profile."
     ],
     "focus": [
       2.51,
@@ -212,8 +236,12 @@
       4.71
     ],
     "polish": [
-      "锁定玉扣，检查绣纹随布面扭转，起伏从袖口向左传递。翅尖比翼根晚半拍反向，鹤群与侧脸之间保留空隙。",
-      "Lock the clasp and carry embroidery along the silk wave from right to left. Reverse wingtips after the wrist changes direction and keep a gap in front of the face."
+      "看玉扣下两颗青玉错拍摇动。跟一朵绣花，波峰从右向左依次通过，纱层叠起仍能透出水纹。河灯下的反光随灯移动。",
+      "Watch the two jade drops swing out of phase. Follow a stitched flower as the crest passes from right to left. Keep water visible through overlapping gauze and reflections directly below the lights."
+    ],
+    "recipe": [
+      "以绢本青灰作底，用细墨线和半透明罩染刻画主体，远景仅点少量暖金。把视觉重心放在右侧，给左侧流动留白。用单向行波带动细纹，所有刺绣随表面弯折。",
+      "Work in blue-grey washes on silk, with fine ink contours, translucent glazes and sparse gold light in the distance. Weight the right side and leave room for motion on the left. Carry fine patterns on a travelling wave, bending every stitch with its surface."
     ]
   },
   "216": {
@@ -226,16 +254,16 @@
       "Backlit Storybook Fantasy"
     ],
     "art": [
-      "金色逆光穿过青松林，黄斗篷小旅人坐在苔木左侧，伸手托起白金色小蝶。右边是巨大的琥珀色角鸮，圆眼带双高光，眼周和耳羽用成束短笔触，溪水在原木下方闪烁。爪尖扣住树皮，金色虹膜排有细密的放射线。",
-      "Sunlight sifts into a deep turquoise forest. A tiny caped explorer sits on a log at left, palm lifted to a golden butterfly. A giant amber owl with paired catchlights leans in at right. Paint its ear tufts in backlit clusters of strokes. Let a brook sparkle below. Wrap the talons around bark and line amber irises with fine radial strokes."
+      "金色逆光穿过青松林，黄斗篷小旅人坐在苔木左侧，伸手托起白金色小蝶。右边是巨大的琥珀色角鸮，圆眼带双高光，眼周和耳羽用成束短笔触，溪水在原木下方闪烁。爪尖扣住树皮，金色虹膜排有细密的放射线。胸羽呈层叠扇贝形，翼尖可见赭色横斑。",
+      "Sunlight sifts into a deep turquoise forest. A tiny caped explorer sits on a log at left, palm lifted to a golden butterfly. A giant amber owl with paired catchlights leans in at right. Paint its ear tufts in backlit clusters of strokes. Let a brook sparkle below. Wrap the talons around bark and line amber irises with fine radial strokes. Overlap scalloped breast feathers and bar the flight feathers in ochre."
     ],
     "action": [
-      "0–2 秒蝶从掌心振翅飞起，角鸮侧头。2–4 秒爪子留在树干上，角鸮随白蝶俯身，眼睑闭合后再抬起。4–6 秒双翼向身体收拢，视线仍然追着蝶。",
-      "0–2s lift the butterfly from the palm while the owl tilts its head. 2–4s anchor the talons on the log while the owl bows after the butterfly, blinks and reopens its eyes. 4–6s tuck the wings closer, keeping the gaze on the butterfly."
+      "0–2 秒蝶从掌心振翅飞起，角鸮侧头。2–4 秒爪子留在树干上，角鸮俯身，两翼不对称展开保持平衡，眼睑闭合后再抬起。4–6 秒双翼向身体收拢，视线仍然追着蝶。",
+      "0–2s the butterfly rises from the palm and the owl tilts its head. 2–4s bow on planted toes, spreading the wings unevenly for balance as the owl blinks. 4–6s fold the wings in layers while following the butterfly."
     ],
     "avoid": [
-      "避免大面积过曝、眼珠飘移、忽略人物和树干的比例。",
-      "Avoid blown highlights, drifting pupils or changing the scale of the explorer against the log."
+      "避免爪子离木、翅膀整块翻转、眨眼后视线偏离小蝶。",
+      "Avoid floating talons, rigid wing flips or losing sight of the butterfly after a blink."
     ],
     "focus": [
       2.35,
@@ -243,8 +271,12 @@
       4.49
     ],
     "polish": [
-      "按树皮固定两只爪子，俯身幅度从髋部逐步传到头颈。眨眼时遮住虹膜，睁眼后视线重新落在白蝶上。",
-      "Anchor the toes against the bark and transmit the bow from hips to neck. Cover the iris during the blink, then reacquire the butterfly with both eyes."
+      "固定脚趾看重心向左移，右翅应该展开得更远。检查每片带斑飞羽错开又叠回，双眼闭合后重新追随蝶。",
+      "Keep the toes planted through the leftward weight shift. The right wing opens farther. Check individual barred feathers separating and nesting again, and both eyes returning to the butterfly after the blink."
+    ],
+    "recipe": [
+      "以青绿色厚涂环境衬出蜂蜜金色主体，逆光沿边缘散开，近看是成组的扇形短笔。用大小悬殊的轮廓建立尺度，先移动重心，再让两侧细节不对称地展开、收拢。",
+      "Set a honey-gold focal shape against a turquoise painterly field. Break backlight into fans of short strokes at the edges. Contrast large and tiny silhouettes for scale, then shift the weight before opening and closing details asymmetrically."
     ]
   },
   "217": {
@@ -257,16 +289,16 @@
       "Botanical Gouache Tale"
     ],
     "art": [
-      "低视角仰望钴蓝天空和厚涂积云，坡面铺满不透明白雏菊、紫花和黄绿叶片。一只额头有橘色条纹的奶油猫在树下追金蝶，眼里留两颗圆高光，叶丛疏密相间。猫掌露出粉色肉垫，系红项圈和小金铃，雏菊沿坡面高低错落。",
-      "Look up a steep daisy bank toward a cobalt sky and thickly painted clouds. Layer opaque white, violet and lime foliage. A cream cat with a marmalade fringe follows a saffron butterfly in the shade of a tree. Reserve bright round catchlights in the eyes. Show pink toe pads, a red collar and a tiny brass bell among staggered daisies."
+      "低视角仰望钴蓝天空和厚涂积云，坡面铺满不透明白雏菊、紫花和黄绿叶片。一只额头有橘色条纹的奶油猫在树下追金蝶，眼里留两颗圆高光，叶丛疏密相间。猫掌露出粉色肉垫，系红项圈和小金铃，雏菊沿坡面高低错落。橘纹绕到背侧与尾尖，耳廓内有几簇浅毛。",
+      "Look up a steep daisy bank toward a cobalt sky and thickly painted clouds. Layer opaque white, violet and lime foliage. A cream cat with a marmalade fringe follows a saffron butterfly in the shade of a tree. Reserve bright round catchlights in the eyes. Show pink toe pads, a red collar and a tiny brass bell among staggered daisies. Wrap ginger stripes around the flank and tail. Add pale tufts inside the ears."
     ],
     "action": [
-      "0–2 秒金蝶低飞，猫抬头甩尾。2–4 秒猫抬爪，蝶收翼落在爪尖，猫眨眼，蝶重新振翅。4–6 秒猫收爪，目光继续跟随蝶，坡上雏菊错拍向风中偏转。",
-      "0–2s let the butterfly dip while the cat looks up and flicks its tail. 2–4s raise a paw, land the butterfly on the toes with folded wings and lift it away during a blink. 4–6s return the paw, following the insect with both eyes as daisies bend in succession."
+      "0–2 秒金蝶低飞，猫抬头甩尾。2–4 秒猫抬爪，蝶收翼落在爪尖，蝶振翅离开时猫耳一颤，金铃回摆。4–6 秒猫收爪，目光继续跟随蝶，坡上雏菊错拍向风中偏转。",
+      "0–2s track the descending butterfly with eyes and curling tail. 2–4s extend a paw and let the folded butterfly settle on it. Twitch the ears and swing the bell as it leaves. 4–6s retract the paw while the daisies bend in sequence."
     ],
     "avoid": [
-      "避免叶片机械重复、翅膀穿过猫脸、灰雾滤镜。",
-      "Avoid stamped foliage, wings intersecting the face or grey haze."
+      "避免猫掌遮眼、蝶身悬在脚垫上方、尾纹脱离弯曲的尾巴。",
+      "Avoid a paw over the eyes, a hovering landing or stripes sliding along the tail."
     ],
     "focus": [
       2.23,
@@ -274,8 +306,12 @@
       3.91
     ],
     "polish": [
-      "用爪尖作落点，停靠时蝶身跟随爪尖且翅幅变小。飞离后先转眼再落爪，别让翅膀扫过瞳孔。",
-      "Use the raised toe as the perch. Carry the resting body with it and shorten the wing stroke. After takeoff move the eyes before lowering the paw. Keep the eyes clear."
+      "在停靠帧看蝶足与爪尖相接。头歪向一侧时双眼仍对着金蝶。蝶飞离时耳尖先颤，爪子再放下，尾纹始终随曲线。",
+      "Check the butterfly’s feet at the paw tip. Keep both pupils on it as the head tilts. Twitch the ears at takeoff, then lower the paw. Wrap each stripe around the changing tail curve."
+    ],
+    "recipe": [
+      "低角度仰看钴蓝与奶油白的大色块，暖橘色只留在焦点，近景用不透明小笔触密铺。把动作安排在干净的天空轮廓内，先跟随、短暂停住，再依次松开，让末端细节带一点回摆。",
+      "Look up from a low angle into broad cobalt and cream shapes. Reserve warm orange for the focal point and pack opaque stipples into the foreground. Stage movement against clear sky, tracking into a brief hold before a staggered release and a small overshoot at the tip."
     ]
   }
 }

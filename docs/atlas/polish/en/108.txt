@@ -2,6 +2,6 @@ Hand-Painted Luminous Forest · Antlers Under the Aurora
 
 Review at 2.08 s → 3.00 s → 4.12 s
 
-Compare the push, apex and landing. Briefly plant each toe in world space and start its splash at contact. Break the moving reflection along the ripples.
+Check that the antler trail retains earlier heights through takeoff. Plant each hoof separately as it lands. Leave each ring at its contact point until the drops fall back.
 
 Keep the six-second cut, character design, title and music. Compare both editions at these frames.

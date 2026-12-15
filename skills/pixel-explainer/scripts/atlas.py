@@ -27,7 +27,7 @@ def catalog():
                     and focus[1] >= 1.96
                     and len(set(frame_ids(obj))) == 3):
                 raise ValueError(f"Expected three distinct in-range frames for {key}")
-            for field in ("style", "title", "art", "action", "avoid", "polish"):
+            for field in ("style", "title", "art", "action", "avoid", "polish", "recipe"):
                 pair = obj[field]
                 if len(pair) != 2 or not all(isinstance(t, str) and t.strip() for t in pair):
                     raise ValueError(f"Expected Chinese and English for {key}/{field}")
@@ -39,7 +39,36 @@ def frame_ids(item):
     return [min(FPS * SECONDS - 1, round(t * FPS)) for t in item["focus"]]
 
 
+SUBJECT = ["[新主题与动作]", "[new subject and action]"]
+
+
+def adapt(item, lang, topic=None, beats=None):
+    """Build a transferable brief without carrying over names or story beats."""
+    j = int(lang == "en")
+    topic = topic or SUBJECT[j]
+    beats = beats or ([
+        "Establish the silhouette and the direction of movement.",
+        "Show one decisive change and its visible effect on the surroundings.",
+        "Let the secondary motion settle. Hold the result for the last half-second."
+    ] if j else [
+        "交代主体轮廓和运动方向。",
+        "聚焦一次关键变化，让周围环境作出看得见的回应。",
+        "让次要动作逐渐停稳，最后半秒留给结果。"
+    ])
+    timing = "\n".join(f"{2*i}–{2*i+2} " + ("s" if j else "秒") + "  " + beat
+                       for i, beat in enumerate(beats))
+    return "\n\n".join([
+        item["style"][j] + " · " + topic,
+        "16:9 · 6 s · 24 fps\n" + item["recipe"][j],
+        timing,
+        ("Keep the subject, scale and light direction consistent. Check the motion at full speed and the contact points at half speed."
+         if j else "保持主体造型、比例和光向一致。正常速度看节奏，半速检查接触点。")
+    ])
+
+
 def prompt(item, lang, part="full"):
+    if part == "recipe":
+        return adapt(item, lang)
     j = int(lang == "en")
     lines = [item["style"][j] + " · " + item["title"][j]]
     if part == "polish":
@@ -254,6 +283,51 @@ def render(job):
     return key
 
 
+# Common names for techniques that may be absent from the formal style label.
+ALIASES = {
+    "101":"平面插画 海报 色块 flat poster gouache",
+    "102":"毛线 缝线 毛毡 针织 felt yarn knitted stop-motion",
+    "103":"橡皮泥 粘土 claymation plasticine stop-motion",
+    "104":"实景 写实 巨物 摄影 photoreal live action compositing",
+    "105":"荧光 微距 发光薄膜 macro iridescent translucent",
+    "106":"极简 抽象 图形 负空间 minimalist abstract negative space",
+    "107":"花卉 浪漫 月光 floral moonlight",
+    "108":"夜景 极光 剪影 水花 silhouette aurora splash",
+    "109":"古典 欧式 童话 绘画 sculptural storybook",
+    "110":"三维 国风 透明 3D translucent Chinese fantasy",
+    "111":"手工纸 纸雕 剪影 cut paper layered silhouette",
+    "112":"民俗 版画 雨夜 民间 folk art rain",
+    "113":"手绘 卡通 动漫 赛璐珞 cel cartoon anime",
+    "201":"丝网印刷 孔版印刷 错版 套色 riso screen print halftone",
+    "202":"欧洲 油画 水彩 山城 painterly watercolour watercolor",
+    "202b":"星空 夜景 天文 painterly night sky astronomy",
+    "203":"东方 山水 国风 建筑 architecture landscape",
+    "204":"三维 夜景 烟火 romance night spark",
+    "205":"瓷器 陶瓷 暗黑 人偶 ceramic gothic doll",
+    "206":"剪贴 拼贴 撕纸 蒙太奇 collage cut paper montage",
+    "207":"金粉 重彩 矿物颜料 gold leaf mineral pigment",
+    "208":"三维 玩具 手办 vinyl designer figure",
+    "209":"民间传说 编织纹 凯尔特结 folk myth knotwork",
+    "210":"几何 平涂 海报 graphic poster flat",
+    "211":"定格 微缩模型 机械 miniature stop-motion clockwork",
+    "212":"水墨 水墨画 国画 山水 水彩 国风 水墨动画 ink wash shanshui Chinese painting watercolor",
+    "213":"波斯 装饰 纹样 手抄本 ornament manuscript",
+    "214":"古风 国风 手绘 赛璐珞 动漫 cel anime historical",
+    "215":"国画 古风 水墨 绢本 国风 工笔画 silk ink Chinese painting",
+    "216":"绘本 儿童 插画 森林 picture book children's illustration",
+    "217":"水粉画 绘本 手绘 动物 插画 gouache storybook illustration",
+    "218":"美式 动漫 手绘 赛璐珞 cartoon retro cel",
+    "219":"三维 童话 动物 3D fairy tale materials"
+}
+
+
+def search_text(key, item):
+    terms = [key, ALIASES.get(key, "")]
+    for field in ("style", "title", "art", "action", "recipe"):
+        terms.extend(item[field])
+    return " ".join(terms).casefold()
+
+
 def main():
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -263,17 +337,34 @@ def main():
     p.add_argument("ids", nargs="*", help="IDs such as 105 202b, or vol1, vol2, all")
     p.add_argument("--out",type=Path)
     p.add_argument("--lang",choices=["zh","en","both"],default="both")
-    p.add_argument("--part",choices=["full","art","action","polish"],default="full")
+    p.add_argument("--part",choices=["full","art","action","polish","recipe"],default="full")
+    p.add_argument("--search",help="Find a title, medium or motion across both languages (list or prompt)")
+    p.add_argument("--topic",help="Transfer only the shot's style to a new prompt. The built-in film stays unchanged.")
+    p.add_argument("--beats",nargs=3,metavar=("START","CHANGE","RESULT"),
+                   help="Optional custom two-second beats for --topic, in the target language")
     p.add_argument("--resume",action="store_true",help="Skip unchanged, verified render outputs")
     p.add_argument("--films",type=Path,help="Root of rendered language folders for review")
     p.add_argument("--before",type=Path,help="Optional previous render root for matched-frame review")
+    p.add_argument("--pairs",action="store_true",help="Add side-by-side comparison videos to review with --before")
     p.add_argument("--width",type=int,choices=[640,960,1280,1920])
     p.add_argument("--jobs",type=int,default=1,choices=range(1,9))
     args = p.parse_args()
+    if args.search is not None and (args.command not in ("list","prompt") or not args.search.strip()):
+        p.error("--search needs non-empty text with list or prompt")
+    if args.topic is not None:
+        if args.command!="prompt" or args.part not in ("full","recipe") or not args.topic.strip():
+            p.error("Use prompt --topic with a subject and either --part recipe or the default part")
+        args.topic = args.topic.strip()
+    if args.beats and (not args.topic or not all(v.strip() for v in args.beats)):
+        p.error("--beats needs --topic and three non-empty actions")
+    if args.part!="full" and args.command!="prompt":
+        p.error("--part only works with prompt")
     if args.resume and args.command!="render":
         p.error("--resume only works with render")
     if (args.films or args.before) and args.command!="review":
         p.error("--films and --before are review inputs")
+    if args.pairs and (args.command!="review" or not args.before):
+        p.error("--pairs needs review with --films and --before")
     if args.command=="review" and not args.films:
         p.error("review needs --films with the path to rendered language folders")
     items = catalog()
@@ -288,6 +379,10 @@ def main():
         else:
             p.error(f"Unknown scene {k}. Use list to see IDs.")
     keys = list(dict.fromkeys(keys))
+    if args.search:
+        keys = [k for k in keys if args.search.strip().casefold() in search_text(k,items[k])]
+        if not keys:
+            p.error("No matching scene. Try another term or use list without a filter.")
     if args.command in ("list","prompt"):
         for k in keys:
             for lg in langs:
@@ -295,14 +390,15 @@ def main():
                 if args.command=="list":
                     print(k,items[k]["style"][j],"·",items[k]["title"][j])
                 else:
-                    print(k,prompt(items[k],lg,args.part),"\n")
+                    body = adapt(items[k],lg,args.topic,args.beats) if args.topic else prompt(items[k],lg,args.part)
+                    print(k,body,"\n")
         return
     if args.out is None:
         p.error("--out is required for proof, render and review")
     args.out.mkdir(parents=True,exist_ok=True)
     if args.command=="review":
         from atlas_review import review
-        review({k:items[k] for k in keys}, langs, args.films, args.before, args.out, args.jobs)
+        review({k:items[k] for k in keys}, langs, args.films, args.before, args.out, args.jobs, args.pairs)
         return
     proof = args.command=="proof"
     jobs = [(k,items[k],args.out,args.width or (640 if proof else 1280),langs,proof,args.resume) for k in keys]

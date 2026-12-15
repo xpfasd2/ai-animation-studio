@@ -9,25 +9,29 @@
       "Dreamy Botanical Fantasy Illustration"
     ],
     "art": [
-      "横幅花园肖像。左侧金色卷发的花艺师微微侧脸，耳际缀一颗湖蓝宝石，奶白衣衫点着蓝色小花。把粉杏色柔光晕在颧骨，用细金线顺着卷发走。画面四边铺满象牙白山茶、浅粉花蕾与孔雀绿叶，弦月悬在蓝绿底色上。右侧留一小块空隙，容下红喉翠羽蜂鸟和斜伸的花枝。蓝宝石下再悬一枚水滴形吊坠。鸟胸点细密金斑，留出花心前排的黄色花药。",
-      "A wide garden portrait. A florist on the left turns in three-quarter view, a lake-blue jewel below her golden ringlets and a scatter of blue blossoms on her ivory dress. Glaze her cheeks in apricot and follow each curl with strokes of pale gold. Camellias, pink buds and glossy green leaves crowd the margins around a turquoise field and a crescent moon. Reserve a pocket of air on the right for a ruby-throated hummingbird and one tall bloom. Hang a faceted teardrop from the blue stud. Stipple the throat with gold and separate the near row of yellow anthers from the flower."
+      "蓝绿月色里，金发花艺师侧身向右，湖蓝耳钉下悬一滴透亮的宝石。杏色柔光晕在颧骨，细金线绕着发卷，象牙白衣领绣着蓝花。四角用孔雀绿叶和粉白山茶围合，右侧留出蜂鸟的飞行空间。近处山茶有两层花瓣，露水映出月牙般的高光。蜂鸟的肩羽一层压着一层，红色喉羽的边缘闪着金光。",
+      "A golden-haired florist turns to the right in blue-green moonlight. A clear pendant hangs from a blue stud. Glaze the cheekbones in apricot, trace the curls in pale gold and embroider the ivory collar with blue blossoms. Frame the corners in peacock foliage and pink camellias, leaving open air on the right. Give the nearest flower a second whorl of petals and beads of dew. Overlap the hummingbird’s shoulder feathers like scales and tip its ruby throat in gold."
     ],
     "action": [
-      "0–2 秒，蜂鸟从右上掠进，振翅悬停。花艺师目光向下，继而颔首。2–4 秒，长喙探入山茶，前排花药压住喙尖。鸟身围着喙尖起伏，花枝微弯。4–6 秒，蜜光随喙离开，枝条回弹，人物含笑仰望，耳坠轻摆。",
-      "0–2 s, the hummingbird descends from the upper right and hovers. Her gaze drops before she nods. 2–4 s, the bill slips behind the anthers. The body rocks around the tip as the stem bends. 4–6 s, a gleam of nectar leaves with the bill. The stem rebounds and her pendant swings as she smiles up."
+      "0–2 秒，蜂鸟从右上降下，肩羽翻动，尾羽张开稳住身体。花艺师先垂眼再颔首。2–4 秒，喙尖探入花药后方，内瓣微收，鸟身随枝条俯仰。4–6 秒，喙尖带出一滴琥珀色花蜜，枝条回弹，花艺师仰脸微笑。",
+      "0–2 s, the hummingbird descends from the upper right, fanning its tail to hover. Her eyes lower before she nods. 2–4 s, the bill slips behind the anthers. The inner petals draw in as the bird rocks with the stem. 4–6 s, an amber bead of nectar clings to the receding bill. The stem springs back and she looks up with a smile."
     ],
     "avoid": [
-      "避免鸟喙穿出花背、翅膀挡眼、花药糊作一团、发卷随脸拉伸。",
-      "Avoid a bill piercing the bloom, wings across the eye, blurred anthers or stretched curls."
+      "避免喙尖穿透花背、蜜滴悬空、肩羽盖住鸟眼或露水滑出花瓣。",
+      "Avoid a bill piercing the bloom, floating nectar, feathers hiding the eye or dew sliding off the petals."
     ],
     "focus": [
       1.83,
       2.88,
-      4.67
+      4.21
     ],
     "polish": [
-      "对照悬停、啜蜜和离花。把喙尖锁在随花枝转动的花心，让前排花药始终压在喙尖前，离开后才让枝条回弹。",
-      "Compare the hover, sip and withdrawal. Pin the bill tip to the rotating bloom behind the near anthers. Release the stem only after the bill lifts."
+      "对照悬停、啜蜜和抬喙。让前排花药压住喙尖，鸟身绕接触点轻转。离花时把蜜滴系在喙尖，露水随花瓣回弹。",
+      "Compare hover, sip and lift. Pin the bill behind the near anthers and pivot the body around that contact. Let the nectar travel with the bill while the dew rebounds with the petals."
+    ],
+    "recipe": [
+      "用半透明彩墨层层罩染蓝绿底色，暖杏、象牙白与细金线勾出受光的弧面。宽景两侧繁密，中央偏右留出一块干净的冷色。镜头缓推，先动主体轮廓，再让边缘的轻薄部分依次回摆。",
+      "Layer translucent colored washes over a blue-green ground, rounding the lit edges with apricot, ivory and fine gold strokes. Frame a clear pocket of cool color just right of center with richly painted margins. Push in slowly and let the lightest details follow the main silhouette in sequence."
     ]
   },
   "109": {
@@ -40,16 +44,16 @@
       "Vintage European Stylized Animation"
     ],
     "art": [
-      "正面半身像，栗红短卷发的年轻戏班演员坐在橄榄绿幕布前。面庞用赭石与暖象牙色塑出起伏，鼻尖微红，眼下有疏密不同的雀斑。酒红披风裹住黑白菱格上衣，细密褶领围着一枚金边胸针。两侧干枝挂红果，一只带金色圆斑的乳白蛾子飞近。边缘带哑光画布颗粒。蛾翅边排一串赭色小斑，细触角勾成弧，停栖时在鼻尖留淡淡软影。",
-      "A young harlequin faces the viewer against an olive backdrop, framed by bare twigs and rowan berries. Shape the cheeks and nose with ochre and warm ivory, leaving an uneven dusting of freckles under watchful eyes. Short russet curls, a wine velvet cape, a black and cream lozenge tunic, a finely pleated ruff and a gilt clasp. An ivory moth with golden eyespots approaches. Keep the surface matte, with fine canvas tooth. Edge the wings in ochre dots and curl the fine antennae. Rest a soft shadow on the nose beneath the insect."
+      "栗红卷发的戏班演员正对镜头，橄榄绿幕布两侧垂着干枝红果。以赭石、暖象牙色塑出圆润的鼻尖和面颊，在眼下撒不规则的雀斑。酒红披风裹住黑白菱格上衣，褶领下垂一枚珍珠镶边的石榴红胸针。乳白月蛾的前翅描栗色细边，后翅有一对小眼斑。六只细足在鼻尖投下软影。",
+      "Frame a russet-haired harlequin head-on between berry-laden branches and an olive curtain. Model nose and cheeks in ochre and warm ivory, scattering freckles unevenly. A wine cape wraps a lozenge tunic. A pearl-edged garnet clasp hangs from the ruff. Edge the ivory moth’s forewings in chestnut and give the hindwings small eyespots. Rest a soft shadow beneath its six fine feet."
     ],
     "action": [
-      "0–2 秒，蛾子从左下绕向鼻尖，双眼从侧看慢慢内聚。2–4 秒，蛾足落稳，翅膀展开，演员歪头挑眉，屏息后连眨两下。4–6 秒，蛾子斜飞向右上，视线追过去，演员端正头颈，终于露出笑意。",
-      "0–2 s, the moth circles up from the lower left. The eyes turn inward as it approaches. 2–4 s, the moth settles and opens its wings. The actor tilts, arches a brow, holds a breath and blinks twice. 4–6 s, the eyes follow it up to the right. The actor straightens and breaks into a smile."
+      "0–2 秒，月蛾从左下盘旋而来，演员的目光逐渐内聚。2–4 秒，蛾足踏稳鼻尖，前翅缓缓展开，触角轻颤。演员歪头挑眉，屏息连眨两下。4–6 秒，月蛾绕过脸颊飞向右上，演员追望，回正头颈露出笑意。",
+      "0–2 s, the moth circles up from the lower left as the actor’s gaze converges. 2–4 s, the feet settle on the nose. The forewings spread and the antennae quiver. The actor tilts, raises a brow and blinks twice. 4–6 s, the moth skirts the cheek and climbs right. The actor follows it, straightens and smiles."
     ],
     "avoid": [
-      "避免飞蛾停栖时滑动、双眼朝外散开、翼尖挡住瞳孔或雀斑对称复制。",
-      "Avoid sliding feet, diverging pupils, wings masking the pupils or mirrored freckles."
+      "避免蛾足随翅距伸缩、翅斑滑动、翼尖挡住瞳孔或雀斑左右对称。",
+      "Avoid feet stretching with the wingbeat, sliding eyespots, wings masking the pupils or mirrored freckles."
     ],
     "focus": [
       1.75,
@@ -57,8 +61,12 @@
       4.88
     ],
     "polish": [
-      "从接近到歪头再到飞离，核对鼻尖和蛾足的相对位置。让蛾身与鼻尖绕同一颈部支点转动，飞离时撤掉落影。",
-      "Track the feet against the nose on approach, tilt and departure. Rotate both around the neck pivot and lift the shadow as the moth takes off."
+      "比较接近、歪头和飞离。停栖时把足尖和鼻梁系在同一颈部支点上，让翅根与触角分别转动。起飞时先抬足，再淡出鼻尖落影。",
+      "Compare approach, tilt and departure. Couple the feet and nose to the neck pivot, with independent hinges for the wings and antennae. Lift the feet and fade the contact shadow on takeoff."
+    ],
+    "recipe": [
+      "以哑光水粉厚涂赭石与乳白，边缘叠一层暗栗色，侧光把暖色体积从橄榄绿背景里托出来。正面中近景保持左右均衡，细节只在焦点附近密集。镜头稳住，让局部先试探、停顿，再带动整体偏转。",
+      "Build rounded volumes in matte ochre and ivory gouache with chestnut edges, using side light against muted olive. Balance a frontal medium close-up and concentrate fine marks near the focal point. Hold the camera steady as a small motion hesitates, then sets the larger form turning."
     ]
   },
   "113": {
@@ -71,25 +79,29 @@
       "Vintage Hand-drawn Cel Animation"
     ],
     "art": [
-      "平视面包房柜台，暖棕勾线、蜂蜜黄和赤陶色块面。左边圆脸糕点师戴高软帽和圆眼镜，蓄着一把翘胡子。右边奶油夹层蛋糕上只有一颗亮红草莓，一只灰鼠正从盘后探头。背景画上玻璃窗、砖墙、整排储物罐和晒得发白的屋顶。角色用干净平涂和一道硬边阴影，木台保留细笔纹。擦亮镜片上缘，给鼠爪画出细指节。奶油顶中央留一道浆果压痕。",
-      "An eye-level bakery counter, drawn in warm brown ink with honey and terracotta cels. A round-faced pastry chef with wire glasses, a soft tall toque and a curled moustache stands on the left. A gray mouse peeks around a layered cream cake bearing a single scarlet strawberry on the right. Paint worn rooftops behind window panes, brickwork and rows of jars. Give the characters one crisp shadow plane and the counter fine streaks of wood grain. Catch the light on the spectacle rims, ink the knuckles of the paws and leave a berry-sized dent in the cream."
+      "平视面包房柜台，窗外屋顶晒得发白，砖墙前排着储物罐。左侧的圆脸糕点师戴高软帽和圆眼镜，嘴角翘着浓胡子。右侧一只灰鼠从夹层蛋糕后探头。用暖棕线勾出奶油旋纹，在唯一的红草莓上点几颗浅黄籽。角色平涂蜂蜜黄与赤陶色，只留一道硬边阴影。",
+      "View a bakery counter at eye level, with bleached rooftops beyond the window and jars against brick. A round-faced chef in a soft toque and wire glasses sports an upturned moustache on the left. On the right a gray mouse peeks over a layer cake. Ink the piped cream in warm brown and dot the single scarlet berry with pale seeds. Use honey and terracotta cels with one crisp plane of shadow."
     ],
     "action": [
-      "0–2 秒，糕点师眯眼端详，灰鼠从盘后探头，目光锁定果子。2–4 秒，两只小爪合拢提起草莓，糕点师一惊，眼镜滑下，软帽和胡子慢半拍晃动。4–6 秒，灰鼠先蹲低再抱果跳走，糕点师俯身盯住那道压痕。",
-      "0–2 s, the chef admires the cake. A mouse peers around the plate and fixes on the berry. 2–4 s, two paws close around it and lift. The chef recoils. His glasses slip, followed by a wobble of toque and moustache. 4–6 s, the mouse crouches and bounds away clutching the prize. The chef peers at the dent."
+      "0–2 秒，糕点师眯眼端详，灰鼠踩着台面从盘后伸长身体。2–4 秒，两爪夹住草莓再提起，奶油拉尖后断开，几滴落回小窝。糕点师一惊，眼镜滑下，软帽跟着晃动。4–6 秒，灰鼠屈腿蹬地，抱果跃出右边，糕点师俯身看向空窝。",
+      "0–2 s, the chef squints as the mouse stretches up from the counter behind the stand. 2–4 s, both paws close before lifting the berry. A peak of cream stretches and breaks into drops. The chef recoils, his glasses slip and his toque wobbles. 4–6 s, the mouse crouches, pushes off and leaps right clutching the fruit. The chef studies the empty dent."
     ],
     "avoid": [
-      "避开果子重复出现、爪子穿过果肉、草莓陷入奶油、帽子和眼镜同时弹跳。",
-      "Avoid duplicate fruit, paws cutting through the berry, sunken frosting or a hat bouncing in sync with the glasses."
+      "避免果子复制、手臂穿过果肉、鼠脚提前离地或奶油跟着草莓飞走。",
+      "Avoid duplicate fruit, arms crossing the berry, premature liftoff or cream traveling away with the fruit."
     ],
     "focus": [
-      2.33,
-      3.67,
-      4.71
+      2.42,
+      3.79,
+      4.46
     ],
     "polish": [
-      "核对伸爪、提果和腾空。先让两爪夹住同一颗草莓，再以爪心带动果子，跳起时应能看见空出的奶油窝。",
-      "Check the reach, lift and jump. Close both paws on one berry before it moves. Carry it between them and expose the dent as the mouse jumps."
+      "对照伸爪、奶油断开和腾空。先把果子夹在两爪之间，再拉起奶油尖。屈腿时脚跟仍踩住木台，离地后让影子收窄。",
+      "Compare the reach, breaking cream and leap. Secure the berry between the paws before stretching the cream. Keep the heels on the counter through the crouch and narrow the shadow in flight."
+    ],
+    "recipe": [
+      "以暖棕墨线和单层硬阴影画手绘赛璐璐，蜂蜜黄与赤陶色里留一点鲜红。平视宽画面将近景分成两组，后景笔触松散、对比低。固定机位，动作先蓄力再快速放开，让柔软的边角晚半拍停下。",
+      "Use warm brown ink and one hard shadow on hand-painted cels, with a scarlet accent among honey and terracotta. Divide the foreground into two groups in a wide eye-level view, keeping the painted distance loose and low in contrast. Lock the camera, compress before release and let flexible edges settle half a beat late."
     ]
   },
   "202": {
@@ -102,16 +114,16 @@
       "European Painterly Animation"
     ],
     "art": [
-      "暖色车厢半身近景，一位戴朱红贝雷帽、围橙色针织围巾的雀斑旅人坐在左侧菱纹皮椅上，右下压一只黄铜搭扣的皮箱。眼睛明亮，发梢用粗细不一的棕线收尖。木窗框出夕照下的山城、圆顶与一只条纹热气球。焦糖色木纹点亮近景，远景层层褪成杏色。在贝雷帽边缝金线。气球下吊着小藤篮，驾驶员露出半身，旁边两条短绸带向右飘。",
-      "Inside a timber railway coach, frame a freckled traveler in a vermilion beret, tangerine ribbed scarf and deep green coat against a quilted leather seat. Use luminous eyes and tapered umber strokes in the hair. A brass-clasp suitcase anchors the lower right. The window frames domes, hillside roofs and a striped balloon at sunset. Pick out caramel highlights in the timber and let the hills fade to apricot. Run gold stitches along the beret. Show a pilot above the wicker basket and two silk streamers trailing to the right."
+      "木窗左侧坐着雀斑旅人，朱红贝雷帽沿缝着金线，橙色围巾可见一针针斜交的针脚。皮椅压出菱纹，右下皮箱的提手垂着一张旧行李牌。窗外山城的圆顶与屋瓦逐层褪成杏色，夕阳映亮条纹热气球。细绳系住藤篮，戴帽的驾驶员探出半身，身旁两条短绸带向右飘。",
+      "Seat a freckled traveler to the left of a timber window. Stitch gold along a vermilion beret and cross the stitches on a tangerine scarf. Quilt the leather seat and hang a worn tag from the suitcase handle at lower right. Domes and roofs fade into apricot hills. Sunset catches a striped balloon, fine suspension lines and a wicker basket. A capped pilot leans out beside two short streamers."
     ],
     "action": [
-      "0–2 秒，近树快过，气球从右入窗，旅人抬眼。2–4 秒，吊篮越过圆顶，驾驶员挥手，火光照亮篮绳。旅人抬起下巴，眼神发亮。4–6 秒，气球继续向左上攀升，绸带起伏，旅人合嘴微笑。",
-      "0–2 s, near trees rush past. A balloon enters from the right and the traveler looks up. 2–4 s, the pilot waves as the basket clears a dome. Flame lights the ropes. She lifts her chin in recognition. 4–6 s, the balloon climbs left, streamers fluttering, and she closes her mouth into a smile."
+      "0–2 秒，近树快过，气球从右入窗，旅人先抬眼。2–4 秒，吊篮升过屋脊，驾驶员抬肘挥手，火光映亮气囊下缘。旅人扬起下巴。4–6 秒，气球继续向左上飘，驾驶员收手，旅人合嘴微笑。行李牌随车厢轻晃。",
+      "0–2 s, near trees race past as a balloon enters from the right. The traveler looks up. 2–4 s, the basket clears the roofs. The pilot lifts an elbow and waves as fire warms the envelope. She raises her chin. 4–6 s, the balloon drifts up and left. The pilot lowers the arm and she closes her mouth into a smile. The luggage tag rocks with the coach."
     ],
     "avoid": [
-      "避免窗外各层同速移动、吊篮脱绳、挥手被屋顶遮住、车厢随远景滑走。",
-      "Avoid uniform landscape speeds, detached ropes, a wave hidden behind roofs or a drifting carriage interior."
+      "避免窗外景物齐速平移、挥手穿过头顶、吊篮脱绳或行李牌离开提手。",
+      "Avoid uniform scenery speeds, a wave crossing the pilot’s head, a detached basket or a luggage tag slipping off the handle."
     ],
     "focus": [
       1.96,
@@ -119,8 +131,12 @@
       4.58
     ],
     "polish": [
-      "比对入窗、挥手和远去。让旅人的目光先抬起，吊篮离开屋脊后再挥手。检查绸带根部与篮绳是否贴住气球。",
-      "Compare entry, wave and departure. Lead with the traveler’s eyes and stage the wave clear of the skyline. Keep the streamers and suspension lines attached."
+      "比较入窗、招手和收手。把上臂接在肩上，前臂绕肘摆动，留出驾驶员与屋顶的间隙。检查行李牌是否始终从提手处转动。",
+      "Compare entry, wave and release. Keep the upper arm at the shoulder and swing the forearm from the elbow above the skyline. Check the luggage tag pivots at the handle."
+    ],
+    "recipe": [
+      "用细褐线收住水粉色面，朱红与焦糖色受暖侧光，远处逐层退成浅杏色。近景压在画面一侧，借纵深开口引向另一侧。镜头贴近前景，远中近三层以不同速度横移，小幅摆动比主体动作稍迟。",
+      "Finish painted gouache shapes with tapered umber strokes. Warm side light catches vermilion and caramel as the distance fades to pale apricot. Weight one side of the frame and open a view into depth on the other. Stay close to the foreground, separating three lateral speeds and delaying small swinging details."
     ]
   },
   "207": {
@@ -133,25 +149,29 @@
       "Gilded Mineral-pigment Illustration"
     ],
     "art": [
-      "宽幅扇面构图。右侧乌发女子穿米白鸢尾纹外衣，侧脸向左，发髻别着小白花，蓝色珠穗垂在耳后。赭金扇面铺以大小不一的碎箔，水面用青绿横笔和同心弧线描写，前景的群青鸢尾穿插画框。一尾红白锦鲤从左下跃起，鳞片和尾鳍以淡金细线描边。细须从唇边弯下，弧顶几片鱼鳞接住金光，水面留一线浅青色亮边。",
-      "A fan-shaped field of ochre gold flecked with irregular flakes of gilding. On the right, a woman in an ivory iris robe faces left in profile, white flowers and a blue beaded tassel in her ink-black bun. Horizontal mineral-green strokes and concentric arcs describe the pond. Ultramarine irises overlap the frame. A vermilion and white koi rises from the lower left, its scales and translucent fins ruled in pale gold. Curve fine barbels from the mouth. Catch light on a few scales at the crest and rim the waterline in pale jade."
+      "赭金扇面散落碎箔，青绿水面以横笔和同心弧线铺开。右侧女子穿米白鸢尾纹外衣，领缘排一行细金点，乌发里插着镶蓝珠的金梳，白花旁垂一串珠穗。群青鸢尾穿插前景。红白锦鲤背鳍成弧，胸鳍向后舒展，唇边双须弯下，半透明尾鳍用细金线分出鳍条。",
+      "Scatter flecks of leaf over an ochre fan and stroke the jade pond in horizontal bands and concentric arcs. On the right a woman wears an ivory iris robe with a dotted gold collar. Nest a blue-beaded comb, white flowers and a tassel in her black hair. Ultramarine irises frame a red and white koi with an arched dorsal fin, swept pectoral fin and curving barbels. Rule its translucent tail in fine gold."
     ],
     "action": [
-      "0–2 秒，左下涟漪扩开，鱼头破水，尾鳍最后离开水线。2–4 秒，锦鲤沿抛物线跃过金箔，鱼鳞依次泛亮，女子仰首，珠穗滞后轻荡。4–6 秒，鱼头先入水，尾鳍随后沉没，水滴落回渐开的双层圆纹。",
-      "0–2 s, rings widen at lower left. The head breaks the surface and the tail clears it last. 2–4 s, the koi traces a parabola across the gilding. Scales glint in sequence as she looks up, her tassel following. 4–6 s, the head dives first, then the tail. Droplets fall into widening double rings."
+      "0–2 秒，涟漪从左下扩开，鱼头挑起两道水花，尾鳍最后出水。2–4 秒，锦鲤掠过弧顶，胸鳍舒展，鳞片依次闪亮，女子仰首，珠穗轻荡。4–6 秒，鱼头先入水，红色倒影碎成横笔，尾鳍最后消失，水滴落回双层圆纹。",
+      "0–2 s, rings spread at lower left. The head parts the water into two crests and the tail clears it last. 2–4 s, the pectoral fin fans out and scales glint in sequence at the apex. She looks up and her tassel swings. 4–6 s, the head dives first, breaking the red reflection into strokes. The tail vanishes and drops fall into widening rings."
     ],
     "avoid": [
-      "避免锦鲤出水时凭空放大、横着漂移、落水后尾鳍穿透水面、金箔泛白。",
-      "Avoid a koi growing out of thin air, lateral drift, fins showing below the waterline or washed-out gilding."
+      "避免鱼身凭空缩放、胸鳍长到背上、倒影浮在空中或水花压住脸。",
+      "Avoid scaling the koi in midair, a pectoral fin on its back, airborne reflections or spray across the face."
     ],
     "focus": [
-      1.58,
+      1.54,
       2.96,
-      4.83
+      4.71
     ],
     "polish": [
-      "对照破水、弧顶与入水。固定鱼身大小，按水线裁去水下部分。鱼头沿轨迹切线转动，尾鳍最后沉入圆纹。",
-      "Compare emergence, crest and entry. Keep the body at full scale, clipping it below the water. Aim the head along the tangent and submerge the tail last."
+      "核对破水、弧顶和落水。鱼身保持原大，鱼头顺抛物线切线转动。将红色碎影留在水线以下，水花从接触处向两边打开，最后裁去尾尖。",
+      "Check emergence, apex and entry. Keep a full-size body with the head on the parabolic tangent. Confine red strokes below the waterline. Open the splash from the contact and clip the tail tips last."
+    ],
+    "recipe": [
+      "用不透明岩彩叠青绿和群青，以赭金碎箔托底，细金线只挑亮受光边。宽幅构图以放射状大弧统领，横向短笔稳定下方。镜头轻推，动作沿弧线由快到慢再加速，亮点依次滑过转折面。",
+      "Layer opaque jade and ultramarine mineral pigments over broken ochre gilding. Pick out only the lit edges in hairline gold. Organize a wide frame around a radiating arc with short horizontal strokes at the base. Push in gently as movement slows at the crest, accelerates away and sends highlights across successive planes."
     ]
   },
   "214": {
@@ -164,25 +184,29 @@
       "Classical Eastern Cel Animation"
     ],
     "art": [
-      "朱木月洞门内，一位挽高髻的女子坐在左侧，面向右边的湖上灯火。细长眉眼、墨色发块与小红唇用细线勾出，杏黄衣袖上搭一条珊瑚色披帛，手执绘有梅枝的淡黄团扇。远处紫山层叠，塔檐翘起，落日照亮湖面。近景用平整色面，远景用柔和暮色渐层。以细线暗示素绢经丝，扇柄系红珠短穗。近处天灯露出一簇小火苗，湖面散开橙色碎影。",
-      "Through a lacquered moon gate, a woman with a high chignon sits on the left facing lanterns over a lake. Fine contours define long brows, swept eyes, masses of black hair and a small red mouth. A coral stole falls over apricot sleeves. She holds a round silk fan painted with plum branches. Curved pagoda eaves rise against violet ridges. Keep the figure in flat cels and soften the distant sunset into tonal bands. Trace a fine warp across the silk and tie a red bead and tassel to the handle. Show a small flame inside the nearest lantern and broken orange reflections on the lake."
+      "朱木月洞门内，左侧女子高挽墨髻，眉眼细长，杏黄袖上搭一条珊瑚色披帛。团扇绢面留细经丝，扇沿密缝短针，梅枝上点几颗深红花苞，柄尾系一颗红珠和短穗。紫山与塔檐映在暮色里，近处天灯露出一簇小火苗，橙色倒影碎在湖面。",
+      "Inside a lacquered moon gate, a woman on the left wears a high black chignon and a coral stole over apricot sleeves. Use fine lines for her long brows and eyes. Show the silk warp and short stitches binding the round fan. Dot the plum branches with crimson buds and tie a red bead and short tassel to the handle. Layer violet ridges and pagoda eaves at dusk. A flame glows in the nearest lantern above broken orange reflections."
     ],
     "action": [
-      "0–2 秒，女子转腕，团扇从胸口升向下颌，拇指扣着扇柄。2–4 秒，扇沿掩住嘴角，眉眼仍完整，一盏天灯从落日前升过，发簪珠串轻摆。4–6 秒，宽袖随腕回落，短穗晚一步摆正，女子仰望灯火。",
-      "0–2 s, the woman turns her wrist and lifts the fan toward her chin, thumb pressed against the handle. 2–4 s, its rim hides her smile below the eyes. A lantern crosses the sun and the hairpin beads sway. 4–6 s, the sleeve follows her wrist down, the tassel settling last, as she watches the lantern rise."
+      "0–2 秒，女子转腕抬扇，拇指扣住扇柄，袖褶从腕下舒开。2–4 秒，扇沿掩唇，眉眼仍完整，一盏天灯升过落日。4–6 秒，女子仰望，团扇落下，宽袖稍后回落，红珠和短穗摆回柄下。",
+      "0–2 s, she turns her wrist, thumb on the handle. Folds open below the rising cuff. 2–4 s, the rim conceals her lips below the eyes as a lantern crosses the sun. 4–6 s, she looks up and lowers the fan. The sleeve follows, then the bead and tassel swing back beneath the handle."
     ],
     "avoid": [
-      "避免扇沿遮眼、手指滑出扇柄、梅枝游离绢面、塔檐抖动。",
-      "Avoid a rim covering the eyes, drifting fingers, plum branches sliding across the silk or jittering eaves."
+      "避免扇沿遮眼、手指离柄、花苞或针脚游离绢面、短穗穿过手掌。",
+      "Avoid a rim hiding the eyes, fingers slipping free, drifting buds or stitches, and a tassel crossing the palm."
     ],
     "focus": [
-      1.33,
+      1.21,
       2.96,
-      5.29
+      5.08
     ],
     "polish": [
-      "对照转腕、掩唇与落扇。让拇指、扇柄和绢面共用腕部支点。扇沿升到最高时，确认能看清眼睫和灯火。",
-      "Compare the wrist turn, covered smile and release. Rotate thumb, handle and silk about the wrist. At the highest point keep the lashes and lantern visible."
+      "对照转腕、掩唇和落扇。拇指、扇柄与绢面共用腕部支点，最高处露出眼睫。下降时让袖褶和红珠比腕部稍晚换向。",
+      "Compare wrist turn, covered lips and release. Rotate thumb, handle and silk about the wrist and keep the lashes clear at the peak. Delay the reversals of the folds and bead until after the wrist turns."
+    ],
+    "recipe": [
+      "以细墨线围住杏黄与珊瑚红的平涂色块，远景由紫灰渐变到暖橙，逆光只擦亮薄边。宽画面里用圆弧套景，一侧留出纵向动线。稳住镜头，绕一点缓缓旋转，柔软部分稍晚换向并逐渐静止。",
+      "Enclose flat apricot and coral cels in fine ink, grading the distance from smoky violet to warm orange. Let backlight touch only the thinnest edges. Nest curved frames in a wide view, leaving a vertical lane on one side. Hold steady through a slow pivot, delaying the reversal of softer details as they settle."
     ]
   },
   "218": {
@@ -195,25 +219,29 @@
       "Mid-Century Western Cel Animation"
     ],
     "art": [
-      "复古小剧场舞台特写。金发歌手侧向左前方的黄铜条栅麦克风，红花别在卷发旁，珍珠项链贴着锁骨，奶油色裙子上排着黑色波点。用蜜桃色平涂皮肤，发卷分成琥珀色弧面，睫毛和唇线清晰。灰蓝帷幕前亮着几道金色灯圈，酒红幕布从两侧垂下。细画唇内的暖色和上齿弧线，金耳圈套在珍珠下方，话筒格栅留一道扫光。",
-      "A nightclub stage close-up. A blonde vocalist turns toward a ribbed brass microphone in the left foreground. Scarlet flowers tuck into her curls, a pearl necklace follows her collarbone and black dots pattern a cream dress. Render peach skin in clean cels, amber curls in sweeping arcs and lashes and lip lines in precise ink. Concentric gold marquee lights shine against slate-blue drapes framed by wine-red velvet. Warm the inside of the mouth and curve the upper teeth. Suspend a gold hoop beneath a pearl and reserve one traveling glint for the grille."
+      "复古小剧场特写，酒红帷幕衬着灰蓝舞台和几圈金灯。金发歌手面向左前方的黄铜话筒，格栅后可见细网，中央嵌一枚星纹徽章。蜜桃色皮肤配琥珀发卷，红花、金耳圈与奶油色波点裙勾出轮廓。珍珠项链中央垂一颗红宝石，唇内用暖红，齿缘画成浅弧。",
+      "Frame a nightclub close-up against slate-blue drapes, rings of gold bulbs and wine velvet. A blonde singer faces a brass microphone at front left, with fine mesh behind its ribs and a star medallion at center. Contrast peach skin and amber curls with red flowers, a gold hoop and a cream polka-dot dress. Hang a ruby from the pearl strand. Warm the mouth interior and curve the edge of the upper teeth."
     ],
     "action": [
-      "0–2 秒，歌手随节拍摆肩，以短口形起句，金音符升起。2–4 秒，先收唇吸气，再前倾靠近话筒，抬颏闭眼唱长音，下颌随口形打开。4–6 秒，耳圈轻荡，歌手收音睁眼，亮光沿格栅划过，最后含笑闭唇。",
-      "0–2 s, shoulders sway and short syllables accompany rising gold notes. 2–4 s, she draws breath, leans toward the grille and lifts her chin. Her eyes close as the jaw opens on the sustained note. 4–6 s, the hoop sways and her eyes reopen. A glint travels along the grille and she finishes with a closed smile."
+      "0–2 秒，歌手摆肩短唱，红宝石随拍轻荡，金音符升起。2–4 秒，收唇吸气，前倾靠近话筒，抬颏闭眼，张开下颌唱长音。4–6 秒，收音睁眼，金耳圈多摆半拍。亮光斜掠格栅，歌手闭唇微笑。",
+      "0–2 s, her shoulders sway through short syllables. The ruby swings as gold notes rise. 2–4 s, she closes her lips for breath, leans toward the microphone and lifts her chin. Her eyes shut and the jaw opens for a sustained note. 4–6 s, her eyes reopen and the hoop swings another half beat. Light rakes across the grille as she closes into a smile."
     ],
     "avoid": [
-      "避免嘴形脱离下巴、牙齿悬空、珍珠漂移、话筒遮脸和舞台灯频闪。",
-      "Avoid lips slipping off the chin, floating teeth or pearls, a microphone masking the face and strobing stage lights."
+      "避免齿缘穿唇、项坠离开珠链、耳圈与头部同时停下或整片格栅闪白。",
+      "Avoid teeth crossing the lips, a detached ruby, an abrupt stop of the hoop or a full white flash on the grille."
     ],
     "focus": [
-      2.42,
+      2.5,
       3.79,
       5.04
     ],
     "polish": [
-      "比对吸气、长音与收音。检查下唇和下颌一起打开，闭眼时睫毛贴合，收音后耳圈仍有半拍余摆。",
-      "Compare breath, sustain and release. Open the lower lip and jaw together, close the lashes fully and let the hoop swing for half a beat after the note."
+      "检查吸气、长音和收音。下唇与下颌同步，齿缘裁在唇缝内。收音后让耳圈余摆逐次缩小，扫光逐条掠过格栅。",
+      "Compare breath, sustain and release. Move lower lip and jaw together and clip the teeth to the mouth opening. Dampen the hoop swing after release and stagger the glint across the ribs."
+    ],
+    "recipe": [
+      "用复古赛璐璐的硬边色面搭配蜜桃、琥珀与灰蓝，深酒红收边，金属高光窄而亮。近景斜向对置，后方圆弧衬出干净轮廓。镜头轻推，以短促节拍引入一次较长的停留，余摆逐拍减弱。",
+      "Block vintage cels in peach, amber and slate blue with wine-dark edges and narrow metallic glints. Set foreground shapes in diagonal counterpoint against clean arcs. Ease the camera closer, following short rhythmic accents with a sustained hold and a swing that diminishes each beat."
     ]
   },
   "202b": {
@@ -226,25 +254,29 @@
       "European Painterly Animation"
     ],
     "art": [
-      "夜行观星车厢，左边的观星师披靛蓝兜帽，深色发辫垂到肩前，帽边绣着细金星，胸口扣一枚青绿宝石。黄铜星仪放在右侧窗下，几道椭圆环相互穿插。一尾会发光的小金鱼浮在玻璃前，背后是蓝灰雪岭、针叶林、尖塔和弯月。用车内琥珀灯与室外月蓝色分开轮廓。铜环前缘点浅金，鱼尾分出两缕细长的透明薄纱。让一小片金光落在观星师的颧骨上。",
-      "A nocturnal observatory carriage. On the left, an astronomer wears a star-embroidered indigo hood, a dark braid and a turquoise clasp. Interlocking brass ellipses form an orrery beneath the window on the right. A little luminous goldfish floats before the glass, silhouetted against blue-gray snow ridges, conifers, spires and a crescent. Separate the planes with amber lamplight inside and moon blue outside. Pick out the near arcs in pale gold. Draw two sheer streamers on the tail and brush a small patch of amber across her cheek."
+      "观星车厢里，左侧的观星师披靛蓝星纹兜帽，辫间嵌小金珠，胸前扣一枚青绿宝石。右侧黄铜星仪的刻度沿外圈排开，内环前缘擦出浅金亮线。小金鱼的扇尾生出两缕薄纱，金光映上颧骨。以琥珀灯光衬托窗外月蓝色的雪岭、针叶林与尖塔。",
+      "On the left of a night carriage an astronomer wears an indigo hood embroidered with stars, gold beads in a dark braid and a turquoise clasp. Graduate the outer rim of the brass orrery on the right and burnish the near arcs in pale gold. Two sheer filaments trail a luminous goldfish’s fan tail. Reflect amber on the cheek against moon-blue peaks, firs and spires."
     ],
     "action": [
-      "0–2 秒，行星沿铜环转，轴心泛亮，金鱼从光中现身。2–4 秒，金鱼游向左上，靠近观星师后摆鳍转弯，观星师抬眼追随，光屑留在游过的弧线上。4–6 秒，金鱼向右上游过弯月，尾光渐熄，铜环与行星仍在转动。",
-      "0–2 s, planets orbit as the spindle lights up and a goldfish appears. 2–4 s, it swims up and left, banking near the astronomer as her eyes rise. Flecks of light linger along its path. 4–6 s, it turns up and right past the crescent. Its wake fades while the planets keep circling."
+      "0–2 秒，内环缓缓偏转，行星沿各自轨道转动。轴心亮起，金鱼从中浮现。2–4 秒，鱼向左上游，靠近观星师时收起背鳍转身，尾丝晚一步拂过，观星师抬眼。4–6 秒，鱼向右上游过弯月，尾光依次消散，铜环继续转动。",
+      "0–2 s, the inner rings tilt as the planets orbit. A goldfish emerges from the bright spindle. 2–4 s, it swims up and left. Near the astronomer it folds the dorsal fin and banks. The filaments follow as her gaze lifts. 4–6 s, it heads right past the crescent. Its wake fades in order while the brass rings keep moving."
     ],
     "avoid": [
-      "避免金鱼从铜环外突然出现、转弯时背鳍闪跳、光屑穿脸和星体偏离轨道。",
-      "Avoid a fish appearing off the spindle, a dorsal fin snapping through the turn, sparks across the face or planets leaving their tracks."
+      "避免鱼身在转向时翻跳、两缕尾丝同步僵摆、星体偏轨或光屑穿过脸。",
+      "Avoid a flip at the turn, rigidly synchronized filaments, planets leaving their tracks or sparks across the face."
     ],
     "focus": [
-      1.54,
+      1.79,
       3.75,
-      5.42
+      5.33
     ],
     "polish": [
-      "检查轴心亮起、鱼身转弯和尾光消失。让背鳍在转身处逐渐收薄再展开，光屑按经过的位置依次熄灭。",
-      "Check the spindle, the turn and the fading wake. Fold the dorsal fin edge-on through the bank, then reopen it. Fade each fleck where the fish passed."
+      "检查显形、转弯和远去。沿轨迹切线转鱼头，背鳍在最窄处换面，尾丝稍后跟上。逐环核对星体与铜轨是否保持相同倾角。",
+      "Check emergence, bank and departure. Align the head with the path tangent, turn the dorsal fin edge-on and delay the tail filaments. Check each planet shares the tilt of its brass track."
+    ],
+    "recipe": [
+      "用水粉铺开靛蓝与月蓝，深褐细线收边，近处用琥珀色反光和一线浅金分开前后层次。宽景一侧压暗，另一侧留出明亮弧线的空间。镜头缓推，远景横移，弧线上各部分依次转向，最细的末端最后跟上。",
+      "Lay moon blue over indigo in gouache with fine umber edges. Separate the nearer planes with amber bounce light and a hairline of pale gold. Weight one side of a wide frame in shadow and leave room for a luminous arc on the other. Push in as the distance drifts laterally and let motion travel around the curve to the finest tips."
     ]
   }
 }
